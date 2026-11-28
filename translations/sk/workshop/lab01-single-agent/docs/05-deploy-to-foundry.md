@@ -2,9 +2,9 @@
 
 ⏱️ ~10 min
 
-> ⚠️ **Používatelia cesty B:** Tento modul vyžaduje predplatné Foundry. Ak používate Foundry Local, prejdite na [Modul 07 - Zhrnutie](07-summary.md). Úspešne ste dokončili lokálny vývojársky workflow!
+> ⚠️ **Používatelia cesty B:** Tento modul vyžaduje predplatné Foundry. Ak používate Foundry Local, preskočte na [Modul 07 - Zhrnutie](07-summary.md). Úspešne ste dokončili lokálny vývojový pracovný postup!
 
-V tomto module nasadíte svoj lokálne otestovaný agent do Microsoft Foundry ako **Hosťovaný agent**. Nasadenie vytvorí obraz kontajnera, odošle ho do Azure Container Registry a spustí agenta v spravovanej infraštruktúre Foundry.
+V tomto module nasadíte svoj lokálne otestovaný agent do Microsoft Foundry ako **Hosťovaný agent**. Nasadenie vytvorí obraz kontajnera, odošle ho do Azure Container Registry a spustí agenta na spravovanej infraštruktúre Foundry.
 
 ### Pipeline nasadenia
 
@@ -15,9 +15,9 @@ flowchart LR
     Image"]
     B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|zaregistrovať agenta| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|spustiť kontajner| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -33,20 +33,20 @@ flowchart LR
 
 Pred nasadením si overte:
 
-- [ ] Agent úspešne prešiel všetkými 3 lokálnymi scenármi z [Modulu 04](04-test-locally.md)
-- [ ] Máte pridelenú rolu **Azure AI User** na úrovni projektu ([Modul 01, Priradenie RBAC](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] Ste prihlásený do Azure vo VS Code (v ikone Účty je vaše meno)
+- [ ] Agent úspešne prejde všetkými 3 lokálnymi scenármi z [Modulu 04](04-test-locally.md)
+- [ ] Máte rolu **Azure AI User** na úrovni projektu ([Modul 01, Priradenie RBAC](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] Ste prihlásený do Azure vo VS Code (ikona účtu zobrazuje vaše meno)
 
 ---
 
-## Krok 1: Začnite nasadenie
+## Krok 1: Spustenie nasadenia
 
-### Možnosť A: Nasadenie z Agent Inspector (odporúčané)
+### Možnosť A: Nasadiť z Agent Inspector (odporúčané)
 
 Ak je Agent Inspector otvorený (z testovania):
-1. Kliknite na tlačidlo **Deploy** v pravom hornom rohu (ikona oblaku ↑).
+1. Kliknite na tlačidlo **Nasadiť** v pravom hornom rohu (ikona cloudu ↑).
 
-### Možnosť B: Nasadenie z Command Palette
+### Možnosť B: Nasadiť z Command Palette
 
 1. Stlačte `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
 
@@ -56,57 +56,57 @@ Ak je Agent Inspector otvorený (z testovania):
 
 Sprievodca vás vyzve na:
 
-![Projektová konfigurácia](../../../../../translated_images/sk/05-foundry-project-setup.ca6ad16a6484e054.webp)
+![Project Config](../../../../../translated_images/sk/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
 | Výzva | Výber |
 |--------|-----------|
 | **Predplatné** | Vaše Azure predplatné |
-| **Cieľový projekt** | Váš Foundry projekt (napr. `workshop-agents`) |
+| **Cieľový projekt** | Váš projekt Foundry (napr. `workshop-agents`) |
 
-Kliknite na **ďalej** pre konfiguráciu agenta.
+Kliknite **ďalej** pre konfiguráciu agenta.
 
-![Základná konfigurácia](../../../../../translated_images/sk/05-configure-basics.4d5f3d6b0d96f033.webp)
+![Basics config](../../../../../translated_images/sk/05-configure-basics.4d5f3d6b0d96f033.webp)
 
 | Výzva | Výber |
 |--------|-----------|
 | **Metóda nasadenia** | Kontajner |
-| **Registre kontajnerov** | **Predvolený ACR** (Microsoft Foundry vám vytvorí a spravuje jeden) |
+| **Register kontajnerov** | **Predvolený ACR** (Microsoft Foundry ho vytvorí a spravuje za vás) |
 | **Nasadiť do** | Nový agent (meno, `executive-summary-agent`) |
 
-Kliknite na **ďalej** pre kontrolu a nasadenie agenta.
+Kliknite **ďalej** pre kontrolu a nasadenie agenta.
 
-![Kontrola a nasadenie](../../../../../translated_images/sk/05-review-deploy.12b449d426bff886.webp)
+![Review and deploy](../../../../../translated_images/sk/05-review-deploy.12b449d426bff886.webp)
 
 | Výzva | Výber |
 |--------|-----------|
-| **CPU a pamäť** | **0.25 CPU jadra, 0.5 Gi pamäte** (postačujúce pre workshop) |
+| **CPU a pamäť** | **0.5 CPU jadra, 1.0 Gi pamäti** (predvolené - postačujúce pre workshop) |
 
 ---
 
-## Krok 3: Nasadenie a sledovanie
+## Krok 3: Nasadenie a monitorovanie
 
-1. Kliknite na **Deploy**.
-2. Sledujte panel **Output** (vyberte **Microsoft Foundry** z rozbaľovacieho menu).
-3. Nasadenie prechádza týmito fázami:
+1. Kliknite na **Nasadiť**.
+2. Sledujte panel **Výstup** (zo zoznamu vyberte **Microsoft Foundry**).
+3. Nasadenie prebieha týmito krokmi:
    - **Docker build** - zostaví kontajner z vášho Dockerfile
-   - **Docker push** - odošle obraz do ACR (1–3 min pri prvom nasadení)
+   - **Docker push** - odosiela image do ACR (1–3 min pri prvom nasadení)
    - **Registrácia agenta** - vytvorí hosťovaného agenta vo Foundry
-   - **Štart kontajnera** - spustí sa so systémovou spravovanou identitou
+   - **Štart kontajnera** - spustí sa so spravovanou identitou systému
 
 4. Po dokončení sa zobrazí oznámenie:
-   > **my-agent bol úspešne nasadený.** `Zobraziť logy` `Spustiť agenta`
+   > **executive-summary-agent bol úspešne nasadený.** `View logs` `Run agent`
 
 5. Kliknite na **Spustiť agenta** pre otvorenie Agent Playground.
 
-![Úspešné nasadenie so zobrazeným Agent Playground so stavom Running](../../../../../translated_images/sk/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![Nasadenie úspešné, zobrazuje Agent Playground so stavom Beží](../../../../../translated_images/sk/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
 ### Hodnoty stavu nasadenia
 
 | Stav | Význam |
 |--------|---------|
-| **Running** | Kontajner pripravený, agent reaguje |
-| **Pending** | Kontajner sa spúšťa - počkajte 30–60 sekúnd |
-| **Failed** | Skontrolujte logy (pozri riešenie problémov nižšie) |
+| **Beží** | Kontajner pripravený, agent odpovedá |
+| **Čaká** | Kontajner sa štartuje - počkajte 30–60 sekúnd |
+| **Zlyhalo** | Skontrolujte logy (pozri riešenie problémov nižšie) |
 
 ---
 
@@ -114,22 +114,22 @@ Kliknite na **ďalej** pre kontrolu a nasadenie agenta.
 
 | Chyba | Hlavná príčina | Riešenie |
 |-------|-----------|-----|
-| zamietnuté oprávnenie `agents/write` | Chýba rola **Azure AI User** na úrovni projektu | [Modul 01, Priradenie RBAC](01-setup.md#deploy-a-model--assign-rbac) |
-| Docker neběží | Docker Desktop nie je spustený | Spustite Docker Desktop → overte `docker info` |
-| Autorizácia ACR | Spravovaná identita nemôže stiahnuť obraz | Pozrite [Modul 08 - Riešenie problémov](08-troubleshooting.md) |
+| `agents/write` odmietnutý prístup | Chýba rola **Azure AI User** na úrovni projektu | [Modul 01, Priradiť RBAC](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker beží | Docker Desktop nie je spustený | Spustite Docker Desktop → overte `docker info` |
+| Autorizácia ACR | Spravovaná identita nemôže stiahnuť image | Pozri [Modul 08 - Riešenie problémov](08-troubleshooting.md) |
 
 ---
 
 ### ✅ Kontrolný bod
 
 - [ ] Nasadenie dokončené bez chýb
-- [ ] Agent sa zobrazuje pod **Hosted Agents (Preview)** v Foundry bočnom paneli
+- [ ] Agent sa zobrazuje na karte **Hosted Agent** po kliknutí na **Agents** v bočnom paneli Foundry Toolkit pod vaším projektom
 - [ ] Stav kontajnera ukazuje **Running**
-- [ ] Otvorená karta Agent Playground zobrazuje podrobnosti agenta a URL koncového bodu
+- [ ] Otvorená karta Agent Playground zobrazuje detaily agenta a URL koncového bodu
 
 ---
 
-**Predchádzajúce:** [04 - Test lokálne](04-test-locally.md) · **Nasledujúce:** [06 - Overenie v Playground →](06-verify-in-playground.md)
+**Predchádzajúce:** [04 - Testovanie lokálne](04-test-locally.md) · **Ďalšie:** [06 - Overiť v Playground →](06-verify-in-playground.md)
 
 ---
 

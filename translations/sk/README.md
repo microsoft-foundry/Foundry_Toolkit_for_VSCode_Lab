@@ -1,7 +1,7 @@
-# Workshop Foundry Toolkit + Foundry Hosted Agents
+# Foundry Toolkit + Foundry Hosted Agents Workshop
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Microsoft Agent Framework](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://github.com/microsoft/agents)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Microsoft Agent Framework](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/agent-framework/)
 [![Hosted Agents](https://img.shields.io/badge/Hosted%20Agents-Enabled-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
 [![Microsoft Foundry](https://img.shields.io/badge/Microsoft%20Foundry-Agent%20Service-0078D4?logo=microsoft&logoColor=white)](https://ai.azure.com/)
 [![Azure OpenAI](https://img.shields.io/badge/Azure%20OpenAI-GPT--4.1-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/ai-services/openai/)
@@ -11,22 +11,22 @@
 [![Foundry Toolkit](https://img.shields.io/badge/Foundry%20Toolkit-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Vytvárajte, testujte a nasadzujte AI agentov do **Microsoft Foundry Agent Service** ako **Hosted Agents** - úplne z VS Code pomocou **Microsoft Foundry rozšírenia** a **Foundry Toolkitu**.
+Vytvárajte, testujte a nasadzujte AI agentov do **Microsoft Foundry Agent Service** ako **Hosted Agents** – úplne z VS Code pomocou **Microsoft Foundry rozšírenia** a **Foundry Toolkit**.
 
-> **Hosted Agents sú momentálne v náhľade.** Podporované regióny sú obmedzené - pozrite si [dostupnosť regiónov](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+> **Hosted Agents sú momentálne v náhľade.** Podporované regióny sú obmedzené – pozrite si [dostupnosť regiónov](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 
-> Priečinok `agent/` v každom labore je **automaticky vytvorený** rozšírením Foundry - následne upravujete kód, testujete lokálne a nasadzujete.
+> Priečinok `agent/` v každom labe je **automaticky vygenerovaný** rozšírením Foundry – potom upravíte kód, testujete lokálne a nasadíte.
 
 ### 🌐 Podpora viacerých jazykov
 
-#### Podporované cez GitHub Action (automatizované a vždy aktuálne)
+#### Podporované cez GitHub Action (Automatické & stále aktuálne)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabčina](../ar/README.md) | [Bengálčina](../bn/README.md) | [Bulharčina](../bg/README.md) | [Barmčina (Myanmar)](../my/README.md) | [Čínština (zjednodušená)](../zh-CN/README.md) | [Čínština (tradičná, Hongkong)](../zh-HK/README.md) | [Čínština (tradičná, Macau)](../zh-MO/README.md) | [Čínština (tradičná, Taiwan)](../zh-TW/README.md) | [Chorvátčina](../hr/README.md) | [Čeština](../cs/README.md) | [Dánčina](../da/README.md) | [Holandčina](../nl/README.md) | [Estónčina](../et/README.md) | [Fínčina](../fi/README.md) | [Francúzština](../fr/README.md) | [Nemčina](../de/README.md) | [Gréčtina](../el/README.md) | [Hebrejčina](../he/README.md) | [Hindčina](../hi/README.md) | [Maďarčina](../hu/README.md) | [Indonézčina](../id/README.md) | [Taliančina](../it/README.md) | [Japončina](../ja/README.md) | [Kannada](../kn/README.md) | [Khmérčina](../km/README.md) | [Kórejčina](../ko/README.md) | [Litovčina](../lt/README.md) | [Malajčina](../ms/README.md) | [Malayalam](../ml/README.md) | [Maráthčina](../mr/README.md) | [Nepálčina](../ne/README.md) | [Nigérijský pidgin](../pcm/README.md) | [Nórčina](../no/README.md) | [Perzština (Farsi)](../fa/README.md) | [Poľština](../pl/README.md) | [Portugalčina (Brazília)](../pt-BR/README.md) | [Portugalčina (Portugalsko)](../pt-PT/README.md) | [Pandžábčina (Gurmukhi)](../pa/README.md) | [Rumunčina](../ro/README.md) | [Ruština](../ru/README.md) | [Srbčina (cyrilika)](../sr/README.md) | [Slovenčina](./README.md) | [Slovinčina](../sl/README.md) | [Španielčina](../es/README.md) | [Svahilčina](../sw/README.md) | [Švédčina](../sv/README.md) | [Tagalog (Filipínčina)](../tl/README.md) | [Tamilčina](../ta/README.md) | [Telugčina](../te/README.md) | [Tajčina](../th/README.md) | [Turečtina](../tr/README.md) | [Ukrajinčina](../uk/README.md) | [Urdčina](../ur/README.md) | [Vietnamčina](../vi/README.md)
+[Arabčina](../ar/README.md) | [Bengálčina](../bn/README.md) | [Bulharčina](../bg/README.md) | [Barmčina (Myanmar)](../my/README.md) | [Čínština (zjednodušená)](../zh-CN/README.md) | [Čínština (tradičná, Hongkong)](../zh-HK/README.md) | [Čínština (tradičná, Macau)](../zh-MO/README.md) | [Čínština (tradičná, Taiwan)](../zh-TW/README.md) | [Chorvátčina](../hr/README.md) | [Čeština](../cs/README.md) | [Dánčina](../da/README.md) | [Holandčina](../nl/README.md) | [Estónčina](../et/README.md) | [Fínčina](../fi/README.md) | [Francúzština](../fr/README.md) | [Nemčina](../de/README.md) | [Gréčtina](../el/README.md) | [Hebrejčina](../he/README.md) | [Hindčina](../hi/README.md) | [Maďarčina](../hu/README.md) | [Indonézština](../id/README.md) | [Taliančina](../it/README.md) | [Japončina](../ja/README.md) | [Kannadčina](../kn/README.md) | [Khmerčina](../km/README.md) | [Kórejčina](../ko/README.md) | [Litovčina](../lt/README.md) | [Malajčina](../ms/README.md) | [Malajálamčina](../ml/README.md) | [Maráthčina](../mr/README.md) | [Nepálčina](../ne/README.md) | [Nigérijská pidžinčina](../pcm/README.md) | [Nórčina](../no/README.md) | [Perzština (Farsi)](../fa/README.md) | [Poľština](../pl/README.md) | [Portugalčina (Brazília)](../pt-BR/README.md) | [Portugalčina (Portugalsko)](../pt-PT/README.md) | [Pandžábčina (Gurmukhi)](../pa/README.md) | [Rumunčina](../ro/README.md) | [Ruština](../ru/README.md) | [Srbčina (cyrilika)](../sr/README.md) | [Slovenčina](./README.md) | [Slovinčina](../sl/README.md) | [Španielčina](../es/README.md) | [Svahilčina](../sw/README.md) | [Švédčina](../sv/README.md) | [Tagalog (Filipínčina)](../tl/README.md) | [Tamilčina](../ta/README.md) | [Telugčina](../te/README.md) | [Thajčina](../th/README.md) | [Turečtina](../tr/README.md) | [Ukrajinčina](../uk/README.md) | [Urdčina](../ur/README.md) | [Vietnamčina](../vi/README.md)
 
-> **Radšej klonovať lokálne?**
+> **Preferujete klonovať lokálne?**
 >
-> Tento repozitár obsahuje viac ako 50 jazykových prekladov, čo značně zvyšuje veľkosť stiahnutia. Ak chcete klonovať bez prekladov, použite sparse checkout:
+> Tento repozitár obsahuje preklady do viac ako 50 jazykov, čo výrazne zväčšuje veľkosť sťahovania. Ak chcete klonovať bez prekladov, použite sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -42,7 +42,7 @@ Vytvárajte, testujte a nasadzujte AI agentov do **Microsoft Foundry Agent Servi
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Toto vám dá všetko, čo potrebujete na dokončenie kurzu so značným zrýchlením stiahnutia.
+> Toto vám poskytne všetko potrebné na dokončenie kurzu s omnoho rýchlejším sťahovaním.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 ---
@@ -92,44 +92,44 @@ flowchart TB
     style Cloud fill:#fff4e6,stroke:#f59e0b,stroke-width:2px
 ```
 
-**Priebeh:** Rozšírenie Foundry vytvorí kostru agenta → vy upravíte kód a pokyny → testujete lokálne s Agent Inspectorom → nasadíte do Foundry (Docker image odoslaný do ACR) → overíte v Playground.
+**Priebeh:** Rozšírenie Foundry vygeneruje prostredie agenta → upravíte kód a inštrukcie → testujete lokálne s Agent Inspectorom → nasadíte do Foundry (Docker obraz poslaný do ACR) → overíte v Playground.
 
 ---
 
-## Čo vytvoríte
+## Čo budete stavať
 
 | Laboratórium | Popis | Stav |
 |-----|-------------|--------|
-| **Lab 01 - Jednotný agent** | Vytvorte agenta **"Vysvetlite to ako pre manažéra"**, otestujte ho lokálne a nasadíte do Foundry | ✅ K dispozícii |
-| **Lab 02 - Multi-agentný pracovný tok** | Vytvorte **"Hodnotiteľ životopisu → vhodnosť práce"** - 4 agenti spolupracujú na ohodnotení vhodnosti životopisu a vytvorení plánu učenia | ✅ K dispozícii |
+| **Laboratórium 01 - Jediný agent** | Vytvorte **Agenta "Vysvetli to, akoby som bol výkonný riaditeľ"**, otestujte ho lokálne a nasadzujte do Foundry | ✅ K dispozícii |
+| **Laboratórium 02 - Viacagentový pracovný tok** | Vytvorte **"Vyhodnotenie zhody životopisu s pracovnou ponukou"** – 4 agenti spolupracujú na hodnotení zhody a generovaní plánu učenia | ✅ K dispozícii |
 
 ---
 
-## Spoznajte Executive agenta
+## Spoznajte Agent Výkonného Riadiaceho
 
-V tomto workshope vytvoríte agenta **"Vysvetlite to ako pre manažéra"** - AI agenta, ktorý vezme zložité technické pojmy a preloží ich do pokojného, do zasadačky pripraveného zhrnutia. Pretože buďme úprimní, nikto na vrchole firmy nechce počuť o "vyčerpaní vlákien v dôsledku synchronných volaní zavedených vo verzii 3.2."
+V tomto workshope vytvoríte **Agenta "Vysvetli to, akoby som bol výkonný riaditeľ"** – AI agenta, ktorý prekladá zložité technické termíny do pokojného, na zasadnutie predstavenstva pripraveného zhrnutia. Pretože, buďme úprimní, nikto vo vedení nechce počuť o "vyčerpaní vlákien spôsobenom synchronnými volaniami zavedenými vo verzii 3.2."
 
-Tento agent vznikol po príliš mnohých situáciách, kedy moja dokonale urobená post-mortem analýza dostala reakciu: *"Takže... je webové sídlo mimo prevádzky alebo nie?"*
+Tento agent vznikol po viacerých prípadoch, keď moja dokonale vypracovaná post-mortem analýza dostala odpoveď: *"Takže... je stránka dole, alebo nie?"*
 
 ### Ako to funguje
 
-Zadajte mu technickú aktualizáciu. Vráti späť výkonný súhrn - tri body, bez žargónu, bez stack trace, bez existenciálnych obáv. Len **čo sa stalo**, **dopad na biznis** a **ďalší krok**.
+Zadáte mu technickú aktualizáciu. Agent vám vráti výkonné zhrnutie – tri body, žiadny žargón, žiadne výpisy zásobníka, žiadny existenčný strach. Len **čo sa stalo**, **dopad na biznis** a **ďalší krok**.
 
 ### Pozrite si to v akcii
 
 **Poviete:**
-> "Latencia API sa zvýšila kvôli vyčerpaniu vlákien spôsobenému synchronnými volaniami zavedenými vo v3.2."
+> "Latencia API sa zvýšila kvôli vyčerpaniu vlákien spôsobenému synchronnými volaniami zavedenými vo verzii 3.2."
 
 **Agent odpovie:**
 
-> **Výkonný súhrn:**
-> - **Čo sa stalo:** Po poslednom vydaní sa systém spomalil.
+> **Výkonné zhrnutie:**
+> - **Čo sa stalo:** Po poslednom vydaní systém spomalil.
 > - **Dopad na biznis:** Niektorí používatelia zaznamenali oneskorenia pri používaní služby.
-> - **Ďalší krok:** Zmena bola vrátená späť a pripravuje sa oprava pred novým nasadením.
+> - **Ďalší krok:** Zmena bola vrátená späť a pripravuje sa oprava pred opätovným nasadením.
 
 ### Prečo práve tento agent?
 
-Je to jednoducho mierený agent s jedným cieľom - ideálny na učenie sa celého workflow pre hosted agentov bez zamotania sa v zložitých nástrojoch. A úprimne? Každý inžiniersky tím by takéhoto mohol použiť.
+Je to jednoduchý, jediný účelový agent – ideálny na naučenie sa pracovného toku hostovaných agentov od začiatku do konca bez zbytočného zaťaženia komplikovanými nástrojmi. A úprimne? Každý inžiniersky tím by takéhoto agenta ocenil.
 
 ---
 
@@ -167,7 +167,8 @@ Je to jednoducho mierený agent s jedným cieľom - ideálny na učenie sa celé
         │   ├── 05-test-locally.md
         │   ├── 06-deploy-to-foundry.md
         │   ├── 07-verify-in-playground.md
-        │   └── 08-troubleshooting.md
+        │   ├── 08-troubleshooting.md
+        │   └── 09-summary.md
         └── 📂 PersonalCareerCopilot/ ← Reference solution (multi-agent workflow)
             ├── agent.yaml
             ├── Dockerfile
@@ -175,20 +176,20 @@ Je to jednoducho mierený agent s jedným cieľom - ideálny na učenie sa celé
             └── requirements.txt
 ```
 
-> **Poznámka:** Priečinok `agent/` v každom laboratóriu je to, čo vygeneruje **Microsoft Foundry rozšírenie** keď spustíte `Microsoft Foundry: Create a New Hosted Agent` z Command Palette. Súbory sa potom prispôsobujú podľa pokynov, nástrojov a konfigurácie vášho agenta. Lab 01 vás prevedie jeho vytvorením od nuly.
+> **Poznámka:** Priečinok `agent/` v každom labe je to, čo vygeneruje **Microsoft Foundry rozšírenie** po spustení `Microsoft Foundry: Create a New Hosted Agent` z Command Palette. Súbory sa potom upravia podľa inštrukcií, nástrojov a konfigurácie vášho agenta. Laboratórium 01 vám ukáže, ako to vytvoriť od začiatku.
 
 ---
 
 ## Začíname
 
-### 1. Klonujte repozitár
+### 1. Klonovanie repozitára
 
 ```bash
 git clone https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab.git
 cd Foundry_Toolkit_for_VSCode_Lab
 ```
 
-### 2. Nastavte Python virtuálne prostredie
+### 2. Nastavenie Python virtuálneho prostredia
 
 ```bash
 python -m venv venv
@@ -205,15 +206,15 @@ Aktivujte ho:
   source venv/bin/activate
   ```
 
-### 3. Nainštalujte závislosti
+### 3. Inštalácia závislostí
 
 ```bash
 pip install -r workshop/lab01-single-agent/agent/requirements.txt
 ```
 
-### 4. Nastavte premenné prostredia
+### 4. Konfigurácia premenných prostredia
 
-Skopírujte príklad súboru `.env` do priečinka agenta a vyplňte svoje hodnoty:
+Skopírujte príklad `.env` súboru do priečinka agenta a vyplňte svoje hodnoty:
 
 ```bash
 cp workshop/lab01-single-agent/agent/.env.example workshop/lab01-single-agent/agent/.env
@@ -222,41 +223,43 @@ cp workshop/lab01-single-agent/agent/.env.example workshop/lab01-single-agent/ag
 Upravte `workshop/lab01-single-agent/agent/.env`:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
+FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=<your-model-deployment-name>
 ```
 
-### 5. Sledujte laboratóriá workshopu
+### 5. Nasledujte laboratórne cvičenia
 
-Každé laboratórium je samostatné s vlastnými modulmi. Začnite s **Lab 01**, aby ste sa naučili základy, potom pokračujte s **Lab 02** pre multi-agentné workflow.
+Každé laboratórium je samostatné s vlastnými modulmi. Začnite s **Laboratóriom 01** na osvojenie základov, potom pokračujte na **Laboratórium 02** pre viacagentové pracovné toky.
 
-#### Lab 01 - Jednotný agent ([úplné pokyny](workshop/lab01-single-agent/README.md))
-
-| # | Modul | Odkaz |
-|---|--------|------|
-| 1 | Prečítajte si požiadavky | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
-| 2 | Inštalujte Foundry Toolkit & Foundry rozšírenie | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 3 | Vytvorte Foundry projekt | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 4 | Vytvorte hosted agenta | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
-| 5 | Nakonfigurujte pokyny a prostredie | [03-configure-and-code.md](workshop/lab01-single-agent/docs/03-configure-and-code.md) |
-| 6 | Testujte lokálne | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
-| 7 | Nasadte do Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
-| 8 | Overte v playground | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
-| 9 | Riešenie problémov | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
-
-#### Lab 02 - Multi-agentný pracovný tok ([úplné pokyny](workshop/lab02-multi-agent/README.md))
+#### Laboratórium 01 - Jediný agent ([úplné inštrukcie](workshop/lab01-single-agent/README.md))
 
 | # | Modul | Odkaz |
 |---|--------|------|
-| 1 | Požiadavky (Lab 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
-| 2 | Pochopte multi-agentnú architektúru | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
-| 3 | Vytvorte kostru multi-agentného projektu | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
-| 4 | Nakonfigurujte agentov a prostredie | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
-| 5 | Orchestrácia vzorov | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
-| 6 | Testujte lokálne (multi-agent) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
-| 7 | Nasadte do Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
-| 8 | Overte v playground | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
+| 1 | Prečítajte si predpoklady | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
+| 2 | Inštalácia Foundry Toolkit & Foundry rozšírenia | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 3 | Vytvorenie Foundry projektu | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 4 | Vytvorenie hostovaného agenta | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
+| 5 | Konfigurácia inštrukcií a prostredia | [03-configure-and-code.md](workshop/lab01-single-agent/docs/03-configure-and-code.md) |
+| 6 | Lokálne testovanie | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
+| 7 | Nasadenie do Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
+| 8 | Overenie v playgrounde | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
+| 9 | Zhrnutie a ďalšie kroky | [07-summary.md](workshop/lab01-single-agent/docs/07-summary.md) |
+| 10 | Riešenie problémov | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
+
+#### Laboratórium 02 - Viacagentový pracovný tok ([úplné inštrukcie](workshop/lab02-multi-agent/README.md))
+
+| # | Modul | Odkaz |
+|---|--------|------|
+| 1 | Predpoklady (Lab 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
+| 2 | Porozumenie multi-agentovej architektúre | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
+| 3 | Vytvorenie multi-agentového projektu | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
+| 4 | Konfigurácia agentov a prostredia | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
+| 5 | Orchestration vzory | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
+| 6 | Lokálne testovanie (viac agentov) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
+| 7 | Nasadenie do Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
+| 8 | Overenie v playgrounde | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
 | 9 | Riešenie problémov (multi-agent) | [08-troubleshooting.md](workshop/lab02-multi-agent/docs/08-troubleshooting.md) |
+| 10 | Zhrnutie a ďalšie kroky | [09-summary.md](workshop/lab02-multi-agent/docs/09-summary.md) |
 
 ---
 
@@ -274,26 +277,26 @@ Každé laboratórium je samostatné s vlastnými modulmi. Začnite s **Lab 01**
 
 ---
 
-## Potrebné oprávnenia (rýchla referencia)
+## Vyžadované povolenia (rýchly prehľad)
 
-| Scenár | Požadované roly |
+| Scenár | Vyžadované role |
 |----------|---------------|
-| Vytvoriť nový Foundry projekt | **Azure AI Owner** na Foundry zdroji |
-| Nasadiť do existujúceho projektu (nové zdroje) | **Azure AI Owner** + **Contributor** na subscription |
-| Nasadiť do plne nakonfigurovaného projektu | **Reader** na účte + **Azure AI User** na projekte |
+| Vytvorenie nového Foundry projektu | **Azure AI vlastník** na Foundry zdroji |
+| Nasadenie do existujúceho projektu (nové zdroje) | **Azure AI vlastník** + **Prispievateľ** na predplatnom |
+| Nasadenie do plne nakonfigurovaného projektu | **Čitateľ** na účte + **Azure AI používateľ** na projekte |
 
-> **Dôležité:** Azure `Owner` a `Contributor` roly obsahujú iba *správcovské* oprávnenia, nie *vývojové* (data action) oprávnenia. Na vývoj a nasadzovanie agentov potrebujete **Azure AI User** alebo **Azure AI Owner**.
+> **Dôležité:** Úlohy Azure `Owner` a `Contributor` zahŕňajú iba oprávnenia *správy*, nie oprávnenia *vývoja* (operácie s dátami). Na vytváranie a nasadzovanie agentov potrebujete **Azure AI User** alebo **Azure AI Owner**.
 
 ---
 
-## Referencie
+## Odkazy
 
-- [Rýchly štart: Nasadte svoj prvý hostený agent (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
-- [Čo sú hostení agenti?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Vytvorte pracovné postupy hostených agentov vo VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
-- [Nasadiť hosteného agenta](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Rýchly štart: Nasadte svoj prvý hosťovaný agent (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Čo sú hosťovaní agenti?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Vytvorte pracovné toky hosťovaných agentov vo VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
+- [Nasadiť hosťovaného agenta](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
 - [RBAC pre Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)
-- [Ukážka agenta na preskúmanie architektúry](https://github.com/Azure-Samples/agent-architecture-review-sample) - Skutočný hostený agent s nástrojmi MCP, diagramami Excalidraw a duálnym nasadením
+- [Príklad recenzie architektúry agenta](https://github.com/Azure-Samples/agent-architecture-review-sample) - Reálny hosťovaný agent s nástrojmi MCP, diagramami Excalidraw a dvojitým nasadením
 
 ---
 

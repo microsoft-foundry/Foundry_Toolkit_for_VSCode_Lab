@@ -1,60 +1,60 @@
 # Modul 8 - Riešenie problémov
 
-Tento modul pokrýva bežné chyby, opravy a stratégie ladenia špecifické pre workflow s viacerými agentmi.
+Tento modul sa zaoberá bežnými chybami, opravami a stratégiami ladenia špecifickými pre workflow s viacerými agentmi.
 
 ## Problémy s výstupom agenta
 
-### GapAnalyzer hovorí „Stále nemám zodpovedajúcu správu“
+### GapAnalyzer hovorí „Ešte stále nemám zodpovedajúcu správu“
 
-**Príznak:** Odozva GapAnalyzer vás žiada, aby ste vložili zodpovedajúcu správu so „Chýbajúcimi zručnosťami“ a „Certifikačnými medzerami“. Toto sa deje aj keď ste poslali životopis aj popis pracovnej pozície.
+**Príznak:** Odpoveď GapAnalyzer vás požiada, aby ste vložili report zhody s „Chýbajúcimi zručnosťami“ a „Medzerami v certifikácii.“ Toto sa stane aj vtedy, keď ste poslali životopis aj popis práce.
 
-**Príčina:** Text popisu pracovnej pozície (JD) nebol odovzdaný ďalej agentovi JD. Pri `context_mode="last_agent"` je `resume_executor` jediný vykonávateľ, ktorý niekedy vidí pôvodnú správu používateľa. Ak `RESUME_PARSER_INSTRUCTIONS` nezahrňujú text JD vo svojom výstupe, agent JD nemá žiadny JD na analyzovanie, MatchingAgent nevie vypočítať skóre zhody a GapAnalyzer dostáva nezmyselný vstup.
+**Príčina:** Text JD nebol odoslaný ďalej agentovi JD. S `context_mode="last_agent"` je `resume_executor` jediný vykonávač, ktorý kedy vidí pôvodnú správu používateľa. Ak `RESUME_PARSER_INSTRUCTIONS` nezahrnie text JD vo svojom výstupe, agent JD nemá žiaden JD na spracovanie, MatchingAgent nemôže vypočítať skóre zhody a GapAnalyzer dostane nezmyselný vstup.
 
 **Diagnóza:**
 
-V logoch servera hľadajte rozsah MatchingAgent. Ak obsahuje:
+V serverových logoch hľadajte span MatchingAgent. Ak obsahuje:
 ```
 Cannot compute a numeric fit score because no job description (JD) was provided
 ```
-je priepustnosť chýbajúca alebo poškodená.
+prechod chýba alebo je prerušený.
 
 **Oprava:** Overte, že `RESUME_PARSER_INSTRUCTIONS` v `main.py` obsahuje sekciu `[JOB DESCRIPTION PASS-THROUGH]` a pravidlo:
 ```
 The [JOB DESCRIPTION PASS-THROUGH] section MUST contain the FULL, UNMODIFIED JD text.
 ```
-Tiež skontrolujte, že `JOB_DESCRIPTION_INSTRUCTIONS` obsahujú pravidlo preposielania `[PARSED RESUME PASS-THROUGH]:`
+Tiež potvrďte, že `JOB_DESCRIPTION_INSTRUCTIONS` obsahuje pravidlo relé `[PARSED RESUME PASS-THROUGH]`:
 ```
 Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.
 ```
-Ak je niektorý blok inštrukcií náhradný zo sprievodcu scaffoldu, nahraďte ho kompletnou verziou z [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
+Ak je ktorýkoľvek inštrukčný blok zástupcom zo sprievodcu scaffold, nahraďte ho úplnou verziou z [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### MatchingAgent vracia „Nie je možné vypočítať skóre zhody - nebol poskytnutý JD“
+### Výstup MatchingAgent “Cannot compute fit score - no JD provided”
 
-To je rovnaká základná príčina ako vyššie. MatchingAgent dostal výstup od agenta JD, ale sekcia `[PARSED RESUME PASS-THROUGH]` chýbala alebo bola prázdna, takže nemohol porovnať oba profily. Overte:
-1. `JOB_DESCRIPTION_INSTRUCTIONS` obsahuje pravidlo preposielania: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
+Toto je rovnaká základná príčina ako vyššie. MatchingAgent dostal výstup JD Agenta, ale sekcia `[PARSED RESUME PASS-THROUGH]` chýbala alebo bola prázdna, takže nemohol porovnať oba profily. Overte:
+1. `JOB_DESCRIPTION_INSTRUCTIONS` obsahuje pravidlo relé: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
 2. `MATCHING_AGENT_INSTRUCTIONS` hovorí agentovi, aby hľadal sekcie `[JD REQUIREMENTS]` a `[PARSED RESUME PASS-THROUGH]`.
 
-Nahraďte oba bloky inštrukcií kompletnými verziami z [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
+Nahraďte oba inštrukčné bloky úplnými verziami z [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### Odozva sa zobrazuje dvakrát
+### Odpoveď sa zobrazuje dvakrát
 
-**Príznak:** Výstup GapAnalyzer (alebo celý výstup pipeline) sa objavuje dvakrát v odpovedi v Agent Inspector.
+**Príznak:** Výstup GapAnalyzer (alebo celý výstup pipeline) sa zobrazuje dvakrát v odpovedi Agent Inspectora.
 
-**Príčina:** `WorkflowBuilder` používa OR sémantiku pre vstupné hrany - downstream vykonávateľ sa spustí, keď ktorýkoľvek predchodca skončí. Ak má `matching_executor` dve vstupné hrany (jednu zo `resume_executor` a jednu z `jd_executor`), spustí sa dvakrát: raz keď skončí ResumeParser a znova keď skončí JD Agent. GapAnalyzer sa potom tiež spustí dvakrát.
+**Príčina:** `WorkflowBuilder` používa OR-semantiku pre prichádzajúce hrany - downstream executor sa aktivuje, akonáhle **akýkoľvek** predchodca dokončí svoju úlohu. Ak `matching_executor` má dve prichádzajúce hrany (jednu z `resume_executor` a druhú z `jd_executor`), spustí sa dvakrát: raz, keď skončí ResumeParser a druhý krát, keď skončí JD Agent. GapAnalyzer potom tiež beží dvakrát.
 
-**Oprava:** Zaistite, aby graf `WorkflowBuilder` bol prísne sekvenčný pipeline bez fan-in:
+**Riešenie:** Zabezpečte, aby graf `WorkflowBuilder` bol striktne sekvenčný pipeline bez fan-in:
 
 ```python
 workflow_agent = (
     WorkflowBuilder(start_executor=resume_executor, output_executors=[gap_executor])
     .add_edge(resume_executor, jd_executor)
-    .add_edge(jd_executor, matching_executor)    # NIE z resume_executor
+    .add_edge(jd_executor, matching_executor)    # NOT from resume_executor
     .add_edge(matching_executor, gap_executor)
     .build().as_agent()
 )
 ```
 
-Ak máte zbytočný riadok `.add_edge(resume_executor, matching_executor)`, odstráňte ho. Relay `[PARSED RESUME PASS-THROUGH]` vo výstupe agenta JD už dáva MatchingAgentovi prístup k životopisu.
+Ak máte zbytočný riadok `.add_edge(resume_executor, matching_executor)`, odstráňte ho. Príspevok relé `[PARSED RESUME PASS-THROUGH]` vo výstupe JD Agenta už poskytuje MatchingAgent prístup k životopisu.
 
 ---
 
@@ -62,7 +62,7 @@ Ak máte zbytočný riadok `.add_edge(resume_executor, matching_executor)`, odst
 
 ### Chýbajúce alebo nesprávne hodnoty `.env`
 
-Súbor `.env` musí byť v adresári `PersonalCareerCopilot/` (rovnaká úroveň ako `main.py`):
+Súbor `.env` musí byť v adresári `PersonalCareerCopilot/` (na rovnakom úrovni ako `main.py`):
 
 ```
 PersonalCareerCopilot/
@@ -89,24 +89,24 @@ FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-> Obe cesty používajú `FOUNDRY_PROJECT_ENDPOINT`. Hodnota sa líši: cloud používa `https://` endpoint Foundry; lokálne je to `http://localhost:5273/v1`. Spustite `foundry model list` pre potvrdenie presného aliasu modelu pre cestu B.
+> Obe cesty používajú `FOUNDRY_PROJECT_ENDPOINT`. Hodnota sa líši: cloud používa endpoint Foundry `https://`; lokálne sa používa `http://localhost:5273/v1`. Spustite `foundry model list` na potvrdenie presného aliasu modelu pre Cestu B.
 
-> **Ako nájsť váš `FOUNDRY_PROJECT_ENDPOINT`:** 
-- Otvorte postranný panel **Foundry Toolkit** vo VS Code → kliknite pravým tlačidlom na projekt → **Copy Project Endpoint**. 
-- Alebo choďte na [Azure Portal](https://portal.azure.com) → váš Foundry projekt → **Prehľad** → **Project endpoint**.
+> **Ako nájsť svoj `FOUNDRY_PROJECT_ENDPOINT`:** 
+- Otvorte bočný panel **Foundry Toolkit** vo VS Code → kliknite pravým tlačidlom myši na svoj projekt → **Kopírovať endpoint projektu**. 
+- Alebo choďte do [Azure Portal](https://portal.azure.com) → svoj Foundry projekt → **Prehľad** → **Endpoint projektu**.
 
-> **Ako nájsť vaše `AZURE_AI_MODEL_DEPLOYMENT_NAME`:** V postrannom paneli Foundry Toolkit rozbaľte projekt → **Models** → nájdite nasadený názov modelu (napr. `gpt-4.1-mini`).
+> **Ako nájsť svoj `AZURE_AI_MODEL_DEPLOYMENT_NAME`:** V bočnom paneli Foundry Toolkit rozbaľte svoj projekt → **Modely** → nájdite názov nasadeného modelu (napr. `gpt-4.1-mini`).
 
 ### Priorita premenných prostredia
 
 `main.py` používa `load_dotenv(override=True)`, čo znamená:
 
-| Priorita | Zdroj | Vyhrá ak sú nastavené obe? |
-|----------|--------|---------------------------|
-| 1 (najvyššia) | `.env` súbor | Áno |
-| 2 | Premenná shellu / kontajnera | Používa sa, keď rovnaký kľúč nie je v `.env` |
+| Priorita | Zdroj | Vyhrá keď sú oboje nastavené? |
+|----------|--------|------------------------|
+| 1 (najvyššia) | Súbor `.env` | Áno |
+| 2 | Premenná shellu / kontajnera | Používa sa, keď kľúč nie je prítomný v `.env` |
 
-Pri lokálnom vývoji je `.env` zdrojom pravdy (úprava `.env` okamžite ovplyvňuje behy). Pri hostovanej nasadení Foundry injektuje premenné prostredia na úrovni kontajnera; keďže `.env` nie je súčasťou nasadenej image pre túto lab konfiguráciu, používajú sa injektované hodnoty kontajnera.
+Pri lokálnom vývoji to znamená, že `.env` je zdrojom pravdy (úprava `.env` okamžite ovplyvní behy). Pri hosťovanej nasadení Foundry vkladá premenné prostredia na úrovni kontajnera; keďže `.env` nie je súčasťou nasadeného obrazu pre túto lab zostavu, používajú sa vložené hodnoty kontajnera.
 
 ---
 
@@ -114,14 +114,14 @@ Pri lokálnom vývoji je `.env` zdrojom pravdy (úprava `.env` okamžite ovplyv�
 
 ### Matica verzií balíkov
 
-Workflow s viacerými agentmi vyžaduje špecifické verzie balíkov. Nesprávne verzie spôsobujú runtime chyby.
+Viacagentný pracovný tok vyžaduje špecifické verzie balíkov. Nesúlad verzií spôsobuje chyby za behu.
 
 | Balík | Požadovaná verzia | Príkaz na kontrolu |
-|---------|-----------------|-------------------|
-| `agent-framework-foundry` | najnovšia | `pip show agent-framework-foundry` |
-| `agent-framework-foundry-hosting` | najnovšia | `pip show agent-framework-foundry-hosting` |
+|---------|-----------------|---------------|
+| `agent-framework-foundry` | najnovší | `pip show agent-framework-foundry` |
+| `agent-framework-foundry-hosting` | najnovší | `pip show agent-framework-foundry-hosting` |
 | `mcp` | `<2,>=1.24.0` | `pip show mcp` |
-| `debugpy` | najnovšia | `pip show debugpy` |
+| `debugpy` | najnovší | `pip show debugpy` |
 | Python | 3.12+ | `python --version` |
 
 ### Bežné chyby verzií
@@ -129,18 +129,18 @@ Workflow s viacerými agentmi vyžaduje špecifické verzie balíkov. Nesprávne
 **`ImportError: cannot import name 'WorkflowBuilder' from 'agent_framework'`**
 
 ```powershell
-# Opraviť: preinštalovať agent-framework-foundry
+# Fix: reinstall agent-framework-foundry
 pip install agent-framework-foundry agent-framework-foundry-hosting
 ```
 
 **`AttributeError: module 'mcp.client' has no attribute 'streamable_http'`**
 
 ```powershell
-# Oprava: aktualizácia balíka mcp
+# Fix: upgrade mcp package
 pip install mcp --upgrade
 ```
 
-### Overiť všetky verzie naraz
+### Overenie všetkých verzií naraz
 
 ```powershell
 pip list | Select-String "agent-framework|mcp|debugpy"
@@ -159,38 +159,38 @@ mcp                              x.x.x
 
 ## Problémy s nasadením
 
-### Kontajner po nasadení nespustí sa
+### Kontajner sa po nasadení nespustí
 
 1. **Skontrolujte logy kontajnera:**
-   - Otvorte postranný panel **Foundry Toolkit** → rozbaľte **Hosted Agents (Preview)** → kliknite na svojho agenta → rozbaľte verziu → **Detaily kontajnera** → **Logy**.
+   - Otvorte bočný panel **Foundry Toolkit** → pod svojim projektom kliknite **Agenti** → záložka **Hosted Agent** → kliknite na svojho agenta. Skontrolujte **Stav** na záložke **Detaily**, potom otvorte záložku **Playground** a v paneli **Detaily relácie** použite záložku **Logy**, aby ste videli výstup kontajnera.
    - Hľadajte Python stack trace alebo chyby chýbajúcich modulov.
 
-2. **Bežné chyby pri spúšťaní kontajnera:**
+2. **Bežné príčiny neštartu kontajnera:**
 
-   | Chyba v logoch | Príčina | Oprava |
-   |---------------|---------|-------|
-   | `ModuleNotFoundError` | `requirements.txt` chýba balík | Pridajte balík, znovu nasadte |
-   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | `agent.yaml` alebo `.env` nemajú nastavené premenné | Aktualizujte sekciu `environment_variables` v `agent.yaml` (hostované) alebo `.env` (lokálne) |
-   | `azure.identity.CredentialUnavailableError` | Nie je nastavená Managed Identity | Foundry to nastavuje automaticky - zabezpečte nasadenie cez rozšírenie |
+   | Chyba v logoch | Príčina | Riešenie |
+   |--------------|-------|-----|
+   | `ModuleNotFoundError` | chýba balík `requirements.txt` | Pridajte balík, znovu nasadte |
+   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | premenné prostredia `agent.yaml` alebo `.env` nie sú nastavené | Aktualizujte sekciu `agent.yaml` → `environment_variables` (hostované) alebo `.env` (lokálne) |
+   | `azure.identity.CredentialUnavailableError` | Managed Identity nie je nakonfigurované | Foundry to nastavuje automaticky - uistite sa, že nasadzujete cez rozšírenie |
    | `OSError: port 8088 already in use` | Dockerfile vystavuje nesprávny port alebo konflikt portov | Overte `EXPOSE 8088` v Dockerfile a `CMD ["python", "main.py"]` |
-   | Kontajner končí kódom 1 | Nezachytená výnimka v `main()` | Najskôr testujte lokálne ([Modul 5](05-test-locally.md)) pre zachytenie chýb pred nasadením |
+   | Kontajner končí s kódom 1 | Nezachytená výnimka v `main()` | Najskôr testujte lokálne ([Modul 5](05-test-locally.md)) na zachytenie chýb pred nasadením |
 
 3. **Znovu nasadiť po oprave:**
-   - `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → vyberte rovnakého agenta → nasadiť novú verziu.
+   - `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → vyberte toho istého agenta → nasadiť novú verziu.
 
 ### Nasadenie trvá príliš dlho
 
-Kontajnery pre workflow s viacerými agentmi sa spúšťajú dlhšie, pretože na štarte vytvárajú 4 inštancie agenta. Bežné doby spustenia:
+Kontajnery viacagentnej architektúry sa spúšťajú pomalšie, pretože pri štarte vytvárajú 4 inštancie agentov. Normálne časy spustenia:
 
-| Fáza | Očakávaná doba trvania |
-|-------|-----------------------|
-| Vytvorenie image kontajnera | 1-3 minúty |
-| Push image do ACR | 30-60 sekúnd |
-| Štart kontajnera (jeden agent) | 15-30 sekúnd |
-| Štart kontajnera (viac agentov) | 30-120 sekúnd |
-| Agent dostupný v Playground | 1-2 minúty po „Started“ |
+| Etapa | Očakávaná doba trvania |
+|-------|------------------|
+| Vytváranie obrazu kontajnera | 1-3 minúty |
+| Push obrazu do ACR | 30-60 sekúnd |
+| Štart kontajnera (jediný agent) | 15-30 sekúnd |
+| Štart kontajnera (viacagentný) | 30-120 sekúnd |
+| Agent dostupný v Playground | 1-2 minúty po "Štart" |
 
-> Ak stav „Pending“ pretrváva dlhšie ako 5 minút, skontrolujte logy kontajnera pre chyby.
+> Ak stav "Čaká" pretrváva dlhšie ako 5 minút, skontrolujte logy kontajnera na chyby.
 
 ---
 
@@ -198,93 +198,93 @@ Kontajnery pre workflow s viacerými agentmi sa spúšťajú dlhšie, pretože n
 
 ### `403 Forbidden` alebo `AuthorizationFailed`
 
-Potrebujete rolu **[Foundry User](https://aka.ms/foundry-ext-project-role)** vo vašom Foundry projekte (predtým pomenovaná **Azure AI User** - ID roly sa nezmenilo):
+Potrebujete **[Foundry User](https://aka.ms/foundry-ext-project-role)** rolu na svojom Foundry projekte (predtým nazývanú **Azure AI User** - ID roly nezmenené):
 
-1. Choďte na [Azure Portal](https://portal.azure.com) → váš Foundry **projekt**.
-2. Kliknite na **Prístupové ovládanie (IAM)** → **Priradenia rolí**.
-3. Vyhľadajte svoje meno → potvrďte, že je uvedený **Foundry User** (alebo starší názov **Azure AI User**).
-4. Ak chýba: **Pridať** → **Pridať priradenie roly** → vyhľadajte **Foundry User** → priraďte svojmu účtu.
+1. Choďte do [Azure Portal](https://portal.azure.com) → zdroj vášho Foundry **projektu**.
+2. Kliknite na **Access control (IAM)** → **Priradenie rolí**.
+3. Vyhľadajte svoje meno → overte, že je uvedený **Foundry User** (alebo starý názov **Azure AI User**).
+4. Ak chýba: **Pridať** → **Pridať priradenie role** → vyhľadať **Foundry User** → priradiť svojmu účtu.
 
-Podrobnosti nájdete v dokumentácii [RBAC pre Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
+Pozrite si dokumentáciu [RBAC pre Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) pre podrobnosti.
 
-### Nasadenie modelu nie je dostupné
+### Modelové nasadenie nie je prístupné
 
-Ak agent vracia chyby týkajúce sa modelu:
+Ak agent vracia chyby súvisiace s modelom:
 
-1. Overte, či je model nasadený: postranný panel Foundry → rozbaľte projekt → **Models** → skontrolujte, či `gpt-4.1-mini` (alebo váš model) má stav **Succeeded**.
-2. Overte zhodu názvu nasadenia: porovnajte `AZURE_AI_MODEL_DEPLOYMENT_NAME` v `.env` (alebo `agent.yaml`) s reálnym názvom nasadenia v postrannom paneli.
-3. Ak expirovalo (bezplatný tier): znovu nasadte cez [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**).
+1. Overte, že je model nasadený: bočný panel Foundry → rozbaľte projekt → **Modely** → skontrolujte, či `gpt-4.1-mini` (alebo váš model) má stav **Succeeded**.
+2. Overte, že názov nasadenia zodpovedá: porovnajte `AZURE_AI_MODEL_DEPLOYMENT_NAME` v `.env` (alebo `agent.yaml`) so skutočným názvom nasadenia v bočnom paneli.
+3. Ak nasadenie vypršalo (free tier): znova nasadiť z [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**).
 
 ---
 
 ## Problémy Foundry Local (Cesta B)
 
-### Služba Foundry Local neběží
+### Služba Foundry Local nie je spustená
 
 ```powershell
-# Skontrolovať stav
+# Check status
 foundry local status
 
-# Spustiť službu, ak je zastavená
+# Start the service if it is stopped
 foundry local start
 ```
 
-| Príznak | Príčina | Oprava |
-|---------|---------|-------|
-| Health check vracia `503` | Služba nebola spustená | `foundry local start` alebo kliknite na **Start** v postrannom paneli Foundry Toolkit |
-| Health check vypršal | Model sa stále načítava | Počkajte 30–60 s po štarte; väčšie modely načítavajú dlhšie |
-| `StatusCode: 404` na `/v1/health` | Nesprávny port | Predvolený je `5273`. Skontrolujte `foundry local status` pre aktuálny port |
-| Nedostatok zdrojov | Foundry Local potrebuje ~4 GB RAM voľného | Zavrite ostatné aplikácie |
-| Sťahovanie modelu zlyháva | Nedostatok miesta na disku | Modely majú 2–8 GB. Uvoľnite miesto a potom spustite `foundry model pull <name>` |
+| Príznak | Príčina | Riešenie |
+|---------|-------|-----|
+| Health check vráti `503` | Služba nie je spustená | `foundry local start` alebo kliknite na **Spustiť** v bočnom paneli Foundry Toolkit |
+| Health check vyprší | Model sa ešte načítava | Počkajte 30–60 s po spustení; väčšie modely trvajú dlhšie |
+| `StatusCode: 404` na `/v1/health` | Nesprávny port | Predvolené je `5273`. Skontrolujte `foundry local status` pre aktuálny port |
+| Nedostatok zdrojov | Foundry Local potrebuje ~4 GB voľnej RAM | Zavrite iné aplikácie |
+| Sťahovanie modelu zlyháva | Málo miesta na disku | Modely majú 2–8 GB. Uvoľnite miesto, potom `foundry model pull <name>` |
 
-### Nesúlad názvu modelu
+### Nezhoda názvu modelu
 
 ```powershell
-# Zoznam stiahnutých modelov a ich presných aliasov
+# List downloaded models and their exact aliases
 foundry model list
 ```
 
-Nastavte `AZURE_AI_MODEL_DEPLOYMENT_NAME` v `.env` presne podľa zobrazeného aliasu (napr. `phi-4-mini`, nie `Phi-4-mini`).
+Nastavte `AZURE_AI_MODEL_DEPLOYMENT_NAME` v `.env` na presný alias v zobrazení (napr. `phi-4-mini`, nie `Phi-4-mini`).
 
-### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` pri lokálnom behu (Cesta B)
+### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` pri lokálnom spustení (Cesta B)
 
-`main.py` v labe používa `os.environ["FOUNDRY_PROJECT_ENDPOINT"]`. Foundry Local vyžaduje, aby táto premenná smerovala na lokálnu službu — **nie** `AZURE_AI_PROJECT_ENDPOINT`. Uistite sa, že `.env` obsahuje:
+Lab používa `main.py`, ktorý využíva `os.environ["FOUNDRY_PROJECT_ENDPOINT"]`. Foundry Local vyžaduje, aby táto premenná smerovala na lokálnu službu - **nie** do `AZURE_AI_PROJECT_ENDPOINT`. Uistite sa, že váš `.env` obsahuje:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-### MCP nástroj stále vykonáva odchozí dopyt (Cesta B)
+### MCP nástroj stále robí odchádzajúce volanie (Cesta B)
 
-Toto je očakávané. Nástroj `search_microsoft_learn_for_plan` získava vzdelávacie zdroje z `https://learn.microsoft.com/api/mcp`. **Iba dotaz na meno zručnosti** prechádza sieťou - životopis a text JD spracúvajú sa kompletne na vašom zariadení a nikdy nie sú prenesené. Ak je potrebná plná offline prevádzka, pridajte do nástroja `try/except` záložný mechanizmus, ktorý vráti statickú URL `learn.microsoft.com`, keď nie je možné dosiahnuť endpoint.
+Toto je očakávané. Nástroj `search_microsoft_learn_for_plan` sťahuje výukové zdroje z `https://learn.microsoft.com/api/mcp`. **Iba dopyt podľa názvu zručnosti** cestuje po sieti - životopis a text JD sa spracúvajú kompletne na vašom zariadení a nikdy sa neodosielajú. Ak je potrebná plná offline prevádzka, pridajte do nástroja `try/except` záložný mechanizmus, ktorý vráti statickú URL `learn.microsoft.com`, keď endpoint nie je dostupný.
 
 ---
 
-## Ako získať pomoc
+## Získavanie pomoci
 
 Ak ste zaseknutí po vyskúšaní vyššie uvedených opráv:
 
-1. **Skontrolujte logy servera** – Väčšina chýb produkuje Python stack trace v termináli. Prečítajte si celý traceback.
-2. **Vyhľadajte text chyby** – Skopírujte text chyby a vyhľadajte ho v [Microsoft Q&A pre Azure AI](https://learn.microsoft.com/answers/tags/azure-ai-services).
-3. **Otvorte issue** – Vytvorte issue v [repozitári workshopu](https://github.com/ShivamGoyal03/ai-toolkit-hosted-agents-workshop/issues) s:
-   - Textom chyby alebo screenshotom
+1. **Skontrolujte logy servera** - Väčšina chýb vyprodukuje Python stack trace v termináli. Prečítajte si celý traceback.
+2. **Vyhľadajte text chyby** - Skopírujte chybový text a vyhľadajte v [Microsoft Q&A pre Foundry Agent Service](https://learn.microsoft.com/answers/tags/1581/foundry-agent-service).
+3. **Otvorte issue** - Podajte issue v [repozitári workshopu](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) s:
+   - Chybovou správou alebo obrazovkou
    - Verziami balíkov (`pip list | Select-String "agent-framework"`)
    - Verziou Pythonu (`python --version`)
-   - Informáciou, či je problém lokálny alebo po nasadení
+   - Či je problém lokálny alebo po nasadení
 
 ---
 
 ### Kontrolný zoznam
 
-- [ ] Viete skontrolovať a opraviť problémy konfigurácie `.env`
-- [ ] Viete overiť, že verzie balíkov zodpovedajú požadovanej matici
-- [ ] Viete skontrolovať logy kontajnera pre neúspechy nasadenia
-- [ ] Viete overiť RBAC role v Azure Porte
+- [ ] Viete, ako skontrolovať a opraviť problémy konfigurácie `.env`
+- [ ] Viete overiť, že verzie balíkov zodpovedajú požadovanej matrici
+- [ ] Viete, ako skontrolovať logy kontajnerov pri neúspešnom nasadení
+- [ ] Viete overiť RBAC role v Azure Portáli
 
 ---
 
-**Predchádzajúci:** [07 - Overovanie v Playground](07-verify-in-playground.md) · **Ďalší:** [09 - Zhrnutie →](09-summary.md) · **Domov:** [Lab 02 README](../README.md) · [Domov workshopu](../../../README.md)
+**Predchádzajúce:** [07 - Overenie v Playground](07-verify-in-playground.md) · **Ďalšie:** [09 - Zhrnutie →](09-summary.md) · **Domov:** [Lab 02 README](../README.md) · [Domov workshopu](../../../README.md)
 
 ---
 
