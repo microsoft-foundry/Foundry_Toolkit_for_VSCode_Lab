@@ -1,26 +1,27 @@
-# מודול 2 - יצירת סוכן מתארח חדש
+# מודול 2 - יצירת סוכן מאוחסן חדש
 
 ⏱️ ~5 דקות
 
-במודול זה, אתה משתמש ב-Foundry Toolkit כדי **ליצור תבנית לפרויקט סוכן מתארח**. התבנית מייצרת את מבנה הפרויקט המלא - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, והגדרת דיבוג ב-VS Code - כדי שתוכל להתמקד בהתאמת התנהגות הסוכן.
+במודול זה, תשתמש ב-Foundry Toolkit כדי **להקים פרויקט סוכן מאוחסן**. ההקמה מייצרת את כל מבנה הפרויקט - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, וקונפיגורציית דיבוג ל-VS Code - כדי שתוכל להתמקד בהתאמה אישית של התנהגות הסוכן.
 
-> **מושג מפתח:** התיקייה `agent/` במעבדה זו היא דוגמה למה ש-Foundry Toolkit מייצר. אינך כותב קבצים אלו מאפס.
+> **מושג מפתח:** תיקיית `agent/` במעבדה זו היא דוגמה למה ש-Foundry Toolkit מייצר. אינך כותב את הקבצים האלה מאפס.
 
-### זרימת אשף התבנית
+### זרימת אשף ההקמה
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["בחר מודל"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["פרויקט שנוצר"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## שלב 1: פתח את אשף יצירת סוכן מתארח
+## שלב 1: פתח את אשף יצירת סוכן מאוחסן
 
-1. לחץ `Ctrl+Shift+P` כדי לפתוח את **חלון הפקודות**.
-2. הקלד: **Foundry Toolkit: Create new Hosted Agent** ובחר בו.
+1. לחץ על `Ctrl+Shift+P` כדי לפתוח את **פלטת הפקודות**.
+2. הקלד: **Foundry Toolkit: Create new Hosted Agent** ובחר באפשרות.
 
 > **אלטרנטיבה: יצירה דרך פורטל Foundry**
-> אם אתה מעדיף דפדפן, ניתן ליצור את הפרויקט בכתובת [https://ai.azure.com](https://ai.azure.com). לאחר שהפרויקט מתקין, חזור ל-VS Code והשתמש בסרגל הצד של **Foundry Toolkit** להתחבר אליו.
+> אם אתה מעדיף את הדפדפן, תוכל ליצור את הפרויקט שלך ב-[https://ai.azure.com](https://ai.azure.com). לאחר שהפרויקט מוקם, חזור ל-VS Code והשתמש בסרגל הכלים של **Foundry Toolkit** כדי להתחבר אליו.
 
-> **אלטרנטיבה:** לחץ על סמל **+** ליד **Hosted Agents (Preview)** בסרגל הצד של Foundry Toolkit.
+> **אלטרנטיבה:** בסרגל הכלים של Foundry Toolkit, רחף מעל **Agents** תחת הפרויקט שלך, לחץ על סמל **+**, ואז בחר **Create in Code With Template**.
 
 ## שלב 2: בחר הגדרות
 
-![צור סוכן מתארח מדוגמה - לשונית פרטי הסוכן המראה מסננים שפה, מסגרת, פרוטוקול ותבנית](../../../../../translated_images/he/02-hosted-agents-sample.0aabd1638936c591.webp)
+![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/he/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. בסעיף הניווט/אפשרויות השמאלי בחר את הבאים:
+1. בצד הימני, בקטגוריית הניווט / אפשרויות בחר את הבאים:
 
 | תפריט | בחירה | הערות |
 |--------|-----------|-------|
-| **שפה** | Python | תומך גם ב-C# |
-| **מסגרת** | Agent Framework | נקודת התחלה פשוטה עם Agent Framework SDK |
-| **סוג API** | Response API | `POST /responses` - שיחתי, עם היסטוריה שמנוהלת על ידי הפלטפורמה |
-| **תבנית** | בסיסית | נקודת התחלה פשוטה עם Agent Framework SDK |
+| **שפה** | Python | C# גם נתמכת |
+| **מסגרת עבודה** | Agent Framework | נקודת התחלה פשוטה עם חבילת ה-SDK של Agent Framework |
+| **סוג API** | Response API | `POST /responses` - שיחה, עם היסטוריה מנוהלת על ידי הפלטפורמה |
+| **תבנית** | Basic | נקודת התחלה פשוטה עם חבילת ה-SDK של Agent Framework |
 
 2. לאחר הבחירה, לחץ על **הבא**
 
-![צור סוכן מתארח - לשונית יצירה המראה תיקיית עבודה, שם תיקייה ואפשרויות הגדרת סביבה](../../../../../translated_images/he/02-create-hosted-agents.9f10b6a566df3053.webp)
+![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/he/02-create-hosted-agents.9f10b6a566df3053.webp)
 
 3. בחלון הבא, בחר את הבאים:
 
 | תפריט | בחירה | הערות |
 |--------|-----------|-------|
-| **תיקיית עבודה** | בחר תיקיית יעד | לדוגמה, `/workspace/Foundry_Toolkit_for_VSCode_Lab/` או תיקייה משנה במאגר זה |
-| **שם הסוכן** | הזן שם | לדוגמה, `executive-summary-agent` |
+| **תיקיית העבודה** | בחר תיקיית יעד | לדוגמה `/workspace/Foundry_Toolkit_for_VSCode_Lab/` או תיקיית משנה במאגר זה |
+| **שם הסוכן** | הזן שם | לדוגמה `executive-summary-agent` |
 | **הגדרת סביבה** | דלג על ההגדרה לעת עתה |  |
 
-לחץ **צור** כדי ליצור את הסוכן שלנו. תיקייה חדשה תיווצר עם שם הסוכן המתארח.
+לחץ על **צור** כדי ליצור את הסוכן שלנו. תיקייה חדשה תיווצר בשם הסוכן המאוחסן.
 
 ## שלב 3: בדוק את הפרויקט שנוצר
 
-לאחר סיום יצירת התבנית, ודא שאתה רואה את הקבצים האלה ב-Explorer (`Ctrl+Shift+E`):
+לאחר סיום ההקמה, וודא שאתה רואה את הקבצים האלה ב-Explorer (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -90,25 +91,25 @@ flowchart LR
 
 | קובץ | מטרה |
 |------|---------|
-| `agent.yaml` | מציין את הסוכן כ-`kind: hosted`, ממפה משתני סביבה, מגדיר את פרוטוקול `/responses` |
-| `main.py` | יוצר `FoundryChatClient` → עוטף אותו ב-`Agent` עם הוראות → משרת דרך `ResponsesHostServer` בפורט 8088 |
-| `Dockerfile` | משתמש ב-`python:3.12-slim`, מתקין תלותים, פותח פורט 8088, מריץ את `main.py` |
+| `agent.yaml` | מגדיר את הסוכן כ-`kind: hosted`, ממפה משתני סביבה, מגדיר את הפרוטוקול `/responses` |
+| `main.py` | יוצר `FoundryChatClient` → עוטף אותו ב-`Agent` עם הוראות → משרת באמצעות `ResponsesHostServer` בנמל 8088 |
+| `Dockerfile` | משתמש ב-`python:3.12-slim`, מתקין תלותיות, חושף את נמל 8088, מריץ `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **חשוב:** פתח את תיקיית הסוכן שתבניתה נוצרה ישירות ב-VS Code (התיקייה `agent/` עצמה) כדי ש־`.vscode/launch.json` ו־`tasks.json` יעבדו כראוי לביצוע דיבוג ב-F5.
+> **חשוב:** פתח את תיקיית הסוכן שנוצרה ישירות ב-VS Code (תיקיית `agent/` עצמה) כדי ש-`.vscode/launch.json` ו-`tasks.json` יעבדו כהלכה עם דיבוג F5.
 
 ---
 
 ### ✅ נקודת בדיקה
 
-- [ ] פרויקט התבנית נוצר עם כל הקבצים הצפויים
-- [ ] `agent.yaml` מציג `kind: hosted` ו-`protocol: responses`
+- [ ] פרויקט הסקופולד נוצר עם כל הקבצים הצפויים
+- [ ] `agent.yaml` מציג את `kind: hosted` ו-`protocol: responses`
 - [ ] `main.py` מייבא את `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] תיקיית הסוכן פתוחה ב-VS Code כשורש סביבת העבודה
+- [ ] תיקיית הסוכן פתוחה ב-VS Code כ-root של סביבת העבודה
 
 ---
 
-**הקודם:** [01 - Setup](01-setup.md) · **הבא:** [03 - Configure & Code →](03-configure-and-code.md)
+**קודם:** [01 - Setup](01-setup.md) · **הבא:** [03 - Configure & Code →](03-configure-and-code.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # Module 8 - Problemen oplossen
 
-Deze module is een referentiegids voor veelvoorkomende problemen. Blader deze bladwijzer en kom terug als er iets misgaat.
+Deze module is een referentiegids voor veelvoorkomende problemen. Voeg deze toe aan je favorieten en keer terug wanneer er iets misgaat.
 
 ---
 
@@ -13,43 +13,43 @@ Error: lacks the required data action
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Oorzaak:** Ontbrekende `Azure AI User` rol op het **project** niveau. Dit is de #1 fout in de workshop.
+**Oorzaak:** Ontbrekende `Azure AI User` rol op het **project**-niveau. Dit is de #1 fout in de workshop.
 
 **Oplossing:**
 1. Open [portal.azure.com](https://portal.azure.com).
-2. Zoek naar de naam van je Foundry **project** → klik op het resultaat van het type **"Microsoft Foundry project"** (NIET het bovenliggende account).
-3. **Toegangscontrole (IAM)** → **+ Toevoegen** → **Roltoewijzing toevoegen**.
+2. Zoek naar je Foundry **project**-naam → klik op het resultaat van het type **"Microsoft Foundry project"** (NIET het bovenliggende account).
+3. **Toegangsbeheer (IAM)** → **+ Toevoegen** → **Roltoewijzing toevoegen**.
 4. Rol: **Azure AI User** → Volgende.
 5. Leden: Selecteer jezelf → Controleren + toewijzen → Controleren + toewijzen.
 6. **Wacht 1–2 minuten** → probeer opnieuw.
 
-> **Waarom eigenaar/bijdrager niet genoeg is:** Deze rollen verlenen alleen *beheer* acties. Agent acties vereisen de `agents/write` *data actie*, die alleen in `Azure AI User`, `Azure AI Developer`, of `Azure AI Owner` zit. Zie [Foundry RBAC docs](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
+> **Waarom Owner/Contributor niet genoeg is:** Deze rollen verlenen alleen *beheer* acties. Agent-operaties vereisen de `agents/write` *data actie*, die alleen beschikbaar is in `Azure AI User`, `Azure AI Developer`, of `Azure AI Owner`. Zie [Foundry RBAC docs](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
 
-### 1.2 `AuthorizationFailed` tijdens provisioning
+### 1.2 `AuthorizationFailed` tijdens het provisionen
 
-**Oplossing:** Vraag je beheerder om **Contributor** toe te wijzen op de resourcegroep, of laat hen het project voor je aanmaken en je **Azure AI User** geven.
+**Oplossing:** Vraag je beheerder om de rol **Contributor** toe te wijzen op de resourcegroep, of laat hen het project voor je aanmaken en je **Azure AI User** geven.
 
 ### 1.3 `SubscriptionNotRegistered`
 
 ```bash
 az provider register --namespace Microsoft.CognitiveServices
 az provider show --namespace Microsoft.CognitiveServices --query "registrationState"
-# Wacht tot: "Geregistreerd"
+# Wait until: "Registered"
 ```
 
 ---
 
-## 2. Docker fouten
+## 2. Docker-fouten
 
-> Docker is **optioneel**. Dit geldt alleen als Docker Desktop is geïnstalleerd en de extensie probeert lokaal te bouwen.
+> Docker is **optioneel**. Deze fouten gelden alleen als Docker Desktop is geïnstalleerd en de extensie een lokale build probeert.
 
 ### 2.1 Docker daemon draait niet
 
-**Oplossing:** Start Docker Desktop → wacht tot status "running" → verifieer met `docker info` → probeer opnieuw.
+**Oplossing:** Start Docker Desktop → wacht op "running" status → verifieer met `docker info` → probeer opnieuw.
 
 ### 2.2 Build mislukt met afhankelijkheidsfouten
 
-**Oplossing:** Controleer de spelling van `requirements.txt`, test lokaal eerst: `pip install -r requirements.txt`.
+**Oplossing:** Controleer de spelling van `requirements.txt`, test eerst lokaal: `pip install -r requirements.txt`.
 
 ### 2.3 Platform mismatch (Apple Silicon)
 
@@ -61,59 +61,59 @@ docker build --platform linux/amd64 -t myagent:v1 .
 
 ## 3. Authenticatiefouten
 
-### 3.1 `DefaultAzureCredential` faalt
+### 3.1 `DefaultAzureCredential` mislukt
 
 **Oplossing (probeer in volgorde):**
-1. `az login` (her-authenticeren)
+1. `az login` (herauthenticeren)
 2. `az account set --subscription "<id>"` (juiste abonnement)
-3. VS Code → Accounts → Afmelden → opnieuw aanmelden
+3. VS Code → Accounts → Uitloggen → opnieuw inloggen
 4. Verifieer: `az account get-access-token --resource https://cognitiveservices.azure.com`
 
 ### 3.2 Token werkt lokaal maar niet gehost
 
-**Verwachting:** Gehoste agents gebruiken systeem-beheerde identiteit, niet je eigen inloggegevens. Als de gehoste agent authenticatiefouten krijgt:
-- Controleer of `AZURE_AI_PROJECT_ENDPOINT` in `agent.yaml` correct is
+**Verwacht:** Gehoste agents gebruiken systeembeheerde identiteit, niet jouw referentie. Als de gehoste agent authenticatiefouten krijgt:
+- Controleer dat `AZURE_AI_MODEL_DEPLOYMENT_NAME` in `agent.yaml` wijst naar je model implementatienaam (`FOUNDRY_PROJECT_ENDPOINT` wordt door Foundry tijdens runtime ingevoegd - declareer het niet in `agent.yaml`)
 - Controleer dat de beheerde identiteit van het project modeltoegang heeft
 
 ---
 
 ## 4. Modelfouten
 
-### 4.1 Model deployment niet gevonden
+### 4.1 Modelimplementatie niet gevonden
 
 **Oplossing:** De naam is **hoofdlettergevoelig**. Vergelijk `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` met de exacte naam in de Foundry zijbalk → Modellen.
 
-### 4.2 Onverwachte modeloutput
+### 4.2 Onverwachte modeluitvoer
 
 **Oplossing:** Bekijk `AGENT_INSTRUCTIONS` in `main.py` (niet afgekapt?). Probeer een ander model (`gpt-4.1` vs `gpt-4.1-mini`).
 
 ---
 
-## 5. Deployment fouten
+## 5. Implementatiefouten
 
 ### 5.1 ACR pull niet gemachtigd
 
-**Oplossing:** Azure Portal → Container Registry → Toegangscontrole (IAM) → Voeg **AcrPull** rol toe aan de beheerde identiteit van het Foundry project.
+**Oplossing:** Azure Portal → Container Registry → Toegangsbeheer (IAM) → Voeg **AcrPull** rol toe aan de beheerde identiteit van het Foundry project.
 
-### 5.2 Agent start niet (blijft "Pending" of "Failed")
+### 5.2 Agent start niet (blijft "Bezig" of "Mislukt")
 
-Controleer de container logs in de zijbalk. Veelvoorkomende oorzaken:
+Controleer container logs in de zijbalk. Veelvoorkomende oorzaken:
 
 | Logbericht | Oplossing |
 |-------------|-----|
-| `ModuleNotFoundError` | Voeg het ontbrekende pakket toe aan `requirements.txt`, herdeployen |
-| `KeyError: 'AZURE_AI_PROJECT_ENDPOINT'` | Voeg env var toe aan `agent.yaml` onder `environment_variables` |
-| `Address already in use` | Zorg dat slechts één proces naar poort 8088 luistert |
+| `ModuleNotFoundError` | Voeg ontbrekend pakket toe aan `requirements.txt`, implementeer opnieuw |
+| `ValueError: Missing required environment variables` | Bevestig dat `AZURE_AI_MODEL_DEPLOYMENT_NAME` gedeclareerd is in `agent.yaml` onder `environment_variables` en een waarde heeft, implementeer opnieuw. `FOUNDRY_PROJECT_ENDPOINT` wordt door Foundry tijdens runtime toegevoegd |
+| `Address already in use` | Zorg dat slechts één proces gebonden is aan poort 8088 |
 
-### 5.3 Deployment time-out
+### 5.3 Implementatie time-out
 
-**Oplossing:** Controleer je internetverbinding. De eerste deploy uploadt >100MB. Zit je achter een proxy? Stel Docker Desktop proxy instellingen in.
+**Oplossing:** Controleer internetverbinding. De eerste implementatie pusht >100MB. Achter een proxy? Stel de proxy-instellingen van Docker Desktop in.
 
 ---
 
 ## 6. Pad B - Foundry Local
 
-### 6.1 Foundry Local wil niet starten
+### 6.1 Foundry Local start niet
 
 | Probleem | Oplossing |
 |-------|-----|
@@ -126,20 +126,20 @@ Controleer de container logs in de zijbalk. Veelvoorkomende oorzaken:
 | Probleem | Oplossing |
 |-------|-----|
 | Trage reacties | Verwacht - lokale modellen draaien op CPU tenzij je een GPU hebt. Heb geduld. |
-| Slechte outputkwaliteit | Probeer een groter model als je hardware het toelaat. `phi-4-mini` is een goede balans. |
-| Verbinding geweigerd | Controleer of Foundry Local draait: `foundry local status`. Herstart indien nodig. |
+| Slechte outputkwaliteit | Probeer een groter model als je hardware dit toelaat. `phi-4-mini` is een goede balans. |
+| Verbinding geweigerd | Controleer of Foundry Local draait: `foundry local status`. Start opnieuw indien nodig. |
 
 ---
 
-## 7. Snelle referentie: RBAC-rollen
+## 7. Snelreferentie: RBAC-rollen
 
-| Rol | Reikwijdte | Verleent |
+| Rol | Omvang | Verleent |
 |------|-------|--------|
-| **Azure AI User** | Project | Data acties: `agents/write`, `agents/read` |
-| **Azure AI Developer** | Project/Account | Data acties + project creatie |
+| **Azure AI User** | Project | Data-acties: `agents/write`, `agents/read` |
+| **Azure AI Developer** | Project/Account | Data-acties + projectcreatie |
 | **Azure AI Owner** | Account | Volledige toegang + rolbeheer |
-| **Contributor** | Abonnement/RG | Alleen beheeracties (**geen** data acties) |
-| **Owner** | Abonnement/RG | Beheer + roltoewijzing (**geen** data acties) |
+| **Contributor** | Abonnement/RG | Alleen beheeracties (**geen** data-acties) |
+| **Owner** | Abonnement/RG | Beheer + roltoewijzing (**geen** data-acties) |
 
 ---
 
@@ -149,12 +149,12 @@ Controleer de container logs in de zijbalk. Veelvoorkomende oorzaken:
 |---|------|--------|
 | 1 | Vereisten geïnstalleerd en geverifieerd | [00](00-prerequisites.md) |
 | 2 | Foundry Toolkit extensie geïnstalleerd, project verbonden (of Pad B geconfigureerd) | [01](01-setup.md) |
-| 3 | Gehoste agent opgezet | [02](02-create-hosted-agent.md) |
+| 3 | Gehoste agent gescaffoldeerd | [02](02-create-hosted-agent.md) |
 | 4 | `.env` geconfigureerd, instructies geschreven, afhankelijkheden geïnstalleerd | [03](03-configure-and-code.md) |
 | 5 | Agent lokaal getest - 3 functionele scenario's geslaagd | [04](04-test-locally.md) |
-| 6 | Uitgevoerd naar Foundry (alleen Pad A) | [05](05-deploy-to-foundry.md) |
-| 7 | Randgeval/veiligheidstests geslaagd in cloud (alleen Pad A) | [06](06-verify-in-playground.md) |
-| 8 | Samenvatting herzien, volgende stappen geïdentificeerd | [07](07-summary.md) |
+| 6 | Geïmplementeerd in Foundry (alleen Pad A) | [05](05-deploy-to-foundry.md) |
+| 7 | Edge-case/veiligheidstests geslaagd in de cloud (alleen Pad A) | [06](06-verify-in-playground.md) |
+| 8 | Samenvatting beoordeeld, volgende stappen geïdentificeerd | [07](07-summary.md) |
 
 ---
 

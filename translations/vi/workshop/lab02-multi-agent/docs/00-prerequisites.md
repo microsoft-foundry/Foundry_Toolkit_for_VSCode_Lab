@@ -3,37 +3,37 @@
 ⏱️ ~10 phút
 
 > [!WARNING]
-> **Xem trước & Hạn chế:** [Các đại lý được lưu trữ](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) hiện đang ở **giai đoạn xem trước công khai** - không khuyến nghị cho các khối lượng công việc sản xuất. Một số tính năng được trình bày trong hội thảo này có thể thay đổi khi dịch vụ tiến đến GA.
+> **Xem trước & Hạn chế:** [Hosted Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) hiện đang ở **bản xem trước công khai** - không được khuyến nghị cho các khối lượng công việc sản xuất. Một số tính năng được trình bày trong hội thảo này có thể thay đổi khi dịch vụ tiến tới bản phát hành GA.
 
 ## Những gì bạn sẽ xây dựng
 
-Trong phòng thí nghiệm này, bạn mở rộng kỹ năng đại lý đơn từ Lab 01 để xây dựng một **quy trình làm việc đa đại lý** - Trình đánh giá phù hợp việc làm từ hồ sơ xin việc.
+Trong bài lab này, bạn mở rộng kỹ năng của đại lý đơn từ Lab 01 để xây dựng một **quy trình đa đại lý** - Bộ đánh giá Phù hợp Công việc với Hồ sơ cá nhân.
 
-Bạn dán vào một **hồ sơ xin việc** và một **mô tả công việc**. Bốn đại lý chuyên môn xử lý đầu vào theo thứ tự, sau đó trả về:
-- Điểm phù hợp (0–100 kèm phân tích điểm)
-- Danh sách khoảng cách kỹ năng và chứng chỉ
-- Lộ trình học tập cá nhân hóa với các liên kết học tập thực từ Microsoft Learn cho mỗi khoảng cách
+Bạn dán một **hồ sơ cá nhân** và một **mô tả công việc**. Bốn đại lý chuyên biệt xử lý lần lượt đầu vào, rồi trả về:
+- Một điểm phù hợp (0–100 với phân tích điểm số)
+- Một danh sách các kỹ năng và chứng chỉ còn thiếu
+- Một lộ trình học tập cá nhân hóa với các liên kết Microsoft Learn thực tế cho từng thiếu sót
 
-**Quy trình làm việc sử dụng:**
-- **Microsoft Agent Framework** - `WorkflowBuilder` để điều phối chuỗi xử lý theo thứ tự
-- **Bộ công cụ Foundry cho VS Code** - dựng khung, kiểm thử cục bộ, triển khai
-- **Mô hình AI** (ví dụ, `gpt-4.1-mini`) - được sử dụng bởi cả bốn đại lý
-- **Máy chủ Microsoft Learn MCP** - cung cấp các liên kết tài nguyên học tập thực cho mỗi khoảng cách kỹ năng
+**Quy trình sử dụng:**
+- **Microsoft Agent Framework** - `WorkflowBuilder` để điều phối quy trình tuần tự
+- **Foundry Toolkit cho VS Code** - tạo khung, kiểm thử cục bộ, triển khai
+- **Một mô hình AI** (ví dụ, `gpt-4.1-mini`) - được sử dụng bởi cả bốn đại lý
+- **Máy chủ Microsoft Learn MCP** - cung cấp liên kết tài nguyên học tập thực tế cho mỗi thiếu sót kỹ năng
 
 ---
 
 ## Chọn con đường của bạn
 
-> ⚠️ **Tiếp tục với con đường bạn đã dùng trong Lab 01.**
+> ⚠️ **Tiếp tục với con đường bạn đã sử dụng trong Lab 01.**
 
 <details open>
-<summary><strong>🅰️ Con đường A - Đám mây Azure (yêu cầu đăng ký Azure)</strong></summary>
+<summary><strong>🅰️ Con đường A - Đám mây Azure (yêu cầu có đăng ký Azure)</strong></summary>
 
 | | Chi tiết |
 |---|---|
-| **Ai nên dùng?** | Bạn đã hoàn thành Lab 01 sử dụng đăng ký Azure |
+| **Dành cho ai?** | Bạn đã hoàn thành Lab 01 sử dụng đăng ký Azure |
 | **Mô hình** | Azure OpenAI qua Foundry (ví dụ, `gpt-4.1-mini`) |
-| **Các mô-đun đã làm** | Tất cả các mô-đun (00–09) |
+| **Các mô-đun bao phủ** | Tất cả các mô-đun (00–09) |
 | **Triển khai lên đám mây?** | ✅ Có - triển khai đầy đủ đầu-cuối |
 
 </details>
@@ -43,9 +43,9 @@ Bạn dán vào một **hồ sơ xin việc** và một **mô tả công việc*
 
 | | Chi tiết |
 |---|---|
-| **Ai nên dùng?** | Bạn đã hoàn thành Lab 01 sử dụng Foundry Local |
-| **Mô hình** | Foundry Local (miễn phí, chạy trên máy bạn) |
-| **Các mô-đun đã làm** | Mô-đun 00–05 (bỏ qua 06–07 - triển khai & xác minh đám mây) |
+| **Dành cho ai?** | Bạn đã hoàn thành Lab 01 sử dụng Foundry Local |
+| **Mô hình** | Foundry Local (miễn phí, chạy trên máy của bạn) |
+| **Các mô-đun bao phủ** | Các mô-đun 00–05 (bỏ qua 06–07 - triển khai & xác minh đám mây) |
 | **Triển khai lên đám mây?** | ❌ Không - chỉ kiểm thử cục bộ qua Agent Inspector |
 
 </details>
@@ -54,7 +54,7 @@ Bạn dán vào một **hồ sơ xin việc** và một **mô tả công việc*
 
 ## Kiểm tra Lab 01
 
-Lab 02 xây dựng trực tiếp dựa trên Lab 01. Hãy hoàn thành Lab 01 trước khi bắt đầu ở đây.
+Lab 02 xây dựng trực tiếp trên Lab 01. Hãy hoàn thành Lab 01 trước khi bắt đầu tại đây.
 
 Chưa làm Lab 01? Bắt đầu tại đây: [Lab 01 - Giới thiệu](../../lab01-single-agent/docs/00-prerequisites.md)
 
@@ -65,14 +65,14 @@ Chưa làm Lab 01? Bắt đầu tại đây: [Lab 01 - Giới thiệu](../../lab
 az account show --query "{name:name, id:id}" --output table
 ```
 
-Nếu không thành công, chạy `az login`. Sau đó xác nhận trong VS Code:
+Nếu không thành công, chạy `az login`. Sau đó kiểm tra trong VS Code:
 
-1. `Ctrl+Shift+P` → gõ **Foundry Toolkit** → xác nhận lệnh có xuất hiện.
-2. Nhấp vào biểu tượng **Foundry Toolkit** → dự án và mô hình triển khai của bạn hiển thị **Thành công**.
+1. `Ctrl+Shift+P` → gõ **Foundry Toolkit** → xác nhận các lệnh xuất hiện.
+2. Nhấn biểu tượng **Foundry Toolkit** → dự án và mô hình đã triển khai hiển thị **Succeeded**.
 
-![Thanh bên Foundry Toolkit hiển thị phần TÀI NGUYÊN CỦA TÔI với cửa sổ chuyển đổi dự án mở](../../../../../translated_images/vi/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
+![Thanh bên Foundry Toolkit hiển thị dự án trong My Resources, với bộ chọn Chuyển đổi dự án / Tạo dự án đang mở](../../../../../translated_images/vi/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
 
-> **RBAC:** Bạn đã được gán **Người dùng Foundry** trong Lab 01. Nếu cần gán lại, xem [Lab 01, Mô-đun 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Vai trò trước đây được gọi là **Người dùng Azure AI** - có quyền tương tự.
+> **RBAC:** Bạn đã gán vai trò **Foundry User** trong Lab 01. Nếu cần gán lại, xem [Lab 01, Mô-đun 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Vai trò trước đây có tên **Azure AI User** - với cùng quyền hạn.
 
 </details>
 
@@ -83,22 +83,22 @@ Nếu không thành công, chạy `az login`. Sau đó xác nhận trong VS Code
 Invoke-WebRequest -Uri "http://localhost:5273/v1/health" -UseBasicParsing | Select-Object StatusCode
 ```
 
-Kết quả mong đợi: `StatusCode: 200`. Nếu không, khởi động lại Foundry Local từ thanh bên Foundry Toolkit.
+Dự kiến: `StatusCode: 200`. Nếu không phải, khởi động lại Foundry Local từ thanh bên Foundry Toolkit.
 
-> Tất cả việc suy luận chạy trên máy bạn. Lệnh gọi ra ngoài duy nhất là công cụ MCP đến `https://learn.microsoft.com/api/mcp`.
+> Tất cả suy luận chạy trên máy của bạn. Cuộc gọi ra ngoài duy nhất là công cụ MCP tới `https://learn.microsoft.com/api/mcp`.
 
 </details>
 
 ---
 
-## Cập nhật mới trong Lab 02
+## Những điểm mới trong Lab 02
 
 | | Lab 01 | Lab 02 |
 |--|--------|--------|
-| Đại lý | 1 | 4 (xâu chuỗi với WorkflowBuilder) |
-| Mẫu dựng khung | Cơ bản - Agent Framework | Quy trình làm việc - Agent Framework |
+| Đại lý | 1 | 4 (kết nối với WorkflowBuilder) |
+| Mẫu khung | Cơ bản - Agent Framework | Quy trình - Agent Framework |
 | Gói mới | - | `mcp` |
-| Điều phối | Đại lý trò chuyện đơn | Chuỗi xử lý theo thứ tự (WorkflowBuilder) |
+| Điều phối | Đại lý đối thoại đơn | Quy trình tuần tự (WorkflowBuilder) |
 | Công cụ mới | - | `search_microsoft_learn_for_plan` (MCP) |
 
 ---
