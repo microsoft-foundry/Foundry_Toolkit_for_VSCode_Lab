@@ -1,10 +1,10 @@
-# Lab 02 - Quy trình đa đại lý: Đánh giá sự phù hợp hồ sơ → công việc
+# Lab 02 - Quy trình làm việc đa tác nhân: Đánh giá Resume → Phù hợp công việc
 
 ## Tổng quan
 
-Trong bài thực hành này, bạn sẽ xây dựng một **ứng dụng đa đại lý ưu tiên quy trình công việc** sử dụng Foundry Toolkit trong VS Code và triển khai nó lên Microsoft Foundry Agent Service.
+Trong bài lab thực hành này, bạn sẽ xây dựng một **ứng dụng đa tác nhân theo quy trình làm việc** sử dụng Foundry Toolkit trong VS Code và triển khai nó trên Microsoft Foundry Agent Service.
 
-**Những gì bạn sẽ xây dựng:** một Trình Đánh Giá Sự Phù Hợp Hồ Sơ → Công Việc phân tích hồ sơ và mô tả công việc, đánh giá điểm phù hợp và tạo bản đồ học tập cá nhân hóa sử dụng tài nguyên Microsoft Learn.
+**Bạn sẽ xây dựng:** một công cụ Đánh giá Resume → Phù hợp công việc phân tích hồ sơ xin việc và mô tả công việc, cho điểm mức độ phù hợp và tạo ra lộ trình học tập cá nhân hóa sử dụng tài nguyên Microsoft Learn.
 
 ---
 
@@ -12,11 +12,11 @@ Trong bài thực hành này, bạn sẽ xây dựng một **ứng dụng đa đ
 
 ```mermaid
 flowchart TD
-    A["Dữ liệu người dùng nhập"] --> B["Trình phân tích hồ sơ xin việc"]
-    B -->|"[HỒ SƠ ĐƯỢC PHÂN TÍCH] + [CHUYỂN TIẾP MÔ TẢ CÔNG VIỆC]"| C["Tác nhân Mô tả Công việc"]
-    C -->|"[YÊU CẦU JD] + [CHUYỂN TIẾP HỒ SƠ ĐÃ PHÂN TÍCH]"| D["Tác nhân Phù hợp"]
-    D -->|báo cáo phù hợp + khoảng trống| E["Phân tích Khoảng trống + Microsoft Learn MCP"]
-    E -->|điểm phù hợp + lộ trình| F["Kết quả"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -26,55 +26,56 @@ flowchart TD
     style F fill:#4A90D9,color:#fff
 ```
 
-**Cách hoạt động:**
-1. Người dùng dán hồ sơ và mô tả công việc.
-2. **ResumeParser** phân tích hồ sơ và sao chép nguyên văn mô tả công việc vào mục `[JOB DESCRIPTION PASS-THROUGH]`.
-3. **JD Agent** trích xuất yêu cầu có cấu trúc từ phần pass-through, rồi chuyển tiếp `[PARSED RESUME]` thành `[PARSED RESUME PASS-THROUGH]`.
-4. **MatchingAgent** so sánh `[PARSED RESUME PASS-THROUGH]` với `[JD REQUIREMENTS]` và tạo điểm phù hợp.
-5. **GapAnalyzer** biến các khoảng trống thành bản đồ thực tiễn và lấy liên kết Microsoft Learn thực qua MCP.
+**Cách nó hoạt động:**
+1. Người dùng dán hồ sơ xin việc và mô tả công việc.
+2. **ResumeParser** phân tích hồ sơ xin việc và sao chép nguyên văn JD vào một mục `[JOB DESCRIPTION PASS-THROUGH]`.
+3. **JD Agent** trích xuất các yêu cầu có cấu trúc từ phần chuyển tiếp, sau đó chuyển `[PARSED RESUME]` làm `[PARSED RESUME PASS-THROUGH]`.
+4. **MatchingAgent** so sánh `[PARSED RESUME PASS-THROUGH]` với `[JD REQUIREMENTS]` và tạo ra điểm phù hợp.
+5. **GapAnalyzer** biến các khoảng cách thành một lộ trình thực tiễn và lấy các liên kết Microsoft Learn thực tế qua MCP.
 
 ---
 
-## Yêu cầu tiên quyết
+## Yêu cầu trước
 
 Hoàn thành Lab 01 trước:
 
-- [Lab 01 - Đại lý đơn](../lab01-single-agent/README.md)
+- [Lab 01 - Tác nhân đơn](../lab01-single-agent/README.md)
 
 ---
 
 ## Phần 1: Đọc các mô-đun theo thứ tự
 
-Xem toàn bộ lộ trình học tại:
+Xem toàn bộ lộ trình học tập tại:
 
-- [Tài liệu Lab 2 - Yêu cầu tiên quyết](docs/00-prerequisites.md)
+- [Tài liệu Lab 2 - Yêu cầu trước](docs/00-prerequisites.md)
 - [Tài liệu Lab 2 - Toàn bộ lộ trình học](docs/README.md)
 - [Hướng dẫn chạy PersonalCareerCopilot](PersonalCareerCopilot/README.md)
 
 ---
 
-## Phần 2: Xây dựng và kiểm thử quy trình công việc
+## Phần 2: Xây dựng và kiểm tra quy trình làm việc
 
-1. Sử dụng trình hướng dẫn Foundry Toolkit để tạo cấu trúc dự án dựa trên quy trình công việc.
-2. Sao chép các khối lệnh và đồ thị quy trình công việc từ `PersonalCareerCopilot/main.py` vào môi trường làm việc của bạn.
-3. Chạy cục bộ với Agent Inspector và xác nhận tất cả bốn đại lý cùng công cụ MCP hoạt động.
-4. Triển khai đại lý được lưu trữ lên Foundry khi kiểm thử cục bộ thành công.
+1. Sử dụng trình hướng dẫn Foundry Toolkit để tạo cấu trúc dự án dựa trên quy trình làm việc.
+2. Sao chép các khối prompt và sơ đồ quy trình làm việc từ `PersonalCareerCopilot/main.py` vào không gian làm việc của bạn.
+3. Chạy cục bộ với Agent Inspector và xác minh tất cả bốn tác nhân cùng công cụ MCP.
+4. Triển khai tác nhân được lưu trữ lên Foundry khi kiểm thử cục bộ thành công.
 
 ---
 
-## Mẫu phối hợp
+## Mẫu phối hợp tác nhân
 
-Lab 02 bao gồm luồng mặc định **fan-out → fan-in → tuần tự**, và tài liệu cũng mô tả các mẫu phối hợp thay thế để thử nghiệm.
+Lab 02 sử dụng **dòng công việc tuần tự**: đầu ra của mỗi tác nhân sẽ được sử dụng làm đầu vào cho tác nhân tiếp theo, và quy trình làm việc trả về phản hồi cuối cùng từ tác nhân cuối cùng. Hai mẫu dưới đây làm cho điều này hoạt động:
 
-- **Fan-out/Fan-in với đồng thuận có trọng số**
-- **Giai đoạn đánh giá/nhận xét trước khi bản đồ cuối cùng**
-- **Bộ định tuyến có điều kiện** dựa trên điểm phù hợp và kỹ năng còn thiếu
+- **Chuỗi tuần tự** - `WorkflowBuilder` kết nối ResumeParser → JD Agent → MatchingAgent → GapAnalyzer với một cuộc gọi `add_edge()` cho mỗi bước
+- **Chuyển tiếp nội dung** - vì mỗi tác nhân chỉ thấy đầu ra của tác nhân trực tiếp phía trước, ResumeParser và JD Agent sao chép dữ liệu mà các tác nhân phía dưới cần vào các mục chuyển tiếp có nhãn
+
+Tài liệu cũng giải thích lý do tại sao bài lab không sử dụng fan-out/fan-in và cách mở rộng sơ đồ với một tác nhân khác.
 
 Xem [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 
 ---
 
-**Trước:** [Lab 01 - Đại lý đơn](../lab01-single-agent/README.md) · **Quay về:** [Trang chủ Workshop](../../README.md)
+**Trước:** [Lab 01 - Tác nhân đơn](../lab01-single-agent/README.md) · **Quay lại:** [Trang chủ Workshop](../../README.md)
 
 ---
 

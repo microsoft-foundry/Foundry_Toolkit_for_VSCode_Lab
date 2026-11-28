@@ -1,123 +1,123 @@
-# מודול 9 - סיכום והשלבים הבאים
+# מודול 9 - סיכום ושלבים הבאים
 
 ⏱️ ~5 דקות
 
-**מברוכים!** בניתם, בדקתם, ואם במסלול א', פרסמתם תהליך עבודה רב-סוכנים באמצעות Microsoft Foundry ו-Foundry Toolkit עבור VS Code.
+**מזל טוב!** בניתם, בדקתם, ואם בנתיב א', פרסתם תהליך עבודה רב-סוכני באמצעות Microsoft Foundry ו-Foundry Toolkit ל- VS Code.
 
 ---
 
 ## מה שבניתם
 
-**Resume → Job Fit Evaluator** - תהליך עבודה רב-סוכנים מאוחסן ש:
+**Resume → Job Fit Evaluator** – תהליך עבודה רב-סוכני מתארח ש:
 - מקבל קורות חיים + תיאור משרה דרך HTTP (`POST /responses`)
-- מריץ ארבעה סוכנים ייעודיים בצינור רציף - כל סוכן מעביר את הנתונים שהבא אחריו צריך
-- מחזיר ציון התאמה (0–100 עם פירוט), רשימת פערי מיומנויות והסמכות, ומפת דרכים מותאמת ללמידה עם קישורים אמיתיים למיקרוסופט Learn לכל פער
-- קורא לשרת Microsoft Learn MCP (`https://learn.microsoft.com/api/mcp`) כדי להביא משאבי למידה רשמיים לכל פער מיומנות מזוהה
-- רץ כסוכן מאוחסן מכולתי יחיד ב-Microsoft Foundry Agent Service
+- מריץ ארבעה סוכנים מיוחדים בצינור רציף - כל סוכן מעביר את הנתונים שסוכן המשנה שלו צריך
+- מחזיר ציון התאמה (0–100 עם חלוקה מפורטת), רשימת פערים בכישורים ובאישורים, ומפת למידה מותאמת אישית עם קישורים אמיתיים של Microsoft Learn לכל פער
+- קורא לשרת Microsoft Learn MCP (`https://learn.microsoft.com/api/mcp`) כדי לקבל משאבי למידה רשמיים עבור כל פער כישורי מזוהה
+- רץ כסוכן מתארח יחיד במכולה בשירות הסוכנים של Microsoft Foundry
 
 ---
 
-## מושגים מרכזיים שלמדתם
+## המושגים המרכזיים שנלמדו
 
-| מושג | מה שתרגלתם |
+| מושג | מה תרגלתם |
 |---------|-------------------|
-| **תזמור רב-סוכנים** | צינור רציף של `WorkflowBuilder` עם `add_edge()` |
-| **התמחות סוכן** | ארבעה סוכנים ממוקדים מתעלים על סוכן כללי אחד |
-| **תבנית ניתוב תוכן** | ResumeParser משמש גם כאמצעי ניתוב - משמר את טקסט ה-JD במדור `[JOB DESCRIPTION PASS-THROUGH]` כדי שסוכנים בדרג יורד יוכלו לגשת אליו (נדרש כי `context_mode="last_agent"` אומר שרק ה-start_executor רואה את ההודעה הגולמית של המשתמש) |
-| **תבנית העברת תוכן** | סוכן JD מעביר את `[PARSED RESUME PASS-THROUGH]` קדימה כך ש-MatchingAgent מקבל את שני הפרופילים; מונע את טריגר OR כהכפלה בגרפים עם כניסות מרובות |
-| **שילוב כלי MCP** | `@tool` + `streamable_http_client` שקורא לשרת MCP חיצוני |
-| **מחזור חיי סוכן מאוחסן** | Scaffold → קונפיגורציה → בדיקה מקומית → פריסה → אימות בענן |
+| **תזמור רב-סוכני** | `WorkflowBuilder` צינור טורי עם `add_edge()` |
+| **התמחות סוכן** | ארבעה סוכנים ממוקדים עולים על סוכן כללי אחד |
+| **תבנית נתב תוכן** | ResumeParser כפועל כאחראי ניתוב - הוא שומר על טקסט JD בקטע `[JOB DESCRIPTION PASS-THROUGH]` כך שסוכנים בהמשך הזרם יכולים לגשת אליו (נדרש מכיוון ש-`context_mode="last_agent"` פירושו שרק `start_executor` רואה את הודעת המשתמש הגולמית) |
+| **תבנית העברת תוכן** | סוכן JD מעביר `[PARSED RESUME PASS-THROUGH]` קדימה כך ש-MatchingAgent מקבל את שני הפרופילים; נמנע מהטריגר הכפול עם OR שמגרפי fan-in גורמים לו |
+| **אינטגרציית כלי MCP** | `@tool` + `streamable_http_client` קוראים לשרת MCP חיצוני |
+| **מחזור חיי סוכן מאוחסן** | Scaffold → Configure → Test locally → Deploy → Verify in cloud |
 | **`context_mode="last_agent"`** | כל מבצע רואה רק את הפלט הישיר של קודמו |
-| **תהליך עבודה ב-Foundry Toolkit** | אשף Scaffold, Agent Inspector, Workflow Visualizer, פריסה בלחיצה אחת |
+| **זרימת עבודה של Foundry Toolkit** | אשף Scaffold, Agent Inspector, Workflow Visualizer, פריסה בלחיצה אחת |
 
 ---
 
-## מה שסיימתם
+## מה שסיימת
 
 <details open>
-<summary><strong>🅰️ מסלול א' - Foundry במנוי</strong></summary>
+<summary><strong>🅰️ נתיב א - מנוי Foundry</strong></summary>
 
-- [x] אימתתם את ההתקנה של מעבדה 01: פרויקט, מודל, ו-RBAC עדיין פעילים
-- [x] בניתם פרויקט רב-סוכנים באמצעות תבנית Workflows
-- [x] כתבתם ארבעה סטים של הוראות סוכן (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [x] שילבתם את כלי Microsoft Learn MCP עם `streamable_http_client`
-- [x] חיברתם את גרף תהליך העבודה עם `WorkflowBuilder` (צינור רציף עם העברת תוכן)
-- [x] בדקתם מקומית עם 3 בדיקות בסיס (Agent Inspector) - ציון התאמה, כרטיסי פערים, וכתובות URL של MCP
-- [x] פרסתם לשירות סוכני Foundry (מכולה, זהות מנוהלת)
-- [x] אימתתם בפורטל ענן - עקביות מבנית מול התוצאות המקומיות
+- [x] אימת הגדרת Lab 01: פרויקט, מודל ו-RBAC עדיין פעילים
+- [x] יצר פרויקט רב-סוכני באמצעות תבנית Workflows
+- [x] כתב ארבעה סטים של הוראות סוכן (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
+- [x] שילב את כלי Microsoft Learn MCP עם `streamable_http_client`
+- [x] חבר את גרף זרימת העבודה עם `WorkflowBuilder` (צינור טורי עם העברת תוכן)
+- [x] בדק מקומית עם 2 בדיקות עשן (Agent Inspector) - ניקוד התאמה, כרטיסי פער, וכתובות MCP
+- [x] פרס לתוך שירות Foundry Agent (מוכלל, זהות מנוהלת)
+- [x] אימת בפלייגראונד בענן - עקביות מבנית עם תוצאות מקומיות
 
 </details>
 
 <details open>
-<summary><strong>🅱️ מסלול ב' - Foundry מקומי</strong></summary>
+<summary><strong>🅱️ נתיב ב - Foundry מקומי</strong></summary>
 
-- [x] אימתתם את ההתקנה של מעבדה 01: Foundry מקומי רץ עם מודל מקומי
-- [x] בניתם פרויקט רב-סוכנים באמצעות תבנית Workflows
-- [x] כתבתם ארבעה סטים של הוראות סוכן וחיברתם את גרף תהליך העבודה
-- [x] שילבתם את כלי Microsoft Learn MCP
-- [x] בדקתם מקומית עם 3 בדיקות בסיס
-- [x] אימתתם התנהגות רב-סוכנים ללא צורך במשאבי ענן
+- [x] אימת הגדרת Lab 01: Foundry מקומי רץ עם מודל מקומי
+- [x] יצר פרויקט רב-סוכני באמצעות תבנית Workflows
+- [x] כתב ארבעה סטים של הוראות סוכן וחיבר את גרף זרימת העבודה
+- [x] שילב את כלי Microsoft Learn MCP
+- [x] בדק מקומית עם 2 בדיקות עשן
+- [x] ולידציה של התנהגות רב-סוכנית ללא צורך במשאבי ענן
 
 </details>
 
 ---
 
-## השלבים הבאים
+## צעדים הבאים
 
-### המשיכו ללמוד
+### המשך ללמוד
 
 | משאב | תיאור |
 |----------|-------------|
-| **[Agent Framework SDK reference](https://learn.microsoft.com/agent-framework/)** | מסמכי API עבור `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
-| **[MCP tool catalog](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | חיבור סוכנים לשרתים אחרים של MCP (Bing, GitHub, מותאם אישית) |
-| **[Add knowledge (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | העמקת הסוכנים עם מסמכים, מאגרי וקטורים, או חיפוש ב-Bing |
-| **[Foundry Evaluations](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | מדידת איכות הסוכן בקנה מידה עם מעריכים אוטומטיים |
-| **[Microsoft Foundry documentation](https://learn.microsoft.com/azure/foundry/)** | תיעוד מלא לפלטפורמה |
-| **[Foundry Toolkit - What's New](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | הערות שחרור של התוסף ורשימת שינויים |
+| **[מסגרת SDK לסוכן](https://learn.microsoft.com/agent-framework/)** | תיעוד API עבור `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[קטלוג כלי MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | חיבור סוכנים לשרתי MCP אחרים (Bing, GitHub, מותאם אישית) |
+| **[הוסף ידע (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | בסיס סוכנים עם מסמכים, חנויות וקטורים, או חיפוש Bing |
+| **[הערכות Foundry](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | מדוד איכות סוכן בקנה מידה עם מעריכים אוטומטיים |
+| **[תיעוד Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | הפנייה מלאה לפלטפורמה |
+| **[Foundry Toolkit - מה חדש](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | הערות שחרור הרחבות ויומן שינויים |
 
-### רעיונות להרחבת תהליך העבודה הזה
+### רעיונות להרחבת זרימת העבודה הזו
 
-- **הוספת סוכן חמישי** - מאמן לראיונות שיוצר שאלות ראיון סבירות בהתבסס על דוח הפערים
-- **הוספת כלי עיגון Bing** - לתת לסוכן JD לחפש משרות דומות להעשיר דרישות
-- **קישור למסד נתונים לקורות חיים** - למשוך פרופילים דרך `@tool` מותאם אישית
-- **נסו מודלים שונים** - השוו בין איכות ופיגור יציאה של `gpt-4.1` מול `gpt-4.1-mini`
-- **הערכה עם Foundry** - השתמשו בתכונת ההערכות כדי לדרג דוחות התאמה מול מערך זהב
+- **הוסף סוכן חמישי** - מאמן ראיון שמייצר שאלות ראיון אפשריות על בסיס דוח פערים
+- **הוסף כלי חיבור לבינג** - אפשר ל-JD Agent לחפש מודעות דרושים דומות להעשיר את הדרישות
+- **חבר למסד נתוני קורות חיים** - משוך פרופילי מועמדים ממסד נתונים דרך `@tool` מותאם אישית
+- **נסה מודלים שונים** - השווה איכות פלט והשהיה בין `gpt-4.1` ל-`gpt-4.1-mini`
+- **הערך עם Foundry** - השתמש בפיצ'ר הערכות כדי לדרג דוחות התאמה מול מאגר זהב
 
-### למשתמשי מסלול ב': שדרגו לפריסת ענן
+### למשתמשי נתיב ב: שדרגו לפריסת ענן
 
-כאשר תהיו מוכנים לפרוס לענן:
-1. השיגו מנוי Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. השלימו את [מעבדה 01, מודול 01](../../lab01-single-agent/docs/01-setup.md) (יצירת פרויקט, פריסת מודל, הקצאת RBAC)
-3. עדכנו את `.env` עם נקודת הקצה של פרויקט Foundry ושם פריסת המודל
-4. המשיכו מ-[מודול 06 - פריסה ל-Foundry](06-deploy-to-foundry.md)
+כשאתה מוכן לפרוס לענן:
+1. קבל מנוי Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
+2. השלם את [Lab 01, מודול 01](../../lab01-single-agent/docs/01-setup.md) (צור פרויקט, פרוס מודל, הקצה RBAC)
+3. עדכן את `.env` עם נקודת הקצה של פרויקט Foundry ושם פריסת המודל
+4. המשך מ-[מודול 06 - פריסה ל-Foundry](06-deploy-to-foundry.md)
 
 ---
 
 ## ניקוי משאבים (אופציונלי)
 
-אם ברצונכם להסיר את משאבי Azure שנוצרו במהלך הסדנה הזאת:
+אם ברצונך להסיר את משאבי Azure שנוצרו במהלך סדנה זו:
 
-### אפשרות 1: מחיקת קבוצת המשאבים (מסיר הכל)
+### אפשרות 1: מחק את קבוצת המשאבים (מוסר הכל)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### אפשרות 2: מחיקת הסוכן המאוחסן בלבד
+### אפשרות 2: מחק רק את הסוכן המאוחסן
 
-1. פתחו [ai.azure.com](https://ai.azure.com) → הפרויקט שלכם → **בנה** → **סוכנים**.
-2. מצאו את **PersonalCareerCopilot** → לחצו על **מחיקה**.
+1. פתח את [ai.azure.com](https://ai.azure.com) → הפרויקט שלך → **Build** → **Agents**.
+2. מצא את **PersonalCareerCopilot** → לחץ על **Delete**.
 
-### אפשרות 3: מחיקת פריסת המודל
+### אפשרות 3: מחק את פריסת המודל
 
-1. בסרגל הצד של Foundry, הרחיבו את הפרויקט שלכם → **מודלים**.
-2. לחצו ימני על פריסת המודל → **מחיקה**.
+1. בצד Foundry, הרחב את הפרויקט שלך → **Models**.
+2. לחץ ימני על פריסת המודל → **Delete**.
 
-> **הערת עלות:** סוכנים מאוחסנים גורמים לעלות רק בעת הרצה. אם תעצור או תמחק את הסוכן, אין חיוב מתמשך. לפריסת המודל עשוי לחול חיוב קטן על קיבולת שמורה - מחקו אותו אם סיימתם.
+> **הערת עלות:** סוכנים מאוחסנים גובים עלות רק כאשר הם פועלים. אם תעצור או תמחק את הסוכן, אין חיוב מתמשך. לפריסת המודל ייתכן ויש חיוב קטן על קיבולת שמורה - מחק אותה כאשר סיימת.
 
 ---
 
-**קודם:** [08 - פתרון תקלות](08-troubleshooting.md) · **בית:** [Lab 02 README](../README.md) · [דף הבית של הסדנה](../../../README.md)
+**הקודם:** [08 - פתרון תקלות](08-troubleshooting.md) · **בית:** [Lab 02 README](../README.md) · [בית הסדנה](../../../README.md)
 
 ---
 

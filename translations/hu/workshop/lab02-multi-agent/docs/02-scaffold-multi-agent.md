@@ -1,12 +1,12 @@
-# Modul 2 - Többügynökös projekt előkészítése
+# 2. modul – Többügynökös projekt vázlatának elkészítése
 
 ⏱️ ~5 perc
 
-Ebben a modulban a [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) segítségével **egy többügynökös projekt gerincét állítod elő**. A varázsló legenerálja `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`, és a VS Code hibakeresési konfigurációt - így a 3. modulban a 4-ügynökös munkafolyamat összekapcsolására koncentrálhatsz.
+Ebben a modulban a [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) segítségével **vázlatot készítesz egy többügynökös projekthez**. A varázsló generálja a `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env` fájlokat, valamint a VS Code hibakeresési konfigurációt – így a 3. modulban a négyügynökös munkafolyamat összekapcsolására koncentrálhatsz.
 
-> **Kulcsfogalom:** A scaffold egy működő váz egy ügynökkel. A helykitöltő logikát a 3. modulban a `WorkflowBuilder` gráffal cseréled le. Nem kell a sablonkódot a semmiből írnod.
+> **Kulcsfogalom:** A vázlat egy működő stub egy ügynökkel. A helyőrző logikát a 3. modulban a `WorkflowBuilder` gráffal helyettesíted. Nem kell nulláról megírnod a sablont.
 
-> **Referenciaimplementáció:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) egy teljes, működő példa. Használd összehasonlításként munka közben.
+> **Referencia implementáció:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) egy teljes, működő példa. Használd a munkád összehasonlításához menet közben.
 
 ### Scaffold varázsló folyamata
 
@@ -24,48 +24,48 @@ flowchart LR
 
 ## 1. lépés: Nyisd meg a Create Hosted Agent varázslót
 
-1. Nyomd meg `Ctrl+Shift+P` a **Parancspaletta** megnyitásához.
-2. Írd be: **Foundry Toolkit: Create a New Hosted Agent** és válaszd ki.
+1. Nyomd meg a `Ctrl+Shift+P` billentyűt a **Parancspaletta** megnyitásához.
+2. Írd be: **Foundry Toolkit: Create new Hosted Agent** és válaszd ki.
 3. A varázsló az **Agent Details** fülön nyílik meg.
 
-> **Alternatíva:** Kattints a **Foundry Toolkit** ikonra az Activity Barban → kattints a **+** ikonra a **Hosted Agents** mellett → **Create New Hosted Agent**.
+> **Alternatíva:** Kattints a **Foundry Toolkit** ikonra az Activity Bar-ban → kattints a **+** ikonra a **Hosted Agents** mellett → **Create New Hosted Agent**.
 
 ---
 
 ## 2. lépés: Válaszd ki a beállításokat
 
-![Minta alapján Hosted Agent létrehozása - Agent Details fül, a Workflows sablon kiválasztva](../../../../../workshop/lab02-multi-agent/docs/images/02-scaffold-wizard-details.png)
+![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/hu/02-scaffold-wizard-details.af4798708b4a87f4.webp)
 
-1. A bal oldali navigációs/opciós részen válaszd ki a következőket:
+1. A bal oldali navigációs/opciós részben válaszd ki a következőket:
 
 | Menü | Kiválasztás | Megjegyzések |
 |--------|-----------|-------|
 | **Nyelv** | Python | C# (.NET) szintén támogatott |
-| **Keretrendszer** | Agent Framework | Biztosítja `Agent`, `AgentExecutor`, `WorkflowBuilder` |
-| **API típusa** | Response API | `POST /responses` - platform által kezelt előzmények, streaming támogatás |
-| **Sablon** | **Workflows** | A kéréseket sorban, több ügynökön keresztül dolgozza fel |
+| **Keretrendszer** | Agent Framework | Biztosítja `Agent`, `AgentExecutor`, `WorkflowBuilder` funkciókat |
+| **API típus** | Response API | `POST /responses` - platform által kezelt előzmények, streaming támogatás |
+| **Sablon** | **Workflows** | Egymás után több ágenseken keresztül kezeli a kéréseket |
 
-2. Miután kiválasztottad, kattints a **Next**.
+2. Miután kiválasztottad, kattints a **Next** gombra
 
-![Minta alapján Hosted Agent létrehozása - Create fül, a PersonalCareerCopilot mint mappanév megjelenítve](../../../../../workshop/lab02-multi-agent/docs/images/02-scaffold-wizard-create.png)
+![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/hu/02-scaffold-wizard-create.ae0c285c309698ba.webp)
 
 3. A következő ablakban válaszd ki a következőket:
 
 | Menü | Kiválasztás | Megjegyzések |
 |--------|-----------|-------|
-| **Workspace mappa** | Tallózd a célmappát | pl. `workshop/lab02-multi-agent/` ebben a repo-ban |
-| **Agent név** | `PersonalCareerCopilot` | Ez lesz a projekt könyvtárának neve |
-| **Model telepítés** | Válaszd ki a telepített modelledet | pl. `gpt-4.1-mini` a Lab 01-ből |
+| **Munkaterület mappája** | Tallózd ki a célnak megfelelő mappát | pl. `workshop/lab02-multi-agent/` ebben a repóban |
+| **Agent neve** | `PersonalCareerCopilot` | Ez lesz a projekt könyvtár neve |
+| **Modell telepítés** | Válaszd ki a telepített modelledet | pl. `gpt-4.1-mini` az 01-es laborból |
 
-4. Kattints a **Create**-re, hogy felépüljön a projekt. A VS Code legenerálja a fájlokat és megnyitja a mappát.
+4. Kattints a **Create** gombra a projekt felépítéséhez. A VS Code generálja a fájlokat és megnyitja a mappát.
 
-> **Tipp:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) jó egyensúlyt kínál a sebesség és a minőség között többügynökös fejlesztéshez.
+> **Tipp:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) jól egyensúlyoz a sebesség és a minőség között több-agens fejlesztéshez.
 
 ---
 
-## 3. lépés: Vizsgáld meg a generált projektet
+## 3. lépés: Ellenőrizd a generált projektet
 
-Miután a sablon létrehozása befejeződött, ellenőrizd, hogy ezeket a fájlokat látod-e az Explorerben (`Ctrl+Shift+E`):
+A scaffold elkészülte után ellenőrizd, hogy látod ezeket a fájlokat a Felfedezőben (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,14 +81,14 @@ Miután a sablon létrehozása befejeződött, ellenőrizd, hogy ezeket a fájlo
 └── requirements.txt    ← Python dependencies
 ```
 
-> **Fontos:** Nyisd meg ezt a sablonmappát közvetlenül a VS Code-ban, hogy `.vscode/launch.json` és `tasks.json` helyesen érvényesüljenek az F5-ös hibakereséshez.
+> **Fontos:** Nyisd meg ezt az előre létrehozott mappát közvetlenül a VS Code-ban, hogy `.vscode/launch.json` és `tasks.json` helyesen érvényesüljenek az F5 hibakereséshez.
 
-### Fontos fájlok magyarázata
+### A legfontosabb fájlok magyarázata
 
 | Fájl | Cél |
 |------|---------|
-| `agent.yaml` | Deklarálja `kind: hosted`-t, leképezi a környezeti változókat, meghatározza a `/responses` protokollt |
-| `main.py` | Váz: egy `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Ezt a 3. modulban 4 ügynökre és `WorkflowBuilder`-ra cseréled |
+| `agent.yaml` | Deklarálja `kind: hosted`, leképezi a környezeti változókat, definiálja a `/responses` protokollt |
+| `main.py` | Stub: egy `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Ezt cseréled 4 ágensre + `WorkflowBuilder` a 3. modulban |
 | `Dockerfile` | `python:3.12-slim`, telepíti `requirements.txt`, megnyitja a 8088-as portot, futtatja `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
@@ -96,18 +96,18 @@ Miután a sablon létrehozása befejeződött, ellenőrizd, hogy ezeket a fájlo
 
 ---
 
-### ✅ Ellenőrzőpont
+### ✅ Ellenőrző pont
 
-- [ ] A sablonvarázsló befejezve - az új projektmappa látható az Explorerben
-- [ ] Minden várt fájl jelen van: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
+- [ ] A Scaffold varázsló befejeződött - új projektmappa látható a Felfedezőben
+- [ ] Minden várható fájl jelen van: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
 - [ ] `agent.yaml` mutatja `kind: hosted` és `protocol: responses`
 - [ ] `main.py` importálja `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] A generált mappa meg van nyitva mint a VS Code munkaterület gyökérkönyvtára
-- [ ] Érted, hogy `main.py` egy váz - `WorkflowBuilder` hozzáadásra kerül a 3. modulban
+- [ ] A scaffoldolt mappa meg van nyitva VS Code munkaterület gyökerének
+- [ ] Érted, hogy `main.py` egy stub - `WorkflowBuilder` hozzáadódik a 3. modulban
 
 ---
 
-**Előző:** [01 - Understand Multi-Agent Architecture](01-understand-multi-agent.md) · **Következő:** [03 - Configure Agents & Environment →](03-configure-agents.md)
+**Előző:** [01 - Ismerd meg a Multi-Agent Architektúrát](01-understand-multi-agent.md) · **Következő:** [03 - Agensek és Környezet konfigurálása →](03-configure-agents.md)
 
 ---
 

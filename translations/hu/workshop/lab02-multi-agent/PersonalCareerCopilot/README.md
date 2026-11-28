@@ -1,6 +1,6 @@
-# PersonalCareerCopilot - Önéletrajz → Munkaalkalmasság Értékelő
+# PersonalCareerCopilot - Önéletrajz → Állásalkalmasság értékelő
 
-Egy munkafolyamat-központú többügynökös alkalmazás, amely értékeli, mennyire illeszkedik egy önéletrajz a munkaköri leíráshoz, majd személyre szabott tanulási ütemtervet készít a hiányosságok pótlására.
+Egy munkafolyamat-központú többügynökös alkalmazás, amely értékeli, mennyire egyezik egy önéletrajz egy álláshirdetéssel, majd személyre szabott tanulási tervet generál a hiányosságok pótlására.
 
 ---
 
@@ -8,20 +8,20 @@ Egy munkafolyamat-központú többügynökös alkalmazás, amely értékeli, men
 
 | Ügynök | Szerep | Eszközök |
 |-------|------|-------|
-| **ResumeParser** | Strukturált készségek, tapasztalatok, tanúsítványok kinyerése az önéletrajz szövegéből | - |
-| **JobDescriptionAgent** | Követelt/preferált készségek, tapasztalatok, tanúsítványok kinyerése egy munkaköri leírásból | - |
-| **MatchingAgent** | Profil összehasonlítása a követelményekkel → illeszkedési pontszám (0-100) + egyező/hiányzó készségek | - |
-| **GapAnalyzer** | Személyre szabott tanulási ütemterv készítése Microsoft Learn forrásokkal | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | Strukturált képességek, tapasztalat, tanúsítványok kinyerése az önéletrajz szövegéből | - |
+| **JobDescriptionAgent** | Követelt/preferált képességek, tapasztalatok, tanúsítványok kinyerése az álláshirdetésből | - |
+| **MatchingAgent** | Profil összehasonlítása a követelményekkel → illeszkedési pontszám (0-100) + egyező/hiányzó képességek | - |
+| **GapAnalyzer** | Személyre szabott tanulási terv készítése Microsoft Learn erőforrásokkal | `search_microsoft_learn_for_plan` (MCP) |
 
 ## Munkafolyamat
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: Önéletrajz + Munkaköri Leírás"] --> ResumeParser
-    ResumeParser -- "elemzett önéletrajz + ML relay" --> JobDescriptionAgent
-    JobDescriptionAgent -- "ML követelmények + önéletrajz relay" --> MatchingAgent
-    MatchingAgent -- "megfelelőségi jelentés + hiányosságok" --> GapAnalyzerMCP["Hiányzó elemek elemzője +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nMegfelelőségi Pontszám + Útvonalterv"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
@@ -30,7 +30,7 @@ flowchart LR
 
 ### 1. Környezet beállítása
 
-Ez a mappa a munkafolyamat-alapú Lab 02 sablon referencia megvalósítása. A `main.py` a meglévő prompt blokkokat és a `WorkflowBuilder` eszközt használja az ügynökök összekapcsolására.
+Ez a mappa a munkafolyamat-alapú Lab 02 sablon referencia megvalósítása. Az `main.py` a meglévő prompt blokkokat és az `WorkflowBuilder` használja a négy ügynök összekapcsolására.
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
@@ -57,22 +57,22 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 
 | Érték | Hol található |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit oldalsáv → jobb klikk a projektre → **Copy Project Endpoint** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry oldalsáv → projekt kibontása → **Models + endpoints** → telepítés neve |
+| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit oldalsáv → jobb klikk a projektre → **Projekt végpont másolása** |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry oldalsáv → projekt kibontása → **Modellek + végpontok** → telepítés neve |
 
-### 3. Futtatás helyben
+### 3. Futattás helyben
 
 ```powershell
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-Vagy használd a VS Code feladatot: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**.
+Vagy használd a VS Code feladatot: `Ctrl+Shift+P` → **Feladatok: Feladat futtatása** → **Agent HTTP kiszolgáló futtatása**.
 
 Hibakereséshez F5-tel használd a **Debug Local Agent HTTP Server** opciót.
 
-### 4. Teszt az Agent Inspectorral
+### 4. Tesztelés Agent Inspectorral
 
-Nyisd meg az Agent Inspectort: `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
+Nyisd meg az Agent Inspectort: `Ctrl+Shift+P` → **Foundry Toolkit: Agent Inspector megnyitása**.
 
 Illeszd be ezt a teszt promptot:
 
@@ -92,15 +92,15 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Várt eredmény:** Illeszkedési pontszám (0-100), egyező/hiányzó készségek, és személyre szabott tanulási ütemterv Microsoft Learn URL-ekkel.
+**Elvárt:** Illeszkedési pontszám (0-100), egyező/hiányzó képességek, valamint személyre szabott tanulási terv Microsoft Learn URL-ekkel.
 
 ### 5. Telepítés Foundry-ba
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → válaszd ki a project-et → erősítsd meg.
+`Ctrl+Shift+P` → **Foundry Toolkit: Hostolt ügynök telepítése** → válaszd ki a projekted → erősítsd meg.
 
 ---
 
-## Projekt felépítés
+## Projekt struktúra
 
 ```
 PersonalCareerCopilot/
@@ -115,46 +115,46 @@ PersonalCareerCopilot/
 
 ### `agent.yaml`
 
-Meghatározza a Foundry Agent Service-hez tartozó hosztolt ügynököt:
-- `kind: hosted` - kezelt konténerként fut
-- `protocols` - `responses` protokoll `version: 1.0.0`-val, `/responses` HTTP végpontot nyit meg
-- `environment_variables` - itt deklarált `AZURE_AI_MODEL_DEPLOYMENT_NAME`; `FOUNDRY_PROJECT_ENDPOINT` a telepítéskor automatikusan beillesztve
+Meghatározza a hostolt ügynököt a Foundry Agent Service szolgáltatáshoz:
+- `kind: hosted` - menedzselt konténerként fut
+- `protocols` - `responses` protokoll `version: 2.0.0`-dal, kiteszi a `/responses` HTTP végpontot
+- `environment_variables` - itt kerül deklarálásra a `AZURE_AI_MODEL_DEPLOYMENT_NAME`; a `FOUNDRY_PROJECT_ENDPOINT` automatikusan injektálódik telepítéskor
 
 ### `main.py`
 
 Tartalma:
-- **Ügynök utasítások** - négy `*_INSTRUCTIONS` konstans, egy ügynökönként
-- **MCP eszköz** - `search_microsoft_learn_for_plan()` hívja a `https://learn.microsoft.com/api/mcp` végpontot Streamable HTTP-n keresztül
-- **Ügynök létrehozás** - négy `Agent()` + `AgentExecutor()` példány, közös `FoundryChatClient`-tel
-- **Munkafolyamat gráf** - `WorkflowBuilder` az ügynököket soros csővezetékként kapcsolja össze: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
-- **Szerver indítás** - `ResponsesHostServer` fut a 8088-as porton
+- **Ügynöki utasítások** - négy `*_INSTRUCTIONS` konstans, egy ügynökönként
+- **MCP eszköz** - `search_microsoft_learn_for_plan()` hívja a `https://learn.microsoft.com/api/mcp`-t Streamable HTTP-n keresztül
+- **Ügynök létrehozás** - négy `Agent()` + `AgentExecutor()` példány, melyek egy `FoundryChatClient`-t osztanak meg
+- **Munkafolyamat gráf** - `WorkflowBuilder` szekvenciális csővezetékként kapcsolja az ügynököket: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **Szerver indítás** - `ResponsesHostServer` a 8088-as porton fut
 
 ### `requirements.txt`
 
-| Csomag | Cél |
+| Csomag | Funkció |
 |---------|----------|
 | `agent-framework-foundry` | Alap futtatókörnyezet: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Foundry hosztolási integráció |
-| `mcp<2,>=1.24.0` | MCP kliens a GapAnalyzer-hez (`streamable_http_client`) |
-| `debugpy` | Python hibakeresés (F5 a VS Code-ban) |
+| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Foundry hoszt integráció |
+| `mcp<2,>=1.24.0` | MCP kliens a GapAnalyzer számára (`streamable_http_client`) |
+| `debugpy` | Python hibakeresés (F5 VS Code-ban) |
 
 ---
 
-## Hibakeresés
+## Hibaelhárítás
 
 | Probléma | Megoldás |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` vagy `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Hozz létre `.env`-t mindkét változó beállításával: `FOUNDRY_PROJECT_ENDPOINT` és `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
-| `ModuleNotFoundError: No module named 'agent_framework'` | Aktiváld a virtuális környezetet és futtasd a `pip install -r requirements.txt` parancsot |
-| Nincsenek Microsoft Learn URL-ek a kimenetben | Ellenőrizd az internetkapcsolatot a `https://learn.microsoft.com/api/mcp` felé |
-| Csak 1 gap kártya (levágott) | Ellenőrizd, hogy a `GAP_ANALYZER_INSTRUCTIONS` tartalmazza a `CRITICAL:` blokkot |
-| A 8088-as port foglalt | Állítsd le más szervereket: `netstat -ano \| findstr :8088` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` vagy `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Hozd létre a `.env`-t mindkét `FOUNDRY_PROJECT_ENDPOINT` és `AZURE_AI_MODEL_DEPLOYMENT_NAME` beállítással |
+| `ModuleNotFoundError: No module named 'agent_framework'` | Aktiváld a venv-t és futtasd a `pip install -r requirements.txt`-t |
+| Microsoft Learn URL-ek hiányoznak a kimenetből | Ellenőrizd az `https://learn.microsoft.com/api/mcp` internetkapcsolatot |
+| Csak 1 hiányosság kártya jelenik meg (levágva) | Ellenőrizd, hogy az `GAP_ANALYZER_INSTRUCTIONS` tartalmazza az `CRITICAL:` blokkot |
+| A 8088-as port foglalt | Állítsd le a többi szervert: `netstat -ano \| findstr :8088` |
 
-Részletes hibakereséshez lásd a [8. modul - Hibakeresés](../docs/08-troubleshooting.md) részt.
+Részletes hibaelhárításhoz lásd [Module 8 - Troubleshooting](../docs/08-troubleshooting.md).
 
 ---
 
-**Teljes végigvezetés:** [Lab 02 Docs](../docs/README.md) · **Vissza ide:** [Lab 02 README](../README.md) · [Workshop Főoldal](../../../README.md)
+**Teljes bemutató:** [Lab 02 Docs](../docs/README.md) · **Vissza:** [Lab 02 README](../README.md) · [Workshop otthona](../../../README.md)
 
 ---
 

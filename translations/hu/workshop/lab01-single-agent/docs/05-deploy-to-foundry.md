@@ -1,10 +1,10 @@
-# 5. modul – Telepítés a Foundry Agent Szolgáltatásra
+# 5. modul - Telepítés a Foundry Agent Service-be
 
 ⏱️ ~10 perc
 
-> ⚠️ **B útvonal felhasználók:** Ez a modul Foundry előfizetést igényel. Ha Foundry Local-t használsz, ugorj a [07. modul – Összefoglaló](07-summary.md) című részre. Sikeresen befejezted a helyi fejlesztési munkafolyamatot!
+> ⚠️ **B utak felhasználói:** Ehhez a modulhoz Foundry előfizetés szükséges. Ha Foundry Local-t használsz, ugorj a [7. modul - Összefoglaló](07-summary.md) ponthoz. Sikeresen befejezted a helyi fejlesztési munkafolyamatot!
 
-Ebben a modulban a helyben tesztelt ügynöködet telepíted a Microsoft Foundry-ba, mint **Kezelt Ügynököt**. A telepítés során egy konténerképet épít, feltölti azt az Azure Container Registry-be, és elindítja az ügynököt a Foundry kezelt infrastruktúrájában.
+Ebben a modulban telepíted a helyben tesztelt agentet a Microsoft Foundry-ba mint **Hosted Agent**. A telepítés során egy konténerkép épül, amit feltöltünk az Azure Container Registry-be, és elindítjuk az agentet a Foundry kezelt infrastruktúráján.
 
 ### Telepítési folyamat
 
@@ -15,9 +15,9 @@ flowchart LR
     Image"]
     B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|ügynök regisztrálása| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|konténer indítása| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -33,80 +33,80 @@ flowchart LR
 
 A telepítés előtt ellenőrizd:
 
-- [ ] Az ügynök megfelel mindhárom helyi tesztesetnek a [04. modulból](04-test-locally.md)
-- [ ] Az **Azure AI User** szerepkörrel rendelkezel a projekt szintjén ([01. modul, RBAC hozzárendelés](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] Be vagy jelentkezve az Azure-ba a VS Code-ban (a fiók ikon a nevedet mutatja)
+- [ ] Az ügynök teljesíti mindhárom helyi forgatókönyvet a [04. modulból](04-test-locally.md)
+- [ ] Rendelkezel az **Azure AI User** szerepkörrel a projektszinten ([01. modul, RBAC hozzárendelése](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] Be vagy jelentkezve az Azure-ba a VS Code-ban (a Fiókok ikon a nevedet mutatja)
 
 ---
 
-## 1. lépés: A telepítés indítása
+## 1. lépés: Indítsd el a telepítést
 
 ### A lehetőség: Telepítés az Agent Inspectorból (ajánlott)
 
-Ha az Agent Inspector nyitva van (a tesztelésből):
+Ha nyitva van az Agent Inspector (a tesztelésből):
 1. Kattints a jobb felső sarokban a **Deploy** gombra (felhő ikon ↑).
 
-### B lehetőség: Telepítés a Parancspalettáról
+### B lehetőség: Telepítés a Parancspalettából
 
-1. Nyomd meg a `Ctrl+Shift+P` billentyűkombinációt → válaszd a **Foundry Toolkit: Deploy Hosted Agent** parancsot.
+1. Nyomd meg `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
 
 ---
 
-## 2. lépés: A telepítés konfigurálása
+## 2. lépés: Konfiguráld a telepítést
 
-A varázsló ezeket kéri majd:
+A varázsló a következőket kérdezi:
 
-![Project Config](../../../../../translated_images/hu/05-foundry-project-setup.ca6ad16a6484e054.webp)
+![Projekt konfiguráció](../../../../../translated_images/hu/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
-| Kérdés | Választás |
+| Kérés | Kiválasztás |
 |--------|-----------|
-| **Előfizetés** | Az Azure előfizetésed |
-| **Célprojekt** | A Foundry projekted (pl. `workshop-agents`) |
+| **Előfizetés** | A te Azure előfizetésed |
+| **Célprojekt** | A te Foundry projekted (pl. `workshop-agents`) |
 
-Kattints a **Tovább** gombra az ügynök konfigurálásához.
+Kattints a **tovább** gombra az ügynök konfigurálásához.
 
-![Basics config](../../../../../translated_images/hu/05-configure-basics.4d5f3d6b0d96f033.webp)
+![Alapbeállítások konfigurációja](../../../../../translated_images/hu/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| Kérdés | Választás |
+| Kérés | Kiválasztás |
 |--------|-----------|
 | **Telepítési mód** | Konténer |
-| **Konténerregiszter** | **Alapértelmezett ACR** (a Microsoft Foundry létrehoz és kezel számodra egyet) |
-| **Telepítés helye** | Új ügynök (név, `executive-summary-agent`) |
+| **Konténer regisztráció** | **Alapértelmezett ACR** (a Microsoft Foundry létrehoz és kezel egyet neked) |
+| **Telepítés ide** | Új Ügynök (név, `executive-summary-agent`) |
 
-Kattints a **Tovább** gombra az ügynök áttekintéséhez és telepítéséhez.
+Kattints a **tovább** gombra az ügynök áttekintéséhez és telepítéséhez.
 
-![Review and deploy](../../../../../translated_images/hu/05-review-deploy.12b449d426bff886.webp)
+![Áttekintés és telepítés](../../../../../translated_images/hu/05-review-deploy.12b449d426bff886.webp)
 
-| Kérdés | Választás |
+| Kérés | Kiválasztás |
 |--------|-----------|
-| **CPU és memória** | **0.25 CPU mag, 0.5 Gi memória** (elég a workshophoz) |
+| **CPU és memória** | **0,5 CPU mag, 1,0 Gi memória** (az alapértelmezett - elegendő a tanfolyamhoz) |
 
 ---
 
-## 3. lépés: Telepítés és figyelés
+## 3. lépés: Telepítés és felügyelet
 
 1. Kattints a **Deploy** gombra.
-2. Figyeld az **Output** panelt (válaszd a legördülőből a **Microsoft Foundry** opciót).
-3. A telepítés a következő szakaszokon megy keresztül:
-   - **Docker build** – felépíti a konténert a Dockerfile alapján
-   - **Docker push** – feltölti a képet az ACR-be (az első telepítés 1–3 perc)
-   - **Agent regisztráció** – létrehozza a hosztolt ügynököt a Foundry-ban
-   - **Konténer indítása** – rendszer által kezelt identitással indul el
+2. Figyeld az **Output** panelt (válaszd a legördülőből a **Microsoft Foundry**-t).
+3. A telepítés az alábbi szakaszokon megy keresztül:
+   - **Docker build** - készíti el a konténert a Dockerfile alapján
+   - **Docker push** - feltölti a képet az ACR-be (első telepítéskor 1–3 perc)
+   - **Ügynök regisztráció** - létrehozza a hosztolt ügynököt a Foundry-ban
+   - **Konténer indítása** - a rendszer által kezelt identitással indul
 
-4. Ha elkészül, egy értesítés jelenik meg:
-   > **my-agent sikeresen telepítve.** `Naplók megtekintése` `Ügynök futtatása`
+4. Amikor kész, megjelenik egy értesítés:
+   > **executive-summary-agent sikeresen telepítve lett.** `View logs` `Run agent`
 
-5. Kattints az **Ügynök futtatása** gombra az Agent Playground megnyitásához.
+5. Kattints a **Run agent** gombra az Agent Playground megnyitásához.
 
-![Deployment success showing Agent Playground with Running status](../../../../../translated_images/hu/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![A telepítés sikeressége megjelenítve az Agent Playground futó státuszával](../../../../../translated_images/hu/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
-### Telepítési állapotok
+### A telepítés állapotának értékei
 
 | Állapot | Jelentés |
 |--------|---------|
-| **Fut** | A konténer készen áll, az ügynök válaszol |
-| **Függőben** | A konténer indul – várj 30–60 másodpercet |
-| **Sikertelen** | Nézd meg a naplókat (hibák elhárítása lásd lent) |
+| **Fut** | Konténer készen áll, az ügynök válaszol |
+| **Függőben** | A konténer indul - várj 30–60 másodpercet |
+| **Sikertelen** | Ellenőrizd a naplókat (lásd hibakeresés lent) |
 
 ---
 
@@ -114,22 +114,22 @@ Kattints a **Tovább** gombra az ügynök áttekintéséhez és telepítéséhez
 
 | Hiba | Ok | Megoldás |
 |-------|-----------|-----|
-| `agents/write` engedély megtagadva | Hiányzik az **Azure AI User** szerepkör a projekt szintjén | [01. modul, RBAC hozzárendelés](01-setup.md#deploy-a-model--assign-rbac) |
-| Docker nem fut | A Docker Desktop nincs elindítva | Indítsd el a Docker Desktopot → ellenőrizd a `docker info`-t |
-| ACR jogosultsági hiba | A kezelt identitás nem tudja lehúzni a képet | Lásd [08. modul - Hibakeresés](08-troubleshooting.md) |
+| `agents/write` jogosultság megtagadva | Hiányzik az **Azure AI User** szerepkör a projektszinten | [01. modul, RBAC hozzárendelése](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker nem fut | A Docker Desktop nincs elindítva | Indítsd el a Docker Desktopot → ellenőrizd a `docker info` |
+| ACR jogosultság | A kezelt identitás nem tudja lehúzni a képet | Lásd [08. modul - hibakeresés](08-troubleshooting.md) |
 
 ---
 
-### ✅ Ellenőrző pont
+### ✅ Ellenőrzőpont
 
-- [ ] A telepítés hiba nélkül befejeződött
-- [ ] Az ügynök megjelenik a Foundry oldalsávjában a **Hosted Agents (Preview)** alatt
+- [ ] A telepítés hibamentesen befejeződött
+- [ ] Az ügynök megjelenik a **Hosted Agent** fülön, ha a projekted alatt a Foundry Toolkit oldalsávban a **Agents**-re kattintasz
 - [ ] A konténer állapota **Fut**
-- [ ] Megnyílt az Agent Playground fül, ami mutatja az ügynök részleteit és a végpont URL-jét
+- [ ] Megnyílt az Agent Playground fül, és láthatók az ügynök részletei és az végpont URL-je
 
 ---
 
-**Előző:** [04 – Helyi tesztelés](04-test-locally.md) · **Következő:** [06 – Ellenőrzés a Playground-ban →](06-verify-in-playground.md)
+**Előző:** [04 - Teszt helyileg](04-test-locally.md) · **Következő:** [06 - Ellenőrzés a Playgroundban →](06-verify-in-playground.md)
 
 ---
 

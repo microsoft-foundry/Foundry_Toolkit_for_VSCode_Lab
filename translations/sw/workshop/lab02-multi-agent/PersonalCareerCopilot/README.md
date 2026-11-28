@@ -1,46 +1,46 @@
-# PersonalCareerCopilot - Mtaalam wa Ulinganishaji wa Wasifu → Kazi
+# PersonalCareerCopilot - Mhadhari wa Ulinganifu wa CV kwa Kazi
 
-Programu ya mawakala wengi inayolenga michakato inayochambua ni kwa kiasi gani wasifu unalingana na maelezo ya kazi, kisha huunda ramani ya kujifunza binafsi kufanikisha mapungufu.
+Programu ya wakala wengi inayolenga mtiririko wa kazi inayotathmini jinsi CV inavyolingana na maelezo ya kazi, kisha huunda ramani ya kujifunza iliyobinafsishwa ili kufunika mapungufu.
 
 ---
 
 ## Wakala
 
-| Wakala | Nafasi | Vifaa |
+| Wakala | Kazi | Zana |
 |-------|------|-------|
-| **ResumeParser** | Hutoka ujuzi uliopangwa, uzoefu, vyeti kutoka kwa maandishi ya wasifu | - |
-| **JobDescriptionAgent** | Hutoa ujuzi unaohitajika/unaopendekezwa, uzoefu, vyeti kutoka kwa Maelezo ya Kazi | - |
-| **MatchingAgent** | Hulinganisha wasifu dhidi ya mahitaji → alama ya kufaa (0-100) + ujuzi uliolingana/ukosefu | - |
-| **GapAnalyzer** | Huunda ramani binafsi ya kujifunza kwa kutumia rasilimali za Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | Hutambua ujuzi uliopangwa, uzoefu, vyeti kutoka kwa maandishi ya CV | - |
+| **JobDescriptionAgent** | Hutambua ujuzi unaohitajika/unaopendelea, uzoefu, vyeti kutoka kwa maelezo ya kazi | - |
+| **MatchingAgent** | Hulinganisha wasifu dhidi ya mahitaji → alama ya ulinganifu (0-100) + ujuzi uliolingana/ushapotea | - |
+| **GapAnalyzer** | Huunda ramani ya kujifunza iliyobinafsishwa kwa kutumia rasilimali za Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
 
 ## Mtiririko wa Kazi
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: Muhtasari + Maelezo ya Kazi"] --> ResumeParser
-    ResumeParser -- "muhtasari uliotambuliwa + kurusha JD" --> JobDescriptionAgent
-    JobDescriptionAgent -- "mahitaji ya JD + kurusha muhtasari" --> MatchingAgent
-    MatchingAgent -- "ripoti ya ufaa + mapengo" --> GapAnalyzerMCP["Mchambuzi wa Mapengo +\nMicrosoft Jifunze MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nAlama ya Ufaa + Ramani ya Njia"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
-## Anza haraka
+## Mwanzo wa Haraka
 
-### 1. Weka mazingira
+### 1. Tengeneza mazingira
 
-Folda hii ni utekelezaji wa rejeleo kwa miongozo ya Lab 02 inayotegemea mtiririko wa kazi. Faili yake `main.py` hutumia sehemu za maelekezo zilizopo pamoja na `WorkflowBuilder` kuunganisha mawakala wanne pamoja.
+Folda hii ni utekelezaji wa marejeleo wa fremu ya Lab 02 inayotegemea mtiririko wa kazi. `main.py` yake hutumia vizuizi vya maelekezo vilivyopo pamoja na `WorkflowBuilder` kuunganisha wakala wanne pamoja.
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # Windows PowerShell
-# chanzo .venv/bin/activate            # macOS / Linux
+# source .venv/bin/activate            # macOS / Linux
 pip install -r requirements.txt
 ```
 
-### 2. Sanidi vibali
+### 2. Sanidi vyeti
 
 Tengeneza faili `.env` katika folda hii:
 
@@ -55,26 +55,26 @@ FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projec
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-| Thamani | Mahali pa kuipata |
+| Thamani | Wapi pa kuipata |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Upau wa zana za Foundry → bonyeza kulia mradi wako → **Nakili Kiungo cha Mradi** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Upau wa Foundry → panua mradi → **Mifano + viunganishi** → jina la usambazaji |
+| `FOUNDRY_PROJECT_ENDPOINT` | Upau wa zana wa Foundry → bofya kulia mradi wako → **Nakili Mwisho wa Mradi** |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Upau wa Foundry → panua mradi → **Mifano + vitongoji** → jina la uenezaji |
 
-### 3. Endesha kwa ndani
+### 3. Endesha kwa ndani (local)
 
 ```powershell
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-Au tumia kazi ya VS Code: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**.
+Au tumia kazi ya VS Code: `Ctrl+Shift+P` → **Kazi: Run Task** → **Endesha Server ya Wakala ya HTTP**.
 
-Kwa utambuzi wa F5, tumia **Debug Local Agent HTTP Server**.
+Kwa urekebishaji wa F5, tumia **Rekebisha Mwakala wa HTTP Lokal**.
 
-### 4. Jaribu na Mchunguzi Wakala
+### 4. Jaribu kwa Inspekta Wakala
 
-Fungua Mchunguzi Wakala: `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
+Fungua Inspekta Wakala: `Ctrl+Shift+P` → **Foundry Toolkit: Fungua Inspekta Wakala**.
 
-Bandika ombi hili la jaribio:
+Bandika maelekezo yafuatayo ya majaribio:
 
 ```
 Resume:
@@ -92,11 +92,11 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Inayotarajiwa:** Alama ya kufaa (0-100), ujuzi uliolingana/ukosefu, na ramani binafsi ya kujifunza yenye URL za Microsoft Learn.
+**Kinachotarajiwa:** Alama ya ulinganifu (0-100), ujuzi uliofanana/ushapotea, na ramani ya kujifunza iliyobinafsishwa yenye URL za Microsoft Learn.
 
-### 5. Sambaza kwenye Foundry
+### 5. Sambaza kwa Foundry
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → chagua mradi wako → thibitisha.
+`Ctrl+Shift+P` → **Foundry Toolkit: Sambaza Wakala Aliyesimamiwa** → chagua mradi wako → thibitisha.
 
 ---
 
@@ -115,28 +115,28 @@ PersonalCareerCopilot/
 
 ### `agent.yaml`
 
-Hufafanua wakala anayohudumiwa na Huduma ya Wakala wa Foundry:
-- `kind: hosted` - hutumia chombo kilichosimamiwa
-- `protocols` - itifaki ya `responses` na `version: 1.0.0`, inaonyesha kiungo cha HTTP `/responses`
-- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` imetangazwa hapa; `FOUNDRY_PROJECT_ENDPOINT` huingizwa moja kwa moja wakati wa usambazaji
+Hufafanua mwakala aliyosimamiwa kwa Huduma ya Wakala ya Foundry:
+- `kind: hosted` - inaendesha kama chombo kinachosimamiwa
+- `protocols` - itifaki ya `responses` na `version: 2.0.0`, inaonyesha kiungo cha HTTP cha `/responses`
+- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` huainishwa hapa; `FOUNDRY_PROJECT_ENDPOINT` huingizwa moja kwa moja wakati wa usambazaji
 
 ### `main.py`
 
-Inajumuisha:
-- **Maelekezo ya Wakala** - constants nne za `*_INSTRUCTIONS`, moja kwa kila wakala
-- **Chombo cha MCP** - `search_microsoft_learn_for_plan()` huita `https://learn.microsoft.com/api/mcp` kupitia Streamable HTTP
-- **Uundaji wa Wakala** - vipengele vinne vya `Agent()` + `AgentExecutor()` vinavyotumia `FoundryChatClient` moja
-- **Michoro ya Mtiririko wa Kazi** - `WorkflowBuilder` huunganisha mawakala kama mfululizo: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
-- **Anzishaji la seva** - `ResponsesHostServer` hutumika kwenye bandari 8088
+Ina:
+- **Maelekezo ya wakala** - constants nne za `*_INSTRUCTIONS`, moja kwa kila wakala
+- **Zana ya MCP** - `search_microsoft_learn_for_plan()` huita `https://learn.microsoft.com/api/mcp` kupitia HTTP inayoweza kupelekwa
+- **Uundaji wa wakala** - wawakala wanne wa aina `Agent()` + `AgentExecutor()` wakishiriki mmoja `FoundryChatClient`
+- **Mchoro wa mtiririko wa kazi** - `WorkflowBuilder` unaunganisha wakala kama mfululizo wa mtiririko: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **Kuanza server** - `ResponsesHostServer` inaendesha kwa bandari 8088
 
 ### `requirements.txt`
 
-| Pakiti | Kusudi |
+| Paketi | Kusudi |
 |---------|----------|
-| `agent-framework-foundry` | Msingi wa kuendesha: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + ujumlisho wa Foundry kwa usambazaji |
+| `agent-framework-foundry` | Msingi wa utekelezaji: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
+| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Muungano wa upangaji wa Foundry |
 | `mcp<2,>=1.24.0` | Mteja wa MCP kwa GapAnalyzer (`streamable_http_client`) |
-| `debugpy` | Utambuzi wa mende wa Python (F5 katika VS Code) |
+| `debugpy` | Urekebishaji wa Python (F5 katika VS Code) |
 
 ---
 
@@ -144,13 +144,13 @@ Inajumuisha:
 
 | Tatizo | Suluhisho |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` au `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Tengeneza `.env` na weka `FOUNDRY_PROJECT_ENDPOINT` na `AZURE_AI_MODEL_DEPLOYMENT_NAME` zote mbili |
-| `ModuleNotFoundError: No module named 'agent_framework'` | Washa venv kisha endesha `pip install -r requirements.txt` |
-| Hakuna URL za Microsoft Learn kwenye matokeo | Hakikisha una muunganisho wa intaneti kwenda `https://learn.microsoft.com/api/mcp` |
-| Kadi moja ya pengo tu (iliyokatizwa) | Hakikisha `GAP_ANALYZER_INSTRUCTIONS` inajumuisha sehemu ya `CRITICAL:` |
-| Bandari 8088 inatumika | Zima seva nyingine: `netstat -ano \| findstr :8088` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` au `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Tengeneza `.env` yenye uwekaji wa `FOUNDRY_PROJECT_ENDPOINT` na `AZURE_AI_MODEL_DEPLOYMENT_NAME` wote wawili |
+| `ModuleNotFoundError: No module named 'agent_framework'` | Washa venv na endesha `pip install -r requirements.txt` |
+| Hakuna URL za Microsoft Learn katika matokeo | Hakiki muunganisho wa intaneti kwa `https://learn.microsoft.com/api/mcp` |
+| Kadi ya pengo 1 tu (imekatizwa) | Hakiki kuwa `GAP_ANALYZER_INSTRUCTIONS` ina kipengele cha `CRITICAL:` |
+| Bandari 8088 inatumika | Zima server zingine: `netstat -ano \| findstr :8088` |
 
-Kwa utatuzi wa kina wa matatizo, ona [Moduli 8 - Utatuzi wa Matatizo](../docs/08-troubleshooting.md).
+Kwa utatuzi wa kina, angalia [Module 8 - Troubleshooting](../docs/08-troubleshooting.md).
 
 ---
 

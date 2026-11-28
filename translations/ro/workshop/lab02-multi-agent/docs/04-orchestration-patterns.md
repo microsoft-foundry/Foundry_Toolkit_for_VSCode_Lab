@@ -1,39 +1,39 @@
-# Modulul 4 - Modele de Orchestrare
+# Modulul 4 - Modele de orchestrare
 
-⏱️ ~10 minute
+⏱️ ~10 min
 
-În acest modul, explorați modelele de orchestrare utilizate în Evaluatorul de Potrivire a Jobului din CV și învățați cum să citiți, modificați și extindeți graficul fluxului de lucru. Înțelegerea acestor modele este esențială pentru depanarea problemelor de flux de date și construirea propriilor [fluxuri de lucru multi-agent](https://learn.microsoft.com/agent-framework/workflows/).
+În acest modul, explorați modelele de orchestrare utilizate în Evaluatorul de Potrivire pentru Job și învățați cum să citiți, modificați și extindeți graficul fluxului de lucru. Înțelegerea acestor modele este esențială pentru depanarea problemelor de flux de date și construirea propriilor [fluxuri de lucru multi-agent](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
 ## Modelul 1: Lanț secvențial
 
-Modelul fundamental în fluxul de lucru este un **lanț secvențial** - outputul fiecărui agent alimentează direct următorul.
+Modelul fundamental în fluxul de lucru este un **lanț secvențial** - ieșirea fiecărui agent alimentează direct următorul.
 
 ```mermaid
 flowchart LR
-    RP[Analizator de CV-uri] --> JD[Agent JD]
-    JD --> MA[Agent de potrivire]
-    MA --> GA[Analizator de lacune]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
 În cod, fiecare apel `add_edge()` creează un pas în lanț:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # Ieșirea ResumeParser → Agent JD
-.add_edge(jd_executor, matching_executor)     # Ieșirea Agent JD → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # Ieșirea MatchingAgent → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **De ce secvențial, nu răspândire/aglomerare?** `WorkflowBuilder` folosește **semantica OR** pentru muchiile de intrare: un executor posterior pornește imediat ce **orice** predecesor finalizează. Dacă `matching_executor` ar avea două muchii de intrare (de la `resume_executor` și `jd_executor`), s-ar declanșa de două ori – odată când ResumeParser se termină și încă o dată când JD Agent se termină – cauzând ca GapAnalyzer să ruleze de asemenea de două ori și outputul să apară duplicat. Pipeline-ul secvențial evită complet acest lucru.
+> **De ce secvențial, nu fan-out/fan-in?** `WorkflowBuilder` folosește **semantica OR** pentru marginile de intrare: un executant downstream pornește imediat ce **orice** predecesor se termină. Dacă `matching_executor` ar avea două margini de intrare (atât de la `resume_executor` cât și de la `jd_executor`), s-ar declanșa de două ori - o dată când ResumeParser se termină și încă o dată când JD Agent se termină - făcând ca GapAnalyzer să ruleze de asemenea de două ori și ieșirea să apară de două ori. Conducta secvențială evită complet acest lucru.
 
-## Modelul 2: Transmitere de conținut
+## Modelul 2: Relay de conținut
 
-Deoarece `context_mode="last_agent"` înseamnă că fiecare executor vede doar outputul **direct al predecesorului său**, agenții dintr-un lanț secvențial trebuie să transmită explicit orice date de care au nevoie agenții de mai jos.
+Deoarece `context_mode="last_agent"` înseamnă că fiecare executant vede doar **ieșirea directă a predecesorului său**, agenții dintr-un lanț secvențial trebuie să transmită explicit mai departe orice date de care agenții downstream au nevoie.
 
 În acest flux de lucru:
-- **ResumeParser** copiază JD literal în `[JOB DESCRIPTION PASS-THROUGH]` (pentru ca JD Agent să îl poată găsi).
-- **JD Agent** copiază `[PARSED RESUME]` literal în `[PARSED RESUME PASS-THROUGH]` (pentru ca MatchingAgent să poată compara ambele profiluri).
+- **ResumeParser** copiază JD-ul literalmente în `[JOB DESCRIPTION PASS-THROUGH]` (pentru ca JD Agent să îl poată găsi).
+- **JD Agent** copiază `[PARSED RESUME]` literalmente în `[PARSED RESUME PASS-THROUGH]` (pentru ca MatchingAgent să poată compara ambele profiluri).
 
 ```
 ResumeParser output
@@ -45,77 +45,77 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Fiecare secțiune de retransmitere trebuie copiată **literal** - rezumarea sau parafrazarea o strică pe agentul de jos, care depinde de ea.
+Fiecare secțiune de relay trebuie copiată **literal** - rezumarea sau parafrazarea ei distruge agentul downstream care depinde de ea.
 
 ---
 
 ## Graficul complet
 
-Combinând modelele de lanț secvențial și transmitere de conținut se obține întregul flux de lucru:
+Combinarea modelelor de lanț secvențial și relay de conținut produce fluxul complet de lucru:
 
 ```mermaid
 flowchart LR
-    U[Intrare Utilizator] --> RP[Analizator CV]
-    RP --> JD[Agent JD]
-    JD --> MA[Agent de Potrivire]
-    MA --> GA[Analizator de Lacune + MCP]
-    GA --> O[Rezultat Final]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Inspectorul de Agenți afișează aceeași structură grafică când agentul rulează local. Consultați [Modulul 5 - Testare Locală](05-test-locally.md) pentru capturi de ecran.
+Inspectorul de Agenți arată aceeași structură a graficului când agentul rulează local. Consultați [Modulul 5 - Testare Locală](05-test-locally.md) pentru capturi de ecran.
 
 ---
 
 ## Citirea codului WorkflowBuilder
 
-Funcția completă `create_workflow()` se găsește în [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Cele trei apeluri `add_edge()` construiesc pipeline-ul secvențial:
+Graficul fluxului de lucru este construit în funcția `main()` din [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Cele trei apeluri `add_edge()` construiesc conducta secvențială:
 
-| # | Muchie | Efect |
-|---|------|--------|
+| # | Margine | Efect |
+|---|---------|--------|
 | 1 | `resume_executor → jd_executor` | JD Agent primește `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
 | 2 | `jd_executor → matching_executor` | MatchingAgent primește `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer primește raportul de potrivire + lista lacunelor |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer primește raportul de potriveală + lista de lacune |
 
 ---
 
 ## Modificarea graficului
 
-### Adăugarea unui nou agent
+### Adăugarea unui agent nou
 
 Pentru a adăuga un al cincilea agent (de exemplu, un **InterviewPrepAgent** după GapAnalyzer):
 
 1. Definiți o constantă `INTERVIEW_PREP_INSTRUCTIONS`.
-2. Creați obiectele `Agent` + `AgentExecutor` (același model ca și cei patru existenți).
+2. Creați obiectele `Agent` + `AgentExecutor` (același model ca cele patru existente).
 3. Adăugați `.add_edge(gap_executor, interview_exec)` în `WorkflowBuilder`.
 4. Actualizați `output_executors=[interview_exec]`.
 
-> **Important:** `start_executor` este singurul agent care primește input brut de la utilizator. Toți ceilalți agenți primesc output de la muchia lor din amonte.
+> **Important:** `start_executor` este singurul agent care primește input brut de la utilizator. Toți ceilalți agenți primesc ieșirea de la marginea lor upstream.
 
 ---
 
-## Greșeli comune ale graficului
+## Greșeli comune în grafic
 
 | Greșeală | Simptom | Remediere |
-|---------|---------|-----|
-| Muchie lipsă către `output_executors` | Agentul rulează, dar outputul este gol | Asigurați-vă că există un traseu de la `start_executor` la fiecare agent din `output_executors` |
-| Dependență circulară | Buclă infinită sau timeout | Verificați să nu existe agent care să alimenteze înapoi un agent upstream |
-| Agent în `output_executors` fără muchie de intrare | Output gol | Adăugați cel puțin o muchie `add_edge(sursa, acel_agent)` |
-| Mai mulți `output_executors` fără fan-in | Output conține răspunsul unui singur agent | Folosiți un singur agent output care agregă sau acceptați multiple output-uri |
-| Lipsă `start_executor` | `ValueError` la build | Specificați întotdeauna `start_executor` în `WorkflowBuilder()` |
+|----------|---------|----------|
+| Lipsă margine către `output_executors` | Agentul rulează, dar ieșirea este goală | Asigurați-vă că există un traseu de la `start_executor` la fiecare agent din `output_executors` |
+| Dependență circulară | Buclă infinită sau timeout | Verificați ca niciun agent să nu aibă feedback către un agent upstream |
+| Agent în `output_executors` fără margine de intrare | Ieșirea goală | Adăugați cel puțin o `add_edge(source, that_agent)` |
+| Mai mulți `output_executors` fără fan-in | Ieșirea conține doar răspunsul unui singur agent | Folosiți un singur agent de ieșire care agregă sau acceptați ieșiri multiple |
+| Lipsă `start_executor` | `ValueError` în timpul construirii | Specificați întotdeauna `start_executor` în `WorkflowBuilder()` |
 
 ---
 
 ## Depanarea graficului
 
-### Folosind Agent Inspector
+### Folosirea Inspectorului de Agenți
 
 1. Porniți agentul local cu F5.
-2. Deschideți Agent Inspector (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
+2. Deschideți Inspectorul de Agenți (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
 3. Trimiteți un mesaj de test.
-4. În panoul de răspuns al Inspectorului, căutați **outputul în streaming** - acesta arată contribuția fiecărui agent în secvență.
+4. În panoul de răspuns al Inspectorului, căutați **ieșirea în flux continuu** - aceasta arată contribuția fiecărui agent în secvență.
 
 
-### Folosind logarea
+### Folosirea logării
 
 Adăugați logare în `main.py` pentru a urmări fluxul de date:
 
@@ -123,11 +123,11 @@ Adăugați logare în `main.py` pentru a urmări fluxul de date:
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# În main(), după construirea fluxului de lucru:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-Logurile serverului afișează ordinea execuției agenților și apelurile spre MCP tool:
+Jurnalele serverului arată ordinea execuției agenților și apelurile instrumentelor MCP:
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -144,15 +144,15 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ### Punct de control
 
-- [ ] Puteți identifica cele două modele de orchestrare în fluxul de lucru: lanț secvențial și transmitere de conținut
-- [ ] Înțelegeți de ce `context_mode="last_agent"` cere transmiterea explicită a datelor între agenți
-- [ ] Puteți citi codul `WorkflowBuilder` și mapa fiecare apel `add_edge()` cu graficul vizual
-- [ ] Știți cum să adăugați un agent nou la sfârșitul pipeline-ului
-- [ ] Puteți identifica greșelile comune ale graficului și simptomele lor
+- [ ] Puteți identifica cele două modele de orchestrare în fluxul de lucru: lanțul secvențial și relay-ul de conținut
+- [ ] Înțelegeți de ce `context_mode="last_agent"` necesită relay explicit de date între agenți
+- [ ] Puteți citi codul `WorkflowBuilder` și asocia fiecare apel `add_edge()` cu graficul vizual
+- [ ] Știți cum să adăugați un nou agent la capătul conductei
+- [ ] Puteți identifica greșelile comune din grafic și simptomele lor
 
 ---
 
-**Anterior:** [03 - Configurare Agenți & Mediu](03-configure-agents.md) · **Următor:** [05 - Testare Locală →](05-test-locally.md)
+**Anterior:** [03 - Configurarea Agenților și a Mediului](03-configure-agents.md) · **Următor:** [05 - Testare Locală →](05-test-locally.md)
 
 ---
 

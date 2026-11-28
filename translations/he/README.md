@@ -1,32 +1,32 @@
-# Foundry Toolkit + סדנה: סוכנים מאוחסנים (Hosted Agents) של Foundry
+# סדנת Foundry Toolkit + סוכני Foundry מתארחים
 
-[![פייתון](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![מסגרת הסוכנים של Microsoft](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://github.com/microsoft/agents)
-[![סוכנים מאוחסנים](https://img.shields.io/badge/Hosted%20Agents-Enabled-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Microsoft Agent Framework](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/agent-framework/)
+[![Hosted Agents](https://img.shields.io/badge/Hosted%20Agents-Enabled-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
 [![Microsoft Foundry](https://img.shields.io/badge/Microsoft%20Foundry-Agent%20Service-0078D4?logo=microsoft&logoColor=white)](https://ai.azure.com/)
 [![Azure OpenAI](https://img.shields.io/badge/Azure%20OpenAI-GPT--4.1-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/ai-services/openai/)
 [![Azure CLI](https://img.shields.io/badge/Azure%20CLI-Required-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/cli/azure/install-azure-cli)
 [![Azure Developer CLI](https://img.shields.io/badge/azd-Required-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
 [![Docker](https://img.shields.io/badge/Docker-Optional-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Foundry Toolkit](https://img.shields.io/badge/Foundry%20Toolkit-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
-[![רישיון](https://img.shields.io/badge/License-MIT-green.svg)](../../LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-בנו, בדקו ופרסו סוכני בינה מלאכותית לשירות **Microsoft Foundry Agent Service** כ**סוכנים מאוחסנים** — הכל מתוך VS Code באמצעות התוסף **Microsoft Foundry** ו-**Foundry Toolkit**.
+בנו, בדקו ופרסמו סוכני AI ל**שירות סוכנים של Microsoft Foundry** כסוכנים **מתארחים** — הכל ב-VS Code באמצעות **ההרחבה Microsoft Foundry** ו-**Foundry Toolkit**.
 
-> **סוכנים מאוחסנים כרגע בגרסת תצוגה מקדימה.** האזורים הנתמכים מוגבלים - ראה [זמינות לפי אזור](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+> **הסוכנים המתארחים נמצאים כרגע בבצורת תצוגה מוקדמת.** האזורים הנתמכים מוגבלים - ראה [זמינות אזורים](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 
-> התיקיה `agent/` בתוך כל מעבדה נוצרת **באופן אוטומטי** על ידי תוסף Foundry - לאחר מכן אתם מתאימים את הקוד, בודקים מקומית, ומפרסים.
+> תיקיית `agent/` בתוך כל מעבדה היא **מונחת אוטומטית** על ידי ההרחבה Foundry — לאחר מכן אתה מתאים את הקוד, בודק מקומית, ומפרסם.
 
-### 🌐 תמיכה בריבוי שפות
+### 🌐 תמיכה רב-שפתית
 
-#### נתמך דרך GitHub Action (ממוכן ומתעדכן תמיד)
+#### נתמך דרך GitHub Action (אוטומטי ותמיד מעודכן)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[ערבית](../ar/README.md) | [בנגלית](../bn/README.md) | [בולגרית](../bg/README.md) | [בורמזית (מיאנמר)](../my/README.md) | [סינית (מפושטת)](../zh-CN/README.md) | [סינית (מסורתית, הונג קונג)](../zh-HK/README.md) | [סינית (מסורתית, מקאו)](../zh-MO/README.md) | [סינית (מסורתית, טייוואן)](../zh-TW/README.md) | [קרואטית](../hr/README.md) | [צ'כית](../cs/README.md) | [דנית](../da/README.md) | [הולנדית](../nl/README.md) | [אסטונית](../et/README.md) | [פינית](../fi/README.md) | [צרפתית](../fr/README.md) | [גרמנית](../de/README.md) | [יוונית](../el/README.md) | [עברית](./README.md) | [הינדי](../hi/README.md) | [הונגרית](../hu/README.md) | [אינדונזית](../id/README.md) | [איטלקית](../it/README.md) | [יפנית](../ja/README.md) | [Kannada](../kn/README.md) | [חמרית](../km/README.md) | [קוריאנית](../ko/README.md) | [ליטאית](../lt/README.md) | [מלאית](../ms/README.md) | [מלאיאלאם](../ml/README.md) | [מראטי](../mr/README.md) | [נפאלית](../ne/README.md) | [ניגרית פיג'ין](../pcm/README.md) | [נורווגית](../no/README.md) | [פרסית (פארסי)](../fa/README.md) | [פולנית](../pl/README.md) | [פורטוגזית (ברזילאית)](../pt-BR/README.md) | [פורטוגזית (פורטוגל)](../pt-PT/README.md) | [פנג'אבי (גורמוקי)](../pa/README.md) | [רומנית](../ro/README.md) | [רוסית](../ru/README.md) | [סרבית (קירילית)](../sr/README.md) | [סלובקית](../sk/README.md) | [סלובנית](../sl/README.md) | [ספרדית](../es/README.md) | [סווהילי](../sw/README.md) | [שוודית](../sv/README.md) | [טגלוג (פיליפינית)](../tl/README.md) | [טמילית](../ta/README.md) | [טלוגו](../te/README.md) | [תאית](../th/README.md) | [טורקית](../tr/README.md) | [אוקראינית](../uk/README.md) | [אורדו](../ur/README.md) | [וייטנאמית](../vi/README.md)
+[ערבית](../ar/README.md) | [בנגלית](../bn/README.md) | [בולגרית](../bg/README.md) | [בורמזית (מיאנמר)](../my/README.md) | [סינית (מפושטת)](../zh-CN/README.md) | [סינית (מסורתית, הונג קונג)](../zh-HK/README.md) | [סינית (מסורתית, מקאו)](../zh-MO/README.md) | [סינית (מסורתית, טאיוואן)](../zh-TW/README.md) | [קרואטית](../hr/README.md) | [צ'כית](../cs/README.md) | [דנית](../da/README.md) | [הולנדית](../nl/README.md) | [אסטונית](../et/README.md) | [פינית](../fi/README.md) | [צרפתית](../fr/README.md) | [גרמנית](../de/README.md) | [יוונית](../el/README.md) | [עברית](./README.md) | [הינדי](../hi/README.md) | [הונגרית](../hu/README.md) | [אינדונזית](../id/README.md) | [איטלקית](../it/README.md) | [יפנית](../ja/README.md) | [קאנדה](../kn/README.md) | [חמר](../km/README.md) | [קוריאנית](../ko/README.md) | [ליטאית](../lt/README.md) | [מלאית](../ms/README.md) | [מלאיאלאם](../ml/README.md) | [מרטהית](../mr/README.md) | [נפאלית](../ne/README.md) | [פידג'ין ניגרית](../pcm/README.md) | [נורווגית](../no/README.md) | [פרסית (פרסי)](../fa/README.md) | [פולנית](../pl/README.md) | [פורטוגזית (ברזיל)](../pt-BR/README.md) | [פורטוגזית (פורטוגל)](../pt-PT/README.md) | [פונג'אבית (גורמוכי)](../pa/README.md) | [רומנית](../ro/README.md) | [רוסית](../ru/README.md) | [סרבית (קירילית)](../sr/README.md) | [סלובקית](../sk/README.md) | [סלובנית](../sl/README.md) | [ספרדית](../es/README.md) | [סווהילי](../sw/README.md) | [שוודית](../sv/README.md) | [טגלוג (פיליפינית)](../tl/README.md) | [טמילית](../ta/README.md) | [טלוגו](../te/README.md) | [תאית](../th/README.md) | [טורקית](../tr/README.md) | [אוקראינית](../uk/README.md) | [אורדו](../ur/README.md) | [וייטנאמית](../vi/README.md)
 
-> **מעדיפים לשכפל באופן מקומי?**
+> **מעדיפים לשכפל מקומית?**
 >
-> מאגר זה כולל מעל 50 תרגומים לשפות, מה שמגדיל משמעותית את גודל ההורדה. כדי לשכפל ללא תרגומים, השתמשו ב-sparse checkout:
+> מאגר זה כולל למעלה מ-50 תרגומים, מה שמגדיל משמעותית את גודל ההורדה. לשכפול ללא תרגומים, השתמש ב-sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -42,7 +42,7 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> זה נותן לכם את כל מה שאתם צריכים כדי להשלים את הקורס עם הורדה מהירה יותר.
+> זה נותן לך את כל מה שצריך כדי להשלים את הקורס במהירות הורדה מהירה הרבה יותר.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 ---
@@ -92,44 +92,44 @@ flowchart TB
     style Cloud fill:#fff4e6,stroke:#f59e0b,stroke-width:2px
 ```
 
-**תהליך:** תוסף Foundry יוצר את השלד של הסוכן → אתם מתאימים את הקוד וההוראות → בודקים מקומית עם Agent Inspector → מפרסים ל-Foundry (תמונת Docker נדחפת ל-ACR) → מאמתים ב-Playground.
+**זרימה:** הרחבת Foundry מטפלת בבניית הסוכן → אתה מתאים את הקוד והוראות → מבחן מקומי עם Agent Inspector → פריסה ל-Foundry (תמונת Docker נדחפת ל-ACR) → אימות ב-Playground.
 
 ---
 
-## מה שתבנו
+## מה תבנה
 
-| מעבדה | תיאור | סטטוס |
+| מעבדה | תיאור | מצב |
 |-----|-------------|--------|
-| **Lab 01 - Single Agent** | בנו את הסוכן **"הסבר כאילו אני מנהל בכיר"**, בדקו אותו מקומית והפרסו ל-Foundry | ✅ זמין |
-| **Lab 02 - Multi-Agent Workflow** | בנו את **"מבדק התאמת קורות חיים למשרה"** - ארבעה סוכנים משתפים פעולה כדי לדרג את התאמת הקורות וליצור מפת דרכים ללמידה | ✅ זמין |
+| **מעבדה 01 - סוכן יחיד** | בנה את סוכן **"הסבר כאילו אני מנכ"ל"**, בדוק אותו מקומית, ופרוס ל-Foundry | ✅ זמין |
+| **מעבדה 02 - תהליך עבודה רב-סוכני** | בנה את **"קורות חיים → מעריך התאמת תפקיד"** - 4 סוכנים משתפים פעולה לדרג התאמת קורות חיים וליצור מפת דרכים ללמידה | ✅ זמין |
 
 ---
 
-## הכירו את הסוכן למנהלים
+## הכירו את הסוכן המנכ"ל
 
-בסדנה זו תבנו את הסוכן **"הסבר כאילו אני מנהל בכיר"** — סוכן בינה מלאכותית שלוקח ז'רגון טכני מסובך ומתרגם אותו לסיכומים רגועים, מוכנים לחדר הישיבות. כי בואו נודה על האמת, אף אחד בדרג הניהולי הבכיר לא רוצה לשמוע על "thread pool exhaustion שנגרמה על ידי קריאות סינכרוניות שהוכנסו ב-v3.2."
+בסדנה זו תבנה את הסוכן **"הסבר כאילו אני מנכ"ל"** — סוכן AI שלוקח שפה טכנית מסובכת ומתרגם לסיכומים רגועים ומוכנים לישיבות דירקטוריון. כי בואו נהיה כנים, אף אחד ב-C-suite לא רוצה לשמוע על "התפ Exhaustion של thread pool שנגרם על ידי קריאות סינכרוניות שהוכנסו בגרסת v3.2."
 
-בניתי את הסוכן הזה אחרי יותר מדי תקריות שבהן הפוסט־מורתם שהכנתי בקפידה קיבל את התגובה: *"אז... האתר למטה או לא?"*
+בניתי את הסוכן הזה אחרי יותר מדי מקרים שבהם הפוסט-מורמולד שלי נענה בתגובה: *"אז... האם האתר נפל או לא?"*
 
 ### איך זה עובד
 
-אתם מזינים עדכון טכני. הוא מחזיר סיכום למנהלים - שלוש נקודות בולטות, בלי ז'רגון, בלי stack traces, בלי תחושת אימה קיומית. רק **מה קרה**, **השפעה עסקית**, ו**הצעד הבא**.
+מזינים אליו עדכון טכני. הוא מחזיר סיכום מנהלים - שלוש נקודות בולטות, בלי ז'רגון, בלי עקבות מחסני זיכרון, בלי ייאוש קיומי. רק **מה קרה**, **השפעה עסקית**, ו**הצעד הבא**.
 
-### ראו זאת בפעולה
+### ראה את זה בפעולה
 
 **אתה אומר:**
-> "The API latency increased due to thread pool exhaustion caused by synchronous calls introduced in v3.2."
+> "השהיית ה-API עלתה בגלל התפ Exhaustion של thread pool שנגרם על ידי קריאות סינכרוניות שהוכנסו בגרסת v3.2."
 
 **הסוכן משיב:**
 
-> **סיכום למנהלים:**
+> **סיכום מנהלים:**
 > - **מה קרה:** לאחר השחרור האחרון, המערכת האטה.
-> - **השפעה עסקית:** חלק מהמשתמשים חוו עיכובים בשימוש בשירות.
-> - **הצעד הבא:** השינוי הוחזר וכעת מתכוננים תיקון לפני פריסה מחודשת.
+> - **השפעה עסקית:** כמה משתמשים חוו עיכובים בשירות.
+> - **הצעד הבא:** השינוי בוטל ותיקון מתכונן לפני הפריסה מחדש.
 
 ### למה הסוכן הזה?
 
-זה סוכן פשוט להפליא, מטרה יחידה — מושלם ללמידת תהליך העבודה של סוכנים מאוחסנים מקצה לקצה מבלי להיקשר בשרשראות כלים מורכבות. ובכנות? כל צוות הנדסי יכול להיעזר באחד כזה.
+זה סוכן פשוט למטרה אחת — מושלם ללימוד תהליך העבודה של סוכן מתארח מקצה לקצה בלי להסתבך בשרשראות כלים מורכבות. וכנות? כל צוות הנדסי יכול להשתמש באחד כזה.
 
 ---
 
@@ -167,7 +167,8 @@ flowchart TB
         │   ├── 05-test-locally.md
         │   ├── 06-deploy-to-foundry.md
         │   ├── 07-verify-in-playground.md
-        │   └── 08-troubleshooting.md
+        │   ├── 08-troubleshooting.md
+        │   └── 09-summary.md
         └── 📂 PersonalCareerCopilot/ ← Reference solution (multi-agent workflow)
             ├── agent.yaml
             ├── Dockerfile
@@ -175,11 +176,11 @@ flowchart TB
             └── requirements.txt
 ```
 
-> **הערה:** התיקיה `agent/` בתוך כל מעבדה היא מה שהתוסף **Microsoft Foundry** מייצר כאשר אתם מריצים את `Microsoft Foundry: Create a New Hosted Agent` מתוך לוח הפקודות. הקבצים לאחר מכן מותאמים עם ההוראות, הכלים והקונפיגורציה של הסוכן שלכם. מעבדה 01 מנחה אתכם כיצד ליצור זאת מאפס.
+> **הערה:** תיקיית `agent/` בתוך כל מעבדה היא מה שההרחבה **Microsoft Foundry** יוצרת כשמריצים את `Microsoft Foundry: Create a New Hosted Agent` מפלטת הפקודות. הקבצים מותאמים אז עם הוראות, כלים וקונפיגורציה של הסוכן שלך. מעבדה 01 מובילה אותך בצעד אחר צעד ליצירה מאפס.
 
 ---
 
-## איך להתחיל
+## התחלה
 
 ### 1. שכפל את המאגר
 
@@ -188,13 +189,13 @@ git clone https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab.gi
 cd Foundry_Toolkit_for_VSCode_Lab
 ```
 
-### 2. יצירת סביבת Python וירטואלית
+### 2. הקם סביבה וירטואלית עבור Python
 
 ```bash
 python -m venv venv
 ```
 
-הפעלו אותה:
+הפעל אותה:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -205,68 +206,70 @@ python -m venv venv
   source venv/bin/activate
   ```
 
-### 3. התקנת התלויות
+### 3. התקן תלותיות
 
 ```bash
 pip install -r workshop/lab01-single-agent/agent/requirements.txt
 ```
 
-### 4. הגדרת משתני סביבה
+### 4. הגדר משתני סביבה
 
-העתקו את קובץ הדוגמה `.env` לתוך תיקיית הסוכן ומלאו את הערכים שלכם:
+העתק את קובץ הדוגמה `.env` לתוך תיקיית הסוכן ומלא את הערכים שלך:
 
 ```bash
 cp workshop/lab01-single-agent/agent/.env.example workshop/lab01-single-agent/agent/.env
 ```
 
-ערכו את `workshop/lab01-single-agent/agent/.env`:
+ערוך את `workshop/lab01-single-agent/agent/.env`:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
+FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=<your-model-deployment-name>
 ```
 
-### 5. עקבו אחר מעבדות הסדנה
+### 5. עקוב אחרי סדנת המעבדות
 
-כל מעבדה עצמאית עם המודולים שלה. התחילו ב**מעבדה 01** כדי ללמוד את היסודות, ואז עברו ל**מעבדה 02** עבור תהליכי עבודה רב-סוכניים.
+כל מעבדה עצמאית עם המודולים שלה. התחל עם **מעבדה 01** ללימוד היסודות, ואז המשך ל-**מעבדה 02** של תהליכי עבודה רב-סוכניים.
 
 #### מעבדה 01 - סוכן יחיד ([הוראות מלאות](workshop/lab01-single-agent/README.md))
 
 | # | מודול | קישור |
 |---|--------|------|
-| 1 | קראו את הדרישות המקדימות | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
-| 2 | התקינו את Foundry Toolkit ואת תוסף Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 3 | צרו פרויקט Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 4 | צרו סוכן מאוחסן | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
-| 5 | קבעו הוראות וסביבה | [03-configure-and-code.md](workshop/lab01-single-agent/docs/03-configure-and-code.md) |
-| 6 | בדקו מקומית | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
-| 7 | פרסו ל-Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
-| 8 | אימתו ב-playground | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
-| 9 | פתרון בעיות | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
+| 1 | קרא את הדרישות המוקדמות | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
+| 2 | התקן Foundry Toolkit והרחבה Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 3 | צור פרויקט Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 4 | צור סוכן מתארח | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
+| 5 | הגדר הוראות וסביבה | [03-configure-and-code.md](workshop/lab01-single-agent/docs/03-configure-and-code.md) |
+| 6 | בדוק מקומית | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
+| 7 | פרוס ל-Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
+| 8 | אמת ב-Playground | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
+| 9 | סיכום והשלבים הבאים | [07-summary.md](workshop/lab01-single-agent/docs/07-summary.md) |
+| 10 | פתרון בעיות | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
 
 #### מעבדה 02 - תהליך עבודה רב-סוכני ([הוראות מלאות](workshop/lab02-multi-agent/README.md))
 
 | # | מודול | קישור |
 |---|--------|------|
-| 1 | דרישות מקדימות (מעבדה 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
-| 2 | הבינו את ארכיטקטורת הריבוי-סוכנים | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
-| 3 | בנו את השלד לפרויקט רב-סוכני | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
-| 4 | קונפיגרו את הסוכנים והסביבה | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
-| 5 | דפוסי אורקסטרציה | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
-| 6 | בדקו מקומית (ריבוי-סוכנים) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
-| 7 | פרסו ל-Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
-| 8 | אימתו ב-playground | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
-| 9 | פתרון בעיות (ריבוי-סוכנים) | [08-troubleshooting.md](workshop/lab02-multi-agent/docs/08-troubleshooting.md) |
+| 1 | דרישות מוקדמות (מעבדה 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
+| 2 | הבן ארכיטקטורת רב-סוכנים | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
+| 3 | הנח פרויקט רב-סוכנים | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
+| 4 | קונפיגורציה של הסוכנים והסביבה | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
+| 5 | תבניות אורקסטרציה | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
+| 6 | מבחן מקומי (רב-סוכנים) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
+| 7 | פרוס ל-Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
+| 8 | אמת ב-Playground | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
+| 9 | פתרון בעיות (רב-סוכנים) | [08-troubleshooting.md](workshop/lab02-multi-agent/docs/08-troubleshooting.md) |
+| 10 | סיכום והשלבים הבאים | [09-summary.md](workshop/lab02-multi-agent/docs/09-summary.md) |
 
 ---
 
-## אחראי תחזוקה
+## מתחזקים
 
 <table>
 <tr>
     <td align="center"><a href="https://github.com/ShivamGoyal03">
-        <img src="https://github.com/ShivamGoyal03.png" width="100px;" alt="Shivam Goyal"/><br />
-        <sub><b>Shivam Goyal</b></sub>
+        <img src="https://github.com/ShivamGoyal03.png" width="100px;" alt="שיבאם גויאל"/><br />
+        <sub><b>שיבאם גויאל</b></sub>
     </a><br />
     </td>
 </tr>
@@ -274,26 +277,26 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=<your-model-deployment-name>
 
 ---
 
-## ההרשאות הנדרשות (עיון מהיר)
+## הרשאות דרושות (עיון מהיר)
 
-| תרחיש | תפקידים נדרשים |
+| תרחיש | תפקידים דרושים |
 |----------|---------------|
-| יצירת פרויקט Foundry חדש | **Azure AI Owner** על משאב Foundry |
-| פריסה לפרויקט קיים (משאבים חדשים) | **Azure AI Owner** + **Contributor** על המנוי |
-| פריסה לפרויקט מוגדר במלואו | **Reader** על החשבון + **Azure AI User** על הפרויקט |
+| יצירת פרויקט Foundry חדש | **בעלים של Azure AI** על משאב Foundry |
+| פריסה לפרויקט קיים (משאבים חדשים) | **בעלים של Azure AI** + **תורם** במנוי |
+| פריסה לפרויקט שהוגדר במלואו | **קורא** על חשבון + **משתמש Azure AI** על פרויקט |
 
-> **חשוב:** התפקידים Azure `Owner` ו-`Contributor` כוללים רק הרשאות *ניהוליות*, לא הרשאות *פיתוח* (פעולות נתונים). אתם זקוקים ל-**Azure AI User** או **Azure AI Owner** כדי לבנות ולפרוס סוכנים.
+> **חשוב:** תפקידי Azure `Owner` ו-`Contributor` כוללים רק הרשאות *ניהול*, לא הרשאות *פיתוח* (פעולות נתונים). אתה צריך את **Azure AI User** או את **Azure AI Owner** כדי לבנות ולפרוס סוכנים.
 
 ---
 
-## מקורות
+## הפניות
 
-- [התחלה מהירה: פרוס את הסוכן המאוחסן הראשון שלך (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
-- [מהם סוכנים מאוחסנים?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [צור זרימות עבודה של סוכנים מאוחסנים ב-VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
-- [פרוס סוכן מאוחסן](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [התחלה מהירה: פרוס את הסוכן המתארח הראשון שלך (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [מהם סוכנים מתארחים?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [צור תזרימי עבודה לסוכנים מתארחים ב-VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
+- [פרוס סוכן מתארח](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
 - [RBAC עבור Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)
-- [דוגמת סוכן לסקירת ארכיטקטורה](https://github.com/Azure-Samples/agent-architecture-review-sample) - סוכן מאוחסן מהעולם האמיתי עם כלי MCP, דיאגרמות Excalidraw ופריסה כפולה
+- [דוגמת סוכן לסקירת ארכיטקטורה](https://github.com/Azure-Samples/agent-architecture-review-sample) - סוכן מתארח מעשי עם כלי MCP, דיאגרמות Excalidraw, ופריסה כפולה
 
 ---
 
