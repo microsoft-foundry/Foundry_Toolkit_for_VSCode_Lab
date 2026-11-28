@@ -1,78 +1,78 @@
-# Sehemu ya 0 - Utangulizi
+# Moduli 0 - Utangulizi
 
 ⏱️ ~10 min
 
 > [!WARNING]
-> **Matangazo & Vikwazo:** [Waalikishaji Waliohifadhiwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kwa sasa wako katika **utangulizi wa umma** - hawapendekezwi kwa mizigo ya kazi ya uzalishaji. Baadhi ya vipengele vilivyoonyeshwa katika warsha hii vinaweza kubadilika wakati huduma inapoelekea GA.
+> **Muhtasari & Vizingiti:** [Wakala Waliopangwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kwa sasa wako katika **muhtasari wa umma** - hawapendekezwi kwa mzigo wa uzalishaji. Baadhi ya vipengele vilivyoonyeshwa katika warsha hii vinaweza kubadilika wakati huduma inapokaribia GA.
 
 ## Kile utakachojenga
 
-Katika maabara hii, utaongeza ujuzi wa mawakala mmoja kutoka Maabara 01 kujenga **mtiririko wa kazi wa mawakala wengi** - Mhadharia wa Resume → Kazi Inayofaa.
+Katika maabara hii, unaongeza ujuzi wa wakala mmoja kutoka Lab 01 ili kujenga **mchoro wa kazi wa wakala wengi** - Mwandiko wa Resume → Mtathmini wa Ufai wa Kazi.
 
-Unaweka **resume** na **maelezo ya kazi**. Wamalikishaji wanne maalum husindika ingizo hili mfululizo, kisha hurudisha:
-- Alama ya kufaa (0–100 pamoja na uchambuzi wa alama)
-- Orodha ya mapungufu ya ujuzi na vyeti
-- Ramani ya kujifunza ya kibinafsi yenye viungo halisi vya Microsoft Learn kwa kila pengo
+Unaweka **wasifu** na **maelezo ya kazi**. Wakala wanne maalum huchakata ingizo hili kwa mlolongo, kisha hurudisha:
+- Alama ya ufaulu (0–100 pamoja na mgawanyo wa alama)
+- Orodha ya tofauti za ujuzi na vyeti
+- Ramani ya kujifunza inayobinafsishwa yenye viungo halisi vya Microsoft Learn kwa kila pengo
 
-**Mtiririko wa kazi unatumia:**
-- **Microsoft Agent Framework** - `WorkflowBuilder` kwa upangaji wa mfululizo wa mchakato
-- **Foundry Toolkit kwa VS Code** - tengeneza, jaribu ndani ya mashine, weka watumie
-- **Mfano wa AI** (mfano, `gpt-4.1-mini`) - hutumiwa na mawakala wote wanne
-- **Seva ya MCP ya Microsoft Learn** - hutoa viungo halisi vya rasilimali za kujifunza kwa kila pengo la ujuzi
+**Mchoro wa kazi hutumia:**
+- **Mfumo wa Wakala wa Microsoft** - `WorkflowBuilder` kwa kupanga mlolongo wa mtiririko kazi
+- **Foundry Toolkit kwa VS Code** - kuanzisha, kujaribu kwa eneo, kuweka mstari
+- **Mfano wa AI** (mfano, `gpt-4.1-mini`) - hutumiwa na wakala wote wanne
+- **Seva ya Microsoft Learn MCP** - hutoa viungo halisi vya rasilimali za kujifunza kwa kila pengo la ujuzi
 
 ---
 
 ## Chagua njia yako
 
-> ⚠️ **Endelea kwa njia ile ile uliyotumia katika Maabara 01.**
+> ⚠️ **Endelea na njia ile ile uliyotumia katika Lab 01.**
 
 <details open>
-<summary><strong>🅰️ Njia A - Wingu la Azure (inahitaji usajili wa Azure)</strong></summary>
+<summary><strong>🅰️ Njia A - Cloud ya Azure (inahitaji usajili wa Azure)</strong></summary>
 
 | | Maelezo |
 |---|---|
-| **Kwa nani hii ni?** | Ulikamilisha Maabara 01 ukitumia usajili wa Azure |
+| **Hii ni kwa nani?** | Umehitimisha Lab 01 ukitumia usajili wa Azure |
 | **Mfano** | Azure OpenAI kupitia Foundry (mfano, `gpt-4.1-mini`) |
-| **Sehemu zilizoshughulikiwa** | Sehemu zote (00–09) |
-| **Je, utaweka kwenye wingu?** | ✅ Ndiyo - usanifu kamili wa mwisho hadi mwisho |
+| **Moduli zilizoshughulikiwa** | Moduli zote (00–09) |
+| **Kuweka mstari kwenye cloud?** | ✅ Ndiyo - kuweka mstari kamili kutoka mwanzo hadi mwisho |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ Njia B - Foundry Local (hakuna usajili wa Azure unahitajika)</strong></summary>
+<summary><strong>🅱️ Njia B - Foundry Local (hakuna usajili wa Azure unaohitajika)</strong></summary>
 
 | | Maelezo |
 |---|---|
-| **Kwa nani hii ni?** | Ulikamilisha Maabara 01 ukitumia Foundry Local |
-| **Mfano** | Foundry Local (bure, inafanya kazi kwenye mashine yako) |
-| **Sehemu zilizoshughulikiwa** | Sehemu 00–05 (ruka 06–07 - usanifu na uthibitisho wa wingu) |
-| **Je, utaweka kwenye wingu?** | ❌ Hapana - upimaji wa ndani tu kwa kutumia Agent Inspector |
+| **Hii ni kwa nani?** | Umehitimisha Lab 01 ukitumia Foundry Local |
+| **Mfano** | Foundry Local (bure, inaendeshwa kwenye mashine yako) |
+| **Moduli zilizoshughulikiwa** | Moduli 00–05 (ruka 06–07 - kuweka mstari & kuthibitisha cloud) |
+| **Kuweka mstari kwenye cloud?** | ❌ Hapana - majaribio ya eneo tu kupitia Agent Inspector |
 
 </details>
 
 ---
 
-## Thibitisha Maabara 01
+## Ukaguzi wa Lab 01
 
-Maabara 02 inajengwa moja kwa moja juu ya Maabara 01. Kamilisha Maabara 01 kwanza kabla ya kuanza hapa.
+Lab 02 inaendelea moja kwa moja kwa Lab 01. Maliza Lab 01 kabla ya kuanza hapa.
 
-Hukufanya Maabara 01 bado? Anza hapa: [Lab 01 - Utangulizi](../../lab01-single-agent/docs/00-prerequisites.md)
+Bado hujafanya Lab 01? Anza hapa: [Lab 01 - Utangulizi](../../lab01-single-agent/docs/00-prerequisites.md)
 
 <details open>
-<summary><strong>🅰️ Njia A - Wingu la Azure</strong></summary>
+<summary><strong>🅰️ Njia A - Cloud ya Azure</strong></summary>
 
 ```powershell
 az account show --query "{name:name, id:id}" --output table
 ```
 
-Ikiwa hili lishindikana, endesha `az login`. Kisha thibitisha ndani ya VS Code:
+Ikiwa hii itashindwa, endesha `az login`. Kisha thibitisha katika VS Code:
 
 1. `Ctrl+Shift+P` → andika **Foundry Toolkit** → thibitisha amri zinaonekana.
-2. Bofya ikoni ya **Foundry Toolkit** → mradi wako na mfano uliowekwa unaonyesha **Imefaulu**.
+2. Bonyeza ikoni ya **Foundry Toolkit** → mradi wako na mfano uliowekwa mstari vinaonyesha **Imefanikiwa**.
 
-![Foundry Toolkit sidebar showing MY RESOURCES section with the project switcher modal open](../../../../../translated_images/sw/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
+![Upau wa Foundry Toolkit unaoonyesha mradi chini ya Rasilimali Zangu, na kichaguo cha Kubadili mradi / Unda mradi kikiwa wazi](../../../../../translated_images/sw/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
 
-> **RBAC:** Umepewa jukumu la **Foundry User** katika Maabara 01. Ikiwa unahitaji kurudisha tena, tazama [Lab 01, Sehemu 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Jukumu lilitambulika awali kama **Azure AI User** - ruhusa sawa.
+> **RBAC:** Umepewa **Mtumiaji Foundry** katika Lab 01. Ikiwa unahitaji kumnyakua tena, ona [Lab 01, Moduli 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Jukumu hili lilikuwa linajulikana kama **Mtumiaji Azure AI** - ruhusa zile zile.
 
 </details>
 
@@ -83,27 +83,27 @@ Ikiwa hili lishindikana, endesha `az login`. Kisha thibitisha ndani ya VS Code:
 Invoke-WebRequest -Uri "http://localhost:5273/v1/health" -UseBasicParsing | Select-Object StatusCode
 ```
 
-Kinachotarajiwa: `StatusCode: 200`. Ikiwa sivyo, anzisha upya Foundry Local kutoka upande wa Foundry Toolkit.
+Kinachotarajiwa: `StatusCode: 200`. Ikiwa haipo, anzisha tena Foundry Local kutoka upau wa Foundry Toolkit.
 
-> Kazi zote za uchambuzi zinafanyika kwenye mashine yako. Wito pekee wa kutoka ni zana ya MCP kwenda `https://learn.microsoft.com/api/mcp`.
+> Uendeshaji wote unafanyika kwenye mashine yako. Simu moja tu ya kutoka ni zana ya MCP kwenda `https://learn.microsoft.com/api/mcp`.
 
 </details>
 
 ---
 
-## Kipya katika Maabara 02
+## Kilichopo kipya katika Lab 02
 
-| | Maabara 01 | Maabara 02 |
+| | Lab 01 | Lab 02 |
 |--|--------|--------|
-| Waalikishaji | 1 | 4 (mlinganisho kwa WorkflowBuilder) |
-| Kiolezo cha kuanzisha | Msingi - Agent Framework | Mtiririko wa kazi - Agent Framework |
+| Wakala | 1 | 4 (mlolongo kwa kutumia WorkflowBuilder) |
+| Kiolezo cha kuanzisha | Msingi - Mfumo wa Wakala | Mchoro wa Kazi - Mfumo wa Wakala |
 | Kifurushi kipya | - | `mcp` |
-| Utoaji wa huduma | Mwakala wa mazungumzo mmoja | Mchakato mfululizo (WorkflowBuilder) |
+| Uratibu | Wakala mmoja wa mazungumzo | Mlolongo wa mtiririko wa kazi (WorkflowBuilder) |
 | Zana mpya | - | `search_microsoft_learn_for_plan` (MCP) |
 
 ---
 
-**Ifuatayo:** [01 - Elewa Mimarisho →](01-understand-multi-agent.md)
+**Ifuatayo:** [01 - Elewa Muundo →](01-understand-multi-agent.md)
 
 ---
 

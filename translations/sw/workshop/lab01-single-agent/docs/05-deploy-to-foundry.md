@@ -1,23 +1,23 @@
-# Moduli 5 - Tuma kwa Huduma ya Wakala ya Foundry
+# Moduli 5 - Tuma kwa Huduma ya Wakala wa Foundry
 
-⏱️ ~dakika 10
+⏱️ ~10 dakika
 
-> ⚠️ **Watumiaji wa Njia B:** Moduli hii inahitaji usajili wa Foundry. Ikiwa unatumia Foundry Local, ruka hadi [Moduli 07 - Muhtasari](07-summary.md). Umefanikiwa kukamilisha mchakato wa maendeleo wa ndani!
+> ⚠️ **Watumiaji wa Njia B:** Moduli hii inahitaji usajili wa Foundry. Ikiwa unatumia Foundry Local, ruka kwenye [Moduli 07 - Muhtasari](07-summary.md). Umefanikiwa kukamilisha mtiririko wa kazi wa maendeleo ya ndani!
 
-Katika moduli hii, utaweka wakala wako uliothibitishwa ndani ya eneo lako katika Microsoft Foundry kama **Wakala Aliyeshotelwa**. Uwekaji hujenga picha ya kontena, huisukuma kwenda Azure Container Registry, na kuanzisha wakala katika miundombinu inayosimamiwa na Foundry.
+Katika moduli hii, unatumia wakala wako aliyejaribiwa kwa ndani kwa Microsoft Foundry kama **Wakala Aliyehifadhiwa**. Utumiaji huu huunda picha ya kontena, huipakia kwenye Azure Container Registry, na huanzisha wakala katika miundombinu inayosimamiwa na Foundry.
 
-### Mchakato wa Uwekaji
+### Mhimili wa utoaji
 
 ```mermaid
 flowchart LR
     A["Dockerfile
-    main.py"] -->|kujenga docker| B["Container
+    main.py"] -->|docker build| B["Container
     Image"]
-    B -->|tuma docker| C["Azure Container
+    B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|jisajili wakala| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|anzisha kontena| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -29,107 +29,107 @@ flowchart LR
 
 ---
 
-## Ukaguzi wa Mahitaji
+## Ukaguzi wa mahitaji kabla
 
-Kabla ya kuweka, hakikisha:
+Kabla ya kutuma, hakikisha:
 
-- [ ] Wakala anapita matukio yote 3 ya ndani kutoka [Moduli 04](04-test-locally.md)
-- [ ] Una jukumu la **Azure AI User** katika kiwango cha mradi ([Moduli 01, Weka RBAC](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] Umeshajukwaa ndani ya Azure kwenye VS Code (Aikoni ya Akaunti inaonyesha jina lako)
-
----
-
-## Hatua 1: Anzisha uwekaji
-
-### Chaguo A: Weka kutoka kwa Mchakato wa Mwakala (inapendekezwa)
-
-Ikiwa Mchakato wa Mwakala umefunguliwa (kutoka kwenye majaribio):
-1. Bofya kitufe cha **Deploy** upande wa juu kulia (aikoni ya wingu ↑).
-
-### Chaguo B: Weka kutoka kwa Palette ya Amri
-
-1. Bonyeza `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
+- [ ] Wakala anapita kwenye hali zote 3 za ndani kutoka [Moduli 04](04-test-locally.md)
+- [ ] Una nafasi ya **Mtumiaji wa Azure AI** katika ngazi ya mradi ([Moduli 01, Weka RBAC](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] Umeingia kwenye Azure katika VS Code (ikoni ya Akaunti inaonyesha jina lako)
 
 ---
 
-## Hatua 2: Sanidi uwekaji
+## Hatua 1: Anzisha utoaji
 
-Msaada utakuliza:
+### Chaguo A: Tumia kutoka kwa Mchunguzi wa Wakala (inapendekezwa)
 
-![Mpangilio wa Mradi](../../../../../translated_images/sw/05-foundry-project-setup.ca6ad16a6484e054.webp)
+Ikiwa Mchunguzi wa Wakala umefunguliwa (kutoka kwa majaribio):
+1. Bonyeza kitufe cha **Tuma** upande wa juu kulia (ikoni ya wingu ↑).
 
-| Ombi | Chaguo |
+### Chaguo B: Tumia kutoka kwenye Mkusanyiko wa Amri
+
+1. Bonyeza `Ctrl+Shift+P` → **Foundry Toolkit: Tuma Wakala Aliyehifadhiwa**.
+
+---
+
+## Hatua 2: Sanidi utoaji
+
+Mwongozo utakuliza:
+
+![Usanidi wa Mradi](../../../../../translated_images/sw/05-foundry-project-setup.ca6ad16a6484e054.webp)
+
+| Mahitaji | Uteuzi |
 |--------|-----------|
 | **Usajili** | Usajili wako wa Azure |
 | **Mradi lengwa** | Mradi wako wa Foundry (mfano, `workshop-agents`) |
 
-Bofya **next** kuendelea kusanidi wakala wako.
+Bonyeza **next** kusanidi wakala wako.
 
-![Mpangilio wa Msingi](../../../../../translated_images/sw/05-configure-basics.4d5f3d6b0d96f033.webp)
+![Usanidi wa Msingi](../../../../../translated_images/sw/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| Ombi | Chaguo |
+| Mahitaji | Uteuzi |
 |--------|-----------|
-| **Mbinu ya Uwekaji** | Kontena |
-| **Kwenye rejista ya kontena** | **ACR ya Msingi** (Microsoft Foundry huunda na kusimamia moja kwa ajili yako) |
-| **Weka kwa** | Wakala Mpya (jina, `executive-summary-agent`) |
+| **Njia ya utoaji** | Kontena |
+| **Kumbukumbu ya kontena** | **ACR chaguomsingi** (Microsoft Foundry huunda na kusimamia moja kwa ajili yako) |
+| **Tuma kwa** | Wakala Mpya (jina, `executive-summary-agent`) |
 
-Bofya **next** kukagua na kuweka wakala wako.
+Bonyeza **next** kukagua na kutuma wakala wako.
 
-![Kagua na weka](../../../../../translated_images/sw/05-review-deploy.12b449d426bff886.webp)
+![Kagua na tuma](../../../../../translated_images/sw/05-review-deploy.12b449d426bff886.webp)
 
-| Ombi | Chaguo |
+| Mahitaji | Uteuzi |
 |--------|-----------|
-| **CPU na kumbukumbu** | **Mito 0.25 ya CPU, kumbukumbu 0.5 Gi** (inatosha kwa warsha) |
+| **CPU na kumbukumbu** | **Msingi 0.5 CPU cores, 1.0 Gi kumbukumbu** (chaguomsingi - ya kutosha kwa warsha) |
 
 ---
 
-## Hatua 3: Weka na tazama
+## Hatua 3: Tuma na fuatilia
 
-1. Bofya **Deploy**.
-2. Tazama paneli ya **Output** (chagua **Microsoft Foundry** kutoka kwenye menyu ya kushuka).
-3. Uwekaji unafuatia hatua hizi:
-   - **Jengo la Docker** - hujenga kontena kutoka kwa Dockerfile yako
-   - **Sukuma Docker** - husukuma picha kwa ACR (dakika 1–3 kwa kuweka mara ya kwanza)
-   - **Usajili wa wakala** - huunda wakala aliyehostiwa ndani ya Foundry
-   - **Anzisha kontena** - huanza kwa utambulisho unaosimamiwa na mfumo
+1. Bonyeza **Tuma**.
+2. Angalia paneli ya **Matokeo** (chagua **Microsoft Foundry** kutoka kwenye orodha ya kushuka).
+3. Utoaji huenda kupitia hatua hizi:
+   - **Ujenzi wa Docker** - huunda kontena kutoka kwa Dockerfile yako
+   - **Kupakia Docker** - hupeleka picha kwenye ACR (dakika 1–3 kwa utoaji wa kwanza)
+   - **Usajili wa wakala** - huunda wakala aliyehifadhiwa katika Foundry
+   - **Kuanza kontena** - huanza kwa utambulisho unaosimamiwa mfumo
 
 4. Ukimaliza, taarifa inaonekana:
-   > **my-agent imewekwa kwa mafanikio.** `Tazama maelezo` `Endesha wakala`
+   > **executive-summary-agent imetumwa kwa mafanikio.** `View logs` `Run agent`
 
-5. Bofya **Endesha wakala** kufungua Kiwanda cha Wakala.
+5. Bonyeza **Endesha wakala** kufungua Uwanja wa Wakala.
 
-![Mafanikio ya uwekaji yanaonyesha Kiwanda cha Wakala na hali ya Kuendesha](../../../../../translated_images/sw/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![Ufanisi wa utoaji unaoonyesha Uwanja wa Wakala na hali ya Kuendesha](../../../../../translated_images/sw/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
-### Thamani za hali ya uwekaji
+### Thamani za hali ya utoaji
 
 | Hali | Maana |
 |--------|---------|
-| **Inaendesha** | Kontena uko tayari, wakala anajibu |
-| **Inasubiri** | Kontena ni kuanza - subiri sekunde 30–60 |
-| **Imeshindwa** | Angalia maelezo (ona hitilafu hapo chini) |
+| **Inaendesha** | Kontena iko tayari, wakala anajibu |
+| **Inasubiri** | Kontena inaanza - subiri sekunde 30–60 |
+| **Imeshindwa** | Angalia magogo (wona utatuzi hapa chini) |
 
 ---
 
-## Makosa ya kawaida ya uwekaji
+## Makosa ya kawaida ya utoaji
 
-| Hitilafu | Sababu | Suluhisho |
+| Kosa | Sababu kuu | Suluhisho |
 |-------|-----------|-----|
-| Ruhusa `agents/write` imekataliwa | Kukosa jukumu la **Azure AI User** katika kiwango cha mradi | [Moduli 01, Weka RBAC](01-setup.md#deploy-a-model--assign-rbac) |
-| Docker haianzi | Docker Desktop haijaanzishwa | Anzisha Docker Desktop → hakikisha `docker info` |
-| Idhini ya ACR | Utambulisho unaosimamiwa hauwezi kuvuta picha | Angalia [Moduli 08 - Utatuzi wa matatizo](08-troubleshooting.md) |
+| `agents/write` ruhusa imkatalie | Nafasi ya **Mtumiaji wa Azure AI** haipo kwa ngazi ya mradi | [Sehemu ya 01, Tenga RBAC](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker haijanawishwa | Docker Desktop haijaanza | Anzisha Docker Desktop → thibitisha `docker info` |
+| Uidhinishaji wa ACR | Kitambulisho kimesimamiwa hakiwezi kuvuta picha | Angalia [Sehemu ya 08 - Utatuzi wa matatizo](08-troubleshooting.md) |
 
 ---
 
-### ✅ Kituo cha udhibiti
+### ✅ Kituo cha Ukaguzi
 
-- [ ] Uwekaji umekamilika bila makosa
-- [ ] Wakala anaonekana chini ya **Wakala Waliyeshotelwa (Preview)** kwenye upau wa Foundry
-- [ ] Hali ya kontena inaonyesha **Inaendesha**
-- [ ] Tab ya Kiwanda cha Wakala imefunguliwa ikionyesha maelezo ya wakala na URL ya mwisho
+- [ ] Usambazaji umekamilika bila makosa
+- [ ] Wakala anaonekana kwenye kichupo cha **Wakala Aliyehifadhiwa** wakati unabonyeza **Wakala** chini ya mradi wako katika upande wa Foundry Toolkit
+- [ ] Hali ya kontena inaonyesha **Inakimbia**
+- [ ] Kichupo cha Eneo la Wakala kimefunguliwa kinaonyesha maelezo ya wakala na anwani ya mwisho wa huduma
 
 ---
 
-**Iliyopita:** [04 - Jaribu Ndani](04-test-locally.md) · **Inayofuata:** [06 - Thibitisha Kiwandani →](06-verify-in-playground.md)
+**Iliyopita:** [04 - Jaribu Kwenye Kompyuta](04-test-locally.md) · **Ijayo:** [06 - Thibitisha katika Eneo la Mchezo →](06-verify-in-playground.md)
 
 ---
 

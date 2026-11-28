@@ -1,39 +1,39 @@
-# 4. modul - Orkesztrációs minták
+# 4. modul – Orkesztrációs minták
 
 ⏱️ ~10 perc
 
-Ebben a modulban felfedezheted az Orkesztrációs mintákat a Resume Job Fit Evaluatorban, és megtanulod, hogyan olvashatod, módosíthatod és bővítheted a munkafolyamat gráfját. Ezeknek a mintáknak a megértése elengedhetetlen az adatfolyam problémák hibakereséséhez és a saját [többügynökös munkafolyamataid](https://learn.microsoft.com/agent-framework/workflows/) létrehozásához.
+Ebben a modulban felfedezed a Resume Job Fit Evaluator által használt orkesztrációs mintákat, és megtanulod, hogyan kell olvasni, módosítani és bővíteni a munkafolyamat gráfját. Ezeknek a mintáknak az ismerete elengedhetetlen az adatfolyam hibák elhárításához és saját [többügynökös munkafolyamatok](https://learn.microsoft.com/agent-framework/workflows/) építéséhez.
 
 ---
 
-## 1. minta: Szekvenciális lánc
+## Mintázat 1: Szekvenciális lánc
 
-A munkafolyamat alapvető mintája a **szekvenciális lánc** – minden ügynök kimenete közvetlenül a következőhöz kerül.
+A munkafolyamat alapvető mintázata egy **szekvenciális lánc** – minden ügynök kimenete közvetlenül a következő bemenetévé válik.
 
 ```mermaid
 flowchart LR
-    RP[Önéletrajz Elemző] --> JD[JD Ügynök]
-    JD --> MA[Illesztő Ügynök]
-    MA --> GA[Hiányzó Elemző]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-Kódban minden `add_edge()` hívás egy lépést hoz létre a láncban:
+A kódban minden egyes `add_edge()` hívás egy lépést hoz létre a láncban:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # ResumeParser kimenet → JD Agent
-.add_edge(jd_executor, matching_executor)     # JD Agent kimenet → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # MatchingAgent kimenet → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **Miért szekvenciális, nem fan-out/fan-in?** A `WorkflowBuilder` a bejövő éleknél **VAGY-szemantikát** használ: egy downstream végrehajtó indul, amint **bármelyik** elődje befejeződik. Ha a `matching_executor`-nak két bejövő éle lenne (mind a `resume_executor`, mind a `jd_executor` felől), kétszer indulna – egyszer, amikor a ResumeParser befejeződik, és másodszor, amikor a JD Agent befejeződik – így a GapAnalyzer is kétszer futna, és a kimenet kétszer jelenne meg. A szekvenciális csővezeték ezt teljesen elkerüli.
+> **Miért soros, nem fan-out/fan-in?** Az `WorkflowBuilder` **VAGY-szemantikát** használ a bejövő éleknél: egy downstream végrehajtó akkor indul el, amint **bármelyik** elődje befejeződik. Ha az `matching_executor`-nek két bejövő éle lenne (mind az `resume_executor`, mind az `jd_executor` felől), akkor kétszer indítaná el - egyszer, amikor a ResumeParser befejeződik, és újra, amikor a JD Agent befejeződik - ami azt eredményezi, hogy a GapAnalyzer is kétszer fut le, és a kimenet kétszer jelenik meg. A soros csővezeték ezt teljesen elkerüli.
 
 ## 2. minta: Tartalom továbbítása
 
-Mivel `context_mode="last_agent"` azt jelenti, hogy minden végrehajtó csak a **közvetlen elődjének kimenetét látja**, a szekvenciális láncban az ügynököknek kifejezetten továbbítaniuk kell azokat az adatokat, amelyeket a downstream ügynökök igényelnek.
+Mivel az `context_mode="last_agent"` azt jelenti, hogy minden végrehajtó csak a **közvetlen elődje kimenetét látja**, az ügynököknek egy szekvenciális láncban explicit módon tovább kell adniuk minden adatot, amire az alsóbb ügynököknek szükségük van.
 
 Ebben a munkafolyamatban:
-- A **ResumeParser** szó szerint átmásolja a JD-t a `[JOB DESCRIPTION PASS-THROUGH]` mezőbe (így a JD Agent megtalálhatja).
-- A **JD Agent** szó szerint átmásolja a `[PARSED RESUME]`-t a `[PARSED RESUME PASS-THROUGH]` mezőbe (így a MatchingAgent összehasonlíthatja mindkét profilt).
+- A **ResumeParser** pontosan átmásolja az állásleírást `[JOB DESCRIPTION PASS-THROUGH]`-be (így a JD Agent megtalálhatja azt).
+- A **JD Agent** pontosan átmásolja az `[PARSED RESUME]`-ot `[PARSED RESUME PASS-THROUGH]`-be (így a MatchingAgent összehasonlíthatja a profilokat).
 
 ```
 ResumeParser output
@@ -45,36 +45,36 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Minden továbbítandó szakaszt **szó szerint** kell másolni – az összefoglalás vagy átírás megtöri a downstream ügynök működését, amely attól függ.
+Minden átadó szakaszt **szó szerint** másolni kell - annak összefoglalása vagy átfogalmazása tönkreteszi az azt használó alsóbb ügynököt.
 
 ---
 
 ## A teljes gráf
 
-A szekvenciális lánc és a tartalom továbbítása minták kombinálásával születik meg a teljes munkafolyamat:
+A szekvenciális lánc és a tartalomátadási minták kombinálása adja a teljes munkafolyamatot:
 
 ```mermaid
 flowchart LR
-    U[Felhasználói Bemenet] --> RP[Önéletrajz Elemző]
-    RP --> JD[Munkaköri Leírás Ügynök]
-    JD --> MA[Egyeztető Ügynök]
-    MA --> GA[Hiányelemző + MCP]
-    GA --> O[Végső Kimenet]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Az Agent Inspector ugyanezt a gráfszerkezetet mutatja, amikor az ügynök helyileg fut. Lásd a [5. modul - Helyi tesztelés](05-test-locally.md) képernyőképeit.
+Az Agent Inspector ugyanezt a gráfszerkezetet mutatja, amikor az ügynök helyileg fut. Tekintse meg a képernyőképeket a [5. modul - Helyi tesztelés](05-test-locally.md) pontban.
 
 ---
 
 ## A WorkflowBuilder kód olvasása
 
-A teljes `create_workflow()` függvény a [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) fájlban található. A három `add_edge()` hívás felépíti a szekvenciális csővezetéket:
+A munkafolyamat gráfot az `main()` függvény építi fel a [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) fájlban. A három `add_edge()` hívás hozza létre a szekvenciális csővezetékét:
 
 | # | Él | Hatás |
 |---|------|--------|
-| 1 | `resume_executor → jd_executor` | A JD Agent megkapja a `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` adatokat |
-| 2 | `jd_executor → matching_executor` | A MatchingAgent megkapja a `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` adatokat |
-| 3 | `matching_executor → gap_executor` | A GapAnalyzer megkapja a fit riportot + a hiánysorozatot |
+| 1 | `resume_executor → jd_executor` | A JD Agent megkapja `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | A MatchingAgent megkapja `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | A GapAnalyzer megkapja a illeszkedési jelentést + héjlista |
 
 ---
 
@@ -82,26 +82,26 @@ A teljes `create_workflow()` függvény a [`PersonalCareerCopilot/main.py`](../.
 
 ### Új ügynök hozzáadása
 
-Ha egy ötödik ügynököt szeretnénk hozzáadni (például egy **InterviewPrepAgent**-et a GapAnalyzer után):
+Egy ötödik ügynök (például egy **InterviewPrepAgent** a GapAnalyzer után) hozzáadásához:
 
-1. Definiálj egy `INTERVIEW_PREP_INSTRUCTIONS` konstans értéket.
-2. Hozz létre `Agent` + `AgentExecutor` objektumokat (azonos mintázattal, mint a meglévő négy).
-3. Adj hozzá `.add_edge(gap_executor, interview_exec)` hívást a `WorkflowBuilder`-hez.
-4. Frissítsd az `output_executors=[interview_exec]` beállítást.
+1. Definiáljon egy `INTERVIEW_PREP_INSTRUCTIONS` konstansot.
+2. Hozzon létre `Agent` + `AgentExecutor` objektumokat (ugyanaz a minta, mint a meglévő négy esetén).
+3. Adja hozzá az `.add_edge(gap_executor, interview_exec)`-t az `WorkflowBuilder`-hoz.
+4. Frissítse az `output_executors=[interview_exec]`-et.
 
-> **Fontos:** A `start_executor` az egyetlen ügynök, amely nyers felhasználói bemenetet kap. Minden más ügynök az upstream élből kapott kimenetet dolgozza fel.
+> **Fontos:** Az `start_executor` az egyetlen ügynök, amely nyers felhasználói bemenetet kap. Minden más ügynök a felsőbb élről származó kimenetet kapja.
 
 ---
 
-## Gyakori gráb hibák
+## Gyakori gráfhibák
 
 | Hiba | Tünet | Javítás |
 |---------|---------|-----|
-| Hiányzó él az `output_executors` felé | Az ügynök lefut, de a kimenet üres | Győződj meg arról, hogy vezet út a `start_executor`-tól minden `output_executors` ügynökig |
-| Körkörös függőség | Végtelen ciklus vagy időtúllépés | Ellenőrizd, hogy egyik ügynök sem táplál vissza egy upstream ügynökbe |
-| `output_executors`-ban lévő ügynök bejövő él nélkül | Üres kimenet | Adj legalább egy `add_edge(forrás, az_ügynök)` hívást |
-| Több `output_executors` végrehajtó fan-in nélkül | A kimenet csak egy ügynök válaszát tartalmazza | Használj egyetlen kimeneti ügynököt, amely összegzi, vagy fogadj több kimenetet |
-| Hiányzó `start_executor` | `ValueError` építéskor | Mindig add meg a `start_executor`-t a `WorkflowBuilder()`-ben |
+| Hiányzó él az `output_executors`-hoz | Az ügynök fut, de a kimenet üres | Biztosítani kell, hogy legyen útvonal az `start_executor`-tól minden `output_executors` ügynökig |
+| Ciklikus függőség | Végtelen ciklus vagy időtúllépés | Ellenőrizze, hogy egy ügynök nem táplál vissza egy felsőbb ügynökbe |
+| Ügynök `output_executors`, bejövő él nélkül | Üres kimenet | Adjon hozzá legalább egy `add_edge(source, that_agent)`-t |
+| Több `output_executors` ventiláció nélkül | A kimenet csak egy ügynök válaszát tartalmazza | Használjon egyetlen kimeneti ügynököt, amely összesíti, vagy fogadjon el több kimenetet |
+| Hiányzó `start_executor` | `ValueError` építéskor | Mindig adjon meg `start_executor`-t az `WorkflowBuilder()`-ben |
 
 ---
 
@@ -109,21 +109,21 @@ Ha egy ötödik ügynököt szeretnénk hozzáadni (például egy **InterviewPre
 
 ### Agent Inspector használata
 
-1. Indítsd el az ügynököt helyileg F5-tel.
-2. Nyisd meg az Agent Inspectort (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
-3. Küldj egy teszt üzenetet.
-4. Az Inspector válaszüzenet paneljén keresd a **streaming kimenetet** - ez sorrendben mutatja az egyes ügynökök hozzájárulását.
+1. Indítsa el az ügynököt helyileg az F5-tel.
+2. Nyissa meg az Agent Inspectort (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
+3. Küldjön egy tesztüzenetet.
+4. Az Inspector válaszpaneljében keresse a **streaming kimenetet** - ez lépésről lépésre mutatja az ügynökök hozzájárulását.
 
 
 ### Naplózás használata
 
-Adj hozzá naplózást a `main.py`-hez az adatfolyam követéséhez:
+Adjon hozzá naplózást az `main.py`-hez az adatáramlás nyomon követéséhez:
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# A main()-ban, a munkafolyamat felépítése után:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
@@ -142,13 +142,13 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ---
 
-### Ellenőrzőpont
+### Ellenőrző pont
 
-- [ ] Képes vagy felismerni a két orkesztrációs mintát a munkafolyamatban: szekvenciális lánc és tartalom továbbítása
-- [ ] Megérted, hogy miért kell `context_mode="last_agent"` esetén kifejezetten továbbítani az adatokat az ügynökök között
-- [ ] El tudod olvasni a `WorkflowBuilder` kódját, és össze tudod kapcsolni minden `add_edge()` hívást a vizuális gráffal
-- [ ] Tudod, hogyan adj hozzá egy új ügynököt a csővezeték végéhez
-- [ ] Fel tudod ismerni a gyakori gráf hibákat és azok tüneteit
+- [ ] Képes vagy azonosítani a két szervezési mintát a munkafolyamatban: a szekvenciális láncot és a tartalomátadást
+- [ ] Érted, hogy miért igényel az `context_mode="last_agent"` kifejezett adatátadást az ügynökök között
+- [ ] El tudod olvasni az `WorkflowBuilder` kódot és hozzárendelni minden egyes `add_edge()` hívást a vizuális gráfhoz
+- [ ] Tudod, hogyan kell új ügynököt hozzáadni a csővezeték végéhez
+- [ ] Felismered a gyakori gráfhibákat és azok tüneteit
 
 ---
 

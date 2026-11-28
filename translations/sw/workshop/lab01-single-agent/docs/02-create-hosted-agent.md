@@ -1,26 +1,27 @@
-# Moduli 2 - Unda Wakala Mpya Aliyesimamiwa
+# Moduli 2 - Tengeneza Wakala Mpya Aliyohudumiwa
 
 ⏱️ ~5 min
 
-Katika moduli hii, unatumia Foundry Toolkit **kuunda mradi wa wakala aliyohudumiwa**. Mfumo huu huunda muundo mzima wa mradi - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, na usanidi wa uingizaji wa VS Code - ili uweze kuzingatia kubadilisha tabia ya wakala.
+Katika moduli hii, unatumia Foundry Toolkit **kuandaa mradi wa wakala aliyehudumiwa**. Muundo huu huunda muundo mzima wa mradi - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, na usanidi wa kusuluhisha makosa wa VS Code - ili uweze kuzingatia kubinafsisha tabia ya wakala.
 
-> **Dhana muhimu:** Folda ya `agent/` katika mazoezi haya ni mfano wa kile ambacho Foundry Toolkit hutengeneza. Huwezi kuandika faili hizi kutoka mwanzo.
+> **Dhana kuu:** Folda ya `agent/` katika maabara hii ni mfano wa kile Foundry Toolkit kinachosababisha. Huwezi kuandika faili hizi kutoka mwanzoni.
 
-### Mtiririko wa Sihirizi ya Scaffold
+### Mtiririko wa mchawi wa kuandaa
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["Chagua mfano"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["Mradi uliotengenezwa"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## Hatua 1: Fungua Sihirizi ya Unda Wakala Aliyesimamiwa
+## Hatua 1: Fungua mchawi wa Kuunda Wakala Aliyohudumiwa
 
-1. Bonyeza `Ctrl+Shift+P` kufungua **Command Palette**.
-2. Andika: **Foundry Toolkit: Create new Hosted Agent** na uchague.
+1. Bonyeza `Ctrl+Shift+P` kufungua **Palette ya Amri**.
+2. Andika: **Foundry Toolkit: Create new Hosted Agent** na ichague.
 
-> **Mbadala: Unda kupitia Foundry Portal**
-> Ikiwa unapendelea kivinjari, unaweza kuunda mradi wako kwenye [https://ai.azure.com](https://ai.azure.com). Mara mradi unapowekwa, rudi VS Code na tumia barani ya Foundry Toolkit kuunganisha nao.
+> **Chaguo mbadala: Unda kupitia Portal ya Foundry**
+> Ikiwa unapendelea kivinjari, unaweza kuunda mradi wako katika [https://ai.azure.com](https://ai.azure.com). Mara mradi unapokuwa tayari, rudi VS Code na tumia bar ya Pembeni ya **Foundry Toolkit** kuunganishwa nalo.
 
-> **Mbadala:** Bonyeza ikoni ya **+** karibu na **Hosted Agents (Preview)** kwenye barani ya Foundry Toolkit.
+> **Mbadala:** Katika bar ya Pembeni ya Foundry Toolkit, pita juu ya **Agents** chini ya mradi wako, bonyeza ikoni ya **+**, kisha chagua **Create in Code With Template**.
 
-## Hatua 2: Chagua mipangilio
+## Hatua ya 2: Chagua mipangilio
 
 ![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/sw/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. Katika sehemu ya urambazaji/kuchagua upande wa kushoto chagua yafuatayo:
+1. Kwenye sehemu ya urambazaji/chaguzi upande wa kushoto chagua yafuatayo:
 
-| Menyu | Uchaguzi | Vidokezo |
+| Menyu | Uchaguzi | Maelezo |
 |--------|-----------|-------|
 | **Lugha** | Python | C# pia inasaidiwa |
-| **Mfumo** | Agent Framework | Msingi rahisi kutumia Agent Framework SDK |
+| **Mfumo** | Agent Framework | Msingi rahisi wa kuanzia ukitumia Agent Framework SDK |
 | **Aina ya API** | Response API | `POST /responses` - mazungumzo, na historia inayosimamiwa na jukwaa |
-| **Kiolezo** | Msingi | Msingi rahisi kutumia Agent Framework SDK |
+| **Kiolezo** | Msingi | Msingi rahisi wa kuanzia ukitumia Agent Framework SDK |
 
-2. Mara uchaguzo utakapokamilika, bonyeza **Next**
+2. Baada ya kuchagua, bonyeza **Ifuatayo**
 
 ![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/sw/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-3. Katika dirisha lijalo, chagua yafuatayo:
+3. Kwenye dirisha lifuatalo, chagua yafuatayo:
 
-| Menyu | Uchaguzi | Vidokezo |
+| Menyu | Uchaguzi | Maelezo |
 |--------|-----------|-------|
-| **Folda ya kazi** | Chagua folda lengwa | mf. `/workspace/Foundry_Toolkit_for_VSCode_Lab/` au folda ndogo katika repo hii |
-| **Jina la wakala** | Weka jina | mf. `executive-summary-agent` |
-| **Mipangilio ya Mazingira** | ruka mipangilio kwa sasa |  |
+| **Folda ya kazi** | Chagua folda lengwa | Mfano, `/workspace/Foundry_Toolkit_for_VSCode_Lab/` au folda ndogo ndani ya repo hii |
+| **Jina la wakala** | Weka jina | Mfano, `executive-summary-agent` |
+| **Mpangilio wa Mazingira** | ruka mpangilio kwa sasa |  |
 
-Bonyeza **create** kuunda wakala wetu. Folda mpya itaundwa na jina la wakala aliyesimamiwa.
+Bonyeza **unda** kuunda wakala wetu. Folda mpya itaundwa yenye jina la wakala mwenyeji.
 
-## Hatua 3: Angalia mradi uliotengenezwa
+## Hatua ya 3: Kagua mradi ulioundwa
 
-Baada ya kukamilika kwa scaffolding, hakikisha unaona faili hizi katika Explorer (`Ctrl+Shift+E`):
+Baada ya ujenzi kukamilika, hakikisha unaona faili hizi katika Explorer (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -86,29 +87,29 @@ Baada ya kukamilika kwa scaffolding, hakikisha unaona faili hizi katika Explorer
 └── requirements.txt    ← Python dependencies
 ```
 
-### Faili Muhimu Elezewa
+### Faili Muhimu zilizobainishwa
 
 | Faili | Kusudi |
 |------|---------|
-| `agent.yaml` | Inaweka wakala kama `kind: hosted`, inaelekeza mabadiliko ya mazingira, inaainisha itifaki ya `/responses` |
-| `main.py` | Unda `FoundryChatClient` → inazunguka ndani ya `Agent` na maelekezo → inahudumia kupitia `ResponsesHostServer` kwenye bandari 8088 |
-| `Dockerfile` | Inatumia `python:3.12-slim`, inasakinisha utegemezi, inaonyesha bandari 8088, inaendesha `main.py` |
+| `agent.yaml` | Inatangaza wakala kama `kind: hosted`, inaongoza mabadiliko ya mazingira, inaeleza itifaki ya `/responses` |
+| `main.py` | Inaunda `FoundryChatClient` → inafunga ndani ya `Agent` yenye maelekezo → hutumikia kupitia `ResponsesHostServer` kwenye bandari 8088 |
+| `Dockerfile` | Inatumia `python:3.12-slim`, inasakinisha tegemezi, inaonyesha bandari 8088, inaendesha `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **Muhimu:** Fungua folda ya wakala iliyosafishwa moja kwa moja ndani ya VS Code (folda ya `agent/` yenyewe) ili `.vscode/launch.json` na `tasks.json` zifanye kazi vizuri kwa uingizaji wa F5.
+> **Muhimu:** Fungua folda ya wakala uliyojengwa moja kwa moja katika VS Code (folda ya `agent/` yenyewe) ili `.vscode/launch.json` na `tasks.json` ziweze kufanya kazi ipasavyo kwa urekebishaji wa F5.
 
 ---
 
-### ✅ Kituo cha Ukuaji
+### ✅ Sehemu ya Ukaguzi
 
-- [ ] Mradi uliosafishwa umeundwa na faili zote zilizoidhinishwa
+- [ ] Mradi uliyojengwa umeundwa na faili zote zinazotarajiwa
 - [ ] `agent.yaml` inaonyesha `kind: hosted` na `protocol: responses`
 - [ ] `main.py` inaingiza `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] Folda ya wakala imefunguliwa VS Code kama mizizi ya mazingira ya kazi
+- [ ] Folda ya wakala imefunguliwa katika VS Code kama mzizi wa eneo la kazi
 
 ---
 
-**Iliyotangulia:** [01 - Setup](01-setup.md) · **Inayofuata:** [03 - Configure & Code →](03-configure-and-code.md)
+**Iliyotangulia:** [01 - Setup](01-setup.md) · **Ifuatayo:** [03 - Configure & Code →](03-configure-and-code.md)
 
 ---
 
