@@ -1,71 +1,71 @@
-# မော်ဂျူး ၂ - မလျှာအေးဂျင့်စီမံကိန်း ဖန်တီးခြင်း
+# မော်ဂျူး ၂ - အေးဂျင့်များစွာပါဝင်သော ပရောဂျက်၏ အခြေခံဖွဲ့စည်းပုံကို ဖန်တီးခြင်း
 
 ⏱️ ~၅ မိနစ်
 
-ဤမော်ဂျူးတွင် သင်သည် [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ကို အသုံးပြု၍ **မလျှာအေးဂျင့်စီမံကိန်းတစ်ခု ဖန်တီးခြင်း** ကို ဆောင်ရွက်ပါမည်။ မေးစပ်က `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env` နှင့် VS Code debug ဖန်တီးမှုများ ရေးဆွဲပေးပြီး မော်ဂျူး ၃ တွင် ၄-အေးဂျင့် ဝန်းလုံးဆွဲကို အာရုံစိုက်နိုင်ရန် အလွယ်တကူဖြစ်စေသည်။
+ဤမော်ဂျူးတွင် [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ကို အသုံးပြု၍ **အေးဂျင့်များစွာပါဝင်သော ပရောဂျက်၏ အခြေခံဖွဲ့စည်းပုံကို ဖန်တီးပါမည်**. Wizard သည် `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`နှင့် VS Code အမှားရှာဖွေစစ်ဆေးမှု ဖွဲ့စည်းပုံကို ထုတ်ပေးပေးသဖြင့် မော်ဂျူး ၃ တွင် အေးဂျင့် ၄ ခုပါဝင်သော workflow ကို ချိတ်ဆက်လုပ်ဆောင်ရန်သာ အာရုံစိုက်နိုင်ပါသည်။
 
-> **အဓိကအယူအဆ:** မေးစပ်သည် အေးဂျင့် တစ်ဦး ဖြင့် လုပ်ဆောင်လျက်ရှိသော စတတ်ဘ် ဖြစ်သည်။ မော်ဂျူး ၃ တွင် `WorkflowBuilder` ကိုယ်ရေးအုပ်စု နှင့် အစားထိုးမည်ဖြစ်ပြီး မူလကပုံစံကို သင့်တော်စွာ မရေးကြပါက မဟုတ်ပါ။
+> **အဓိကသဘောတရား:** အခြေခံဖွဲ့စည်းပုံမှာ အေးဂျင့်တစ်ခုပါဝင်သည့် အလုပ်လုပ်နိုင်သော ပုံစံငယ်ဖြစ်သည်။ နေရာယူထားသော ယုတ္တိဗေဒကို `WorkflowBuilder` မော်ဂျူး ၃ ရှိ graph ဖြင့် အစားထိုးပါ။ Boilerplate ကို အစမှ ရေးရန်မလိုပါ။
 
-> **နမူနာအကောင်အထည်:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) သည် ပြီးပြည့်စုံသော လုပ်ငန်းနမူနာ ဖြစ်သည်။ သင်၏ လုပ်ငန်းနှင့် နှိုင်းယှဉ်ရန် အသုံးပြုပါ။
+> **ကိုးကားရန် အကောင်အထည်ဖော်မှု:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) သည် အပြည့်အဝအလုပ်လုပ်နိုင်သော နမူနာဖြစ်သည်။ လုပ်ဆောင်သွားစဉ် မိမိလုပ်ဆောင်ထားသည်များနှင့် နှိုင်းယှဉ်ရန် အသုံးပြုပါ။
 
-### မေးစပ် ကိန်းတော့လမ်းကြောင်း
+### အခြေခံဖွဲ့စည်းပုံ Wizard အဆင့်များ
 
 ```mermaid
 flowchart LR
-    A[Command Palette: နယူး Hosted Agent တစ်ခု ဖန်တီးပါ] --> B[ဘာသာစကား: Python]
-    B --> C[API Type: တုံ့ပြန်မှု API]
-    C --> D[Template: အလုပ်စဉ်များ]
-    D --> E[မော်ဒယ် ရွေးချယ်ပါ]
-    E --> F[အလုပ်လုပ်ရန် ဖိုလ်ဒါနှင့် Agent အမည်]
-    F --> G[ထုတ်လုပ်ထားသော ပရောဂျက်]
+    A[Command Palette: Create New Hosted Agent] --> B[Language: Python]
+    B --> C[API Type: Response API]
+    C --> D[Template: Workflows]
+    D --> E[Select Model]
+    E --> F[Workspace Folder and Agent Name]
+    F --> G[Generated Project]
 ```
 
 ---
 
-## အဆင့် ၁ - Create Hosted Agent မေးစပ် ဖွင့်ခြင်း
+## အဆင့် ၁: Create Hosted Agent wizard ကို ဖွင့်ပါ
 
-၁။ `Ctrl+Shift+P` ကိုနှိပ်ကာ **Command Palette** ကို ဖွင့်ပါ။
-၂။ ရိုက်ထည့်ပါ - **Foundry Toolkit: Create a New Hosted Agent** အား ရွေးချယ်ပါ။
-၃။ မေးစပ်သည် **Agent Details** တက်ဘ်တွင် ဖွင့်ပါလိမ့်မည်။
+1. နှိပ်၍ `Ctrl+Shift+P` ကို ဖွင့်ကာ **Command Palette**.
+2. ဟု ရိုက်ထည့်ပါ: **Foundry Toolkit: Create new Hosted Agent** ကို ရွေးပါ။
+3. Wizard သည် **Agent Details** တက်ဘ်တွင် ဖွင့်လာပါမည်။
 
-> **အခြားနည်းလမ်း:** Activity Bar တွင် **Foundry Toolkit** အိုင်ကွန်ကို နှိပ်ပါ → **Hosted Agents** ဘယ်ဘက်ရှိ **+** အိုင်ကွန်ကို နှိပ်ပါ → **Create New Hosted Agent** ကို ရွေးချယ်ပါ။
-
----
-
-## အဆင့် ၂ - ဆက်တင်များ ရွေးချယ်ခြင်း
-
-![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/my/02-scaffold-wizard-details.af4798708b4a87f4.webp)
-
-၁။ ဘယ်ဘက် ပုံစံရွေးချယ်မှုတွင် အောက်ပါများကို ရွေးချယ်ပါ။
-
-| မီနူး | ရွေးချယ်မှု | မှတ်ချက်များ |
-|--------|-----------|-------|
-| **ဘာသာစကား** | Python | C# (.NET) လည်း ထောက်ခံသည် |
-| **ဖရိamework** | Agent Framework | `Agent`, `AgentExecutor`, `WorkflowBuilder` များ ပေးသည် |
-| **API အမျိုးအစား** | Response API | `POST /responses` - စီမံခန့်ခွဲထားသော မှတ်တမ်း၊ streaming ထောက်ခံမှု |
-| **ပုံစံ** | **Workflows** | အေးဂျင့်များစဉ်ဆက် လုပ်ဆောင်ရန် ဆုပ်ကိုင်သည် |
-
-၂။ ရွေးပြီးလျှင် **Next** ဖိပါ
-
-![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/my/02-scaffold-wizard-create.ae0c285c309698ba.webp)
-
-၃။ နောက်ထပ်ပြတင်းပေါက်တွင် အောက်ပါများကို ရွေးချယ်ပါ။
-
-| မီနူး | ရွေးချယ်မှု | မှတ်ချက်များ |
-|--------|-----------|-------|
-| **အလုပ်လုပ်ရန်ဖိုဒါ** | ရွေးချယ်ရန် browse လုပ်ပါ | ဥပမာ - ဒီ repo ထဲမှ `workshop/lab02-multi-agent/` |
-| **အေးဂျင့်အမည်** | `PersonalCareerCopilot` | စီမံကိန်းဒိုင်ရေးတွင် ဘာသာဖြစ်မည် |
-| **Model Deployment** | သင့်ထည့်ထားသော မော်ဒယ် ရွေးချယ်ပါ | မှတ်တမ်း ၁ မှ `gpt-4.1-mini` ကဲ့သို့ |
-
-၄။ **Create** ကို နှိပ်ကာ စီမံကိန်းကို ဖန်တီးပါ။ VS Code သည် ဖိုင်များ ကို ထုတ်ပေးပြီး ဖိုဒါကို ဖွင့်ပါလိမ့်မည်။
-
-> **အကြံပြုချက်:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) သည် မလျှာအေးဂျင့် ဖွံ့ဖြိုးမှုအတွက် အမြန်နှုန်းနှင့် အရည်အသွေးကို သင့်တော်စွာ ဖြည့်ဆည်းပေးသည်။
+> **အခြားနည်းလမ်း:** ကို နှိပ်ပါ **Foundry Toolkit** Activity Bar ရှိ အိုင်ကွန်ကို နှိပ်ပြီး → **+** ဘေးရှိ အိုင်ကွန်ကို နှိပ်ပါ **Hosted Agents** → **Create New Hosted Agent**.
 
 ---
 
-## အဆင့် ၃ - ဖန်တီးပြီးသော စီမံကိန်းကို ကြည့်ရှုခြင်း
+## အဆင့် ၂: ဆက်တင်များကို ရွေးပါ
 
-ဖန်တီးမှုပြီးဆုံးသည်နောက် Explorer (`Ctrl+Shift+E`) တွင် အောက်ပါ ဖိုင်များ တွေ့ရမည်။
+![နမူနာမှ Hosted Agent ဖန်တီးခြင်း - Workflows template ကို ရွေးထားသည့် Agent Details တက်ဘ်](../../../../../translated_images/my/02-scaffold-wizard-details.af4798708b4a87f4.webp)
+
+1. ဘယ်ဘက် လမ်းညွှန်မှုရှိ/ရွေးချယ်စရာများကဏ္ဍတွင် အောက်ပါတို့ကို ရွေးပါ:
+
+| မီနူး | ရွေးချယ်မှု | မှတ်ချက်များ |
+|--------|-----------|-------|
+| **ဘာသာစကား** | Python | C# (.NET) ကိုလည်း ပံ့ပိုးထားသည် |
+| **ဖရိမ်ဝပ်** | Agent Framework | ပေးဆောင်သည် `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **API အမျိုးအစား** | Response API | `POST /responses` - ပလက်ဖောင်းက စီမံပေးသော မှတ်တမ်း၊ streaming ပံ့ပိုးမှု |
+| **Template** | **Workflows** | တောင်းဆိုချက်များကို အေးဂျင့်များစွာမှတစ်ဆင့် အစဉ်လိုက် လုပ်ဆောင်သည် |
+
+2. ရွေးပြီးပါက **ရှေ့သို့**
+
+![နမူနာမှ Hosted Agent ဖန်တီးခြင်း - ဖိုင်တွဲအမည်အဖြစ် PersonalCareerCopilot ပြထားသည့် Create တက်ဘ်](../../../../../translated_images/my/02-scaffold-wizard-create.ae0c285c309698ba.webp)
+
+3. နောက်ဝင်းဒိုးတွင် အောက်ပါတို့ကို ရွေးပါ:
+
+| မီနူး | ရွေးချယ်မှု | မှတ်ချက်များ |
+|--------|-----------|-------|
+| **Workspace ဖိုင်တွဲ** | ရည်ရွယ်ထားသော ဖိုင်တွဲသို့ သွားရန် Browse ကိုနှိပ်ပါ | ဥပမာ `workshop/lab02-multi-agent/` ဤ repo အတွင်းရှိ |
+| **အေးဂျင့်အမည်** | `PersonalCareerCopilot` | ဤအမည်သည် ပရောဂျက်လမ်းညွှန်ဖိုင်တွဲ၏ အမည်ဖြစ်လာမည် |
+| **Model Deployment** | အသုံးပြုရန် deploy လုပ်ထားသော model ကို ရွေးပါ | ဥပမာ `gpt-4.1-mini` Lab 01 မှ |
+
+4. ကို နှိပ်၍ **ဖန်တီးပါ** ပရောဂျက်၏ အခြေခံဖွဲ့စည်းပုံကို ဖန်တီးရန်။ VS Code သည် ဖိုင်များကို ထုတ်ပေးပြီး ဖိုင်တွဲကို ဖွင့်ပေးပါမည်။
+
+> **အကြံပြုချက်:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) သည် အေးဂျင့်များစွာပါဝင်သော ဖွံ့ဖြိုးတည်ဆောက်မှုအတွက် မြန်နှုန်းနှင့် အရည်အသွေးကို ကောင်းစွာ မျှတစေသည်။
+
+---
+
+## အဆင့် ၃: ထုတ်ပေးထားသော ပရောဂျက်ကို စစ်ဆေးပါ
+
+အခြေခံဖွဲ့စည်းပုံ ဖန်တီးပြီးနောက် Explorer တွင် အောက်ပါဖိုင်များကို မြင်ရကြောင်း အတည်ပြုပါ (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,33 +81,33 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-> **အရေးကြီးချက်:** ဒီဖန်တီးထားသော ဖိုဒါကို VS Code မှာတိုက်ရိုက်ဖွင့်၍ `.vscode/launch.json` နှင့် `tasks.json` များမှ F5 debugging အတွက် မှန်ကန်စွာ လုပ်ဆောင်နိုင်စေရန်ဖြစ်သည်။
+> **အရေးကြီးသည်:** ဤအခြေခံဖွဲ့စည်းပုံပါ ဖိုင်တွဲကို VS Code တွင် တိုက်ရိုက်ဖွင့်ပါ၊ သို့မှသာ `.vscode/launch.json` နှင့် `tasks.json` တို့သည် F5 ဖြင့် အမှားရှာဖွေစစ်ဆေးရာတွင် မှန်ကန်စွာ အလုပ်လုပ်မည်ဖြစ်သည်။
 
-### အဓိကဖိုင်များ ရှင်းလင်းချက်
+### အဓိကဖိုင်များ၏ ရှင်းလင်းချက်
 
 | ဖိုင် | ရည်ရွယ်ချက် |
 |------|---------|
-| `agent.yaml` | `kind: hosted` ထုတ်ဖေါ်၊ အတ်မှတ်ချိတ်ဆက်၊ `/responses` ဆက်သွယ်ရေးပုံစံ သတ်မှတ်သည် |
-| `main.py` | စတတ်ဘ် - တစ်ခုတည်းသော `FoundryChatClient` → `Agent` → `ResponsesHostServer` ဖြစ်သည်။ မော်ဂျူး ၃ တွင် ၄ အေးဂျင့် နှင့် `WorkflowBuilder` ဖြင့် အစားထိုးမည် |
-| `Dockerfile` | `python:3.12-slim`, `requirements.txt` တပ်ဆင်ပြီး port 8088 ဖော်ပြ၊ `python main.py` ကို chạy စေသည် |
-| `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` များပါ၀င်သည် |
+| `agent.yaml` | ကြေညာသည် `kind: hosted`၊ environment variable များကို ချိတ်ဆက်သတ်မှတ်ပြီး `/responses` ပရိုတိုကောကို သတ်မှတ်သည် |
+| `main.py` | အခြေခံပုံစံ - `FoundryChatClient` → `Agent` → `ResponsesHostServer`တစ်ခု။ ၎င်းကို အေးဂျင့် ၄ ခုနှင့် `WorkflowBuilder` ဖြင့် မော်ဂျူး ၃ တွင် အစားထိုးပါ |
+| `Dockerfile` | `python:3.12-slim`ကို ထည့်သွင်းပြီး `requirements.txt`ကို ဖော်ထုတ်ကာ port 8088 ကို ဖွင့်ပြီး `python main.py` |
+| `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
-> **ရင်းမြစ်:** ပြီးပြည့်စုံသော ဖန်တီးမှုအကြောင်းအရာကို [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) နှင့် [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) တွင် ကြည့်ရှုနိုင်သည်။
-
----
-
-### ✅ စစ်ဆေးချက်
-
-- [ ] မေးစပ် ကိန်းတော့ပြီးစီး - Explorer တွင် စီမံကိန်း ဖိုဒါအသစ် တွေ့ရသည်
-- [ ] မျှော်လင့်သော ဖိုင်များ ပြည့်စုံသည် - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
-- [ ] `agent.yaml` တွင် `kind: hosted` နှင့် `protocol: responses` ပြသည်
-- [ ] `main.py` တွင် `Agent`, `FoundryChatClient`, `ResponsesHostServer` ကို import ပြုလုပ်သည်
-- [ ] ဖန်တီးထားသော ဖိုဒါသည် VS Code အလုပ်လုပ်ရာ မျဉ်းကြောင်း ဦးရိုးအဖြစ် ဖွင့်ထားသည်
-- [ ] သင်သည် `main.py` သည် စတတ်ဘ်ဖြစ်ပြီး - `WorkflowBuilder` ကို မော်ဂျူး ၃ တွင် ထည့်သွင်းမည်ဟု နားလည်ထားသည်
+> **ကိုးကားရန်:** ကြည့်ပါ [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) နှင့် [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) တို့တွင် ထုတ်ပေးထားသော အကြောင်းအရာအပြည့်အစုံကို ကြည့်နိုင်သည်။
 
 ---
 
-**မတိုင်ခင်:** [01 - Understand Multi-Agent Architecture](01-understand-multi-agent.md) · **နောက်တစ်ခု:** [03 - Configure Agents & Environment →](03-configure-agents.md)
+### ✅ စစ်ဆေးရန်
+
+- [ ] Wizard ဖြင့် အခြေခံဖွဲ့စည်းပုံ ဖန်တီးပြီးပါပြီ - ပရောဂျက်ဖိုင်တွဲအသစ်ကို Explorer တွင် မြင်ရသည်
+- [ ] မျှော်မှန်းထားသော ဖိုင်အားလုံး ရှိနေသည်: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
+- [ ] `agent.yaml` တွင် `kind: hosted` နှင့် `protocol: responses`
+- [ ] `main.py` ကို import လုပ်သည် `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] အခြေခံဖွဲ့စည်းပုံ ဖန်တီးထားသော ဖိုင်တွဲကို VS Code workspace ၏ အမြစ်အဖြစ် ဖွင့်ထားသည်
+- [ ] နားလည်ထားသည် `main.py` သည် အခြေခံပုံစံသာဖြစ်ပြီး - `WorkflowBuilder` ကို မော်ဂျူး ၃ တွင် ထည့်သွင်းမည်ဖြစ်သည်
+
+---
+
+**ယခင်:** [၀၁ - အေးဂျင့်များစွာပါဝင်သော တည်ဆောက်ပုံကို နားလည်ခြင်း](01-understand-multi-agent.md) · **နောက်တစ်ခု:** [၀၃ - အေးဂျင့်များနှင့် ပတ်ဝန်းကျင်ကို ပြင်ဆင်သတ်မှတ်ခြင်း →](03-configure-agents.md)
 
 ---
 

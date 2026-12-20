@@ -3,100 +3,100 @@
 ⏱️ ~10 min
 
 > [!WARNING]
-> **Aperçu & Limitations :** Les [agents hébergés](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) sont actuellement en **aperçu public** - non recommandés pour des charges de travail en production. Prenez en compte ce qui suit :
-> - **Les régions prises en charge sont limitées** - vérifiez la [disponibilité par région](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) avant de créer des ressources. Si vous choisissez une région non prise en charge, le déploiement échouera.
-> - Le package `azure-ai-agentserver-agentframework` est en pré-version - les API peuvent changer entre les versions.
-> - Limites d'échelle : les agents hébergés supportent 0 à 5 réplicas (y compris le passage à zéro).
-> - Certaines fonctionnalités présentées dans cet atelier peuvent évoluer à mesure que le service se dirige vers la GA.
+> **Aperçu et limites:** [Agents hébergés](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) sont actuellement en **préversion publique** - déconseillée pour les charges de travail en production. Tenez compte des points suivants :
+> - **Le nombre de régions prises en charge est limité** - vérifiez la [disponibilité des régions](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) avant de créer des ressources. Si vous choisissez une région non prise en charge, le déploiement échouera.
+> - Le `agent-framework-foundry-hosting` package est en préversion - les API peuvent changer d'une version à l'autre.
+> - Limites de mise à l'échelle : les agents hébergés prennent en charge de 0 à 5 réplicas (y compris la mise à l'échelle jusqu'à zéro).
+> - Certaines fonctionnalités présentées dans cet atelier peuvent changer à mesure que le service approche de la disponibilité générale.
 
-## Ce que vous allez construire
+## Ce que vous allez créer
 
-Dans cet atelier, vous construirez un agent **« Expliquez-le-moi comme si j’étais un cadre »** — un agent IA hébergé qui prend des mises à jour techniques complexes et les reformule sous forme de résumés exécutifs en anglais clair.
+Dans cet atelier, vous allez créer un **"Explique comme si je m'adressais à un dirigeant"** agent hébergé par IA qui transforme des mises à jour techniques complexes en résumés destinés aux dirigeants, rédigés en langage clair.
 
 ```mermaid
 flowchart LR
-    A["🧑‍💻 Vous envoyez une\nmise à jour technique"] --> B["🤖 Agent de\nrésumé exécutif"]
-    B --> C["📝 Résumé exécutif\nen langage clair"]
+    A["🧑‍💻 You send a\ntechnical update"] --> B["🤖 Executive Summary\nAgent"]
+    B --> C["📝 Plain-English\nexecutive summary"]
 ```
 
-**L’agent utilise :**
-- **Microsoft Agent Framework** - pour la logique et la structure de l’agent
-- **Foundry Toolkit for VS Code** - pour générer la structure, tester localement, et déployer
-- **Un modèle IA** (ex. `gpt-4.1-mini/gpt-5-mini`) - pour générer les résumés
+**L'agent utilise:**
+- **Microsoft Agent Framework** - pour la logique et la structure de l'agent
+- **Foundry Toolkit for VS Code** - pour créer le squelette, effectuer des tests en local et déployer l'agent
+- **Un modèle d'IA** (par exemple, `gpt-4.1-mini/gpt-5-mini`) - pour générer les résumés
 
-À la fin de ce laboratoire, vous aurez un agent fonctionnel que vous pourrez tester localement via l’Agent Inspector, et éventuellement déployer dans le cloud.
+À la fin de ce labo, vous disposerez d'un agent fonctionnel que vous pourrez tester en local avec Agent Inspector et, si vous le souhaitez, déployer dans le cloud.
 
 ---
 
-## Qu’est-ce qu’un agent hébergé ?
+## Que sont les agents hébergés ?
 
-Un **agent hébergé** est un agent IA qui s’exécute en tant que service géré dans Microsoft Foundry. Plutôt que de gérer votre propre infrastructure, vous empaquetez le code de votre agent dans un conteneur et Foundry s’occupe de la montée en charge, de l’hébergement, et de l’exposition via un point de terminaison HTTP standard.
+Un **agent hébergé** est un agent d'IA exécuté en tant que service géré dans Microsoft Foundry. Au lieu de gérer votre propre infrastructure, vous empaquetez le code de votre agent dans un conteneur et Foundry se charge de la mise à l'échelle, de l'hébergement et de l'exposition de l'agent via un point de terminaison HTTP standard.
 
-| Concept | Ce que ça signifie |
+| Concept | Signification |
 |---------|--------------|
-| **Agent** | Votre code Python qui reçoit un message utilisateur, appelle un modèle IA, et renvoie une réponse structurée |
-| **Hébergé** | Foundry exécute votre conteneur pour vous - pas de VM, pas de Kubernetes, pas d’infrastructure à gérer |
-| **Protocole des réponses** | Une API HTTP standard (`POST /responses`) que tout client peut appeler pour interagir avec votre agent |
-| **Agent Inspector** | Une interface de test locale (intégrée dans Foundry Toolkit) qui vous permet de dialoguer avec votre agent avant le déploiement |
+| **Agent** | Votre code Python qui reçoit un message utilisateur, appelle un modèle d'IA et renvoie une réponse structurée |
+| **Hébergé** | Foundry exécute votre conteneur pour vous - pas de machines virtuelles, pas de Kubernetes, aucune infrastructure à gérer |
+| **Protocole de réponses** | Une API HTTP standard (`POST /responses`) que n'importe quel client peut appeler pour interagir avec votre agent |
+| **Agent Inspector** | Une interface de test locale (intégrée à Foundry Toolkit) qui vous permet de discuter avec votre agent avant son déploiement |
 
-Dans cet atelier, vous passerez de zéro à un agent entièrement hébergé – ou vous pourrez vous arrêter au test local si vous préférez.
+Dans cet atelier, vous partirez de zéro pour créer un agent entièrement hébergé - ou vous arrêterez aux tests locaux si vous le préférez.
 
 ---
 
-## Choisissez votre chemin
+## Choisissez votre parcours
 
-> ⚠️ **Choisissez un chemin avant de continuer.** Votre choix déterminera les outils à installer et les modules à suivre. Vous pouvez basculer du Chemin B → Chemin A plus tard si vous obtenez un abonnement.
+> ⚠️ **Choisissez un parcours avant de continuer.** Votre choix détermine les outils à installer et les modules concernés. Si vous obtenez un abonnement, vous pourrez passer ultérieurement du parcours B au parcours A.
 
 <details open>
-<summary><strong>🅰️ Chemin A - Cloud Azure (nécessite un abonnement Azure)</strong></summary>
+<summary><strong>🅰️ Parcours A - Cloud Azure (abonnement Azure requis)</strong></summary>
 
 | | Détails |
 |---|---|
-| **Pour qui ?** | Vous avez un abonnement Azure actif et pouvez créer des ressources Foundry |
-| **Modèle** | Azure OpenAI via Foundry (ex. `gpt-4.1-mini/gpt-5-mini`) |
+| **À qui s'adresse ce parcours ??** | Vous disposez d'un abonnement Azure actif et pouvez créer des ressources Foundry |
+| **Modèle** | Azure OpenAI via Foundry (par exemple, `gpt-4.1-mini/gpt-5-mini`) |
 | **Modules couverts** | Tous les modules (00–07) |
-| **Déploiement dans le cloud ?** | ✅ Oui - déploiement complet de bout en bout |
+| **Déployer dans le cloud?** | ✅ Oui - déploiement complet de bout en bout |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ Chemin B - Local / niveau gratuit (pas besoin d’abonnement Azure)</strong></summary>
+<summary><strong>🅱️ Parcours B - Local / offre gratuite (aucun abonnement Azure requis)</strong></summary>
 
 | | Détails |
 |---|---|
-| **Pour qui ?** | MVPs, étudiants, ou toute personne sans accès Azure |
-| **Modèle** | **Foundry Local** (gratuit, s’exécute sur votre machine) |
-| **Modules couverts** | Modules 00–04 (pas de déploiement ni de vérification cloud) |
-| **Déploiement dans le cloud ?** | ❌ Non - test local uniquement via Agent Inspector |
+| **À qui s'adresse ce parcours ??** | Aux MVP, aux étudiants et à toute personne sans accès à Azure |
+| **Modèle** | **Foundry Local** (gratuit, s'exécute sur votre machine) |
+| **Modules couverts** | Modules 00–04 (ignorer le déploiement et la vérification dans le cloud) |
+| **Déployer dans le cloud?** | ❌ Non - tests locaux uniquement avec Agent Inspector |
 
 </details>
 
 ---
 
-## Tous chemins : Outils requis
+## Tous les parcours : outils requis
 
-Installez chaque outil ci-dessous. Après installation, vérifiez qu’il fonctionne en lançant la commande de vérification.
+Installez chacun des outils ci-dessous. Après l'installation, vérifiez qu'il fonctionne en exécutant la commande de vérification.
 
-| # | Outil | Version | Installation | Vérification (Sortie attendue) |
+| # | Outil | Version | Installation | Vérification (Résultat attendu) |
 |---|------|---------|---------|---------------------------|
-| 1 | **Visual Studio Code** | Dernière version | [code.visualstudio.com](https://code.visualstudio.com/) | S’ouvre sans erreurs |
-| 2 | **Python** | 3.12 ou supérieur| [python.org/downloads](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
-| 3 | **Foundry Toolkit for VS Code** | Dernière version | ID d’extension : `ms-windows-ai-studio.windows-ai-studio` | Icône Foundry dans la barre d’activité |
-| 4 | **Extension Python pour VS Code** | Dernière version | ID d’extension : `ms-python.python` | Installée dans le panneau Extensions |
+| 1 | **Visual Studio Code** | Dernière version | [code.visualstudio.com](https://code.visualstudio.com/) | S'ouvre sans erreur |
+| 2 | **Python** | 3.12 ou version ultérieure| [python.org/téléchargements](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
+| 3 | **Foundry Toolkit for VS Code** | Dernière version | ID de l'extension : `ms-windows-ai-studio.windows-ai-studio` | Icône Foundry dans la barre d'activité |
+| 4 | **Extension Python pour VS Code** | Dernière version | ID de l'extension : `ms-python.python` | Installée dans le panneau Extensions |
 
 > [!TIP]
-> **Conseils pro pour l’installation :**
-> - **Chemin Python (Windows) :** Cochez toujours **« Ajouter Python au PATH »** à l’écran initial de l’installeur Python. Sans cela, `python` ne sera pas reconnu dans votre terminal.
-> - **Versions multiples de Python :** Si vous avez Python 3.10 et 3.12 installés, utilisez `python3.12 -m venv .venv` pour garantir l’utilisation de la bonne version dans votre environnement virtuel.
-> - **Docker WSL 2 (Windows) :** Lors de l’installation de Docker Desktop, assurez-vous que **l’arrière-plan WSL 2** est sélectionné. Docker avec Hyper-V est plus lent et peut poser des problèmes lors des builds de conteneurs Foundry.
-> - **Docker ne démarre pas ?** Attendez 30 à 60 secondes après le lancement de Docker Desktop. Lancez `docker info` - si vous voyez « Cannot connect to the Docker daemon », Docker est encore en cours d’initialisation.
-> - **Extensions VS Code qui ne se chargent pas ?** Après avoir installé les extensions, rechargez la fenêtre : `Ctrl+Shift+P` → `Developer: Reload Window`.
+> **Conseils d'installation:**
+> - **PATH de Python (Windows):** Vérifiez toujours que l'option **"Add Python to PATH"** est cochée sur le premier écran du programme d'installation de Python. Sans cela, `python` ne sera pas reconnu dans votre terminal.
+> - **Plusieurs versions de Python:** Si Python 3.10 et 3.12 sont toutes deux installées, utilisez `python3.12 -m venv .venv` pour vous assurer que la bonne version est utilisée dans votre environnement virtuel.
+> - **Docker WSL 2 (Windows):** Lors de l'installation de Docker Desktop, vérifiez que le **backend WSL 2** est sélectionné. Docker avec Hyper-V est plus lent et peut causer des problèmes lors de la création de conteneurs Foundry.
+> - **Docker ne démarre pas?** Attendez 30 à 60 secondes après le lancement de Docker Desktop. Exécutez `docker info` - si le message « Cannot connect to the Docker daemon » s'affiche, Docker est encore en cours d'initialisation.
+> - **Les extensions VS Code ne se chargent pas?** Après avoir installé les extensions, rechargez la fenêtre : `Ctrl+Shift+P` → `Developer: Reload Window`.
 
-> **Utilisateurs Windows :** Cochez **« Ajouter Python au PATH »** lors de l’installation de Python.
+> **Utilisateurs de Windows:** Vérifiez que l'option **"Add Python to PATH"** est cochée lors de l'installation de Python.
 
 
 
-**Suivant :** [01 - Setup →](01-setup.md)
+**Suivant:** [01 - Configuration →](01-setup.md)
 
 ---
 

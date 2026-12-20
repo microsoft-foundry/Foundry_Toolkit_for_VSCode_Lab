@@ -1,62 +1,62 @@
-# モジュール9 - まとめと次のステップ
+# モジュール 9 - まとめと次のステップ
 
 ⏱️ 約5分
 
-**おめでとうございます！** Microsoft FoundryとFoundry Toolkit for VS Codeを使って、マルチエージェントワークフローを構築、テストし（Path Aの場合は）デプロイしました。
+**おめでとうございます!** 構築、テストし、 (Path Aの場合) Microsoft Foundry と Foundry Toolkit for VS Code を使用して、マルチエージェント ワークフローをデプロイしました。
 
 ---
 
-## 何を構築したか
+## 構築したもの
 
-**Resume → Job Fit Evaluator** － マルチエージェントホスト型ワークフローで、以下のことを行います：
-- HTTP経由で履歴書＋職務記述書を受け取る（`POST /responses`）
-- 4つの専門化されたエージェントを連続パイプラインで実行し、それぞれのエージェントが後続に必要なデータを中継
-- 適合スコア（0〜100の内訳つき）、スキルと認定のギャップリスト、および各ギャップに対するMicrosoft Learnのリンクつき個別学習ロードマップを返す
-- Microsoft Learn MCPサーバー（`https://learn.microsoft.com/api/mcp`）を呼び出して、特定されたスキルギャップごとの公式学習リソースを取得
-- Microsoft Foundry Agent Service上で単一のコンテナ化されたホスト型エージェントとして動作
+これは **Resume → Job Fit Evaluator** という、ホスト型マルチエージェント ワークフローです。次の処理を行います。
+- HTTP 経由で履歴書と求人情報を受け取る (`POST /responses`)
+- 4つの専門エージェントを順次実行する。各エージェントは、後続のエージェントが必要とするデータを引き継ぐ
+- 適合度スコアを返す (内訳付きの0～100のスコア)に加えて、スキルと資格のギャップ一覧、および各ギャップに対応する実際の Microsoft Learn リンク付きの個別学習ロードマップを返す
+- Microsoft Learn MCP サーバーを呼び出す (`https://learn.microsoft.com/api/mcp`) 特定された各スキルギャップに対応する公式の学習リソースを取得する
+- Microsoft Foundry Agent Service 内で、単一のコンテナー化されたホスト型エージェントとして実行する
 
 ---
 
-## 学んだ重要な概念
+## 学んだ主な概念
 
-| 概念 | 練習内容 |
+| 概念 | 実践した内容 |
 |---------|-------------------|
-| <strong>マルチエージェントオーケストレーション</strong> | `WorkflowBuilder`の連続パイプラインでの`add_edge()`利用 |
-| <strong>エージェント専門化</strong> | 4つの特化エージェントは1つの汎用エージェントより優れる |
-| **Content Routerパターン** | ResumeParserがルーターも兼ねる - JDテキストを `[JOB DESCRIPTION PASS-THROUGH]` セクションに保持し、下流エージェントがアクセス可能にする（`context_mode="last_agent"`では`start_executor`のみが生のユーザーメッセージを見るために必要） |
-| **Content Relayパターン** | JD Agentが`[PARSED RESUME PASS-THROUGH]`を転送し、MatchingAgentが両方のプロファイルを受け取り、ファンイングラフのORセマンティクスによる二重トリガーを回避 |
-| **MCPツール統合** | `@tool` と `streamable_http_client` で外部MCPサーバーを呼び出し |
-| <strong>ホスト型エージェントのライフサイクル</strong> | スキャフォールディング → 設定 → ローカルテスト → デプロイ → クラウド検証 |
-| **`context_mode="last_agent"`** | 各エグゼキューターは直接前任者の出力のみを見る |
-| **Foundry Toolkitワークフロー** | スキャフォールドウィザード、Agent Inspector、Workflow Visualizer、ワンクリックデプロイ |
+| <strong>マルチエージェントのオーケストレーション</strong> | `WorkflowBuilder` を使用した順次パイプライン `add_edge()` |
+| <strong>エージェントの専門化</strong> | 4つの目的に特化したエージェントは、汎用エージェント1つより優れた結果を出す |
+| <strong>コンテンツルーターパターン</strong> | ResumeParser はルーターも兼ね、JD テキストを `[JOB DESCRIPTION PASS-THROUGH]` セクション内に保持して、後続エージェントがアクセスできるようにする (が必要なのは `context_mode="last_agent"` の場合、生のユーザーメッセージを見るのが `start_executor` だけだから) |
+| <strong>コンテンツリレーパターン</strong> | JD Agent は `[PARSED RESUME PASS-THROUGH]` を転送し、MatchingAgent が両方のプロファイルを受け取れるようにする。ファンイン型グラフで発生する OR セマンティクスによる二重トリガーを回避する |
+| **MCP ツールの統合** | `@tool` + `streamable_http_client` 外部 MCP サーバーを呼び出す |
+| <strong>ホスト型エージェントのライフサイクル</strong> | スキャフォールド → 構成 → ローカルでテスト → デプロイ → クラウドで検証 |
+| **`context_mode="last_agent"`** | 各実行エージェントが参照するのは、直前のエージェントの出力のみ |
+| **Foundry Toolkit のワークフロー** | スキャフォールドウィザード、Agent Inspector、Workflow Visualizer、ワンクリックデプロイ |
 
 ---
 
 ## 完了した内容
 
 <details open>
-<summary><strong>🅰️ パスA - Foundryサブスクリプション</strong></summary>
+<summary><strong>🅰️ Path A - Foundry サブスクリプション</strong></summary>
 
-- [x] Lab 01 のセットアップ確認：プロジェクト、モデル、RBACが有効
-- [x] Workflowsテンプレートを使ったマルチエージェントプロジェクトのスキャフォールディング
-- [x] 4つのエージェント指示セットの作成（ResumeParser、JD Agent、MatchingAgent、GapAnalyzer）
-- [x] Microsoft Learn MCPツールと`streamable_http_client`の統合
-- [x] `WorkflowBuilder`でワークフローグラフを配線（連続パイプライン＋コンテンツリレー）
-- [x] 3つのスモークテストでローカルテスト（Agent Inspector） - 適合スコア、ギャップカード、MCP URL
-- [x] Foundry Agent Serviceへのデプロイ（コンテナ化、マネージドアイデンティティ）
-- [x] クラウドプレイグラウンドで確認 - ローカル結果との構造的整合性
+- [x] Lab 01 のセットアップを確認：プロジェクト、モデル、RBAC が引き続き有効
+- [x] Workflows テンプレートを使用してマルチエージェント プロジェクトをスキャフォールディング
+- [x] 4つのエージェント指示セットを作成 (ResumeParser、JD Agent、MatchingAgent、GapAnalyzer)
+- [x] Microsoft Learn MCP ツールを統合 `streamable_http_client`
+- [x] ワークフローグラフを接続 `WorkflowBuilder` (コンテンツリレーを使った順次パイプライン)
+- [x] 2つのスモークテストでローカルテストを実施 (Agent Inspector) を使用し、適合度スコア、ギャップカード、MCP URL を確認
+- [x] Foundry Agent Service にデプロイ (コンテナー化、マネージド ID)
+- [x] クラウドのプレイグラウンドで検証 - ローカルの結果と構造的に一貫していることを確認
 
 </details>
 
 <details open>
-<summary><strong>🅱️ パスB - Foundry Local</strong></summary>
+<summary><strong>🅱️ Path B - Foundry Local</strong></summary>
 
-- [x] Lab 01 のセットアップ確認：Foundry Localでローカルモデル稼働中
-- [x] Workflowsテンプレートを使ったマルチエージェントプロジェクトのスキャフォールディング
-- [x] ４つのエージェント指示セット作成とワークフローグラフ配線
-- [x] Microsoft Learn MCPツールの統合
-- [x] 3つのスモークテストでローカルテスト
-- [x] クラウドリソース不要のマルチエージェント動作の検証
+- [x] Lab 01 のセットアップを確認：Foundry Local がローカルモデルで実行中
+- [x] Workflows テンプレートを使用してマルチエージェント プロジェクトをスキャフォールディング
+- [x] 4つのエージェント指示セットを作成し、ワークフローグラフを接続
+- [x] Microsoft Learn MCP ツールを統合
+- [x] 2つのスモークテストでローカルテストを実施
+- [x] クラウドリソースを必要とせずにマルチエージェントの動作を検証
 
 </details>
 
@@ -64,60 +64,60 @@
 
 ## 次のステップ
 
-### 学習を継続する
+### 学習を続ける
 
 | リソース | 説明 |
 |----------|-------------|
-| **[Agent Framework SDKリファレンス](https://learn.microsoft.com/agent-framework/)** | `agent-framework-foundry`、`WorkflowBuilder`、`AgentExecutor`のAPIドキュメント |
-| **[MCPツールカタログ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | エージェントを他のMCPサーバーに接続（Bing、GitHub、カスタム） |
-| **[知識の追加（RAG）](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | ドキュメント、ベクターストア、Bing検索でエージェントをグラウンディング |
-| **[Foundry評価機能](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | 自動評価者でエージェント品質を大規模に計測 |
-| **[Microsoft Foundryドキュメント](https://learn.microsoft.com/azure/foundry/)** | プラットフォーム全体のリファレンス |
-| **[Foundry Toolkit 新機能](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 拡張機能のリリースノートと変更履歴 |
+| **[Agent Framework SDK リファレンス](https://learn.microsoft.com/agent-framework/)** | の API ドキュメント `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[MCP ツールカタログ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | エージェントを他の MCP サーバーに接続 (Bing、GitHub、カスタム) |
+| **[ナレッジを追加 (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | ドキュメント、ベクトルストア、Bing 検索を使ってエージェントに根拠を提供 |
+| **[Foundry Evaluations](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | 自動評価ツールを使って、大規模にエージェントの品質を測定 |
+| **[Microsoft Foundry ドキュメント](https://learn.microsoft.com/azure/foundry/)** | プラットフォームの完全なリファレンス |
+| **[Foundry Toolkit - 新機能](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 拡張機能のリリースノートと変更履歴 |
 
 ### このワークフローを拡張するアイデア
 
-- **5番目のエージェントを追加** - ギャップレポートに基づく面接質問を生成する面接コーチ
-- **Bingグラウンディングツールを追加** - JD Agentが類似の求人を検索して要件を充実させる
-- <strong>履歴書データベースに接続</strong> - カスタム`@tool`経由で候補者のプロファイルをデータベースから取得
-- <strong>異なるモデルを試す</strong> - `gpt-4.1`と`gpt-4.1-mini`の出力品質と遅延を比較
-- **Foundryで評価** - Evaluations機能を使い、ゴールデンデータセットに対するフィットレポートをスコアリング
+- **5つ目のエージェントを追加** - ギャップレポートに基づいて、想定される面接の質問を作成する面接コーチ
+- **Bing グラウンディング ツールを追加** - JD Agent が類似の求人情報を検索し、要件を充実できるようにする
+- <strong>履歴書データベースに接続</strong> - カスタムの `@tool`
+- <strong>別のモデルを試す</strong> - 比較する `gpt-4.1` との `gpt-4.1-mini` 出力品質とレイテンシ
+- **Foundry で評価** - Evaluations 機能を使用して、適合度レポートをゴールデンデータセットと照合して評価する
 
-### パスBユーザー向け：クラウドデプロイにアップグレード
+### Path B のユーザー向け：クラウドデプロイにアップグレード
 
-クラウドデプロイ準備ができたら：
-1. Azureサブスクリプションを取得する（[azure.microsoft.com/free](https://azure.microsoft.com/free/)）
-2. [Lab 01, モジュール01](../../lab01-single-agent/docs/01-setup.md)を完了（プロジェクト作成、モデル展開、RBAC割当）
-3. `.env`をFoundryプロジェクトエンドポイントとモデル展開名で更新
-4. [モジュール06 - Foundryへデプロイ](06-deploy-to-foundry.md)から続行
+クラウドにデプロイする準備ができたら、次の手順を実行します。
+1. Azure サブスクリプションを取得 ([azure.microsoft.com/無料](https://azure.microsoft.com/free/))
+2. 完了する [Lab 01, Module 01](../../lab01-single-agent/docs/01-setup.md) (プロジェクトを作成し、モデルをデプロイして、RBAC を割り当てる)
+3. `.env` に Foundry プロジェクトのエンドポイントとモデルのデプロイ名を設定します。
+4. 次のモジュールから続ける [Module 06 - Foundry へのデプロイ](06-deploy-to-foundry.md)
 
 ---
 
-## リソースのクリーンアップ（任意）
+## リソースをクリーンアップ (省略可)
 
-ワークショップで作成したAzureリソースを削除する場合：
+このワークショップで作成した Azure リソースを削除する場合：
 
-### オプション1：リソースグループを削除（すべて削除）
+### オプション 1：リソースグループを削除 (すべて削除されます)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### オプション2：ホスト型エージェントだけを削除
+### オプション 2：ホスト型エージェントのみを削除
 
-1. [ai.azure.com](https://ai.azure.com) → プロジェクト → <strong>ビルド</strong> → <strong>エージェント</strong> を開く。
-2. <strong>PersonalCareerCopilot</strong>を探して<strong>削除</strong>をクリック。
+1. [ai.azure.com](https://ai.azure.com) でプロジェクトを開き、<strong>ビルド</strong> → <strong>エージェント</strong> の順に選択します。
+2. **PersonalCareerCopilot** を見つけて <strong>削除</strong> をクリックします。
 
-### オプション3：モデル展開を削除
+### オプション 3：モデルのデプロイを削除
 
-1. Foundryサイドバーでプロジェクトを展開 → <strong>モデル</strong>。
-2. モデル展開を右クリック → <strong>削除</strong>。
+1. Foundry のサイドバーでプロジェクトを展開 → <strong>モデル</strong>.
+2. モデルのデプロイを右クリック → <strong>削除</strong>.
 
-> **コスト注意:** ホストエージェントは動作時のみ課金。停止または削除で継続課金なし。モデル展開は予約容量にわずかな課金あり—不要なら削除推奨。
+> **コストに関する注意:** ホスト型エージェントの料金が発生するのは、実行中のみです。エージェントを停止または削除すれば、継続的な料金はかかりません。モデルのデプロイでは予約容量に少額の料金が発生する場合があります。使用を終えたら削除してください。
 
 ---
 
-**前へ:** [08 - トラブルシューティング](08-troubleshooting.md) · **ホーム:** [Lab 02 README](../README.md) · [ワークショップホーム](../../../README.md)
+**前へ:** [08 - トラブルシューティング](08-troubleshooting.md) · **ホーム:** [Lab 02 README](../README.md) · [ワークショップのホーム](../../../README.md)
 
 ---
 

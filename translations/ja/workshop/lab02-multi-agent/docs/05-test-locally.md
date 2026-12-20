@@ -1,63 +1,64 @@
-# モジュール 5 - ローカルでテスト
+# モジュール 5 - ローカルでのテスト
 
-⏱️ 約15分
+⏱️ ~15 分
 
-このモジュールでは、マルチエージェントワークフローをローカルで実行し、Agent Inspectorでテストし、4つのエージェントとMCPツールが正しく動作することを確認してからデプロイします。
+このモジュールでは、マルチエージェントのワークフローをローカルで実行し、Agent Inspector でテストして、デプロイ前に 4 つすべてのエージェントと MCP ツールが正しく動作することを確認します。
 
 ---
 
-## ステップ 1: エージェントサーバーを起動
+## ステップ 1: エージェントサーバーを起動する
 
-### オプションA: VS Codeタスクの使用（推奨）
+### オプション A: VS Code タスクを使用する (推奨)
 
-1. `workshop/lab02-multi-agent/PersonalCareerCopilot/` をVS Codeのフォルダーとして開きます。
-2. `Ctrl+Shift+P` を押して **Tasks: Run Task** と入力し、**Run Agent HTTP Server** を選択します。
-3. タスクが、デバッグpyをポート `5679` でアタッチし、エージェントをポート `8088` で起動します。
-4. 出力に以下が表示されるまで待ちます：
+1. 開き `workshop/lab02-multi-agent/PersonalCareerCopilot/` を VS Code のフォルダーとして。
+2. 押して `Ctrl+Shift+P` → 入力し **Tasks: Run Task** → 選択 **Run Agent HTTP Server**.
+3. このタスクは、debugpy をポート `5679` でアタッチし、エージェントをポート `8088`.
+4. 出力に起動メッセージが表示され、その後サーバー独自の準備完了メッセージが表示されるまで待ちます (その間にほかのログ行も表示されます):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### オプションB: F5（デバッグモード）の使用
+### オプション B: F5 を使用する (デバッグモード)
 
-1. `F5` を押し、**Debug Local Agent HTTP Server** を選択します。
-2. サーバーがフルブレークポイントサポート付きで起動します。MCP応答やエージェント出力の確認に便利です。
-
----
-
-## ステップ 2: Agent Inspectorを開く
-
-1. `Ctrl+Shift+P` を押し、**Foundry Toolkit: Open Agent Inspector** と入力します。
-2. Agent InspectorがVS Codeパネルとして開き、`http://localhost:8088` に接続されます。
-3. エージェントのインターフェースがメッセージを受け取る準備ができているはずです。
-
-![Agent Inspector open and ready - Playground shows the welcome prompt](../../../../../translated_images/ja/04-debug-console-matching-input.ed5c06395e25aec0.webp)
-
-> **Agent Inspectorが開かない場合:** サーバーが完全に起動していることを確認してください（「Server running」のログを表示）。ポート5679が使用中の場合は、[モジュール 8 - トラブルシューティング](08-troubleshooting.md)を参照してください。
+1. 押して `F5` → 選択 **Debug Local Agent HTTP Server**.
+2. サーバーがブレークポイントを完全にサポートした状態で起動します。MCP の応答やエージェントの出力を調べるのに便利です。
 
 ---
 
-## ステップ 2b: （オプション）Workflow Visualizerを開く
+## ステップ 2: Agent Inspector を開く
 
-Foundry Toolkitには、エージェントの相互作用をリアルタイムで表示する<strong>Workflow Visualizer</strong>があります。これは特にマルチエージェントのデバッグに役立ちます。
+1. 押して `Ctrl+Shift+P` → 入力し **Foundry Toolkit: Open Agent Inspector**.
+2. Agent Inspector が VS Code パネルとして開き、 `http://localhost:8088`.
+3. エージェントのインターフェイスが表示され、メッセージを受け付ける状態になっていることを確認します。
 
-1. `Ctrl+Shift+P` を押し、**Foundry Toolkit: Open Visualizer for Hosted Agents** と入力します。
-2. 実行中のグラフを示す新しいVS Codeタブが開きます。
-3. Agent Inspectorでメッセージを送信すると、ビジュアライザーは自動で更新されます。緑のノードは完了したエージェントを示し、アニメーション付きのエッジはデータフローを示します。
+![Agent Inspector が開き、使用可能な状態 - Playground にウェルカム プロンプトが表示されている](../../../../../translated_images/ja/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **ポート競合:** すでにビジュアライザーポートが使用されている場合は、VS Codeの設定 → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port** で変更してください。
+> **Agent Inspector が開かない場合:** サーバーが完全に起動していることを確認します (「 `Running on http://0.0.0.0:8088` ログ)」が表示されます。ポート 5679 が使用中の場合は、 [モジュール 8 - トラブルシューティング](08-troubleshooting.md).
 
 ---
 
-## ステップ 3: スモークテストを実行
+## ステップ 2b: (オプション) Workflow Visualizer を開く
 
-以下の3つのテストを順に実行します。各テストはワークフローを段階的に検証します。
+Foundry Toolkit にはリアルタイムの **Workflow Visualizer** が含まれており、グラフの実行中にエージェントがどのようにやり取りするかを表示します。これはマルチエージェントのデバッグに特に便利です。
 
-### テスト1: 基本的な履歴書＋職務記述書
+1. 押して `Ctrl+Shift+P` → 入力し **Foundry Toolkit: Open Visualizer for Hosted Agents**.
+2. ライブ実行グラフを表示する新しい VS Code タブが開きます。
+3. Agent Inspector でメッセージを送信すると、ビジュアライザーが自動的に更新されます。緑色のノードは完了したエージェントを示し、アニメーション付きのエッジはデータの流れを示します。
 
-次の内容をAgent Inspectorに貼り付けます：
+> **ポートの競合:** ビジュアライザーのポートがすでに使用されている場合は、VS Code の設定 → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+
+---
+
+## ステップ 3: スモークテストを実行する
+
+次の 2 つのテストを順番に実行します。それぞれ、ワークフローを段階的に詳しくテストします。
+
+### テスト 1: 基本的な履歴書 + 職務記述書
+
+次の内容を Agent Inspector に貼り付けます:
 
 ```
 Resume:
@@ -75,33 +76,33 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**期待される出力構造：**
+**期待される出力の構成:**
 
-応答には4つのエージェントの出力が順番に含まれるべきです：
+応答には、次の 4 つのエージェントの出力が順番に含まれているはずです:
 
-1. **Resume Parser出力** - 2つのラベル付きセクション：`[PARSED RESUME]`（候補者プロファイルとスキルのグルーピング）、`[JOB DESCRIPTION PASS-THROUGH]`（JDエージェントに渡す職務記述の原文）
-2. **JD Agent出力** - 必須スキルと優遇スキルを分けた構造化要件
-3. **Matching Agent出力** - 0-100の適合スコアと内訳、適合したスキル、欠如スキル、ギャップ
-4. **Gap Analyzer出力** - 欠如スキルごとに個別のギャップカード、Microsoft LearnのURL付き
+1. **Resume Parser の出力** - ラベル付きの 2 つのセクション: `[PARSED RESUME]` (スキルを分類してまとめた候補者プロフィール) および `[JOB DESCRIPTION PASS-THROUGH]` (JD Agent に渡される JD の原文)
+2. **JD Agent の出力** - 必須スキルと優先スキルを分けた、構造化された要件
+3. **Matching Agent の出力** - 適合スコア (0-100) 内訳、一致するスキル、不足しているスキル、ギャップ
+4. **Gap Analyzer の出力** - 不足している各スキルについての個別のギャップカード。各カードに Microsoft Learn の URL が含まれる
 
-![Agent Inspector showing complete response with fit score, gap cards, and Microsoft Learn URLs](../../../../../translated_images/ja/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector に、適合スコア、ギャップカード、Microsoft Learn の URL を含む完全な応答が表示されている](../../../../../translated_images/ja/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Agent Inspector response panel showing learning resources with Microsoft Learn links](../../../../../translated_images/ja/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Agent Inspector の応答パネルに、Microsoft Learn のリンクを含む学習リソースが表示されている](../../../../../translated_images/ja/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### テスト1で確認すべきこと
+### テスト 1 で確認すること
 
-| 確認 | 期待値 | 合格？ |
+| 確認項目 | 期待される結果 | 合格? |
 |-------|----------|-------|
-| 適合スコアが含まれている | 0-100の範囲の数値と内訳 | |
-| 適合スキルがリストされている | Python、CI/CD（一部）、など | |
-| 欠如スキルがリストされている | Azure、Kubernetes、Terraform、など | |
-| 欠如スキルごとにギャップカードがある | スキル1つにつき1枚のカード | |
-| Microsoft LearnのURLが存在する | 実際の `learn.microsoft.com` のリンク | |
-| 応答にエラーメッセージがない | クリーンで構造化された出力 | |
+| 応答に適合スコアが含まれている | 内訳付きで 0～100 の数値 | |
+| 一致するスキルが一覧表示されている | Python、CI/CD (一部一致)など | |
+| 不足しているスキルが一覧表示されている | Azure、Kubernetes、Terraform など | |
+| 不足している各スキルにギャップカードがある | スキルごとに 1 枚 | |
+| Microsoft Learn の URL が含まれている | 実際の `learn.microsoft.com` リンク | |
+| 応答にエラーメッセージがない | 構造化されたクリーンな出力 | |
 
-### テスト2: エッジケース - 高適合候補者
+### テスト 2: エッジケース - 適合度の高い候補者
 
-JDに非常に近い履歴書を貼り付けて、GapAnalyzerが高適合シナリオを扱うか検証します：
+JD によく合致する履歴書を貼り付けて、GapAnalyzer が適合度の高いケースを適切に処理することを確認します:
 
 ```
 Resume:
@@ -120,40 +121,40 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**期待される動作：**
-- 適合スコアは **80以上**（ほとんどのスキルが一致）
-- ギャップカードは基礎学習よりも実践向け準備に重点を置く
-- GapAnalyzerの指示は「適合度80以上の場合は実践・面接準備に注力する」と記載
+**期待される動作:**
+- 適合スコアは **80+** (ほとんどのスキルが一致している)
+- ギャップカードは、仕上げや/面接への準備に焦点を当て、基礎学習を中心としない
+- GapAnalyzer の指示には次のようにあります: 「適合度が >= 80 の場合は、仕上げや/面接への準備に焦点を当てる」
 
 ---
 
-## ステップ 4: 自分のデータでテスト（オプション）
+## ステップ 4: 独自のデータでテストする (任意)
 
-自分の履歴書と実際の職務記述を貼り付けて試してください。これにより以下を確認できます：
+自分の履歴書と実際の職務記述書を貼り付けてみてください。次の点を確認できます:
 
-- エージェントが異なる履歴書形式（年代順、機能別、ハイブリッド）を扱えること
-- JDエージェントが異なるJDスタイル（箇条書き、段落、構造化）を処理できること
-- MCPツールが実際のスキルに関連するリソースを返すこと
-- ギャップカードが特定の経歴にパーソナライズされていること
+- エージェントがさまざまな履歴書形式に対応する (時系列型、機能別型、ハイブリッド型)
+- JD Agent がさまざまな JD の形式に対応する (箇条書き、段落、構造化形式)
+- MCP ツールが実際のスキルに関連するリソースを返す
+- ギャップカードがあなたの経歴に合わせて作成される
 
-> **プライバシー - パスA（Foundryクラウド）：** 履歴書と職務記述のテキストは推論のためAzure OpenAIデプロイメントに送信されますが、ワークショップの基盤でログや保存はされません。名前は「Jane Doe」などの仮名を使用してもかまいません。
+> **プライバシー - パス A (Foundry クラウド):** 履歴書と JD のテキストは推論のために Azure OpenAI デプロイに送信されます。ワークショップのインフラストラクチャによってログに記録または保存されることはありません。仮名を使用してください (例: 「Jane Doe」) 必要に応じて。
 >
-> **プライバシー - パスB（Foundryローカル）：** 4つのエージェントの推論はすべて端末上で完結します。履歴書や職務記述テキストは<strong>端末外に一切出ません</strong>。唯一の外部呼び出しは、MCPツールが `https://learn.microsoft.com/api/mcp` からスキル名のみを送ってリソースを得ることです。個人情報は含まれません。
+> **プライバシー - パス B (Foundry Local):** 4 つすべてのエージェントによる推論が、すべてデバイス上で実行されます。履歴書と職務記述書のテキストが <strong>デバイスの外に出ることはありません</strong>. 外部への呼び出しは、MCP ツールがリソースを取得する場合のみです。 `https://learn.microsoft.com/api/mcp`このクエリに含まれるのはスキル名だけで、個人データは含まれません。
 
 ---
 
 ### チェックポイント
 
-- [ ] ポート `8088` でサーバーが正常に起動している（ログに「Server running」が表示されている）
-- [ ] Agent Inspectorが開き、エージェントに接続されている
-- [ ] テスト1：適合スコア、適合/欠如スキル、ギャップカード、Microsoft Learnリンクを含む完全な応答
-- [ ] テスト2：高適合候補者に対して80以上のスコアが付き、実践準備中心の推奨が得られる
-- [ ] すべてのギャップカードが存在する（欠如スキル1つにつき1枚、切り捨てなし）
-- [ ] サーバー端末にエラーやスタックトレースがない
+- [ ] サーバーがポート `8088` (で正常に起動し、ログに `Running on http://0.0.0.0:8088`)
+- [ ] Agent Inspector が開き、エージェントに接続されている
+- [ ] テスト 1: 適合スコア、一致するスキル、不足しているスキル、ギャップカード、/Microsoft Learn の URL を含む完全な応答
+- [ ] テスト 2: 適合度の高い候補者のスコアが 80 以上で、仕上げに重点を置いた推奨事項が表示される
+- [ ] すべてのギャップカードが表示されている (不足しているスキルごとに 1 枚。省略されていない)
+- [ ] サーバーのターミナルにエラーやスタックトレースがない
 
 ---
 
-**前へ:** [04 - オーケストレーションパターン](04-orchestration-patterns.md) · **次へ:** [06 - Foundryへのデプロイ →](06-deploy-to-foundry.md)
+**前へ:** [04 - オーケストレーションのパターン](04-orchestration-patterns.md) · **次へ:** [06 - Foundry へのデプロイ →](06-deploy-to-foundry.md)
 
 ---
 

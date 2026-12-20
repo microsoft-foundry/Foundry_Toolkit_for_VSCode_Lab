@@ -1,15 +1,15 @@
-# Modulo 4 - Testare localmente
+# Modulo 4 - Test in locale
 
 ⏱️ ~10 min
 
-In questo modulo, avvii il tuo agente localmente e ne convalidi il corretto funzionamento utilizzando **test funzionali happy-path**. Userai l'Agent Inspector (interfaccia grafica) o chiamate HTTP dirette per confermare che l'agente produca risposte strutturate e accurate.
+In questo modulo eseguirai il tuo agente in locale e verificherai che funzioni correttamente usando **test funzionali del percorso ideale**. Userai Agent Inspector (interfaccia visiva) oppure chiamate HTTP dirette per confermare che l'agente produca risposte strutturate e accurate.
 
-### Flusso di test locale
+### Flusso di test in locale
 
 ```mermaid
 flowchart TD
-    A["Avvia server agent"] --> B["Apri Inspector Agente"]
-    B --> C["Invia input di test"]
+    A["Start agent server"] --> B["Open Agent Inspector"]
+    B --> C["Send test input"]
     C --> D["Agent produces 
     structured output"]
     D --> E["Validate output 
@@ -23,58 +23,60 @@ flowchart TD
 
 ---
 
-## Opzione 1: Premi F5 - Debug con Agent Inspector (consigliato)
+## Opzione 1: premi F5 - Debug con Agent Inspector (consigliata)
 
 ### Avvia il debugger
 
-1. Apri direttamente la cartella **executive-summary-agent/** in VS Code (`File → Open Folder`).
-2. Apri il pannello **Run and Debug** (`Ctrl+Shift+D`).
-3. Seleziona **Debug Local Agent Server** dal menu a tendina.
-4. Premi **F5** (o clicca ▶ Avvia Debugging).
+1. Apri la cartella **executive-summary-agent/** direttamente in VS Code (`File → Open Folder`).
+2. Apri il pannello **Run and Debug** Pannello (`Ctrl+Shift+D`).
+3. Seleziona **Debug Local Agent HTTP Server** dal menu a discesa.
+4. Premi **F5** (oppure fai clic su ▶ Start Debugging).
 
-> ⚠️ **Critico: Seleziona il tuo interprete Python**
-> Se ottieni "ModuleNotFoundError" o il debugger non si avvia, devi indicare a VS Code di usare il tuo ambiente virtuale:
+> ⚠️ **Fondamentale: seleziona l'interprete Python**
+> Se ricevi l'errore "ModuleNotFoundError" o il debugger non si avvia, devi indicare a VS Code di usare il tuo ambiente virtuale:
   > 1. Premi `Ctrl+Shift+P` $\rightarrow$ digita **Python: Select Interpreter**.
-  > 2. Seleziona l'interprete situato nella cartella `.venv` del progetto (es. `.\.venv\Scripts\python.exe` su Windows).
+  > 2. Seleziona l'interprete che si trova nella cartella `.venv` del tuo progetto (ad es., `.\.venv\Scripts\python.exe` su Windows).
   > 3. Riavvia la sessione di debug.
-> Se ricevi ancora errori, aggiorna manualmente il file `tasks.json` come segue:
-  > 1. Naviga al file `.vscode/tasks.json`
-  > 2. Trova il comando etichettato: `Run Agent/Workflow HTTP Server`
-  > 3. Aggiorna il valore del comando come segue: `"value": "${workspaceFolder}/.venv/bin/python",`
+> Se continui a ricevere errori, aggiorna manualmente il file `tasks.json` come segue:
+  > 1. Vai al `.vscode/tasks.json` file
+  > 2. Individua l'attività denominata: `Run Agent HTTP Server`
+  > 3. Aggiorna il valore del comando come segue:
+  >    - **Windows:** `"value": "${workspaceFolder}/.venv/Scripts/python.exe",`
+  >    - **macOS/Linux:** `"value": "${workspaceFolder}/.venv/bin/python",`
 
 ### Cosa succede
 
 1. Il server HTTP si avvia su `http://localhost:8088/responses`.
-2. Si apre automaticamente il pannello **Agent Inspector** - un'interfaccia chat visiva per i test.
-3. I breakpoint sono attivi in `main.py`.
+2. Il pannello **Agent Inspector** si apre automaticamente: un'interfaccia di chat visiva per i test.
+3. I punti di interruzione sono abilitati in `main.py`.
 
-Osserva il Terminale per:
+Controlla il Terminale per verificare la presenza di:
 ```
 Starting executive summary hosted agent
 Executive agent server running on http://localhost:8088
 ```
 
-> **Se l'Agent Inspector non si apre:** Premi `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
+> **Se Agent Inspector non si apre:** Premi `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
 
-![Agent Inspector connesso a localhost:8088 che mostra una risposta Executive Summary](../../../../../translated_images/it/05-agent-inspector-response.9d761cc9bd77818b.webp)
+![Agent Inspector connesso a localhost:8088, visualizzazione di una risposta di Executive Summary](../../../../../translated_images/it/05-agent-inspector-response.9d761cc9bd77818b.webp)
 
-> *Lo screenshot potrebbe mostrare un branding 'AI TOOLKIT' precedente a una versione vecchia dell'estensione.*
+> *Lo screenshot potrebbe mostrare il vecchio marchio "AI TOOLKIT" di una versione precedente dell'estensione.*
 
 ---
 
-## Opzione 2: Test tramite Terminale (alternativa)
+## Opzione 2: test tramite Terminale (alternativa)
 
 Avvia l'agente in un terminale e invia richieste da un altro:
 
 ```bash
-# Terminale 1: Avvia agente
+# Terminal 1: Start agent
 cd executive-summary-agent/
 source .venv/bin/activate
 python main.py
 ```
 
 ```bash
-# Terminale 2: Invia test (curl)
+# Terminal 2: Send test (curl)
 curl -sS -X POST http://localhost:8088/responses \
   -H "Content-Type: application/json" \
   -d '{"input": "The API latency increased due to thread pool exhaustion caused by sync calls in v3.2.", "stream": false}'
@@ -82,13 +84,13 @@ curl -sS -X POST http://localhost:8088/responses \
 
 ---
 
-## Test scenario: validazione funzionale happy-path
+## Test degli scenari: convalida funzionale del percorso ideale
 
-Esegui **tutti e tre** gli scenari sotto. Questi convalidano che il tuo agente produca output corretti e strutturati per input realistici.
+Esegui **tutti e tre gli** scenari seguenti. Verificano che l'agente produca output corretti e strutturati per input realistici.
 
-![Pannello Run and Debug di VS Code che mostra Agent Inspector in esecuzione con risposta executive summary](../../../../../translated_images/it/04-local-testing.0c9b1b37b14b0b25.webp)
+![Pannello Run and Debug di VS Code con Agent Inspector in esecuzione e una risposta di Executive Summary](../../../../../translated_images/it/04-local-testing.0c9b1b37b14b0b25.webp)
 
-### Scenario 1: Incidente IT - picco di latenza API
+### Scenario 1: incidente IT - picco di latenza API
 
 **Input:**
 ```
@@ -97,30 +99,30 @@ Root cause: thread pool starvation from synchronous calls in /orders.
 Rolled back at 10:14.
 ```
 
-**Comportamento atteso:**
-- ✅ Segue la struttura "Executive Summary" (Cosa è successo / Impatto sul business / Passo successivo)
-- ✅ Nessun gergo tecnico (niente "thread pool", né "/orders", né "v3.2")
-- ✅ Indica chiaramente l'impatto sul business (es. utenti hanno subito ritardi)
-- ✅ Include un passo successivo (es. correzione implementata, monitoraggio attivo)
+**Comportamento previsto:**
+- ✅ Rispetta la struttura di "Executive Summary" (Cosa è successo / Impatto aziendale / Passaggio successivo)
+- ✅ Non usa gergo tecnico (niente "thread pool", niente "/orders", niente "v3.2")
+- ✅ Indica chiaramente l'impatto aziendale (ad es., gli utenti hanno riscontrato ritardi)
+- ✅ Include un passaggio successivo (ad es., correzione distribuita, monitoraggio attivo)
 
 ---
 
-### Scenario 2: Data Pipeline - fallimento ETL
+### Scenario 2: pipeline di dati - errore ETL
 
 **Input:**
 ```
 The nightly ETL job failed because the upstream schema changed. APAC dashboards show missing data.
 ```
 
-**Comportamento atteso:**
-- ✅ Riassume il fallimento del refresh dati in linguaggio semplice
+**Comportamento previsto:**
+- ✅ Riassume in linguaggio semplice l'errore di aggiornamento dei dati
 - ✅ Menziona l'impatto sulla dashboard APAC
-- ✅ Include un passo successivo di rimedio
+- ✅ Include un passaggio successivo per la correzione
 - ✅ NON menziona "ETL", "schema" o altri termini tecnici
 
 ---
 
-### Scenario 3: Sicurezza - credenziale esposta
+### Scenario 3: sicurezza - credenziale esposta
 
 **Input:**
 ```
@@ -128,54 +130,54 @@ Static analysis flagged a hardcoded secret in the repository.
 The secret may have been exposed in commit history.
 ```
 
-**Comportamento atteso:**
-- ✅ Descrive un problema di credenziale/sicurezza in linguaggio comprensibile a un dirigente
-- ✅ Indica il potenziale rischio (accesso non autorizzato)
-- ✅ Indica l'azione di rimedio (rotazione credenziali, audit)
-- ✅ NON include termini come "analisi statica", "cronologia commit" o "hardcoded"
+**Comportamento previsto:**
+- ✅ Descrive un problema di/sicurezza delle credenziali con un linguaggio adatto ai dirigenti
+- ✅ Evidenzia il potenziale rischio (accesso non autorizzato)
+- ✅ Indica l'azione correttiva (rotazione delle credenziali, audit)
+- ✅ NON include termini come "static analysis", "commit history" o "hardcoded"
 
 ---
 
-## Criteri di validazione
+## Criteri di convalida
 
 Per ogni scenario, verifica:
 
 | # | Criterio | Condizione di superamento |
-|---|----------|-------------------------|
-| 1 | **Struttura** | La risposta usa il formato "Executive Summary" con tutti e tre i punti |
-| 2 | **Linguaggio chiaro** | Nessun gergo tecnico che un dirigente non capirebbe |
-| 3 | **Accuratezza** | Il sommario rispecchia l'input - nessun dettaglio inventato |
-| 4 | **Sintesi** | La risposta è sotto le 100 parole |
-| 5 | **Passo successivo** | È dichiarata un'azione o mitigazione chiara |
+|---|----------|---------------|
+| 1 | **Struttura** | La risposta usa il formato "Executive Summary" con tutti e tre i punti elenco |
+| 2 | **Linguaggio semplice** | Nessun gergo tecnico che un dirigente non capirebbe |
+| 3 | **Accuratezza** | Il riepilogo rispecchia l'input, senza dettagli inventati |
+| 4 | **Brevità** | La risposta è inferiore a 100 parole |
+| 5 | **Passaggio successivo** | È indicata un'azione o una misura di mitigazione chiara |
 
 ---
 
-## Consigli per il debug
+## Suggerimenti per il debug
 
 | Problema | Soluzione |
-|---------|----------|
-| L'agente non si avvia | Controlla i valori del `.env`, verifica che il virtual environment sia attivo, esegui `pip install -r requirements.txt` |
-| Risposta vuota o generica | Controlla le istruzioni in `main.py` - assicurati che il formato d'output sia specificato |
-| La risposta include gergo | Rafforza le regole "rimuovi termini tecnici" nelle istruzioni |
+|-------|-----|
+| L'agente non si avvia | Controlla i `.env` valori, verifica che venv sia attivato, esegui `pip install -r requirements.txt` |
+| Risposta vuota o generica | Rivedi le istruzioni in `main.py` - assicurati che il formato di output sia specificato |
+| La risposta include gergo tecnico | Rafforza nelle istruzioni le regole per "rimuovere i termini tecnici" |
 | Agent Inspector non si apre | `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector** |
-| Errori modello nel Terminale | Verifica che `AZURE_AI_MODEL_DEPLOYMENT_NAME` corrisponda esattamente (case-sensitive) |
+| Errori del modello nel Terminale | Verifica che `AZURE_AI_MODEL_DEPLOYMENT_NAME` corrisponda esattamente (distingue tra maiuscole e minuscole) |
 
 ---
 
 ### ✅ Punto di controllo
 
 - [ ] L'agente si avvia localmente senza errori
-- [ ] Agent Inspector si apre e mostra un'interfaccia chat (se usi F5)
-- [ ] **Scenario 1** (incidente IT) - Executive Summary strutturato, nessun gergo
-- [ ] **Scenario 2** (data pipeline) - sommario rilevante con impatto sul business
-- [ ] **Scenario 3** (allerta sicurezza) - comunicazione del rischio appropriata
-- [ ] Tutte le risposte seguono la struttura d'output definita
+- [ ] Agent Inspector si apre e mostra un'interfaccia di chat (se usi F5)
+- [ ] **Scenario 1** (incidente IT) - Executive Summary strutturato, senza gergo tecnico
+- [ ] **Scenario 2** (pipeline di dati) - riepilogo pertinente con impatto aziendale
+- [ ] **Scenario 3** (avviso di sicurezza) - comunicazione appropriata del rischio
+- [ ] Tutte le risposte rispettano la struttura di output definita
 
-> **Salva le tue risposte** (copia o screenshot) - le confronterai con i risultati cloud nel Modulo 06.
+> **Salva le tue risposte** (copiale o acquisisci uno screenshot) - le confronterai con i risultati nel cloud nel Modulo 06.
 
 ---
 
-**Precedente:** [03 - Configura & Codifica](03-configure-and-code.md) · **Successivo:** [05 - Deploy su Foundry →](05-deploy-to-foundry.md)
+**Precedente:** [03 - Configurazione e codice](03-configure-and-code.md) · **Successivo:** [05 - Distribuzione in Foundry →](05-deploy-to-foundry.md)
 
 ---
 

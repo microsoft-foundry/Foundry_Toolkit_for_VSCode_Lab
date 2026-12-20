@@ -1,60 +1,60 @@
-# Modul 7 - Verifiser i Playground
+# Modul 7 – Verifiser i Playground
 
 ⏱️ ~10 min
 
-I denne modulen tester du din distribuerte multi-agent arbeidsflyt i VS Code og Foundry Portal, og bekrefter at agenten oppfører seg likt som under lokal testing.
+I denne modulen tester du den distribuerte multiagentarbeidsflyten i VS Code og Foundry Portal, og bekrefter at agenten oppfører seg på samme måte som ved lokal testing.
 
 ---
 
 ## Hvorfor teste på nytt etter distribusjon?
 
-Det hostede miljøet skiller seg fra lokalt på noen viktige måter:
+Det vertsbaserte miljøet skiller seg fra det lokale på noen viktige måter:
 
-| | Lokalt | Hostet |
+| | Lokalt | Vertsbasert |
 |--|-------|--------|
-| **Identitet** | Din personlige pålogging (`DefaultAzureCredential`) | Dedikert per-agent Entra-identitet (auto-provisionert ved distribusjon) |
-| **Endepunkt** | `http://localhost:8088/responses` | Foundry Agent Service administrert URL |
-| **Nettverk** | Din maskin → Azure OpenAI + MCP | Azure ryggrad (lavere ventetid) |
+| **Identitet** | Din personlige pålogging (`DefaultAzureCredential`) | Dedikert Entra-identitet per agent (opprettes automatisk ved distribusjon) |
+| **Endepunkt** | `http://localhost:8088/responses` | Administrert URL for Foundry Agent Service |
+| **Nettverk** | Maskinen din → Azure OpenAI + MCP | Azure-stammenettet (lavere ventetid) |
 
-En feilkonfigurert miljøvariabel, RBAC-problem, eller blokkert MCP utgående kall vil først dukke opp her.
+En feilkonfigurert miljøvariabel, et RBAC-problem eller et blokkert utgående MCP-kall vil først bli synlig her.
 
 ---
 
-## Alternativ A: Test i VS Code Playground (anbefalt først)
+## Alternativ A: Test i VS Code Playground (anbefales først)
 
-### Trinn 1: Naviger til din hostede agent
+### Trinn 1: Gå til den vertsbaserte agenten
 
-1. Klikk på **Foundry Toolkit**-ikonet i Aktivitetslinjen.
-2. Utvid prosjektet ditt → **Hosted Agents (Preview)** → finn agenten din.
+1. Klikk på **Foundry Toolkit** -ikonet på aktivitetslinjen.
+2. Under **Mine ressurser**, klikker du på **Agenter** under prosjektet ditt, og velger fanen **Vertsbasert agent** før du klikker på agenten din.
 
-![Foundry Toolkit sidebar showing Hosted Agents (Preview) with resume-job-fit-evaluator and its deployed versions](../../../../../translated_images/no/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Playground for den vertsbaserte agenten åpen på fanen Details, med Deployment Details som viser at agentens status er Running](../../../../../translated_images/no/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Trinn 2: Velg en versjon
+### Trinn 2: Kontroller statusen
 
-1. Klikk på agenten for å utvide dens versjoner.
-2. Klikk `v1` → bekreft at status er **aktiv** (sidebaren kan vise "Running" eller "Started" - begge indikerer samme klare tilstand).
+1. Playground for den **vertsbaserte agenten** åpnes på fanen **Details** .
+2. Kontroller at **Deployment Details** → **Status** er **aktiv** (VS Code kan vise «Running» eller «Started» – begge angir samme klargjorte tilstand).
 
 ### Trinn 3: Åpne Playground
 
-1. Klikk **Playground** (eller høyreklikk versjon → **Open in Playground**).
-2. Et chatte-vindu åpnes i en VS Code-fane.
+1. Klikk på fanen **Playground** .
+2. Et chattevindu åpnes i en VS Code-fane.
 
-### Trinn 4: Kjør dine smoketester
+### Trinn 4: Kjør røyketestene
 
-Bruk de samme 3 testene fra [Modul 5](05-test-locally.md). Skriv hver melding i Playground input-boksen og trykk **Send** (eller **Enter**).
+Kjør de tre røyketestene nedenfor – test 1 bruker ledeteksten fra [Modul 5](05-test-locally.md)på nytt. Skriv hver melding i inntastingsfeltet i Playground, og trykk på **Send** (eller **Enter**).
 
-#### Test 1 - Full CV + stillingsbeskrivelse (standardflyt)
+#### Test 1 – fullstendig CV + stillingsbeskrivelse (standardflyt)
 
-Lim inn den fullstendige CV + stillingsbeskrivelse-prompten fra Modul 5, Test 1 (Jane Doe + Senior Cloud Engineer hos Contoso Ltd).
+Lim inn ledeteksten for fullstendig CV + stillingsbeskrivelse fra modul 5, test 1 (Jane Doe + Senior Cloud Engineer hos Contoso Ltd).
 
 **Forventet:**
-- Passformpoeng med detaljert utregning (100-poengs skala)
-- Matchede ferdigheter seksjon
-- Manglende ferdigheter seksjon
-- **Ett gap-kort per manglende ferdighet** med Microsoft Learn URLer
+- Tilpasningspoengsum med utregning (100-poengsskala)
+- Seksjonen Matchede ferdigheter
+- Seksjonen Manglende ferdigheter
+- **Ett kompetansegapkort per manglende ferdighet** med Microsoft Learn-URL-er
 - Læringsplan med tidslinje
 
-#### Test 2 - Rask kort test (minimal input)
+#### Test 2 – kort hurtigtest (minimalt med inndata)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -63,11 +63,11 @@ JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years 
 ```
 
 **Forventet:**
-- Lavere passformpoeng (< 40)
-- Ærlig vurdering med trinnvis læringsvei
-- Flere gap-kort (AWS, Kubernetes, Terraform, CI/CD, erfaring gap)
+- Lavere tilpasningspoengsum (< 40)
+- Ærlig vurdering med en trinnvis læringsplan
+- Flere kompetansegapkort (AWS, Kubernetes, Terraform, CI/CD, erfaringsgap)
 
-#### Test 3 - Høy passform kandidat
+#### Test 3 – kandidat med høy tilpasning
 
 ```
 RESUME:
@@ -80,124 +80,124 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 ```
 
 **Forventet:**
-- Høyt passformpoeng (≥ 80)
-- Fokus på intervjuberedskap og finpussing
-- Få eller ingen gap-kort
-- Kort tidslinje med fokus på forberedelse
+- Høy tilpasningspoengsum (≥ 80)
+- Fokus på intervjuforberedelser og finpussing
+- Få eller ingen kompetansegapkort
+- Kort tidslinje med fokus på forberedelser
 
 ### Trinn 5: Sammenlign med lokale resultater
 
-Åpne dine notater eller nettleserfane fra Modul 5 hvor du lagret lokale svar. For hver test:
+Åpne notatene eller nettleserfanen fra modul 5 der du lagret de lokale svarene. For hver test:
 
-- Har svaret **samme struktur** (passformpoeng, gap-kort, læringsplan)?
-- Følger det **samme poengsystem** (100-poengs oppdeling)?
-- Er **Microsoft Learn URLer** fortsatt til stede i gap-kortene?
-- Er det **ett gap-kort per manglende ferdighet** (ikke avkortet)?
+- Har svaret den **samme strukturen** (tilpasningspoengsum, kompetansegapkort, læringsplan)?
+- Følger det den **samme poengberegningsmetoden** (fordeling på 100 poeng)?
+- Finnes **Microsoft Learn-URL-ene** fortsatt i kompetansegapkortene?
+- Er det **ett kompetansegapkort per manglende ferdighet** (uten avkorting)?
 
-> **Små ordvalgsforskjeller er normalt** - modellen er ikke-deterministisk. Fokuser på struktur, poengkonsistens, og bruk av MCP-verktøy.
+> **Mindre forskjeller i ordlyden er normalt** – modellen er ikke-deterministisk. Fokuser på struktur, konsekvent poengberegning og bruk av MCP-verktøy.
 
 ---
 
 ## Alternativ B: Test i Foundry Portal
 
-[Foundry Portal](https://ai.azure.com) tilbyr en nettbasert playground som er nyttig for deling med kolleger eller interessenter.
+Den [Foundry Portal](https://ai.azure.com) tilbyr en nettbasert Playground som er nyttig for deling med kolleger eller interessenter.
 
 ### Trinn 1: Åpne Foundry Portal
 
 1. Åpne nettleseren og gå til [https://ai.azure.com](https://ai.azure.com).
-2. Logg på med samme Azure-konto som du har brukt gjennom hele workshoppen.
+2. Logg på med den samme Azure-kontoen som du har brukt gjennom hele workshopen.
 
-### Trinn 2: Naviger til prosjektet ditt
+### Trinn 2: Gå til prosjektet ditt
 
-1. På startsiden, se etter **Recent projects** i venstre sidemeny.
+1. Se etter **Nylige prosjekter** i venstre sidestolpe på startsiden.
 2. Klikk på prosjektnavnet ditt (f.eks. `workshop-agents`).
-3. Hvis du ikke ser det, klikk **All projects** og søk etter det.
+3. Hvis du ikke ser det, klikker du på **Alle prosjekter** og søker etter det.
 
-### Trinn 3: Finn din distribuerte agent
+### Trinn 3: Finn den distribuerte agenten
 
-1. I prosjektets venstremeny, klikk **Build** → **Agents** (eller se etter **Agents**-seksjonen).
-2. Du bør se en liste over agenter. Finn din distribuerte agent (f.eks. `resume-job-fit-evaluator`).
+1. Klikk på **Bygg** → **Agenter** (i venstre navigasjonsmeny i prosjektet, eller se etter **Agenter** -delen).
+2. Du skal se en liste over agenter. Finn den distribuerte agenten din (f.eks. `PersonalCareerCopilot`).
 3. Klikk på agentnavnet for å åpne detaljsiden.
 
 ### Trinn 4: Åpne Playground
 
-1. På agentens detaljside, se øverst i verktøylinjen.
-2. Klikk **Open in playground** (eller **Try in playground**).
-3. En chat-grensesnitt åpnes.
+1. Agentsiden åpnes på fanen **Playground** . Hvis en annen fane er valgt, klikker du på **Playground**.
+2. Kontroller at **Versjon** -velgeren øverst til høyre viser versjonen du nettopp distribuerte.
+3. Et chattegrensesnitt åpnes.
 
-### Trinn 5: Kjør de samme smoketestene
+### Trinn 5: Kjør de samme røyketestene
 
-Gjenta alle 3 testene fra VS Code Playground seksjonen over. Sammenlign hvert svar med både lokale resultater (Modul 5) og VS Code Playground resultater (Alternativ A ovenfor).
+Gjenta alle de tre testene fra delen om VS Code Playground ovenfor. Sammenlign hvert svar med både de lokale resultatene (Modul 5) og resultatene fra VS Code Playground (Alternativ A ovenfor).
 
 ---
 
-## Multi-agent spesifikk verifisering
+## Verifisering spesielt for multiagentoppsett
 
-Utover grunnleggende korrekthet, verifiser disse multi-agent-spesifikke oppførslene:
+I tillegg til grunnleggende korrekthet bør du kontrollere denne atferden som er spesifikk for multiagentoppsett:
 
-### MCP verktøykjøring
+### Kjøring av MCP-verktøy
 
-| Sjekk | Hvordan verifisere | Godkjenningsbetingelse |
+| Kontroll | Slik verifiserer du | Bestått-kriterium |
 |-------|---------------|----------------|
-| MCP-kall lykkes | Gap-kort inneholder `learn.microsoft.com` URLer | Ekte URLer, ikke fallback-meldinger |
-| Flere MCP-kall | Hvert High/Medium prioriterte gap har ressurser | Ikke bare det første gap-kortet |
-| MCP fallback fungerer | Hvis URLer mangler, sjekk for fallback-tekst | Agenten produserer fortsatt gap-kort (med eller uten URLer) |
+| MCP-kall lykkes | Kompetansegapkort inneholder `learn.microsoft.com` URL-er | Faktiske URL-er, ikke reservemeldinger |
+| Flere MCP-kall | Hvert kompetansegap med høy/eller middels prioritet har ressurser | Ikke bare det første kompetansegapkortet |
+| MCP-reserveløsning fungerer | Hvis URL-er mangler, se etter reservetekst | Agenten produserer fortsatt kompetansegapkort (med eller uten URL-er) |
 
-### Agent-koordinering
+### Agentkoordinering
 
-| Sjekk | Hvordan verifisere | Godkjenningsbetingelse |
+| Kontroll | Slik verifiserer du | Bestått-kriterium |
 |-------|---------------|----------------|
-| Alle 4 agenter kjørte | Output inneholder passformpoeng OG gap-kort | Poeng fra MatchingAgent, kort fra GapAnalyzer |
-| Sekvensiell kjøring | Responstid er rimelig (< 2 min) | Hvis > 3 min, sjekk for feil i terminalloggen |
-| Dataintegritet | Gap-kort refererer ferdigheter fra matching-rapporten | Ingen hallusinerte ferdigheter som ikke er i stillingsbeskrivelsen |
+| Alle fire agentene ble kjørt | Resultatet inneholder BÅDE tilpasningspoengsum OG kompetansegapkort | Poengsummen kommer fra MatchingAgent, kortene fra GapAnalyzer |
+| Sekvensiell kjøring | Svartiden er rimelig (< 2 min) | Hvis > 3 min, se etter feil i terminalloggen |
+| Dataintegritet i dataflyten | Kompetansegapkortene viser til ferdigheter fra samsvarsrapporten | Ingen hallusinerte ferdigheter som ikke finnes i stillingsbeskrivelsen |
 
 ---
 
 ## Valideringsrubrikk
 
-Bruk denne rubrikken til å evaluere multi-agent arbeidsflytens hostede oppførsel:
+Bruk denne rubrikken til å evaluere den vertsbaserte atferden til multiagentarbeidsflyten din:
 
-| # | Kriterium | Godkjenningsbetingelse | Godkjent? |
+| # | Kriterier | Bestått-kriterium | Bestått? |
 |---|----------|---------------|-------|
-| 1 | **Funksjonell korrekthet** | Agent svarer på CV + stillingsbeskrivelse med passformpoeng og gap-analyse | |
-| 2 | **Poengkonsistens** | Passformpoeng bruker 100-poengs skala med detaljert utregning | |
-| 3 | **Gap-kort fullstendighet** | Ett kort per manglende ferdighet (ikke avkortet eller kombinert) | |
-| 4 | **MCP verktøyintegrasjon** | Gap-kort inkluderer ekte Microsoft Learn URLer | |
-| 5 | **Strukturell konsistens** | Output-strukturen matcher mellom lokale og hostede kjøringer | |
-| 6 | **Responstid** | Hostet agent svarer innen 2 minutter for full vurdering | |
+| 1 | **Funksjonell korrekthet** | Agenten svarer på CV + stillingsbeskrivelse med tilpasningspoengsum og gapanalyse | |
+| 2 | **Konsekvent poengberegning** | Tilpasningspoengsummen bruker en 100-poengsskala med utregning | |
+| 3 | **Fullstendige kompetansegapkort** | Ett kort per manglende ferdighet (ikke avkortet eller slått sammen) | |
+| 4 | **Integrasjon av MCP-verktøy** | Kompetansegapkortene inneholder faktiske Microsoft Learn-URL-er | |
+| 5 | **Konsekvent struktur** | Resultatstrukturen er den samme ved lokal og vertsbasert kjøring | |
+| 6 | **Svartid** | Den vertsbaserte agenten svarer innen 2 minutter på en fullstendig vurdering | |
 | 7 | **Ingen feil** | Ingen HTTP 500-feil, tidsavbrudd eller tomme svar | |
 
-> En "godkjent" betyr at alle 7 kriteriene er oppfylt for alle 3 smoketester i minst en playground (VS Code eller Portal).
+> «Bestått» betyr at alle de sju kriteriene er oppfylt for alle tre røyketestene i minst én Playground (VS Code eller Portal).
 
 ---
 
-## Feilsøking av playground-problemer
+## Feilsøking av problemer med Playground
 
 | Symptom | Sannsynlig årsak | Løsning |
 |---------|-------------|-----|
-| Playground lastes ikke | Container ikke i `active` status | Gå tilbake til [Modul 6](06-deploy-to-foundry.md), sjekk distribusjonsstatus. Vent om `creating` |
-| Agent returnerer tomt svar | Modell distribusjonsnavn samsvarer ikke | Sjekk `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` samsvarer med din distribuerte modell |
-| Agent returnerer feilmelding | Manglende [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) tillatelse | Tildel **[Foundry User](https://aka.ms/foundry-ext-project-role)** (tidligere Azure AI User) på prosjektomfang |
-| Ingen Microsoft Learn URLer i gap-kort | MCP utgående blokkert eller MCP-server utilgjengelig | Sjekk om container kan nå `learn.microsoft.com`. Se [Modul 8](08-troubleshooting.md) |
-| Bare 1 gap-kort (avkortet) | Manglende "CRITICAL" blokk i GapAnalyzer instruksjoner | Gå gjennom [Modul 3, Trinn 2.4](03-configure-agents.md) |
-| Passformpoeng veldig forskjellig fra lokalt | Annen modell eller instruksjoner distribuert | Sammenlign `agent.yaml` miljøvariabler med lokal `.env`. Distribuer på nytt om nødvendig |
-| "Agent ikke funnet" i Portal | Distribusjonen holder på å propagere eller feilet | Vent 2 minutter, oppdater. Hvis fortsatt mangler, distribuer på nytt fra [Modul 6](06-deploy-to-foundry.md) |
+| Playground lastes ikke inn | Beholderen er ikke i tilstanden `active` state | Gå tilbake til [Modul 6](06-deploy-to-foundry.md), og kontroller distribusjonsstatusen. Vent hvis `creating` |
+| Agenten returnerer et tomt svar | Navnet på modelldistribusjonen stemmer ikke | Kontroller at `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` samsvarer med den distribuerte modellen |
+| Agenten returnerer en feilmelding | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) mangler tillatelse | Tildel rollen **[Foundry User](https://aka.ms/foundry-ext-project-role)** (tidligere Azure AI User) på prosjektnivå |
+| Ingen Microsoft Learn-URL-er i kompetansegapkortene | Utgående MCP-trafikk er blokkert, eller MCP-serveren er utilgjengelig | Kontroller om beholderen kan nå `learn.microsoft.com`. Se [Modul 8](08-troubleshooting.md) |
+| Bare ett kompetansegapkort (avkortet) | Instruksjonene til GapAnalyzer mangler «CRITICAL»-blokken | Se gjennom [Modul 3, trinn 2.4](03-configure-agents.md) |
+| Tilpasningspoengsummen er svært forskjellig fra den lokale | En annen modell eller andre instruksjoner ble distribuert | Sammenlign `agent.yaml` miljøvariablene med de lokale `.env`. Distribuer på nytt om nødvendig |
+| «Agent not found» i Portal | Distribusjonen er fortsatt under klargjøring eller mislyktes | Vent i 2 minutter, og oppdater siden. Hvis agenten fortsatt mangler, distribuer på nytt fra [Modul 6](06-deploy-to-foundry.md) |
 
 ---
 
-### Sjekkpunkter
+### Kontrollpunkt
 
-- [ ] Testet agent i VS Code Playground - alle 3 smoketester bestått
-- [ ] Testet agent i [Foundry Portal](https://ai.azure.com) Playground - alle 3 smoketester bestått
-- [ ] Svarene er strukturelt konsistente med lokal testing (passformpoeng, gap-kort, læringsplan)
-- [ ] Microsoft Learn URLer er til stede i gap-kort (MCP-verktøy fungerer i hostet miljø)
-- [ ] Ett gap-kort per manglende ferdighet (ingen avkortning)
-- [ ] Ingen feil eller tidsavbrudd under testing
-- [ ] Fullført valideringsrubrikk (alle 7 kriterier bestått)
+- [ ] Testet agenten i VS Code Playground – alle tre røyketestene bestått
+- [ ] Testet agenten i [Foundry Portal](https://ai.azure.com) Playground – alle tre røyketestene bestått
+- [ ] Svarene har samme struktur som ved lokal testing (tilpasningspoengsum, kompetansegapkort, læringsplan)
+- [ ] Microsoft Learn-URL-er finnes i kompetansegapkortene (MCP-verktøyet fungerer i det vertsbaserte miljøet)
+- [ ] Ett kompetansegapkort per manglende ferdighet (ingen avkorting)
+- [ ] Ingen feil eller tidsavbrudd under testingen
+- [ ] Fullførte valideringsrubrikken (alle sju kriteriene bestått)
 
 ---
 
-**Forrige:** [06 - Distribuer til Foundry](06-deploy-to-foundry.md) · **Neste:** [08 - Feilsøking →](08-troubleshooting.md)
+**Forrige:** [06 – Distribuer til Foundry](06-deploy-to-foundry.md) · **Neste:** [08 – Feilsøking →](08-troubleshooting.md)
 
 ---
 

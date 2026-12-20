@@ -1,50 +1,50 @@
-# Modul 6 - Distribuera till Foundry Agent Service
+# Modul 6 – Distribuera till Foundry Agent Service
 
 ⏱️ ~10 min
 
-I denna modul distribuerar du ditt lokalt testade multi-agent-flöde till [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) som en **Hosted Agent**. Distribueringsprocessen bygger en Docker containerbild, pushar den till [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro), och skapar en hosted agent-version i [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+I den här modulen distribuerar du ditt lokalt testade arbetsflöde med flera agenter till [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) som en **Hosted Agent**. Distributionsprocessen bygger en Docker-containeravbildning, skickar den till [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)och skapar en version av en värdbaserad agent i [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Viktig skillnad från Lab 01:** Distribueringsprocessen är identisk. Foundry behandlar ditt multi-agent-flöde som en enda hosted agent - komplexiteten är inuti containern, men distribueringsytan är samma `/responses` endpoint.
+> **Viktig skillnad jämfört med Lab 01:** Distributionsprocessen är identisk. Foundry behandlar arbetsflödet med flera agenter som en enda värdbaserad agent – komplexiteten finns i containern, men distributionsgränssnittet är detsamma `/responses` slutpunkt.
 
-### Distribueringspipeline
+### Distributionspipeline
 
 ```mermaid
 flowchart LR
-    A[VS Code: Distribuera hostad agent] --> B[Docker build & push to ACR]
-    B --> C[Foundry Agent Service: Skapa hostad agentversion]
-    C --> D[Hostad agentbehållare startar i Foundry]
-    D --> E[WorkflowBuilder kör 4 agenter sekventiellt inuti behållaren]
-    E --> F[Agent svarar på /responses-förfrågningar]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## Kontroll av förutsättningar
 
-Innan du distribuerar, verifiera varje punkt nedan:
+Kontrollera följande innan du distribuerar:
 
 1. **Agenten klarar lokala röktester:**
-   - Du slutförde alla 3 tester i [Modul 5](05-test-locally.md) och flödet producerade komplett output med gapkort och Microsoft Learn-URL:er.
+   - Du har genomfört båda röktesterna i [Modul 5](05-test-locally.md) och arbetsflödet genererade ett fullständigt resultat med gapkort och Microsoft Learn-URL:er.
 
-2. **Du har rollen [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (för att distribuera behöver du minst **Foundry Project Manager** på projekt nivå):
+2. **Du har rollen [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) För att distribuera behöver du minst rollen** (Foundry Project Manager **på projektnivå** Obs):
 
-   > **Notera:** Foundry RBAC-rollerna har nyligen fått nya namn - **Foundry User**, **Foundry Owner**, och **Foundry Project Manager** hette tidigare Azure AI User, Azure AI Owner och Azure AI Project Manager. Roll-ID:n och behörigheter är oförändrade.
+   > **Foundry RBAC-rollerna har nyligen bytt namn –:** Foundry User **Foundry Owner**, **och**, Foundry Project Manager **hette tidigare Azure AI User, Azure AI Owner respektive Azure AI Project Manager. Rollernas ID:n och behörigheter är oförändrade.** Kontrollera i
 
-   - Verifiera i [Azure Portal](https://portal.azure.com) → din Foundry **projekt**-resurs → **Åtkomstkontroll (IAM)** → **Rolltilldelningar** → bekräfta att **Foundry User** (eller högre) är listad för ditt konto.
+   - Azure Portal [→ din Foundry-](https://portal.azure.com) projekt **resurs →** Åtkomstkontroll **IAM (Rolltilldelningar)** → **→ bekräfta att** Foundry User **eller en högre roll** (är tilldelad ditt konto.) Du är inloggad på Azure i VS Code
 
-3. **Du är inloggad i Azure i VS Code:**
-   - Kolla ikonen för Konton längst ner till vänster i VS Code. Ditt kontonamn bör vara synligt.
+3. **Kontrollera ikonen Konton längst ned till vänster i VS Code. Ditt kontonamn ska visas.:**
+   - har korrekta värden
 
-4. **`agent.yaml` har korrekta värden:**
-   - Öppna `PersonalCareerCopilot/agent.yaml` och verifiera:
+4. **`agent.yaml` Öppna:**
+   - och verifiera: `PersonalCareerCopilot/agent.yaml` är
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` ska **inte** listas här - Foundry injicerar det vid körning. Endast `AZURE_AI_MODEL_DEPLOYMENT_NAME` behöver deklareras.
+   - `FOUNDRY_PROJECT_ENDPOINT` inte **listad här – Foundry tillför den vid körning. Endast** behöver deklareras. `AZURE_AI_MODEL_DEPLOYMENT_NAME` har korrekta versioner
 
-5. **`requirements.txt` har korrekta versioner:**
+5. **`requirements.txt` Steg 1: Starta distributionen:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ Innan du distribuerar, verifiera varje punkt nedan:
 
 ---
 
-## Steg 1: Starta distributionen
+## Alternativ A: Distribuera från Agent Inspector
 
-### Alternativ A: Distribuera från Agent Inspector (rekommenderat)
+### rekommenderas (Om agenten körs via F5 med Agent Inspector öppen:)
 
-Om agenten körs via F5 med Agent Inspector öppen:
+Titta i
 
-1. Titta i **övre högra hörnet** på Agent Inspector-panelen.
-2. Klicka på **Deploy**-knappen (molnikon med en uppåtpil ↑).
-3. Distributionsguiden öppnas.
+1. övre högra hörnet **av Agent Inspector-panelen.** Klicka på knappen
+2. Distribuera **molnikonen med en uppåtpil ↑** Distributionsguiden öppnas. (Agent Inspector övre högra hörn med knappen Deploy).
+3. molnikon
 
-![Agent Inspector övre högra hörnet visar Deploy-knappen (molnikon)](../../../../../translated_images/sv/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Alternativ B: Distribuera från kommandopaletten (Tryck på)](../../../../../translated_images/sv/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Alternativ B: Distribuera från kommando-paletten
+### för att öppna
 
-1. Tryck `Ctrl+Shift+P` för att öppna **Command Palette**.
-2. Skriv: **Foundry Toolkit: Deploy Hosted Agent** och välj det.
-3. Distributionsguiden öppnas.
+1. kommandopaletten `Ctrl+Shift+P` Skriv: **Foundry Toolkit: Deploy Hosted Agent**.
+2. och välj det. **Distributionsguiden öppnas.** Steg 2: Konfigurera distributionen
+3. 2.1 Välj målprojekt
 
 ---
 
-## Steg 2: Konfigurera distributionen
+## En listruta visar dina Foundry-projekt.
 
-### 2.1 Välj målprojektet
+### Välj projektet som du använde under hela workshopen
 
-1. En dropdown visar dina Foundry-projekt.
-2. Välj det projekt du använde under hela workshopen (t.ex. `workshop-agents`).
+1. t.ex.,”
+2. 2.2 Välj containeragentfil (Du ombeds välja agentens startpunkt. `workshop-agents`).
 
-### 2.2 Välj container-agentfilen
+### Gå till
 
-1. Du blir ombedd att välja agentens startpunkt.
-2. Navigera till `workshop/lab02-multi-agent/PersonalCareerCopilot/` och välj **`main.py`**.
+1. och välj
+2. 2.3 Konfigurera resurser `workshop/lab02-multi-agent/PersonalCareerCopilot/` Inställning **`main.py`**.
 
-### 2.3 Konfigurera resurser
+### Rekommenderat värde
 
-| Inställning | Rekommenderat värde | Anteckningar |
+| Anteckningar | Distributionsmetod | Container |
 |---------|------------------|-------|
-| **Distribueringsmetod** | **Container** (rekommenderat) eller **Kod** | Container bygger en Docker-bild; Kod laddar upp källkod som ZIP (förhandsgranskning) |
-| **Container Registry** | **Standard ACR** | Foundry skapar och hanterar ett åt dig |
-| **CPU** | `0.25` | Standard. Multi-agent-flöden behöver inte mer CPU eftersom modellanrop är I/O-bundna |
-| **Minne** | `0.5Gi` | Standard. Öka till `1Gi` om du lägger till stora databehandlingsverktyg |
+| **rekommenderas** | **eller** (Kod) Container bygger en Docker-avbildning; Kod laddar upp källkoden som en ZIP-fil **förhandsversion** | Container Registry (Standard-ACR) |
+| **Foundry skapar och hanterar en åt dig** | **CPU** | Standardvärde. Arbetsflöden med flera agenter behöver inte mer CPU eftersom modellernas anrop är I |
+| **O-bundna** | `0.5` | Minne/Standardvärde. Öka värdet om du lägger till verktyg för omfattande databehandling |
+| **Steg 3: Bekräfta och distribuera** | `1.0Gi` | Guiden visar en distributionssammanfattning. |
 
 ---
 
-## Steg 3: Bekräfta och distribuera
+## Granska och klicka på
 
-1. Guiden visar en sammanfattning av distributionen.
-2. Granska och klicka på **Confirm and Deploy**.
-3. Följ framstegen i VS Code.
+1. Bekräfta och distribuera
+2. Följ förloppet i VS Code. **Vad händer under distributionen**.
+3. Titta i VS Code-panelen
 
-### Vad händer under distributionen
+### Utdata
 
-Titta på VS Code-panelen **Output** (välj "Microsoft Foundry" i dropdown):
+och välj listrutan ”Microsoft Foundry” **Docker-bygge** – Bygger containern från din (Docker-push):
 
-1. **Docker build** - Bygger containern från din `Dockerfile`
+1. **– Skickar avbildningen till ACR** 1–3 minuter vid den första distributionen `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ Titta på VS Code-panelen **Output** (välj "Microsoft Foundry" i dropdown):
    Successfully built abc123def456
    ```
 
-2. **Docker push** - Pushar bilden till ACR (1-3 minuter vid första distributionen).
+2. **Agentregistrering** – Foundry skapar en värdbaserad agent med hjälp av (metadata. Agentnamnet är).
 
-3. **Agentregistrering** - Foundry skapar en hosted agent med metadatan i `agent.yaml`. Agentnamnet är `resume-job-fit-evaluator`.
+3. **Containerstart** – Containern startar i Foundrys hanterade infrastruktur med en systemhanterad identitet. `agent.yaml` Den första distributionen tar längre tid `PersonalCareerCopilot`.
 
-4. **Container start** - Containern startar i Foundrys hanterade infrastruktur med en systemhanterad identitet.
+4. **Docker skickar alla lager** . Efterföljande distributioner återanvänder cachade lager och går snabbare.
 
-> **Första distributionen är långsammare** (Docker pushar alla lager). Efterföljande distributioner återanvänder cachelagrade lager och går snabbare.
+> **Anteckningar om agenter med flera agenter** (Alla fyra agenter finns i en container)Foundry ser en enda värdbaserad agent. WorkflowBuilder-grafen körs internt.
 
-### Anteckningar specifika för multi-agent
+### MCP-anrop går utgående
 
-- **Alla fyra agenter är i en och samma container.** Foundry ser en enda hosted agent. WorkflowBuilder-grafen körs internt.
-- **MCP-anrop går utåt.** Containern behöver internetåtkomst för att nå `https://learn.microsoft.com/api/mcp`. Foundrys hanterade infrastruktur tillhandahåller detta som standard.
-- **[Hantera identitet](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry skapar automatiskt en **dedikerad Entra-identitet per agent** för varje Hosted agent vid distribuering. I hosted-miljön löser `DefaultAzureCredential` automatiskt ut till denna agentidentitet – ingen manuell konfiguration av hanterad identitet behövs.
+- **Containern behöver internetåtkomst för att nå.** . Foundrys hanterade infrastruktur tillhandahåller detta som standard.
+- **Hanterad identitet.** Foundry skapar automatiskt en `https://learn.microsoft.com/api/mcp`dedikerad Entra-identitet för varje agent
+- **[för varje värdbaserad agent vid distributionen. I den värdbaserade miljön](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** kopplas automatiskt till den här agentidentiteten – ingen manuell konfiguration av hanterad identitet behövs. **Steg 4: Verifiera distributionsstatusen** Öppna `DefaultAzureCredential` Foundry Toolkit-
 
 ---
 
-## Steg 4: Verifiera distributionsstatus
+## sidofältet
 
-1. Öppna **Microsoft Foundry** sidofält (klicka på Foundry-ikonen i aktivitetsfältet).
-2. Expandera **Hosted Agents (Preview)** under ditt projekt.
-3. Hitta **resume-job-fit-evaluator** (eller ditt agentnamn).
-4. Klicka på agentnamnet → expandera versioner (t.ex. `v1`).
-5. Klicka på versionen → kolla **Container Details** → **Status**:
+1. klicka på Foundry Toolkit-ikonen i aktivitetsfältet **Under ditt projekt i** Mina resurser (klicka på).
+2. Agenter **och välj sedan fliken**, Värdbaserad agent **.**, Klicka på **PersonalCareerCopilot** eller agentnamnet du valt
+3. Den värdbaserade agentens **lekplats** (öppnas på fliken).
+4. Information **. Kontrollera** Distributionsinformation **Status** Värdbaserad agents lekplats öppen på fliken Information, med Distributionsinformation som visar agentens status som Körs **Status** → **Betydelse**:
 
-![Foundry sidebar visar Hosted Agents expanderad med agentversion och status](../../../../../translated_images/sv/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![aktiv](../../../../../translated_images/sv/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| Status | Betydelse |
+| Agenten körs och är redo att ta emot förfrågningar | skapas |
 |--------|---------|
-| **active** | Agenten kör och är redo att ta emot förfrågningar |
-| **creating** | Containern startar (vänta 30–60 sekunder) |
-| **failed** | Containern kunde inte starta (kolla loggar - se nedan) |
+| **Containern startar** | vänta 30–60 sekunder |
+| **misslyckades** | Containern kunde inte starta (kontrollera loggarna – se nedan) |
+| **Obs** | Fliken (Information) |
 
-> **Notera:** VS Code sidofält kan visa etiketter som "Running" eller "Started" medan underliggande API-status använder `active`/`creating`. Båda indikerar samma tillstånd.
+> **kan visa etiketter som ”Running” eller ”Started” medan den underliggande API-statusen använder:** . Båda visningarna anger samma tillstånd. **Uppstart av agenter med flera agenter tar längre tid** än uppstart av en enskild agent, eftersom containern skapar fyra agentinstanser vid start. `active`/`creating`i upp till 2 minuter är normalt.
 
-> **Multi-agent-start tar längre tid** än single-agent eftersom containern skapar 4 agentinstanser vid start. `creating` upp till 2 minuter är normalt.
+> **Vanliga distributionsfel och lösningar** Fel 1: Åtkomst nekad – `creating` Lösning
 
 ---
 
-## Vanliga distributionsfel och lösningar
+## Tilldela rollen
 
-### Fel 1: Behörighet nekad - `agents/write`
+### Foundry User `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Lösning:** Tilldela rollen **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (tidigare **Azure AI User**) på **projektnivå**. Se [Modul 8 - Felsökning](08-troubleshooting.md) för steg-för-steg-instruktioner.
+**rollen:** tidigare **[Azure AI User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** på (projekt- **nivå. Se**) Modul 8 – Felsökning **för stegvisa instruktioner.** Fel 2: Docker körs inte [Lösning](08-troubleshooting.md) Starta Docker Desktop.
 
-### Fel 2: Docker körs inte
+### Vänta tills meddelandet ”Docker Desktop is running” visas.
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Lösning:**
-1. Starta Docker Desktop.
-2. Vänta tills "Docker Desktop is running".
-3. Verifiera: `docker info`
-4. **Windows:** Säkerställ att WSL 2-backend är aktiverat i Docker Desktop-inställningar.
-5. Försök igen.
+**Verifiera::**
+1. Windows
+2. Kontrollera att WSL 2-backend är aktiverad i Docker Desktop-inställningarna.
+3. Försök igen. `docker info`
+4. **Fel 3: pip install misslyckas under Docker-bygget:** Lösning
+5. Kontrollera att
 
-### Fel 3: pip install misslyckas under Docker-build
+### stämmer överens:
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Lösning:** Kontrollera att `requirements.txt` matchar:
+**Om bygget fortfarande misslyckas kan Docker-nätverket blockera PyPI. Kontrollera:** proxyinställningarna. `requirements.txt` Fel 4: MCP-verktyget misslyckas i den värdbaserade agenten
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Om bygget fortfarande misslyckas kan din Docker-nätverksmiljö blockera PyPI. Kolla `docker info` för proxyinställningar.
+Om Gap Analyzer slutar generera Microsoft Learn-URL:er efter distributionen: `docker info` Grundorsak
 
-### Fel 4: MCP-verktyget misslyckas i hosted agent
+### Nätverkspolicyn kan blockera utgående HTTPS-trafik från containern.
 
-Om Gap Analyzer slutar generera Microsoft Learn-URL:er efter distribution:
+Lösning
 
-**Orsak:** Nätverkspolicy kan blockera utgående HTTPS från containern.
+**Detta är vanligtvis inte ett problem med Foundrys standardkonfiguration.:** Om det inträffar kontrollerar du om Foundry-projektets virtuella nätverk har en NSG som blockerar utgående HTTPS-trafik.
 
-**Lösning:**
-1. Detta är oftast inte ett problem med Foundrys standardkonfiguration.
-2. Om det uppstår, kontrollera om Foundry-projektets virtuella nätverk har en NSG som blockerar utgående HTTPS.
-3. MCP-verktyget har inbyggda reserv-URL:er, så agenten producerar ändå output (utan live-URL:er).
-
----
-
-### Kontrollpunkt
-
-- [ ] Distribueringskommandot slutfördes utan fel i VS Code
-- [ ] Agenten syns under **Hosted Agents (Preview)** i Foundry sidofältet
-- [ ] Agentnamnet är `resume-job-fit-evaluator` (eller ditt valda namn)
-- [ ] Containerstatus visar **Started** eller **Running**
-- [ ] (Om fel) Du identifierade felet, tillämpade lösningen och distribuerade om lyckat
+**MCP-verktyget har inbyggda reserv-URL:er, så agenten genererar fortfarande utdata:**
+1. utan fungerande URL:er
+2. Kontrollpunkt
+3. Distributionskommandot slutfördes utan fel i VS Code (Agenten visas på fliken).
 
 ---
 
-**Föregående:** [05 - Testa lokalt](05-test-locally.md) · **Nästa:** [07 - Verifiera i Playground →](07-verify-in-playground.md)
+### Värdbaserad agent
+
+- [ ] när du klickar på
+- [ ] Agenter **under ditt projekt i Foundry Toolkit-sidofältet** Agentnamnet är **eller namnet du valt** Containerstatusen visar
+- [ ] Startad `PersonalCareerCopilot` (eller)
+- [ ] Körs **Om det uppstår fel** identifierade du felet, tillämpade lösningen och distribuerade på nytt utan problem **Föregående**
+- [ ] (05 – Testa lokalt) Nästa
+
+---
+
+**07 – Verifiera i lekplatsen →:** [Previous](05-test-locally.md) · **Next:** [07 - Verify in Playground →](07-verify-in-playground.md)
 
 ---
 

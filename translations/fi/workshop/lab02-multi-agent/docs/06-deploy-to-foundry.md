@@ -1,48 +1,48 @@
-# Moduuli 6 - Julkaisu Foundry Agent Serviceen
+# Moduuli 6 – Ota käyttöön Foundry Agent Servicessä
 
 ⏱️ ~10 min
 
-Tässä moduulissa julkaiset paikallisesti testatun moniagenttisen työnkulun [Microsoft Foundryyn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) **Isännöitynä agenttina**. Julkaisuprosessi rakentaa Docker-säilökuvan, työntää sen [Azure Container Registryyn (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) ja luo isännöidyn agenttiversion [Foundry Agent Servicessä](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Tässä moduulissa otat paikallisesti testatun moniagenttityönkulkusi käyttöön palvelussa [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) muodossa **Hosted Agent**. Käyttöönottoprosessi muodostaa Docker-säilökuvan ja lähettää sen palveluun [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)ja luo isännöidyn agentin version palveluun [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Tärkeä ero Labra 01:een:** Julkaisuprosessi on identtinen. Foundry käsittelee moniagenttista työnkulkua yhtenä isännöitynä agenttina – monimutkaisuus on säilön sisällä, mutta julkaisun päätepiste on sama `/responses`.
+> **Keskeinen ero laboratorioon 01:** Käyttöönottoprosessi on sama. Foundry käsittelee moniagenttityönkulkuasi yhtenä isännöitynä agenttina – monimutkaisuus on säilön sisällä, mutta käyttöönoton rajapinta on sama `/responses` päätepiste.
 
-### Julkaisuputki
+### Käyttöönottoputki
 
 ```mermaid
 flowchart LR
-    A[VS Code: Deploy Hosted Agent] --> B[Docker-rakenna & työntö ACR:ään]
-    B --> C[Foundry Agent Service: Luo isännöidyn agentin versio]
-    C --> D[Isännöity agenttikontti käynnistyy Foundryssa]
-    D --> E[WorkflowBuilder suorittaa 4 agenttia peräkkäin kontin sisällä]
-    E --> F[Agentti vastaa /responses-pyyntöihin]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## Esivaatimusten tarkistus
+## Edellytysten tarkistus
 
-Ennen julkaisua varmista kaikki allaolevat kohdat:
+Varmista ennen käyttöönottoa, että kaikki seuraavat kohdat täyttyvät:
 
-1. **Agentti läpäisee paikalliset pintatestit:**
-   - Suoritit kaikki 3 testiä [Moduulissa 5](05-test-locally.md) ja työnkulku tuotti täydelliset tuotokset aukko korteilla ja Microsoft Learn URL-osoitteilla.
+1. **Agentti läpäisee paikalliset savutestit:**
+   - Suoritit molemmat savutestit osiossa [Moduuli 5](05-test-locally.md) ja työnkulku tuotti täydellisen tulosteen aukkokortteineen ja Microsoft Learn -URL-osoitteineen.
 
-2. **Sinulla on [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) -rooli** (jotta voit julkaista, tarvitset vähintään **Foundry Project Manager** -roolin projektin laajuudessa):
+2. **Sinulla on rooli [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) käyttöoikeusrooli** (Käyttöönottoon tarvitset vähintään roolin **Foundry Project Manager** projektin tasolla):
 
-   > **Huom:** Foundryn RBAC-roolit nimettiin uudelleen – **Foundry User**, **Foundry Owner** ja **Foundry Project Manager** olivat aikaisemmin Azure AI User, Azure AI Owner ja Azure AI Project Manager. Roolien tunnukset ja oikeudet säilyivät ennallaan.
+   > **Huomautus:** Foundryn RBAC-roolien nimet muutettiin hiljattain – **Foundry User**, **Foundry Owner**, ja **Foundry Project Manager** niiden aiemmat nimet olivat Azure AI User, Azure AI Owner ja Azure AI Project Manager. Roolitunnukset ja käyttöoikeudet eivät ole muuttuneet.
 
-   - Vahvista [Azure Portalissa](https://portal.azure.com) → Foundry-projektisi resurssi → **Access control (IAM)** → **Role assignments** → varmista, että **Foundry User** (tai korkeampi) on tililläsi.
+   - Tarkista palvelussa [Azure Portal](https://portal.azure.com) → Foundry- **projektisi** resurssi → **Käyttöoikeuksien hallinta (IAM)** → **Roolimääritykset** → varmista, että **Foundry User** (tai korkeampi rooli) näkyy tililläsi.
 
-3. **Olet kirjautunut Azureen VS Codessa:**
-   - Tarkista oikeasta alakulmasta tilikuvake. Nimesi pitäisi näkyä.
+3. **Olet kirjautuneena Azureen VS Codessa:**
+   - Tarkista VS Coden vasemmassa alakulmassa oleva Tilit-kuvake. Tilisi nimen pitäisi näkyä.
 
 4. **`agent.yaml` sisältää oikeat arvot:**
-   - Avaa `PersonalCareerCopilot/agent.yaml` ja varmista:
+   - Avaa `PersonalCareerCopilot/agent.yaml` ja tarkista:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` EI ole siellä - Foundry lisää sen ajonaikaisesti. Vain `AZURE_AI_MODEL_DEPLOYMENT_NAME` täytyy määrittää.
+   - `FOUNDRY_PROJECT_ENDPOINT` on **ei** ei ole tässä luettelossa – Foundry lisää sen suorituksen aikana. Vain `AZURE_AI_MODEL_DEPLOYMENT_NAME` on määritettävä.
 
 5. **`requirements.txt` sisältää oikeat versiot:**
    ```
@@ -54,60 +54,60 @@ Ennen julkaisua varmista kaikki allaolevat kohdat:
 
 ---
 
-## Vaihe 1: Aloita julkaisu
+## Vaihe 1: Aloita käyttöönotto
 
-### Vaihtoehto A: Julkaisu Agent Inspectorista (suositeltu)
+### Vaihtoehto A: Ota käyttöön Agent Inspectorista (suositeltu)
 
-Jos agentti on käynnissä F5:lla ja Agent Inspector on auki:
+Jos agentti on käynnissä F5-näppäimellä ja Agent Inspector on avoinna:
 
-1. Katso Agent Inspector -paneelin **yläoikeaan kulmaan**.
-2. Klikkaa **Deploy**-painiketta (pilvikuvake ylösnuolella ↑).
-3. Julkaisun asetusvelho avautuu.
+1. Katso paneelin **oikeaa yläkulmaa** Agent Inspectorissa.
+2. Napsauta **Ota käyttöön** painiketta (pilvikuvake, jossa on ylöspäin osoittava nuoli ↑).
+3. Käyttöönotto-ohjattu toiminto avautuu.
 
-![Agent Inspector yläoikean kulman Deploy-painike (pilvikuvake)](../../../../../translated_images/fi/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Agent Inspectorin oikea yläkulma, jossa näkyy Ota käyttöön -painike (pilvikuvake)](../../../../../translated_images/fi/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Vaihtoehto B: Julkaisu Command Paletesta
+### Vaihtoehto B: Ota käyttöön komentovalikoimasta
 
-1. Paina `Ctrl+Shift+P` avataksesi **Command Paletten**.
+1. Paina `Ctrl+Shift+P` avataksesi **komentovalikoiman**.
 2. Kirjoita: **Foundry Toolkit: Deploy Hosted Agent** ja valitse se.
-3. Julkaisun asetusvelho avautuu.
+3. Käyttöönotto-ohjattu toiminto avautuu.
 
 ---
 
-## Vaihe 2: Määritä julkaisu
+## Vaihe 2: Määritä käyttöönotto
 
 ### 2.1 Valitse kohdeprojekti
 
-1. Avautuvasta listasta löydät Foundry-projektisi.
-2. Valitse se projekti, jota käytit työpajan aikana (esim. `workshop-agents`).
+1. Avattavassa valikossa näkyvät Foundry-projektisi.
+2. Valitse projekti, jota olet käyttänyt koko työpajan ajan (esim. `workshop-agents`).
 
-### 2.2 Valitse säilöagentin tiedosto
+### 2.2 Valitse agentin säilötiedosto
 
-1. Sinulta kysytään agentin sisäänkäyntitiedostoa.
-2. Selaa `workshop/lab02-multi-agent/PersonalCareerCopilot/` ja valitse **`main.py`**.
+1. Sinua pyydetään valitsemaan agentin aloituspiste.
+2. Siirry kohteeseen `workshop/lab02-multi-agent/PersonalCareerCopilot/` ja valitse **`main.py`**.
 
 ### 2.3 Määritä resurssit
 
 | Asetus | Suositeltu arvo | Huomautukset |
-|---------|------------------|-------------|
-| **Deployment Method** | **Container** (suositeltu) tai **Code** | Säilö rakentaa Docker-kuvan; Code lataa lähdekoodin ZIP-tiedostona (esikatselu) |
-| **Container Registry** | **Oletus ACR** | Foundry luo ja hallinnoi rekisterin puolestasi |
-| **CPU** | `0.25` | Oletus. Moniagenttiset työnkulut eivät tarvitse lisä-CPU:ta, koska mallikutsut ovat I/O-sidonnaisia |
-| **Memory** | `0.5Gi` | Oletus. Nosta `1Gi`:hin, jos lisäät suuria datankäsittelytyökaluja |
+|---------|------------------|-------|
+| **Käyttöönottotapa** | **Säilö** (suositeltu) tai **Koodi** | Säilö muodostaa Docker-kuvan; Koodi lataa lähdekoodin ZIP-tiedostona (esikatselu) |
+| **Säilörekisteri** | **Oletusarvoinen ACR** | Foundry luo ja hallinnoi rekisteriä puolestasi |
+| **Suoritin** | `0.5` | Oletus. Moniagenttityönkulut eivät tarvitse lisää suoritintehoa, koska mallikutsut ovat I/O-sidonnaisia |
+| **Muisti** | `1.0Gi` | Oletus. Lisää muistia, jos lisäät suuria tietojenkäsittelytyökaluja |
 
 ---
 
-## Vaihe 3: Vahvista ja julkaise
+## Vaihe 3: Vahvista ja ota käyttöön
 
-1. Velho näyttää julkaisun yhteenvedon.
-2. Tarkista ja klikkaa **Confirm and Deploy**.
-3. Seuraa etenemistä VS Codessa.
+1. Ohjattu toiminto näyttää käyttöönoton yhteenvedon.
+2. Tarkista tiedot ja napsauta **Vahvista ja ota käyttöön**.
+3. Seuraa edistymistä VS Codessa.
 
-### Mitä tapahtuu julkaisun aikana
+### Mitä käyttöönoton aikana tapahtuu
 
-Seuraa VS Coden **Output**-paneelia (valitse "Microsoft Foundry" -valikko):
+Seuraa VS Coden **Tuloste** paneelia (valitse avattavasta valikosta ”Microsoft Foundry”):
 
-1. **Docker build** - Rakentaa säilön `Dockerfile`-tiedostostasi
+1. **Docker-koonti** – Muodostaa säilön lähdekoodistasi `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,54 +115,53 @@ Seuraa VS Coden **Output**-paneelia (valitse "Microsoft Foundry" -valikko):
    Successfully built abc123def456
    ```
 
-2. **Docker push** - Työntää kuvan ACR:ään (1–3 minuuttia ensimmäisellä julkaisulla).
+2. **Docker-lähetys** – Lähettää kuvan ACR:ään (1–3 minuuttia ensimmäisellä käyttöönotolla).
 
-3. **Agentin rekisteröinti** - Foundry luo isännöidyn agentin käyttäen `agent.yaml` metatietoja. Agentin nimi on `resume-job-fit-evaluator`.
+3. **Agentin rekisteröinti** – Foundry luo isännöidyn agentin käyttäen `agent.yaml` metatietoja. Agentin nimi on `PersonalCareerCopilot`.
 
-4. **Säilön käynnistys** - Säilö käynnistyy Foundryn hallinnoimassa infrastruktuurissa järjestelmän hallinnoimalla identiteetillä.
+4. **Säilön käynnistys** – Säilö käynnistyy Foundryn hallinnoimassa infrastruktuurissa järjestelmän hallinnoiman identiteetin avulla.
 
-> **Ensimmäinen julkaisu on hitaampi** (Docker työntää kaikki kerrokset). Seuraavat julkaisut uudelleenkäyttävät välimuistissa olevia kerroksia, jolloin ne ovat nopeampia.
+> **Ensimmäinen käyttöönotto kestää kauemmin** (Docker lähettää kaikki kerrokset). Seuraavissa käyttöönotoissa hyödynnetään välimuistissa olevia kerroksia, joten ne ovat nopeampia.
 
-### Moniagenttikohtaiset huomautukset
+### Moniagenttikohtaisia huomioita
 
-- **Kaikki neljä agenttia ovat saman säilön sisällä.** Foundry näkee yhden isännöidyn agentin. WorkflowBuilderin graafi ajetaan sisäisesti.
-- **MCP-kutsut ovat ulospäin.** Säilö tarvitsee internetyhteyden päästäkseen `https://learn.microsoft.com/api/mcp`-osoitteeseen. Foundryn hallinnoima infrastruktuuri tarjoaa tämän oletuksena.
-- **[Hallinnoitu identiteetti](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry luo automaattisesti **omistetun per-agentin Entra-identiteetin** jokaiselle Isännöidylle agentille julkaisun yhteydessä. Isännöidyssä ympäristössä `DefaultAzureCredential` ratkaisee tämän agentti-identiteetin automaattisesti – manuaalista hallinnoidun identiteetin konfigurointia ei tarvita.
+- **Kaikki neljä agenttia ovat yhdessä säilössä.** Foundry näkee yhden isännöidyn agentin. WorkflowBuilder-kaavio suoritetaan sisäisesti.
+- **MCP-kutsut suuntautuvat ulospäin.** Säilö tarvitsee internet-yhteyden kohteeseen pääsemiseksi `https://learn.microsoft.com/api/mcp`. Foundryn hallinnoima infrastruktuuri tarjoaa tämän oletusarvoisesti.
+- **[Hallittu identiteetti](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry luo automaattisesti **kullekin agentille oman Entra-identiteetin** jokaiselle isännöidylle agentille käyttöönoton yhteydessä. Isännöidyssä ympäristössä `DefaultAzureCredential` ratkeaa automaattisesti tämän agentin identiteetiksi – hallitun identiteetin määritystä ei tarvitse tehdä manuaalisesti.
 
 ---
 
-## Vaihe 4: Varmista julkaisustatus
+## Vaihe 4: Tarkista käyttöönoton tila
 
-1. Avaa **Microsoft Foundry** -sivupalkki (klikkaa Foundry-kuvaketta Activity Barissa).
-2. Laajenna **Hosted Agents (Preview)** projektisi alta.
-3. Etsi **resume-job-fit-evaluator** (tai oma agenttisi).
-4. Klikkaa agentin nimeä → laajenna versiot (esim. `v1`).
-5. Klikkaa versiota → tarkista **Container Details** → **Status**:
+1. Avaa **Foundry Toolkit** sivupalkki (napsauta Foundry Toolkit -kuvaketta toimintopalkissa).
+2. Projektisi alta kohdassa **Omat resurssit**, napsauta **Agentit**, ja valitse sitten **Isännöity agentti** -välilehti.
+3. Napsauta **PersonalCareerCopilot** (tai agenttisi nimeä).
+4. Isännöidyn agentin **leikkikenttä** avautuu **Tiedot** -välilehdessä. Tarkista **Käyttöönoton tiedot** → **Tila**:
 
-![Foundryn sivupalkki näyttää Hosted Agents laajennettuna agenttiversiolla ja statuksella](../../../../../translated_images/fi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Isännöidyn agentin leikkikenttä avoinna Tiedot-välilehdessä; Käyttöönoton tiedot näyttää agentin tilaksi Käynnissä](../../../../../translated_images/fi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | Tila | Merkitys |
 |--------|---------|
-| **active** | Agentti on käynnissä ja valmis vastaanottamaan pyyntöjä |
-| **creating** | Säilö käynnistyy (odota 30–60 sekuntia) |
-| **failed** | Säilön käynnistys epäonnistui (katso lokit - alla) |
+| **aktiivinen** | Agentti on käynnissä ja valmis vastaanottamaan pyyntöjä |
+| **luodaan** | Säilö käynnistyy (odota 30–60 sekuntia) |
+| **epäonnistui** | Säilön käynnistys epäonnistui (tarkista lokit – katso alta) |
 
-> **Huom:** VS Coden sivupalkissa saattaa näkyä tekstejä kuten "Running" tai "Started", vaikka taustalla API tilana olisi `active`/`creating`. Molemmat ilmaisevat saman tilan.
+> **Huomautus:** Tiedot-välilehdessä näkyy **Tiedot** -välilehdessä voi näkyä tunnisteita, kuten ”Running” tai ”Started”, vaikka taustalla olevan API:n tila käyttää arvoa `active`/`creating`. Molemmat näyttötavat ilmaisevat samaa tilaa.
 
-> **Moniagenttinen käynnistys kestää pidempään** kuin yksittäisagentin, koska säilössä luodaan käynnistyksen yhteydessä 4 agentti-instanssia. `creating`-tila, joka kestää jopa 2 minuuttia, on normaali.
+> **Moniagentin käynnistyminen kestää kauemmin** kuin yksittäisen agentin, koska säilö luo käynnistyessään neljä agentti-instanssia. `creating` enintään kahden minuutin ajan on normaalia.
 
 ---
 
-## Yleisimmät julkaisun virheet ja korjaukset
+## Yleisiä käyttöönottovirheitä ja niiden korjauksia
 
-### Virhe 1: Käyttöoikeus evätty - `agents/write`
+### Virhe 1: Käyttöoikeus evätty – `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Korjaus:** Määritä **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** -rooli (entinen **Azure AI User**) **projektitasolla**. Katso [Moduuli 8 - Vianetsintä](08-troubleshooting.md) yksityiskohtaiset ohjeet.
+**Korjaus:** Määritä rooli **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** käyttöoikeusrooli (aiemmin nimeltään **Azure AI User**) projektin **tasolla. Katso** ohjeet [Moduuli 8 – Vianmääritys](08-troubleshooting.md) vaiheittaiset ohjeet.
 
 ### Virhe 2: Docker ei ole käynnissä
 
@@ -172,18 +171,18 @@ Error: Docker build failed / Cannot connect to Docker daemon
 
 **Korjaus:**
 1. Käynnistä Docker Desktop.
-2. Odota, että viesti "Docker Desktop is running" näkyy.
+2. Odota, kunnes näkyviin tulee ”Docker Desktop is running”.
 3. Varmista: `docker info`
-4. **Windows:** Varmista, että WSL 2 taustajärjestelmä on käytössä Docker Desktopin asetuksissa.
+4. **Windows:** Varmista, että WSL 2 -taustajärjestelmä on käytössä Docker Desktopin asetuksissa.
 5. Yritä uudelleen.
 
-### Virhe 3: pip install epäonnistuu Docker-rakennuksen aikana
+### Virhe 3: pip install epäonnistuu Docker-koonnin aikana
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Korjaus:** Varmista että `requirements.txt` on seuraavanlainen:
+**Korjaus:** Varmista, että `requirements.txt` vastaa:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Jos rakennus edelleen epäonnistuu, Docker-verkko saattaa estää PyPI-yhteydet. Tarkista proxy-asetukset komennolla `docker info`.
+Jos koonti epäonnistuu edelleen, Docker-verkkosi saattaa estää yhteyden PyPI:hin. Tarkista `docker info` välityspalvelimen asetukset.
 
 ### Virhe 4: MCP-työkalu epäonnistuu isännöidyssä agentissa
 
-Jos Gap Analyzer lakkaa tuottamasta Microsoft Learn URL-osoitteita julkaisun jälkeen:
+Jos Gap Analyzer lakkaa tuottamasta Microsoft Learn -URL-osoitteita käyttöönoton jälkeen:
 
-**Syynä:** Verkkopolitiikka saattaa estää ulospäin menevän HTTPS-liikenteen säilöstä.
+**Juurisyy:** Verkkokäytäntö saattaa estää säilön lähtevän HTTPS-liikenteen.
 
 **Korjaus:**
-1. Tämä ei yleensä ole ongelma Foundryn oletusasetuksilla.
-2. Jos ongelma ilmenee, tarkista onko Foundry-projektin virtuaaliverkolla NSG, joka estää ulospäin menevän HTTPS:n.
-3. MCP-työkalulla on sisäänrakennetut varayhteydet, joten agentti tuottaa silti tulosteen (ilman toimivia URL-osoitteita).
+1. Tämä ei yleensä ole ongelma Foundryn oletusmäärityksessä.
+2. Jos näin käy, tarkista, estääkö Foundry-projektin virtuaaliverkon NSG lähtevän HTTPS-liikenteen.
+3. MCP-työkalussa on sisäänrakennetut varalla olevat URL-osoitteet, joten agentti tuottaa silti tulosteen (ilman toimivia URL-osoitteita).
 
 ---
 
 ### Tarkistuspiste
 
-- [ ] Julkaisu onnistui ilman virheitä VS Codessa
-- [ ] Agentti näkyy **Hosted Agents (Preview)** -kohdassa Foundryn sivupalkissa
-- [ ] Agentin nimi on `resume-job-fit-evaluator` (tai valitsemasi nimi)
-- [ ] Säilön tila näyttää **Started** tai **Running**
-- [ ] (Jos virheitä) Tunnistit virheen, korjasit sen ja julkaisit uudelleen onnistuneesti
+- [ ] Käyttöönottokomento suoritettiin virheittä VS Codessa
+- [ ] Agentti näkyy **Isännöity agentti** -välilehdessä, kun napsautat **Agentit** Foundry Toolkitin sivupalkissa projektisi alla
+- [ ] Agentin nimi on `PersonalCareerCopilot` (tai itse valitsemasi nimi)
+- [ ] Säilön tila on **Started** tai **Running**
+- [ ] (Jos ilmenee virheitä) tunnistit virheen, korjasit sen ja otit agentin uudelleen käyttöön onnistuneesti
 
 ---
 
-**Edellinen:** [05 - Testaa paikallisesti](05-test-locally.md) · **Seuraava:** [07 - Varmistus Playgroundissa →](07-verify-in-playground.md)
+**Edellinen:** [05 – Testaa paikallisesti](05-test-locally.md) · **Seuraava:** [07 – Vahvista leikkikentässä →](07-verify-in-playground.md)
 
 ---
 

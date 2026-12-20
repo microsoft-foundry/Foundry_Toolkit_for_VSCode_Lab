@@ -2,52 +2,52 @@
 
 ⏱️ 約5分
 
-**おめでとうございます！** Microsoft FoundryとVS Code用Foundry Toolkitを使用して、ホスト型AIエージェントを構築、テストし、（パスAの場合は）デプロイしました。
+**おめでとうございます!** 構築、テストし、 (パス A の場合) Microsoft Foundry と Foundry Toolkit for VS Code を使用して、ホスト型 AI エージェントをデプロイしました。
 
 ---
 
-## 作成したもの
+## 構築したもの
 
-「経営幹部向けにわかりやすく説明する」タイプのエージェントで：
-- 技術的なインシデント報告や運用アップデートをHTTP経由（`POST /responses`）で受け取る
-- それらを平易な経営陣向け要約に翻訳する
-- 構造化された出力フォーマット（何が起きたか／ビジネス影響／次のステップ）に従う
-- 関連ないリクエストやプロンプトインジェクションの試みを拒否する
-- Microsoft Foundryエージェントサービスのコンテナ型ホストエージェントとして動作
+次のような **"経営幹部向けにわかりやすく説明する"** エージェントです。
+- HTTP 経由で技術的なインシデント報告や運用状況の更新を受け取る (`POST /responses`)
+- それらを平易な言葉による経営幹部向けの要約に変換する
+- 構造化された出力形式に従う (何が起きたか / ビジネスへの影響 / 次のステップ)
+- 無関係なリクエストやプロンプトインジェクションの試みを拒否する
+- Microsoft Foundry Agent Service でコンテナー化されたホスト型エージェントとして実行する
 
 ---
 
-## 学んだ主要な概念
+## 学んだ主な概念
 
-| コンセプト | 実践したこと |
+| 概念 | 実践したこと |
 |---------|-------------------|
-| **Agent Frameworkのアーキテクチャ** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` のパイプライン |
-| <strong>ホストエージェントのライフサイクル</strong> | 足場作成 → 設定 → ローカルテスト → デプロイ → クラウドで検証 |
-| <strong>システムプロンプト設計</strong> | 役割、対象者、出力形式、ルール、安全条件、例示 |
-| <strong>ローカルとホストの違い</strong> | ID（個人認証情報 vs 管理ID）、エンドポイント、ネットワーク経路 |
-| <strong>安全境界</strong> | プロンプトインジェクション防御、役割遵守、例外処理の適切な対応 |
-| **Foundry Toolkitのワークフロー** | プロジェクト作成、モデルデプロイ、エージェント足場作成、Agent Inspector、ワンクリックデプロイ |
+| **Agent Framework のアーキテクチャ** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` パイプライン |
+| <strong>ホスト型エージェントのライフサイクル</strong> | スキャフォールド作成 → 構成 → ローカルでテスト → デプロイ → クラウドで検証 |
+| <strong>システムプロンプトの設計</strong> | 役割、対象読者、出力形式、ルール、安全上の制約、例 |
+| <strong>ローカルとホスト環境の違い</strong> | ID (個人の資格情報とマネージド ID)、エンドポイント、ネットワーク経路 |
+| <strong>安全上の境界</strong> | プロンプトインジェクション対策、役割の遵守、エッジケースへの適切な対応 |
+| **Foundry Toolkit のワークフロー** | プロジェクトの作成、モデルのデプロイ、エージェントのスキャフォールド作成、Agent Inspector、ワンクリックデプロイ |
 
 ---
 
-## 完了したこと
+## 完了した内容
 
-### パスA (Foundryサブスクリプション)
+### パス A (Foundry サブスクリプション)
 
-- [x] Foundry Toolkitをセットアップし、デプロイ済みモデルを含むFoundryプロジェクトを作成
-- [x] 自動生成されたプロジェクト構成でホスト型エージェントの足場を作成
-- [x] 安全ルールを含む構造化されたエージェント指示を書いた
-- [x] 3つの機能シナリオでローカルテスト（Agent Inspector）
-- [x] Foundry Agent Serviceへ（コンテナ型で）デプロイ
-- [x] クラウドプレイグラウンドで4つの例外・安全テストを検証
+- [x] Foundry Toolkit をセットアップし、デプロイ済みモデルを含む Foundry プロジェクトを作成
+- [x] 自動生成されたプロジェクト構造でホスト型エージェントのスキャフォールドを作成
+- [x] 安全ルールを含む構造化されたエージェント指示を作成
+- [x] 3つの機能シナリオでローカルテストを実施 (Agent Inspector)
+- [x] Foundry Agent Service にデプロイ (コンテナー化)
+- [x] クラウドのプレイグラウンドで4つのエッジケースに関する/安全性テストを実施し、検証
 
-### パスB (Foundry Local)
+### パス B (Foundry Local)
 
-- [x] ローカルモデルエンドポイントでFoundry Toolkitをセットアップ
-- [x] ホスト型エージェントプロジェクトの足場を作成
-- [x] 安全ルールを含む構造化エージェント指示を書いた
-- [x] 3つの機能シナリオでローカルテスト
-- [x] クラウドリソース不要でエージェント動作を検証
+- [x] ローカルモデルのエンドポイントを使って Foundry Toolkit をセットアップ
+- [x] ホスト型エージェントプロジェクトのスキャフォールドを作成
+- [x] 安全ルールを含む構造化されたエージェント指示を作成
+- [x] 3つの機能シナリオでローカルテストを実施
+- [x] クラウドリソースを必要とせずにエージェントの動作を検証
 
 ---
 
@@ -57,56 +57,56 @@
 
 | リソース | 説明 |
 |----------|-------------|
-| **[Lab 02 - マルチエージェントオーケストレーション](../../lab02-multi-agent/docs/README.md)** | オーケストレーションパターンによる4エージェントのワークフロー（履歴書→職適性評価）を構築 |
-| **[エージェントにツールを追加](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Tool Catalogを介してAPIやデータベース、カスタム関数と連携 |
-| **[知識の追加（RAG）](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | 文書、ベクトルストア、Bing検索でエージェントの根拠を強化 |
-| **[Microsoft Foundryドキュメント](https://learn.microsoft.com/azure/foundry/)** | プラットフォーム全面リファレンス |
-| **[Agent Framework SDKリファレンス](https://learn.microsoft.com/agent-framework/)** | `agent-framework`パッケージのAPIドキュメント |
-| **[Foundry Toolkit - 新機能](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 拡張機能リリースノートと変更履歴 |
+| **[ラボ 02 - マルチエージェントのオーケストレーション](../../lab02-multi-agent/docs/README.md)** | 4エージェントのワークフローを構築 (履歴書 → 求人適合度評価) オーケストレーションパターンを使用 |
+| **[エージェントにツールを追加](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Tool Catalog 経由で API、データベース、またはカスタム関数に接続 |
+| **[ナレッジを追加 (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | ドキュメント、ベクトルストア、または Bing 検索を使ってエージェントの回答を根拠付け |
+| **[Microsoft Foundry のドキュメント](https://learn.microsoft.com/azure/foundry/)** | プラットフォームの完全なリファレンス |
+| **[Agent Framework SDK リファレンス](https://learn.microsoft.com/agent-framework/)** | 次の API ドキュメント `agent-framework` パッケージ |
+| **[Foundry Toolkit - 新着情報](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 拡張機能のリリースノートと変更履歴 |
 
-### エージェント拡張のアイデア
+### エージェントを拡張するアイデア
 
-- <strong>日付ツールを追加</strong> - 要約に「本日時点での」文脈を含める
-- <strong>インシデントデータベースに接続</strong> - ツール機能で実際のインシデント詳細を取得
-- **Bingグラウンディングツールを追加** - 最新ニュースを検索し追加の文脈を取得
-- <strong>異なるモデルを試す</strong> - `gpt-4.1`と`gpt-4.1-mini`の出力品質を比較
-- **Foundryで評価** - 評価機能を利用してエージェント品質を大規模に測定
+- <strong>日付ツールを追加</strong> - 要約に「今日時点」の情報を含められるようにする
+- <strong>インシデントデータベースに接続</strong> - ツール関数経由で実際のインシデント詳細を取得する
+- **Bing のグラウンディングツールを追加** - 追加情報として、最近のニュースを検索できるようにする
+- <strong>さまざまなモデルを試す</strong> - 出力品質を比較する `gpt-4.1` 対 `gpt-4.1-mini` 出力品質
+- **Foundry で評価** - 評価機能を使って、大規模にエージェントの品質を測定する
 
-### パスBユーザー向け：クラウドデプロイにアップグレード
+### パス B のユーザー向け: クラウドデプロイにアップグレード
 
-クラウドにデプロイする準備ができたら：
-1. Azureサブスクリプションを取得する ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. [モジュール 01、セットアップ](01-setup.md#step-2-set-up-based-on-your-access)を完了（プロジェクト作成、モデルデプロイ、RBAC割当）
-3. `.env`をFoundryプロジェクトのエンドポイントとモデルデプロイ名に更新
-4. [モジュール 05 - Foundryへのデプロイ](05-deploy-to-foundry.md)から続行
+クラウドにデプロイする準備ができたら:
+1. Azure サブスクリプションを取得 ([azure.microsoft.com/無料](https://azure.microsoft.com/free/))
+2. 完了する [モジュール 01、セットアップ](01-setup.md#step-2-set-up-based-on-your-access) (プロジェクトの作成、モデルのデプロイ、RBAC の割り当て)
+3. 次の設定を更新 `.env` Foundry プロジェクトのエンドポイントとモデルデプロイ名を指定
+4. 次の内容から続行 [モジュール 05 - Foundry にデプロイ](05-deploy-to-foundry.md)
 
 ---
 
-## リソースのクリーンアップ（任意）
+## リソースをクリーンアップ (任意)
 
-ワークショップ中に作成したAzureリソースを削除したい場合：
+このワークショップで作成した Azure リソースを削除する場合:
 
-### オプション1：リソースグループを削除（すべてを削除）
+### オプション 1: リソース グループを削除 (すべてが削除されます)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### オプション2：ホスト型エージェントのみ削除
+### オプション 2: ホスト型エージェントのみを削除
 
-1. [ai.azure.com](https://ai.azure.com) → プロジェクト → <strong>ビルド</strong> → <strong>エージェント</strong> を開く。
-2. エージェントをクリック → <strong>削除</strong> をクリック。
+1. 開く [ai.azure.com](https://ai.azure.com) → お使いのプロジェクト → <strong>ビルド</strong> → <strong>エージェント</strong>.
+2. エージェントをクリック → 次にクリック <strong>削除</strong>.
 
-### オプション3：モデルデプロイメントを削除
+### オプション 3: モデルデプロイを削除
 
-1. Foundryサイドバーでプロジェクトを展開 → <strong>モデル</strong>。
-2. モデルデプロイメントを右クリック → <strong>削除</strong>。
+1. Foundry のサイドバーでプロジェクトを展開 → <strong>モデル</strong>.
+2. モデルデプロイを右クリック → <strong>削除</strong>.
 
-> **コストに関する注意：** ホスト型エージェントは稼働中のみ課金されます。停止または削除すると継続的な料金は発生しません。モデルデプロイメントは予約容量のためわずかな課金がある可能性があります。不要になったら削除してください。
+> **コストに関する注意:** ホスト型エージェントにコストが発生するのは、実行中のみです。エージェントを停止または削除すれば、継続的な料金は発生しません。モデルデプロイには予約容量に対する少額の料金が発生する場合があります。使用を終えたら削除してください。
 
 ---
 
-**前へ：** [06 - プレイグラウンドでの検証](06-verify-in-playground.md) · **次へ：** [08 - トラブルシューティング（リファレンス）→](08-troubleshooting.md)
+**前へ:** [06 - プレイグラウンドで検証](06-verify-in-playground.md) · **次へ:** [08 - トラブルシューティング (リファレンス) →](08-troubleshooting.md)
 
 ---
 

@@ -1,50 +1,50 @@
-# Módulo 6 - Implantar no Serviço Foundry Agent
+# Módulo 6 - Implantar no Foundry Agent Service
 
 ⏱️ ~10 min
 
-Neste módulo, você implantará seu fluxo de trabalho multiagente testado localmente no [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) como um **Agente Hospedado**. O processo de implantação cria uma imagem de contêiner Docker, envia para o [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) e cria uma versão do agente hospedado no [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Neste módulo, você implanta seu fluxo de trabalho multiagente testado localmente no [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) como um **Hosted Agent**. O processo de implantação cria uma imagem de contêiner do Docker, envia-a para o [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)e cria uma versão de agente hospedado no [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Diferença chave do Lab 01:** O processo de implantação é idêntico. O Foundry trata seu fluxo de trabalho multiagente como um único agente hospedado - a complexidade está dentro do contêiner, mas a superfície de implantação é o mesmo endpoint `/responses`.
+> **Principal diferença em relação ao Lab 01:** O processo de implantação é idêntico. O Foundry trata seu fluxo de trabalho multiagente como um único agente hospedado: a complexidade fica dentro do contêiner, mas a superfície de implantação é a mesma `/responses` endpoint.
 
 ### Pipeline de implantação
 
 ```mermaid
 flowchart LR
-    A[VS Code: Deploy Hosted Agent] --> B[Build e push do Docker para ACR]
-    B --> C[Foundry Agent Service: Criar versão do agente hospedado]
-    C --> D[Contêiner do agente hospedado inicia no Foundry]
-    D --> E[WorkflowBuilder executa 4 agentes sequencialmente dentro do contêiner]
-    E --> F[Agente responde a requisições /responses]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## Verificação de pré-requisitos
+## Verificação dos pré-requisitos
 
-Antes de implantar, verifique cada item abaixo:
+Antes de implantar, verifique todos os itens abaixo:
 
-1. **O agente passou nos testes locais rápidos:**
-   - Você completou todos os 3 testes no [Módulo 5](05-test-locally.md) e o fluxo de trabalho produziu saída completa com cartões de lacunas e URLs do Microsoft Learn.
+1. **O agente é aprovado nos testes de fumaça locais:**
+   - Você concluiu os dois testes de fumaça do [Módulo 5](05-test-locally.md) e o fluxo de trabalho gerou uma saída completa com cartões de lacunas e URLs do Microsoft Learn.
 
-2. **Você tem a função [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (para implantar, é necessário no mínimo **Foundry Project Manager** no escopo do projeto):
+2. **Você tem a função [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) para implantar, você precisa, no mínimo, da função** (Foundry Project Manager **no escopo do projeto** Observação):
 
-   > **Nota:** As funções RBAC do Foundry foram renomeadas recentemente - **Foundry User**, **Foundry Owner**, e **Foundry Project Manager** eram anteriormente chamados de Azure AI User, Azure AI Owner, e Azure AI Project Manager. IDs e permissões de função permanecem inalterados.
+   > **As funções RBAC do Foundry foram renomeadas recentemente::** Foundry User **Foundry Owner**, **e**, Foundry Project Manager **anteriormente eram chamadas Azure AI User, Azure AI Owner e Azure AI Project Manager. Os IDs das funções e as permissões não foram alterados.** Verifique no
 
-   - Verifique no [Portal Azure](https://portal.azure.com) → seu recurso de **projeto** Foundry → **Controle de acesso (IAM)** → **Atribuições de função** → confirme que **Foundry User** (ou superior) está listado para sua conta.
+   - Azure Portal [→ seu recurso de](https://portal.azure.com) projeto **Foundry →** Controle de acesso **IAM (Atribuições de função)** → **→ confirme se** Foundry User **ou uma função superior** (está listado para sua conta.) Você está conectado ao Azure no VS Code
 
-3. **Você está logado no Azure no VS Code:**
-   - Verifique o ícone Contas no canto inferior esquerdo do VS Code. O nome da sua conta deve estar visível.
+3. **Verifique o ícone Contas no canto inferior esquerdo do VS Code. O nome da sua conta deve estar visível.:**
+   - tem os valores corretos
 
-4. **`agent.yaml` tem valores corretos:**
-   - Abra `PersonalCareerCopilot/agent.yaml` e verifique:
+4. **`agent.yaml` Abra:**
+   - e verifique: `PersonalCareerCopilot/agent.yaml` é
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` **não** está listado aqui - Foundry o injeta em tempo de execução. Apenas `AZURE_AI_MODEL_DEPLOYMENT_NAME` precisa ser declarado.
+   - `FOUNDRY_PROJECT_ENDPOINT` não **listado aqui: o Foundry o injeta em tempo de execução. Somente** precisa ser declarado. `AZURE_AI_MODEL_DEPLOYMENT_NAME` tem as versões corretas
 
-5. **`requirements.txt` tem versões corretas:**
+5. **`requirements.txt` Etapa 1: Iniciar a implantação:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ Antes de implantar, verifique cada item abaixo:
 
 ---
 
-## Passo 1: Iniciar a implantação
+## Opção A: Implantar pelo Agent Inspector
 
-### Opção A: Implantar pelo Agent Inspector (recomendado)
+### recomendado (Se o agente estiver em execução via F5 com o Agent Inspector aberto:)
 
-Se o agente estiver sendo executado via F5 com o Agent Inspector aberto:
+Observe o
 
-1. Observe o **canto superior direito** do painel do Agent Inspector.
-2. Clique no botão **Deploy** (ícone de nuvem com uma seta para cima ↑).
-3. O assistente de implantação será aberto.
+1. canto superior direito **do painel Agent Inspector.** Clique no botão
+2. Deploy **ícone de nuvem com uma seta para cima ↑** O assistente de implantação será aberto. (Canto superior direito do Agent Inspector exibindo o botão Deploy).
+3. ícone de nuvem
 
-![Agent Inspector canto superior direito mostrando o botão Deploy (ícone de nuvem)](../../../../../translated_images/pt-BR/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Opção B: Implantar pela Paleta de Comandos (Pressione)](../../../../../translated_images/pt-BR/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Opção B: Implantar pela Command Palette
+### para abrir a
 
-1. Pressione `Ctrl+Shift+P` para abrir a **Command Palette**.
-2. Digite: **Foundry Toolkit: Deploy Hosted Agent** e selecione.
-3. O assistente de implantação será aberto.
+1. Paleta de Comandos `Ctrl+Shift+P` Digite: **Foundry Toolkit: Deploy Hosted Agent**.
+2. e selecione essa opção. **O assistente de implantação será aberto.** Etapa 2: Configurar a implantação
+3. 2.1 Selecionar o projeto de destino
 
 ---
 
-## Passo 2: Configurar a implantação
+## Um menu suspenso exibe seus projetos do Foundry.
 
-### 2.1 Selecione o projeto-alvo
+### Selecione o projeto que você usou durante todo o workshop
 
-1. Um menu suspenso mostrará seus projetos Foundry.
-2. Selecione o projeto que você usou ao longo do workshop (ex.: `workshop-agents`).
+1. por exemplo,
+2. 2.2 Selecionar o arquivo do agente de contêiner (Você deverá selecionar o ponto de entrada do agente. `workshop-agents`).
 
-### 2.2 Selecione o arquivo do agente containerizado
+### Navegue até
 
-1. Você será solicitado a selecionar o ponto de entrada do agente.
-2. Navegue até `workshop/lab02-multi-agent/PersonalCareerCopilot/` e escolha **`main.py`**.
+1. e escolha
+2. 2.3 Configurar os recursos `workshop/lab02-multi-agent/PersonalCareerCopilot/` Configuração **`main.py`**.
 
-### 2.3 Configure os recursos
+### Valor recomendado
 
-| Configuração | Valor recomendado | Notas |
+| Observações | Método de implantação | Contêiner |
 |---------|------------------|-------|
-| **Método de Implantação** | **Container** (recomendado) ou **Code** | Container cria uma imagem Docker; Code carrega o código fonte como ZIP (preview) |
-| **Registro do Container** | **ACR padrão** | Foundry cria e gerencia um para você |
-| **CPU** | `0.25` | Padrão. Fluxos multiagente não precisam de mais CPU pois chamadas de modelo são limitadas por E/S |
-| **Memória** | `0.5Gi` | Padrão. Aumente para `1Gi` se adicionar ferramentas pesadas de processamento de dados |
+| **recomendado** | **ou** (Código) O Contêiner cria uma imagem do Docker; Código carrega o código-fonte como um ZIP **prévia** | Registro de contêineres (ACR padrão) |
+| **O Foundry cria e gerencia um para você** | **CPU** | Padrão. Fluxos de trabalho multiagente não precisam de mais CPU porque as chamadas de modelo são limitadas por E/S |
+| **limitadas por E/S** | `0.5` | Memória/Padrão. Aumente se você adicionar ferramentas de processamento de grandes volumes de dados |
+| **Etapa 3: Confirmar e implantar** | `1.0Gi` | O assistente exibe um resumo da implantação. |
 
 ---
 
-## Passo 3: Confirmar e implantar
+## Revise e clique em
 
-1. O assistente mostra um resumo da implantação.
-2. Revise e clique em **Confirmar e Implantar**.
-3. Acompanhe o progresso no VS Code.
+1. Confirm and Deploy
+2. Acompanhe o progresso no VS Code. **O que acontece durante a implantação**.
+3. Observe o painel
 
-### O que acontece durante a implantação
+### Output
 
-Observe o painel **Output** do VS Code (selecione o dropdown "Microsoft Foundry"):
+do VS Code **selecione o menu suspenso "Microsoft Foundry"** Build do Docker (- Cria o contêiner com base no seu):
 
-1. **Build do Docker** - Constrói o container a partir do seu `Dockerfile`
+1. **Envio do Docker** - Envia a imagem para o ACR `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ Observe o painel **Output** do VS Code (selecione o dropdown "Microsoft Foundry"
    Successfully built abc123def456
    ```
 
-2. **Push do Docker** - Envia a imagem para o ACR (1-3 minutos na primeira implantação).
+2. **1 a 3 minutos na primeira implantação** Registro do agente (- O Foundry cria um agente hospedado usando os).
 
-3. **Registro do agente** - Foundry cria um agente hospedado usando metadados de `agent.yaml`. O nome do agente é `resume-job-fit-evaluator`.
+3. **metadados. O nome do agente é** Inicialização do contêiner `agent.yaml` - O contêiner é iniciado na infraestrutura gerenciada do Foundry com uma identidade gerenciada pelo sistema. `PersonalCareerCopilot`.
 
-4. **Início do container** - O container inicia na infraestrutura gerenciada do Foundry com uma identidade gerenciada pelo sistema.
+4. **A primeira implantação é mais demorada** O Docker envia todas as camadas
 
-> **A primeira implantação é mais lenta** (Docker envia todas as camadas). Implantações subsequentes reutilizam camadas em cache e são mais rápidas.
+> **. As implantações seguintes reutilizam as camadas em cache e são mais rápidas.** (Observações específicas sobre agentes multiagente)Os quatro agentes estão dentro de um único contêiner
 
-### Notas específicas para multiagente
+### O Foundry identifica um único agente hospedado. O grafo do WorkflowBuilder é executado internamente.
 
-- **Os quatro agentes estão dentro de um único container.** Foundry vê um único agente hospedado. O grafo WorkflowBuilder roda internamente.
-- **Chamadas MCP saem para fora.** O container precisa de acesso à internet para alcançar `https://learn.microsoft.com/api/mcp`. A infraestrutura gerenciada do Foundry fornece isso por padrão.
-- **[Identidade gerenciada](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry cria automaticamente uma **identidade Entra dedicada por agente** para cada agente hospedado no momento da implantação. No ambiente hospedado, `DefaultAzureCredential` resolve automaticamente para essa identidade do agente - nenhuma configuração manual de identidade gerenciada é necessária.
+- **As chamadas MCP são feitas para fora.** O contêiner precisa de acesso à Internet para acessar
+- **. Por padrão, a infraestrutura gerenciada do Foundry fornece esse acesso..** Identidade gerenciada `https://learn.microsoft.com/api/mcp`O Foundry cria automaticamente uma
+- **[identidade Entra dedicada para cada agente](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** para cada Hosted Agent no momento da implantação. No ambiente hospedado, **é resolvido automaticamente para essa identidade do agente: não é necessária nenhuma configuração manual de identidade gerenciada.** Etapa 4: Verificar o status da implantação `DefaultAzureCredential` Abra a barra lateral do
 
 ---
 
-## Passo 4: Verifique o status da implantação
+## Foundry Toolkit
 
-1. Abra a barra lateral **Microsoft Foundry** (clique no ícone Foundry na Barra de Atividades).
-2. Expanda **Hosted Agents (Preview)** no seu projeto.
-3. Encontre **resume-job-fit-evaluator** (ou o nome do seu agente).
-4. Clique no nome do agente → expanda versões (ex.: `v1`).
-5. Clique na versão → verifique **Detalhes do Container** → **Status**:
+1. clique no ícone do Foundry Toolkit na Barra de Atividades **Em seu projeto, na seção** My Resources (clique em).
+2. Agents **e selecione a guia**, Hosted Agent **Clique em**, PersonalCareerCopilot **ou no nome do seu agente** O playground do
+3. Hosted Agent **é aberto na guia** (Details).
+4. . Verifique **Deployment Details** Status **Playground do agente hospedado aberto na guia Details, com Deployment Details mostrando o status do agente como Running** Status **Significado** → **ativo**:
 
-![Barra lateral do Foundry mostrando Hosted Agents expandido com versão do agente e status](../../../../../translated_images/pt-BR/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![O agente está em execução e pronto para aceitar solicitações](../../../../../translated_images/pt-BR/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| Status | Significado |
+| criando | O contêiner está iniciando |
 |--------|---------|
-| **active** | Agente está executando e pronto para aceitar requisições |
-| **creating** | Container está iniciando (aguarde 30–60 segundos) |
-| **failed** | Container falhou ao iniciar (verifique os logs - veja abaixo) |
+| **aguarde de 30 a 60 segundos** | falhou |
+| **Falha ao iniciar o contêiner** | verifique os logs; veja abaixo (Observação) |
+| **A guia** | Details (pode exibir rótulos como "Running" ou "Started", enquanto o status da API subjacente usa) |
 
-> **Nota:** A barra lateral do VS Code pode mostrar rótulos como "Running" ou "Started" enquanto o status da API subjacente usa `active`/`creating`. Qualquer exibição indica o mesmo estado.
+> **. Ambas as exibições indicam o mesmo estado.:** A inicialização multiagente demora mais **do que a de um agente único, pois o contêiner cria quatro instâncias de agente na inicialização.** por até 2 minutos é normal. `active`/`creating`Erros comuns de implantação e soluções
 
-> **A inicialização do multiagente leva mais tempo** do que o agente único porque o container cria 4 instâncias de agente na inicialização. `creating` por até 2 minutos é normal.
+> **Erro 1: Permissão negada -** Solução `creating` Atribua a função
 
 ---
 
-## Erros comuns na implantação e como corrigir
+## Foundry User
 
-### Erro 1: Permissão negada - `agents/write`
+### anteriormente `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Correção:** Atribua a função **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (anteriormente **Azure AI User**) no nível do **projeto**. Veja o [Módulo 8 - Solução de Problemas](08-troubleshooting.md) para instruções passo a passo.
+**Azure AI User:** no nível do **[projeto](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** . Consulte (Módulo 8 - Solução de problemas **para ver instruções passo a passo.**) Erro 2: O Docker não está em execução **Solução** Inicie o Docker Desktop. [Aguarde até que apareça "Docker Desktop is running".](08-troubleshooting.md) Verifique:
 
-### Erro 2: Docker não está em execução
+### Windows
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Correção:**
-1. Inicie o Docker Desktop.
-2. Aguarde a mensagem "Docker Desktop is running".
-3. Verifique com: `docker info`
-4. **Windows:** Certifique-se que o backend WSL 2 está habilitado nas configurações do Docker Desktop.
-5. Tente novamente.
+**Certifique-se de que o backend WSL 2 esteja habilitado nas configurações do Docker Desktop.:**
+1. Tente novamente.
+2. Erro 3: falha no pip install durante a criação do Docker
+3. Solução `docker info`
+4. **Verifique se:** corresponde a:
+5. Se o build ainda falhar, sua rede Docker pode estar bloqueando o PyPI. Verifique
 
-### Erro 3: falha ao instalar pip durante build Docker
+### as configurações de proxy.
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Correção:** Verifique se o `requirements.txt` corresponde a:
+**Erro 4: a ferramenta MCP falha no agente hospedado:** Se o Gap Analyzer parar de produzir URLs do Microsoft Learn após a implantação: `requirements.txt` Causa raiz
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Se o build ainda falhar, sua rede Docker pode estar bloqueando PyPI. Verifique as configurações de proxy em `docker info`.
+A política de rede pode estar bloqueando o HTTPS de saída do contêiner. `docker info` Solução
 
-### Erro 4: Ferramenta MCP falha no agente hospedado
+### Isso geralmente não é um problema com a configuração padrão do Foundry.
 
-Se o Gap Analyzer parar de produzir URLs do Microsoft Learn após a implantação:
+Se isso ocorrer, verifique se a rede virtual do projeto do Foundry tem um NSG bloqueando o HTTPS de saída.
 
-**Causa raiz:** A política de rede pode estar bloqueando HTTPS de saída do container.
+**A ferramenta MCP tem URLs alternativas integradas, então o agente ainda produzirá uma saída:** sem URLs ativas
 
-**Correção:**
-1. Geralmente não é um problema na configuração padrão do Foundry.
-2. Se acontecer, verifique se a rede virtual do projeto Foundry tem um NSG bloqueando HTTPS de saída.
-3. A ferramenta MCP tem URLs de fallback embutidos, então o agente ainda gera saída (sem URLs ao vivo).
-
----
-
-### Checkpoint
-
-- [ ] Comando de implantação completado sem erros no VS Code
-- [ ] Agente aparece sob **Hosted Agents (Preview)** na barra lateral do Foundry
-- [ ] Nome do agente é `resume-job-fit-evaluator` (ou o nome escolhido)
-- [ ] Status do container mostra **Started** ou **Running**
-- [ ] (Se houver erros) Você identificou o erro, aplicou a correção e implantou com sucesso
+**Ponto de verificação:**
+1. O comando de implantação foi concluído sem erros no VS Code
+2. O agente aparece na guia
+3. Hosted Agent (quando você clica em).
 
 ---
 
-**Anterior:** [05 - Testar Localmente](05-test-locally.md) · **Próximo:** [07 - Verificar no Playground →](07-verify-in-playground.md)
+### Agents
+
+- [ ] no seu projeto, na barra lateral do Foundry Toolkit
+- [ ] O nome do agente é **ou o nome escolhido por você** O status do contêiner mostra **Started** ou
+- [ ] Running `PersonalCareerCopilot` (Se houver erros)
+- [ ] Você identificou o erro, aplicou a correção e implantou novamente com sucesso **Anterior** 05 - Testar localmente **Próximo**
+- [ ] (07 - Verificar no Playground →) Anterior
+
+---
+
+**05 - Testar localmente:** [Próximo](05-test-locally.md) · **07 - Verificar no Playground →:** [07 - Verificar no Playground →](07-verify-in-playground.md)
 
 ---
 

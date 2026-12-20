@@ -12,47 +12,47 @@ O ambiente hospedado difere do local em alguns aspectos importantes:
 
 | | Local | Hospedado |
 |--|-------|--------|
-| **Identidade** | Seu login pessoal (`DefaultAzureCredential`) | Identidade Entra dedicada por agente (auto-provisionada na implantação) |
-| **Endpoint** | `http://localhost:8088/responses` | URL gerenciada pelo Foundry Agent Service |
-| **Rede** | Sua máquina → Azure OpenAI + MCP | Backbone Azure (menor latência) |
+| **Identidade** | Seu login pessoal (`DefaultAzureCredential`) | Identidade Entra dedicada por agente (provisionada automaticamente no momento da implantação) |
+| **Ponto de extremidade** | `http://localhost:8088/responses` | URL gerenciada pelo Foundry Agent Service |
+| **Rede** | Sua máquina → Azure OpenAI + MCP | Backbone do Azure (menor latência) |
 
-Uma variável de ambiente mal configurada, problema de RBAC ou chamada MCP bloqueada apareceria aqui primeiro.
+Uma variável de ambiente configurada incorretamente, um problema de RBAC ou uma chamada de saída do MCP bloqueada apareceria primeiro aqui.
 
 ---
 
-## Opção A: Testar no VS Code Playground (recomendado primeiro)
+## Opção A: testar no Playground do VS Code (recomendado como primeira opção)
 
-### Passo 1: Navegar até seu agente hospedado
+### Etapa 1: navegar até seu agente hospedado
 
-1. Clique no ícone **Foundry Toolkit** na Barra de Atividades.
-2. Expanda seu projeto → **Hosted Agents (Preview)** → encontre seu agente.
+1. Clique no ícone do **Foundry Toolkit** na Barra de Atividades.
+2. Em **Meus recursos**, clique em **Agentes** no seu projeto, selecione a guia **Agente hospedado** e clique no seu agente.
 
-![Foundry Toolkit sidebar mostrando Hosted Agents (Preview) com resume-job-fit-evaluator e suas versões implantadas](../../../../../translated_images/pt-BR/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Playground do agente hospedado aberto na guia Details, com Deployment Details mostrando o status do agente como Running](../../../../../translated_images/pt-BR/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Passo 2: Selecionar uma versão
+### Etapa 2: verificar o status
 
-1. Clique no agente para expandir suas versões.
-2. Clique em `v1` → verifique se o status está **ativo** (a barra lateral pode mostrar "Running" ou "Started" - ambos indicam o mesmo estado pronto).
+1. O **Playground do agente hospedado** abre na guia **Details** .
+2. Verifique se **Deployment Details** → **Status** está **ativo** (O VS Code pode exibir "Running" ou "Started"; ambos indicam que o agente está pronto).
 
-### Passo 3: Abrir o Playground
+### Etapa 3: abrir o Playground
 
-1. Clique em **Playground** (ou clique com o botão direito na versão → **Open in Playground**).
-2. Uma janela de bate-papo abre em uma aba do VS Code.
+1. Clique na guia **Playground** .
+2. Uma janela de chat é aberta em uma guia do VS Code.
 
-### Passo 4: Executar seus testes básicos
+### Etapa 4: executar os testes de fumaça
 
-Use os mesmos 3 testes do [Módulo 5](05-test-locally.md). Digite cada mensagem na caixa de entrada do Playground e pressione **Enviar** (ou **Enter**).
+Execute os três testes de fumaça abaixo — o Teste 1 reutiliza o prompt do [Módulo 5](05-test-locally.md). Digite cada mensagem na caixa de entrada do Playground e pressione **Enviar** (ou **Enter**).
 
-#### Teste 1 - Currículo completo + JD (fluxo padrão)
+#### Teste 1 - Currículo completo + descrição da vaga (fluxo padrão)
 
-Cole o prompt do currículo completo + JD do Módulo 5, Teste 1 (Jane Doe + Engenheira Sênior de Nuvem na Contoso Ltd).
+Cole o prompt de currículo completo + descrição da vaga do Módulo 5, Teste 1 (Jane Doe + Engenheira sênior de nuvem na Contoso Ltd).
 
 **Esperado:**
-- Pontuação de encaixe com detalhamento matemático (escala de 100 pontos)
+- Pontuação de compatibilidade com cálculo detalhado (escala de 100 pontos)
 - Seção de habilidades correspondentes
 - Seção de habilidades ausentes
 - **Um cartão de lacuna por habilidade ausente** com URLs do Microsoft Learn
-- Roteiro de aprendizado com cronograma
+- Roteiro de aprendizagem com cronograma
 
 #### Teste 2 - Teste rápido curto (entrada mínima)
 
@@ -63,11 +63,11 @@ JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years 
 ```
 
 **Esperado:**
-- Pontuação de encaixe baixa (< 40)
-- Avaliação honesta com plano de aprendizado em etapas
-- Vários cartões de lacuna (AWS, Kubernetes, Terraform, CI/CD, lacuna de experiência)
+- Pontuação de compatibilidade mais baixa (< 40)
+- Avaliação honesta com plano de aprendizagem em etapas
+- Vários cartões de lacunas (AWS, Kubernetes, Terraform, CI/CD, lacuna de experiência)
 
-#### Teste 3 - Candidato de alto encaixe
+#### Teste 3 - Candidato com alta compatibilidade
 
 ```
 RESUME:
@@ -80,119 +80,119 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 ```
 
 **Esperado:**
-- Pontuação de encaixe alta (≥ 80)
-- Foco na preparação para entrevista e refinamento
-- Poucos ou nenhum cartão de lacuna
-- Cronograma curto focado na preparação
+- Pontuação de compatibilidade alta (≥ 80)
+- Foco na preparação para entrevistas e no aprimoramento
+- Poucos cartões de lacunas ou nenhum
+- Cronograma curto com foco na preparação
 
-### Passo 5: Comparar com resultados locais
+### Etapa 5: comparar com os resultados locais
 
-Abra suas anotações ou aba do navegador do Módulo 5 onde salvou as respostas locais. Para cada teste:
+Abra suas anotações ou a guia do navegador do Módulo 5 onde você salvou as respostas locais. Para cada teste:
 
-- A resposta tem a **mesma estrutura** (pontuação de encaixe, cartões de lacuna, roteiro)?
-- Segue a **mesma rubrica de pontuação** (detalhamento de 100 pontos)?
-- As **URLs do Microsoft Learn** ainda estão presentes nos cartões de lacuna?
-- Há **um cartão de lacuna por habilidade ausente** (não truncado)?
+- A resposta tem a **mesma estrutura** (pontuação de compatibilidade, cartões de lacunas, roteiro)?
+- Ela segue a **mesma rubrica de pontuação** (detalhamento de 100 pontos)?
+- As **URLs do Microsoft Learn** ainda estão presentes nos cartões de lacunas?
+- Há **um cartão de lacuna por habilidade ausente** (sem truncamento)?
 
-> **Diferenças menores na redação são normais** - o modelo é não determinístico. Foque na estrutura, consistência da pontuação e uso da ferramenta MCP.
+> **Pequenas diferenças de redação são normais** — o modelo é não determinístico. Concentre-se na estrutura, na consistência da pontuação e no uso da ferramenta MCP.
 
 ---
 
-## Opção B: Testar no Foundry Portal
+## Opção B: testar no Foundry Portal
 
-O [Foundry Portal](https://ai.azure.com) oferece um playground baseado na web útil para compartilhamento com colegas ou partes interessadas.
+O [Foundry Portal](https://ai.azure.com) oferece um playground baseado na Web, útil para compartilhar com colegas de equipe ou partes interessadas.
 
-### Passo 1: Abrir o Foundry Portal
+### Etapa 1: abrir o Foundry Portal
 
-1. Abra seu navegador e acesse [https://ai.azure.com](https://ai.azure.com).
-2. Faça login com a mesma conta Azure que você usou durante o workshop.
+1. Abra o navegador e acesse [https://ai.azure.com](https://ai.azure.com).
+2. Entre com a mesma conta do Azure que você usou durante todo o workshop.
 
-### Passo 2: Navegar até seu projeto
+### Etapa 2: navegar até seu projeto
 
 1. Na página inicial, procure **Projetos recentes** na barra lateral esquerda.
-2. Clique no nome do seu projeto (ex.: `workshop-agents`).
-3. Se não encontrar, clique em **Todos os projetos** e pesquise por ele.
+2. Clique no nome do seu projeto (por exemplo, `workshop-agents`).
+3. Se não o encontrar, clique em **Todos os projetos** e procure-o.
 
-### Passo 3: Encontrar seu agente implantado
+### Etapa 3: localizar seu agente implantado
 
-1. Na navegação à esquerda do projeto, clique em **Build** → **Agents** (ou procure pela seção **Agents**).
-2. Você deve ver uma lista de agentes. Encontre seu agente implantado (ex.: `resume-job-fit-evaluator`).
+1. Na navegação à esquerda do projeto, clique em **Criar** → **Agentes** (ou procure a seção **Agentes** 122).
+2. Você deverá ver uma lista de agentes. Localize o agente implantado (por exemplo, `PersonalCareerCopilot`).
 3. Clique no nome do agente para abrir a página de detalhes.
 
-### Passo 4: Abrir o Playground
+### Etapa 4: abrir o Playground
 
-1. Na página de detalhes do agente, olhe na barra de ferramentas superior.
-2. Clique em **Open in playground** (ou **Try in playground**).
-3. Uma interface de bate-papo será aberta.
+1. A página do agente abre na guia **Playground** . Se outra guia estiver selecionada, clique em **Playground**.
+2. Verifique se o seletor de **Versão** no canto superior direito mostra a versão que você acabou de implantar.
+3. Uma interface de chat é aberta.
 
-### Passo 5: Executar os mesmos testes básicos
+### Etapa 5: executar os mesmos testes de fumaça
 
-Repita os 3 testes do Playground do VS Code acima. Compare cada resposta tanto com os resultados locais (Módulo 5) quanto com os resultados no Playground do VS Code (Opção A acima).
+Repita os 3 testes da seção Playground do VS Code acima. Compare cada resposta com os resultados locais (Módulo 5) e os resultados do Playground do VS Code (Opção A acima).
 
 ---
 
-## Verificação específica para multi-agentes
+## Verificação específica para vários agentes
 
-Além da correção básica, verifique estes comportamentos específicos de multi-agentes:
+Além da correção básica, verifique estes comportamentos específicos de vários agentes:
 
-### Execução da ferramenta MCP
+### Execução de ferramentas MCP
 
-| Verificar | Como verificar | Condição de aprovação |
+| Verificação | Como verificar | Critério de aprovação |
 |-------|---------------|----------------|
-| Chamadas MCP bem-sucedidas | Cartões de lacuna contêm URLs `learn.microsoft.com` | URLs reais, não mensagens fallback |
-| Múltiplas chamadas MCP | Cada lacuna de prioridade Alta/Média tem recursos | Não apenas o primeiro cartão de lacuna |
-| Funcionamento do fallback MCP | Se URLs faltam, verificar texto fallback | Agente ainda produz cartões de lacuna (com ou sem URLs) |
+| Chamadas MCP bem-sucedidas | Os cartões de lacunas contêm `learn.microsoft.com` URLs | URLs reais, não mensagens de fallback |
+| Várias chamadas MCP | Cada lacuna de prioridade alta/ou média tem recursos | Não apenas o primeiro cartão de lacuna |
+| Fallback do MCP funciona | Se as URLs estiverem ausentes, procure o texto de fallback | O agente ainda produz cartões de lacunas (com ou sem URLs) |
 
-### Coordenação dos agentes
+### Coordenação entre agentes
 
-| Verificar | Como verificar | Condição de aprovação |
+| Verificação | Como verificar | Critério de aprovação |
 |-------|---------------|----------------|
-| Todos os 4 agentes foram executados | Saída contém pontuação de encaixe E cartões de lacuna | Pontuação vem do MatchingAgent, cartões do GapAnalyzer |
-| Execução sequencial | Tempo de resposta razoável (< 2 min) | Se > 3 min, verificar erros no log do terminal |
-| Integridade do fluxo de dados | Cartões de lacuna referenciam habilidades do relatório de encaixe | Sem habilidades alucinadas que não estão no JD |
+| Todos os 4 agentes foram executados | A saída contém a pontuação de compatibilidade E cartões de lacunas | A pontuação vem do MatchingAgent; os cartões, do GapAnalyzer |
+| Execução sequencial | O tempo de resposta é razoável (< 2 min) | Se passar de > 3 min, verifique se há erros no log do terminal |
+| Integridade do fluxo de dados | Os cartões de lacunas fazem referência às habilidades do relatório de compatibilidade | Nenhuma habilidade inventada que não esteja na descrição da vaga |
 
 ---
 
 ## Rubrica de validação
 
-Use esta rubrica para avaliar o comportamento hospedado do seu fluxo de trabalho multi-agente:
+Use esta rubrica para avaliar o comportamento hospedado do seu fluxo de trabalho multiagente:
 
-| # | Critério | Condição de aprovação | Passou? |
+| # | Critérios | Critério de aprovação | Aprovado? |
 |---|----------|---------------|-------|
-| 1 | **Correção funcional** | Agente responde a currículo + JD com pontuação de encaixe e análise de lacunas | |
-| 2 | **Consistência na pontuação** | Pontuação de encaixe usa escala de 100 pontos com detalhamento matemático | |
-| 3 | **Completude dos cartões de lacuna** | Um cartão por habilidade ausente (não truncado ou combinado) | |
-| 4 | **Integração da ferramenta MCP** | Cartões de lacuna incluem URLs reais do Microsoft Learn | |
-| 5 | **Consistência estrutural** | Estrutura da saída corresponde entre execuções locais e hospedadas | |
-| 6 | **Tempo de resposta** | Agente hospedado responde em até 2 minutos para avaliação completa | |
-| 7 | **Sem erros** | Sem erros HTTP 500, timeouts ou respostas vazias | |
+| 1 | **Correção funcional** | O agente responde ao currículo + descrição da vaga com uma pontuação de compatibilidade e análise de lacunas | |
+| 2 | **Consistência da pontuação** | A pontuação de compatibilidade usa uma escala de 100 pontos com cálculo detalhado | |
+| 3 | **Completude dos cartões de lacunas** | Um cartão por habilidade ausente (sem truncamento ou combinação) | |
+| 4 | **Integração de ferramentas MCP** | Os cartões de lacunas incluem URLs reais do Microsoft Learn | |
+| 5 | **Consistência estrutural** | A estrutura da saída é igual nas execuções locais e hospedadas | |
+| 6 | **Tempo de resposta** | O agente hospedado responde em até 2 minutos para uma avaliação completa | |
+| 7 | **Sem erros** | Sem erros HTTP 500, tempos limite ou respostas vazias | |
 
-> Um "pass" significa que os 7 critérios são atendidos para os 3 testes básicos em pelo menos um playground (VS Code ou Portal).
+> Para ser aprovado, é preciso atender aos 7 critérios em todos os 3 testes de fumaça em pelo menos um playground (VS Code ou Portal).
 
 ---
 
-## Solução de problemas no playground
+## Solução de problemas do Playground
 
 | Sintoma | Causa provável | Correção |
 |---------|-------------|-----|
-| Playground não carrega | Container não está em estado `active` | Volte ao [Módulo 6](06-deploy-to-foundry.md), verifique o status da implantação. Aguarde se estiver `creating` |
-| Agente retorna resposta vazia | Nome da implantação do modelo incompatível | Verifique em `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` se confere com seu modelo implantado |
-| Agente retorna mensagem de erro | Permissão [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) ausente | Atribua **[Usuário Foundry](https://aka.ms/foundry-ext-project-role)** (anteriormente Azure AI User) no escopo do projeto |
-| URLs do Microsoft Learn ausentes nos cartões de lacuna | MCP outbound bloqueado ou servidor MCP indisponível | Verifique se o container pode acessar `learn.microsoft.com`. Veja [Módulo 8](08-troubleshooting.md) |
-| Apenas 1 cartão de lacuna (truncado) | Instruções do GapAnalyzer sem o bloco "CRITICAL" | Revise [Módulo 3, Passo 2.4](03-configure-agents.md) |
-| Pontuação de encaixe muito diferente do local | Modelo ou instruções diferentes implantadas | Compare variáveis de ambiente em `agent.yaml` com `.env` local. Reimplante se necessário |
-| "Agente não encontrado" no Portal | Implantação ainda propagando ou falhou | Aguarde 2 minutos, atualize a página. Se continuar ausente, reimplante pelo [Módulo 6](06-deploy-to-foundry.md) |
+| O Playground não carrega | O contêiner não está no estado `active` state | Volte ao [Módulo 6](06-deploy-to-foundry.md), verifique o status da implantação. Aguarde se `creating` |
+| O agente retorna uma resposta vazia | O nome da implantação do modelo não corresponde | Verifique se `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` corresponde ao modelo implantado |
+| O agente retorna uma mensagem de erro | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) permissão ausente | Atribua a função **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anteriormente Azure AI User) no escopo do projeto |
+| Não há URLs do Microsoft Learn nos cartões de lacunas | A saída do MCP está bloqueada ou o servidor MCP está indisponível | Verifique se o contêiner consegue acessar `learn.microsoft.com`. Consulte [Módulo 8](08-troubleshooting.md) |
+| Apenas 1 cartão de lacuna (truncado) | Falta o bloco "CRITICAL" nas instruções do GapAnalyzer | Consulte [Módulo 3, Etapa 2.4](03-configure-agents.md) |
+| A pontuação de compatibilidade é muito diferente da local | Modelo ou instruções implantados são diferentes | Compare as `agent.yaml` variáveis de ambiente com as locais `.env`. Implante novamente, se necessário |
+| "Agent not found" no Portal | A implantação ainda está sendo propagada ou falhou | Aguarde 2 minutos e atualize. Se ainda não aparecer, implante novamente a partir do [Módulo 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Ponto de verificação
 
-- [ ] Testei o agente no VS Code Playground - todos os 3 testes básicos foram aprovados
-- [ ] Testei o agente no Playground do [Foundry Portal](https://ai.azure.com) - todos os 3 testes básicos foram aprovados
-- [ ] As respostas são estruturalmente consistentes com o teste local (pontuação de encaixe, cartões de lacuna, roteiro)
-- [ ] URLs do Microsoft Learn estão presentes nos cartões de lacuna (ferramenta MCP funcionando no ambiente hospedado)
+- [ ] Agente testado no Playground do VS Code — os 3 testes de fumaça foram aprovados
+- [ ] Agente testado no [Foundry Portal](https://ai.azure.com) Playground — os 3 testes de fumaça foram aprovados
+- [ ] As respostas são estruturalmente consistentes com os testes locais (pontuação de compatibilidade, cartões de lacunas, roteiro)
+- [ ] Há URLs do Microsoft Learn nos cartões de lacunas (A ferramenta MCP funciona no ambiente hospedado)
 - [ ] Um cartão de lacuna por habilidade ausente (sem truncamento)
-- [ ] Sem erros ou timeouts durante os testes
+- [ ] Sem erros ou tempos limite durante os testes
 - [ ] Rubrica de validação concluída (todos os 7 critérios aprovados)
 
 ---

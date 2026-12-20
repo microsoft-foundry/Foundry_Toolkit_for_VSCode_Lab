@@ -1,6 +1,6 @@
-# PersonalCareerCopilot - रिजुमे → जागिर फिट मूल्याङ्कनकर्ता
+# PersonalCareerCopilot - बायोडाटा → जागिरको मिलान मूल्याङ्कनकर्ता
 
-एउटा workflow-पहिलो बहु-एजेन्ट एप्लिकेसन जसले रिजुमे र जागिर विवरण कति राम्रोसँग मेल खान्छ भनी मूल्याङ्कन गर्दछ, र त्यसपछि खाली ठाउँहरू बन्द गर्न व्यक्तिगत सिकाइ रोडम्याप तयार गर्छ।
+बायोडाटाले जागिरको विवरणसँग कति मेल खान्छ भन्ने मूल्याङ्कन गर्ने र त्यसपछि कमीहरू पूरा गर्न व्यक्तिगत सिकाइ मार्गयोजना तयार गर्ने कार्यप्रवाह-केन्द्रित बहु-एजेन्ट एप।
 
 ---
 
@@ -8,73 +8,73 @@
 
 | एजेन्ट | भूमिका | उपकरणहरू |
 |-------|------|-------|
-| **ResumeParser** | रिजुमे पाठबाट संरचित सीपहरू, अनुभव, प्रमाणपत्रहरू निकाल्ने | - |
-| **JobDescriptionAgent** | जागिर विवरणबाट आवश्यक/प्राथमिकता प्राप्त सीपहरू, अनुभव, प्रमाणपत्रहरू निकाल्ने | - |
-| **MatchingAgent** | प्रोफाइल र आवश्यकताहरू तुलना गर्ने → फिट स्कोर (0-100) + मेल खाने/गुमेका सीपहरू | - |
-| **GapAnalyzer** | माइक्रोसफ्ट लर्न स्रोतहरूसँग व्यक्तिगत सिकाइ रोडम्याप तयार गर्ने | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | बायोडाटाको पाठबाट सीप, अनुभव र प्रमाणपत्रहरू संरचित रूपमा निकाल्छ | - |
+| **JobDescriptionAgent** | आवश्यक/र प्राथमिकताका सीप, अनुभव र प्रमाणपत्रहरू जागिरको विवरणबाट निकाल्छ | - |
+| **MatchingAgent** | प्रोफाइल र आवश्यकताहरू तुलना गर्छ → मिलान स्कोर (0-100) + मेल खाएका/नपुगेका सीपहरू | - |
+| **GapAnalyzer** | Microsoft Learn का स्रोतहरू समावेश गरी व्यक्तिगत सिकाइ मार्गयोजना बनाउँछ | `search_microsoft_learn_for_plan` (MCP) |
 
 ## कार्यप्रवाह
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: रिजुमे + जागिर विवरण"] --> ResumeParser
-    ResumeParser -- "पार्स गरिएको रिजुमे + JD रिलेय" --> JobDescriptionAgent
-    JobDescriptionAgent -- "JD आवश्यकताहरू + रिजुमे रिलेय" --> MatchingAgent
-    MatchingAgent -- "फिट रिपोर्ट + ग्यापहरू" --> GapAnalyzerMCP["ग्याप विश्लेषक +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nफिट स्कोर + रोडम्याप"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
-## छिटो सुरु
+## छिटो सुरु गर्नुहोस्
 
-### 1. वातावरण सेट अप गर्नुहोस्
+### १. वातावरण सेटअप गर्नुहोस्
 
-यो फोल्डर workflow-आधारित Lab 02 स्क्याफोल्डको सन्दर्भ कार्यान्वयन हो। यसको `main.py` ले अवस्थित प्रॉम्प्ट ब्लकहरू र `WorkflowBuilder` प्रयोग गरेर चार एजेन्टहरूलाई तारतम्यमा जोड्छ।
+यो फोल्डर कार्यप्रवाहमा आधारित Lab 02 स्क्याफोल्डको सन्दर्भ कार्यान्वयन हो। यसको `main.py` ले अवस्थित प्रम्प्ट ब्लकहरू प्रयोग गर्छ र `WorkflowBuilder` चार एजेन्टहरूलाई एकसाथ जोड्छ।
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1          # विन्डोज पावरशेल
-# source .venv/bin/activate            # macOS / लिनक्स
+.\.venv\Scripts\Activate.ps1          # Windows PowerShell
+# source .venv/bin/activate            # macOS / Linux
 pip install -r requirements.txt
 ```
 
-### 2. साखहरू कन्फिगर गर्नुहोस्
+### २. प्रमाणहरू कन्फिगर गर्नुहोस्
 
-यस फोल्डरमा `.env` फाइल बनाएर:
+एउटा `.env` फाइल यस फोल्डरमा सिर्जना गर्नुहोस्:
 
 ```powershell
 copy .env .env.bak 2>$null; echo $null > .env
 ```
 
-`.env` सम्पादन गर्नुहोस्:
+सम्पादन गर्नुहोस् `.env`:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-| मान | कहाँ भेट्ने |
+| मान | कहाँबाट फेला पार्ने |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit साइडबार → आफ्नो प्रोजेक्टमा राइट-क्लिक गर्नुहोस् → **Copy Project Endpoint** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry साइडबार → प्रोजेक्ट विस्तार गर्नुहोस् → **Models + endpoints** → deployment नाम |
+| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit साइडबार → आफ्नो प्रोजेक्टमा दायाँ-क्लिक गर्नुहोस् → **Copy Project Endpoint** |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry साइडबार → प्रोजेक्ट विस्तार गर्नुहोस् → **Models + endpoints** → डिप्लोयमेन्टको नाम |
 
-### 3. स्थानीय रूपमा चलाउनुहोस्
+### ३. स्थानीय रूपमा चलाउनुहोस्
 
 ```powershell
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-वा VS कोड टास्क प्रयोग गर्नुहोस्: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**।
+वा VS Code को कार्य प्रयोग गर्नुहोस्: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**.
 
-F5 डिबगिङका लागि, **Debug Local Agent HTTP Server** प्रयोग गर्नुहोस्।
+F5 डिबगिङका लागि, यो प्रयोग गर्नुहोस् **Debug Local Agent HTTP Server**.
 
-### 4. एजेन्ट इन्स्पेक्टरसँग परीक्षण गर्नुहोस्
+### ४. Agent Inspector बाट परीक्षण गर्नुहोस्
 
-एजेन्ट इन्स्पेक्टर खोल्नुहोस्: `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**।
+Agent Inspector खोल्नुहोस्: `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
 
-यो परीक्षण प्रॉम्प्ट पेस्ट गर्नुहोस्:
+यो परीक्षण प्रम्प्ट टाँस्नुहोस्:
 
 ```
 Resume:
@@ -92,15 +92,15 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**अपेक्षित:** फिट स्कोर (0-100), मेल खाने/गुमेका सीपहरू, र माइक्रोसफ्ट लर्न URL सहित व्यक्तिगत सिकाइ रोडम्याप।
+**अपेक्षित नतिजा:** मिलान स्कोर (0-100), मेल खाएका/नपुगेका सीपहरू र Microsoft Learn का URL हरू भएको व्यक्तिगत सिकाइ मार्गयोजना।
 
-### 5. Foundry मा डिप्लोय गर्नुहोस्
+### ५. Foundry मा डिप्लोय गर्नुहोस्
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → आफ्नो प्रोजेक्ट चयन गर्नुहोस् → पुष्टि गर्नुहोस्।
+`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → आफ्नो प्रोजेक्ट छान्नुहोस् → पुष्टि गर्नुहोस्।
 
 ---
 
-## प्रोजेक्ट संरचना
+## प्रोजेक्टको संरचना
 
 ```
 PersonalCareerCopilot/
@@ -115,46 +115,46 @@ PersonalCareerCopilot/
 
 ### `agent.yaml`
 
-Foundry Agent Service का लागि होस्ट गरिएको एजेन्ट परिभाषित गर्दछ:
-- `kind: hosted` - व्यवस्थापन गरिने कन्टेनरको रूपमा चल्छ
-- `protocols` - `responses` प्रोटोकल `version: 1.0.0` सँग, `/responses` HTTP अन्तबिन्दु देखाउँछ
-- `environment_variables` - यहाँ `AZURE_AI_MODEL_DEPLOYMENT_NAME` घोषणा गरिएको छ; `FOUNDRY_PROJECT_ENDPOINT` डिप्लोय समयमा स्वचालित रूपमा इन्जेक्ट हुन्छ
+Foundry Agent Service का लागि होस्ट गरिएको एजेन्ट परिभाषित गर्छ:
+- `kind: hosted` - व्यवस्थित कन्टेनरका रूपमा चल्छ
+- `protocols` - `responses` प्रोटोकल प्रयोग गर्छ `version: 2.0.0`सहित, जसले `/responses` HTTP अन्तबिन्दु उपलब्ध गराउँछ
+- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` यहाँ घोषणा गरिएको छ; `FOUNDRY_PROJECT_ENDPOINT` डिप्लोय गर्दा स्वतः प्रविष्ट गरिन्छ
 
 ### `main.py`
 
-समावेश गर्दछ:
-- **एजेन्ट निर्देशनहरू** - चार `*_INSTRUCTIONS` स्थिरांक, प्रत्येक एजेन्टका लागि एउटा
-- **MCP उपकरण** - `search_microsoft_learn_for_plan()` ले Streamable HTTP मार्फत `https://learn.microsoft.com/api/mcp` कल गर्छ
-- **एजेन्ट सिर्जना** - चार `Agent()` + `AgentExecutor()` उदाहरणहरू एक `FoundryChatClient` साझा गर्दै
-- **कार्यप्रवाह ग्राफ** - `WorkflowBuilder` एजेन्टहरूलाई अनुक्रमणिका पाइपलाइनमा जोड्दछ: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
-- **सर्भर स्टार्टअप** - `ResponsesHostServer` पोर्ट 8088 मा चल्छ
+यसमा समावेश छन्:
+- **एजेन्टका निर्देशनहरू** - चारवटा `*_INSTRUCTIONS` स्थिरांक, प्रत्येक एजेन्टका लागि एउटा
+- **MCP उपकरण** - `search_microsoft_learn_for_plan()` कलहरू `https://learn.microsoft.com/api/mcp` Streamable HTTP मार्फत
+- **एजेन्ट सिर्जना** - चारवटा `Agent()` + `AgentExecutor()` एउटै साझा गर्ने उदाहरणहरू `FoundryChatClient`
+- **कार्यप्रवाह ग्राफ** - `WorkflowBuilder` एजेन्टहरूलाई क्रमिक पाइपलाइनका रूपमा जोड्छ: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **सर्भर सुरु गर्ने प्रक्रिया** - `ResponsesHostServer` ८०८८ पोर्टमा चल्छ
 
 ### `requirements.txt`
 
 | प्याकेज | उद्देश्य |
 |---------|----------|
 | `agent-framework-foundry` | मुख्य रनटाइम: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Foundry होस्टिङ्ग एकीकरण |
-| `mcp<2,>=1.24.0` | GapAnalyzer का लागि MCP क्लाएन्ट (`streamable_http_client`) |
-| `debugpy` | पायथन डिबगिङ (VS कोडमा F5) |
+| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Foundry होस्टिङ एकीकरण |
+| `mcp<2,>=1.24.0` | GapAnalyzer का लागि MCP क्लाइन्ट (`streamable_http_client`) |
+| `debugpy` | Python डिबगिङ (VS Code मा F5) |
 
 ---
 
-## समस्या समाधान
+## समस्या निवारण
 
 | समस्या | समाधान |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` वा `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | `.env` फाइल बनाउनुहोस् जसमा दुबै `FOUNDRY_PROJECT_ENDPOINT` र `AZURE_AI_MODEL_DEPLOYMENT_NAME` सेट गरिएको हो |
-| `ModuleNotFoundError: No module named 'agent_framework'` | भर्चुअल इन्भाइरोमेन्ट सक्रिय गरेर `pip install -r requirements.txt` चलाउनुहोस् |
-| आउटपुटमा कुनै माइक्रोसफ्ट लर्न URL छैन | `https://learn.microsoft.com/api/mcp` लाई इन्टरनेट जडान जाँच गर्नुहोस् |
-| केवल 1 खाली ठाउँ कार्ड (छोटो गरिएको) | सुनिश्चित गर्नुहोस् `GAP_ANALYZER_INSTRUCTIONS` मा `CRITICAL:` ब्लक समावेश छ |
-| पोर्ट 8088 प्रयोगमा छ | अन्य सर्भरहरू बन्द गर्नुहोस्: `netstat -ano \| findstr :8088` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` वा `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | सिर्जना गर्नुहोस् `.env` दुवैसहित `FOUNDRY_PROJECT_ENDPOINT` र `AZURE_AI_MODEL_DEPLOYMENT_NAME` सेट गर्नुहोस् |
+| `ModuleNotFoundError: No module named 'agent_framework'` | भर्चुअल वातावरण सक्रिय गरेर चलाउनुहोस् `pip install -r requirements.txt` |
+| नतिजामा Microsoft Learn का URL छैनन् | इन्टरनेट जडान जाँच्नुहोस् `https://learn.microsoft.com/api/mcp` |
+| केवल १ वटा ग्याप कार्ड (छाँटिएको) | पुष्टि गर्नुहोस् `GAP_ANALYZER_INSTRUCTIONS` यसमा `CRITICAL:` ब्लक समावेश छ |
+| पोर्ट ८०८८ प्रयोगमा छ | अन्य सर्भरहरू बन्द गर्नुहोस्: `netstat -ano \| findstr :8088` |
 
-विस्तृत समस्या समाधानका लागि [Module 8 - Troubleshooting](../docs/08-troubleshooting.md) हेर्नुहोस्।
+विस्तृत समस्या निवारणका लागि, हेर्नुहोस् [Module 8 - Troubleshooting](../docs/08-troubleshooting.md).
 
 ---
 
-**पूर्ण मार्गदर्शन:** [Lab 02 Docs](../docs/README.md) · **वापस जानुहोस्:** [Lab 02 README](../README.md) · [कार्यशाला गृहपृष्ठ](../../../README.md)
+**पूर्ण चरणबद्ध मार्गदर्शन:** [Lab 02 Docs](../docs/README.md) · **फर्कनुहोस्:** [Lab 02 README](../README.md) · [कार्यशाला गृहपृष्ठ](../../../README.md)
 
 ---
 

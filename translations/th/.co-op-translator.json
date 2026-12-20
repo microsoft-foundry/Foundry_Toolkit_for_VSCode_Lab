@@ -23,116 +23,15 @@
     "source_file": "SUPPORT.md",
     "language_code": "th"
   },
-  "__translation_failures__": {
-    "session-delivery-resources/README.md": {
-      "original_hash": "ff95090c7deebb13d0eba762510b3dec",
-      "source_file": "session-delivery-resources/README.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T13:51:22+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab01-single-agent/README.md": {
-      "original_hash": "ed0d9f9f6f0db792799f19bb514fccc3",
-      "source_file": "workshop/lab01-single-agent/README.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T13:53:13+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.2.1.1.1 of 'README.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab01-single-agent/docs/01-setup.md": {
-      "original_hash": "b02a92ed7f8f6ff93670e882930c1d62",
-      "source_file": "workshop/lab01-single-agent/docs/01-setup.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T13:58:25+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.2.1.2.2.1.1 of '01-setup.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab01-single-agent/docs/04-test-locally.md": {
-      "original_hash": "8addfc391ebb1e8da0001ca245749a3a",
-      "source_file": "workshop/lab01-single-agent/docs/04-test-locally.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:02:27+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '04-test-locally.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab01-single-agent/docs/03-configure-and-code.md": {
-      "original_hash": "2ada50d1842cfed0d8690717afe54f63",
-      "source_file": "workshop/lab01-single-agent/docs/03-configure-and-code.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:04:36+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of '03-configure-and-code.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab01-single-agent/docs/07-summary.md": {
-      "original_hash": "96427f59ab728e169d26401af30fc7b9",
-      "source_file": "workshop/lab01-single-agent/docs/07-summary.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:09:40+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1 of '07-summary.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab02-multi-agent/docs/07-verify-in-playground.md": {
-      "original_hash": "11563abaa7e7c2b420fe28191970c43d",
-      "source_file": "workshop/lab02-multi-agent/docs/07-verify-in-playground.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:16:15+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1.1 of '07-verify-in-playground.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab02-multi-agent/docs/08-troubleshooting.md": {
-      "original_hash": "abaa68b6affe2fb90567ab9a59263a24",
-      "source_file": "workshop/lab02-multi-agent/docs/08-troubleshooting.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:21:49+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.4.2.1.1.1.1 of '08-troubleshooting.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    },
-    "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md": {
-      "original_hash": "22e1aa2063fdf85af43880f07ef4b9c9",
-      "source_file": "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md",
-      "language_code": "th",
-      "failure_date": "2026-11-28T14:25:22+00:00",
-      "status": "failed",
-      "error_type": "TranslationIncompleteError",
-      "error_message": "Markdown translation remained incomplete for chunk 1.2.1.1.1.1.1.1 of '06-deploy-to-foundry.md', and the chunk could not be split further.",
-      "translator_version": "0.24.1",
-      "failure_policy_version": 1
-    }
-  },
   "session-delivery-resources/README.md": {
-    "original_hash": "d38591a4051a2460fcbf758d0b143114",
-    "translation_date": "2026-07-11T15:21:35+00:00",
+    "original_hash": "1b8d5d9bbc74006ae209614dce8bce48b9fc726544e216457df2fee58a8de1af",
+    "translation_date": "2026-12-20T07:03:04+00:00",
     "source_file": "session-delivery-resources/README.md",
     "language_code": "th"
   },
   "workshop/lab01-single-agent/README.md": {
-    "original_hash": "3e749fcf578fe48be7b8564d8907fc59",
-    "translation_date": "2026-07-11T15:23:09+00:00",
+    "original_hash": "fd28e611122b63f62851359faf82e6661c24540ff1ea87ed799855216a999a59",
+    "translation_date": "2026-12-20T07:04:18+00:00",
     "source_file": "workshop/lab01-single-agent/README.md",
     "language_code": "th"
   },
@@ -143,8 +42,8 @@
     "language_code": "th"
   },
   "workshop/lab01-single-agent/docs/01-setup.md": {
-    "original_hash": "5d37a299eb0084c706748b7a95591efa",
-    "translation_date": "2026-07-11T15:26:34+00:00",
+    "original_hash": "5ef0ee6715ee50f8c4d8c97af6e316bc0afee37674482cf60a950a586f6bc8f0",
+    "translation_date": "2026-12-20T07:03:26+00:00",
     "source_file": "workshop/lab01-single-agent/docs/01-setup.md",
     "language_code": "th"
   },
@@ -155,14 +54,14 @@
     "language_code": "th"
   },
   "workshop/lab01-single-agent/docs/03-configure-and-code.md": {
-    "original_hash": "e34d77c2196dfa9a4256134ad9ffd265",
-    "translation_date": "2026-07-11T15:34:43+00:00",
+    "original_hash": "43fda99edb79cbd253d96738fc3575c5c43e7312297d060b420ae719b2b6f13c",
+    "translation_date": "2026-12-20T07:03:36+00:00",
     "source_file": "workshop/lab01-single-agent/docs/03-configure-and-code.md",
     "language_code": "th"
   },
   "workshop/lab01-single-agent/docs/04-test-locally.md": {
-    "original_hash": "3b61dcf93852f7010ee1fcdb129d033b",
-    "translation_date": "2026-07-11T15:36:06+00:00",
+    "original_hash": "c4c66a943a1ca82037b2b1f5c17984f78e2ae258a0116967655d2a9ed4facb88",
+    "translation_date": "2026-12-20T07:03:49+00:00",
     "source_file": "workshop/lab01-single-agent/docs/04-test-locally.md",
     "language_code": "th"
   },
@@ -179,8 +78,8 @@
     "language_code": "th"
   },
   "workshop/lab01-single-agent/docs/07-summary.md": {
-    "original_hash": "3a6c24e06b86f17b39c4d4c951552d9d",
-    "translation_date": "2026-07-11T15:27:51+00:00",
+    "original_hash": "c772b8be5f44b6f1a76be2435c0821f0136f8df9c92e36988d1ffa2786e75852",
+    "translation_date": "2026-12-20T07:04:05+00:00",
     "source_file": "workshop/lab01-single-agent/docs/07-summary.md",
     "language_code": "th"
   },
@@ -239,20 +138,20 @@
     "language_code": "th"
   },
   "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md": {
-    "original_hash": "a44990aa7558e1ffba4b4a8b616c6069",
-    "translation_date": "2026-07-11T15:44:49+00:00",
+    "original_hash": "bdf04d4dd64fdd89f238c207af4e9e788401ef3e3ee6de5f4cdc2fdcbe821b85",
+    "translation_date": "2026-12-20T07:04:36+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md",
     "language_code": "th"
   },
   "workshop/lab02-multi-agent/docs/07-verify-in-playground.md": {
-    "original_hash": "ebcb5164fc20bd7371e74df37ed824b8",
-    "translation_date": "2026-07-11T15:39:07+00:00",
+    "original_hash": "691f48d5a0a7e4ef423ab2f46e023dd299f06d7922b7f3c8fc9f3fd74fe4ef4b",
+    "translation_date": "2026-12-20T07:04:55+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/07-verify-in-playground.md",
     "language_code": "th"
   },
   "workshop/lab02-multi-agent/docs/08-troubleshooting.md": {
-    "original_hash": "71add693cf051711af929dc2e6a029c5",
-    "translation_date": "2026-07-11T15:47:03+00:00",
+    "original_hash": "b3e71295c3512107ddf6c9d255c42617280db9e73e5b2d0f29ae6cf3e931c772",
+    "translation_date": "2026-12-20T07:05:16+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/08-troubleshooting.md",
     "language_code": "th"
   },

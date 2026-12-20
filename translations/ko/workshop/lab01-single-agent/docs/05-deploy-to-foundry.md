@@ -1,23 +1,23 @@
-# 모듈 5 - Foundry 에이전트 서비스에 배포하기
+# 모듈 5 - Foundry Agent Service에 배포
 
-⏱️ 약 10분
+⏱️ ~10분
 
-> ⚠️ **경로 B 사용자:** 이 모듈은 Foundry 구독이 필요합니다. Foundry Local을 사용 중이라면 [모듈 07 - 요약](07-summary.md)으로 넘어가세요. 로컬 개발 워크플로우를 성공적으로 완료했습니다!
+> ⚠️ **경로 B 사용자:** 이 모듈에는 Foundry 구독이 필요합니다. Foundry Local을 사용 중이라면 다음으로 건너뛰세요 [모듈 07 - 요약](07-summary.md). 로컬 개발 워크플로를 성공적으로 완료했습니다!
 
-이 모듈에서는 로컬에서 테스트한 에이전트를 Microsoft Foundry에 <strong>호스티드 에이전트</strong>로 배포합니다. 배포 과정에서 컨테이너 이미지를 빌드하고, Azure Container Registry에 푸시한 후 Foundry의 관리 인프라에서 에이전트를 시작합니다.
+이 모듈에서는 로컬에서 테스트한 에이전트를 Microsoft Foundry에 **호스팅 에이전트**. 배포합니다. 배포 과정에서 컨테이너 이미지를 빌드하고 Azure Container Registry에 푸시한 다음, Foundry의 관리형 인프라에서 에이전트를 시작합니다.
 
 ### 배포 파이프라인
 
 ```mermaid
 flowchart LR
     A["Dockerfile
-    main.py"] -->|도커 빌드| B["Container
+    main.py"] -->|docker build| B["Container
     Image"]
-    B -->|도커 푸시| C["Azure Container
+    B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|에이전트 등록| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|컨테이너 시작| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -29,107 +29,107 @@ flowchart LR
 
 ---
 
-## 사전 조건 확인
+## 필수 구성 요소 확인
 
-배포 전에 다음을 확인하세요:
+배포하기 전에 다음을 확인하세요:
 
-- [ ] 에이전트가 [모듈 04](04-test-locally.md)의 3가지 로컬 시나리오 모두 통과함
-- [ ] 프로젝트 수준에서 **Azure AI 사용자** 역할 보유 ([모듈 01, RBAC 할당](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] VS Code에서 Azure에 로그인되어 있음(계정 아이콘에 사용자 이름 표시)
+- [ ] 에이전트가 다음의 로컬 시나리오 3개를 모두 통과함 [모듈 04](04-test-locally.md)
+- [ ] 프로젝트 수준에서 **Azure AI User** 역할이 할당되어 있음 ([모듈 01, RBAC 할당](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] VS Code에서 Azure에 로그인되어 있음 (계정 아이콘에 사용자 이름이 표시됨)
 
 ---
 
 ## 1단계: 배포 시작
 
-### 옵션 A: 에이전트 인스펙터에서 배포 (권장)
+### 옵션 A: Agent Inspector에서 배포 (권장)
 
-에이전트 인스펙터가 열려 있다면(테스트 중):
-1. 오른쪽 상단의 <strong>배포</strong> 버튼(구름 아이콘 ↑)을 클릭합니다.
+Agent Inspector가 열려 있다면 (테스트 중):
+1. 오른쪽 위의 <strong>배포</strong> 버튼을 클릭하세요 (클라우드 아이콘 ↑).
 
 ### 옵션 B: 명령 팔레트에서 배포
 
-1. `Ctrl+Shift+P`를 누른 다음 <strong>Foundry Toolkit: 호스티드 에이전트 배포</strong>를 선택합니다.
+1. 누르세요 `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
 
 ---
 
-## 2단계: 배포 설정
+## 2단계: 배포 구성
 
-마법사가 다음을 안내합니다:
+마법사에서 다음 정보를 입력하라는 메시지가 표시됩니다:
 
-![프로젝트 설정](../../../../../translated_images/ko/05-foundry-project-setup.ca6ad16a6484e054.webp)
+![프로젝트 구성](../../../../../translated_images/ko/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
-| 안내 | 선택 사항 |
+| 항목 | 선택 항목 |
 |--------|-----------|
-| <strong>구독</strong> | 귀하의 Azure 구독 |
-| **대상 프로젝트** | 귀하의 Foundry 프로젝트 (예: `workshop-agents`) |
+| <strong>구독</strong> | Azure 구독 |
+| **대상 프로젝트** | Foundry 프로젝트 (예: `workshop-agents`) |
 
-<strong>다음</strong>을 클릭하여 에이전트를 구성합니다.
+에이전트를 구성하려면 <strong>다음</strong> 을 클릭하세요.
 
-![기본 설정 구성](../../../../../translated_images/ko/05-configure-basics.4d5f3d6b0d96f033.webp)
+![기본 구성](../../../../../translated_images/ko/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| 안내 | 선택 사항 |
+| 항목 | 선택 항목 |
 |--------|-----------|
 | **배포 방법** | 컨테이너 |
-| **컨테이너 레지스트리** | **기본 ACR** (Microsoft Foundry가 생성 및 관리) |
+| **컨테이너 레지스트리** | **기본 ACR** (Microsoft Foundry에서 자동으로 생성하고 관리합니다) |
 | **배포 대상** | 새 에이전트 (이름, `executive-summary-agent`) |
 
-<strong>다음</strong>을 클릭하여 에이전트를 검토하고 배포합니다.
+에이전트를 검토하고 배포하려면 <strong>다음</strong> 을 클릭하세요.
 
 ![검토 및 배포](../../../../../translated_images/ko/05-review-deploy.12b449d426bff886.webp)
 
-| 안내 | 선택 사항 |
+| 항목 | 선택 항목 |
 |--------|-----------|
-| **CPU 및 메모리** | **0.25 CPU 코어, 0.5 Gi 메모리** (워크숍에 충분함) |
+| **CPU 및 메모리** | **CPU 코어 0.5개, 메모리 1.0Gi** (기본값 - 워크숍에 충분한 용량) |
 
 ---
 
 ## 3단계: 배포 및 모니터링
 
-1. <strong>배포</strong>를 클릭합니다.
-2. <strong>출력</strong> 패널을 관찰합니다 (드롭다운에서 **Microsoft Foundry** 선택).
-3. 배포는 다음 단계로 진행됩니다:
-   - **도커 빌드** - Dockerfile에서 컨테이너 빌드
-   - **도커 푸시** - 이미지를 ACR에 푸시 (최초 배포 시 1~3분 소요)
-   - **에이전트 등록** - Foundry에 호스티드 에이전트 생성
-   - **컨테이너 시작** - 시스템 관리 아이덴티티로 시작
+1. 클릭하세요 <strong>배포</strong>.
+2. 다음을 확인하세요 <strong>출력</strong> 창에서 (선택하세요 **Microsoft Foundry** 드롭다운에서).
+3. 배포는 다음 단계를 거칩니다:
+   - **Docker 빌드** - Dockerfile에서 컨테이너를 빌드합니다
+   - **Docker 푸시** - 이미지를 ACR에 푸시합니다 (첫 배포에는 1~3분 소요)
+   - **에이전트 등록** - Foundry에서 호스팅 에이전트를 생성합니다
+   - **컨테이너 시작** - 시스템 관리 ID를 사용해 시작합니다
 
-4. 완료되면 알림이 나타납니다:
-   > **my-agent가 성공적으로 배포되었습니다.** `로그 보기` `에이전트 실행`
+4. 완료되면 알림이 표시됩니다:
+   > **executive-summary-agent가 성공적으로 배포되었습니다.** `View logs` `Run agent`
 
-5. <strong>에이전트 실행</strong>을 클릭하여 에이전트 플레이그라운드를 엽니다.
+5. 클릭하세요 **에이전트 실행** 을 클릭하여 Agent Playground를 여세요.
 
-![배포 성공 시 에이전트 플레이그라운드 실행 중 상태 표시](../../../../../translated_images/ko/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![Agent Playground에 Running 상태로 표시된 배포 성공 화면](../../../../../translated_images/ko/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
 ### 배포 상태 값
 
 | 상태 | 의미 |
 |--------|---------|
 | **실행 중** | 컨테이너가 준비되어 에이전트가 응답 중 |
-| **대기 중** | 컨테이너가 시작 중 - 30~60초 대기 |
-| <strong>실패</strong> | 로그 확인 필요 (아래 문제 해결 참조) |
+| **보류 중** | 컨테이너 시작 중 - 30~60초 기다리세요 |
+| <strong>실패</strong> | 로그 확인 (아래의 문제 해결을 참조하세요) |
 
 ---
 
 ## 일반적인 배포 오류
 
-| 오류 | 근본 원인 | 해결법 |
+| 오류 | 근본 원인 | 해결 방법 |
 |-------|-----------|-----|
-| `agents/write` 권한 거부 | 프로젝트 수준에서 **Azure AI 사용자** 역할 누락 | [모듈 01, RBAC 할당](01-setup.md#deploy-a-model--assign-rbac) |
-| 도커 실행 안 됨 | Docker Desktop 미실행 | Docker Desktop 시작 → `docker info`로 확인 |
-| ACR 인증 문제 | 관리 아이덴티티가 이미지 가져오기 실패 | [모듈 08 - 문제 해결](08-troubleshooting.md) 참조 |
+| `agents/write` 권한 거부 | 누락됨 **Azure AI User** 프로젝트 수준 역할 | [모듈 01, RBAC 할당](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker가 실행되고 있지 않음 | Docker Desktop이 시작되지 않음 | Docker Desktop을 시작하고 → 상태를 확인하세요 `docker info` |
+| ACR 권한 부여 | 관리 ID가 이미지를 가져올 수 없음 | 참조하세요 [모듈 08 - 문제 해결](08-troubleshooting.md) |
 
 ---
 
-### ✅ 체크포인트
+### ✅ 확인 지점
 
 - [ ] 오류 없이 배포 완료
-- [ ] Foundry 사이드바의 <strong>호스티드 에이전트(미리보기)</strong>에 에이전트 표시됨
-- [ ] 컨테이너 상태가 <strong>실행 중</strong>으로 표시됨
-- [ ] 에이전트 플레이그라운드 탭이 열려 에이전트 세부정보 및 엔드포인트 URL 표시
+- [ ] Foundry Toolkit 사이드바에서 프로젝트 아래의 **호스팅 에이전트** 탭을 클릭하면 에이전트가 표시됨 <strong>에이전트</strong> 를 클릭하세요
+- [ ] 컨테이너 상태가 다음으로 표시됨 **실행 중**
+- [ ] 에이전트 세부 정보와 엔드포인트 URL이 표시된 Agent Playground 탭이 열림
 
 ---
 
-**이전:** [04 - 로컬에서 테스트하기](04-test-locally.md) · **다음:** [06 - 플레이그라운드에서 검증하기 →](06-verify-in-playground.md)
+**이전:** [04 - 로컬에서 테스트](04-test-locally.md) · **다음:** [06 - Playground에서 확인 →](06-verify-in-playground.md)
 
 ---
 

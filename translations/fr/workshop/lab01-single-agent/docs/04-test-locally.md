@@ -1,15 +1,15 @@
-# Module 4 - Testez localement
+# Module 4 - Tests en local
 
 ⏱️ ~10 min
 
-Dans ce module, vous exécutez votre agent localement et validez qu'il fonctionne correctement en utilisant des **tests fonctionnels du chemin heureux**. Vous utiliserez l’Agent Inspector (interface visuelle) ou des appels HTTP directs pour confirmer que l’agent produit des réponses structurées et précises.
+Dans ce module, vous exécutez votre agent en local et vérifiez qu’il fonctionne correctement à l’aide de **tests fonctionnels du parcours nominal**. Vous utiliserez Agent Inspector (l’interface visuelle) ou des appels HTTP directs pour confirmer que l’agent produit des réponses structurées et exactes.
 
-### Flux de test local
+### Flux de test en local
 
 ```mermaid
 flowchart TD
-    A["Démarrer le serveur agent"] --> B["Ouvrir l'inspecteur d'agent"]
-    B --> C["Envoyer une entrée de test"]
+    A["Start agent server"] --> B["Open Agent Inspector"]
+    B --> C["Send test input"]
     C --> D["Agent produces 
     structured output"]
     D --> E["Validate output 
@@ -23,58 +23,60 @@ flowchart TD
 
 ---
 
-## Option 1 : Appuyez sur F5 - Débogage avec Agent Inspector (recommandé)
+## Option 1 : appuyez sur F5 - Déboguer avec Agent Inspector (recommandé)
 
 ### Démarrer le débogueur
 
-1. Ouvrez directement le dossier **executive-summary-agent/** dans VS Code (`Fichier → Ouvrir un dossier`).
-2. Ouvrez le panneau **Exécuter et déboguer** (`Ctrl+Maj+D`).
-3. Sélectionnez **Debug Local Agent Server** dans la liste déroulante.
+1. Ouvrez le dossier **executive-summary-agent/** directement dans VS Code (`File → Open Folder`).
+2. Ouvrez le panneau **Exécuter et déboguer** du panneau (`Ctrl+Shift+D`).
+3. Sélectionnez **Debug Local Agent HTTP Server** dans la liste déroulante.
 4. Appuyez sur **F5** (ou cliquez sur ▶ Démarrer le débogage).
 
-> ⚠️ **Important : Sélectionnez votre interpréteur Python**
-> Si vous obtenez une erreur "ModuleNotFoundError" ou si le débogueur ne démarre pas, vous devez indiquer à VS Code d’utiliser votre environnement virtuel :
-  > 1. Appuyez sur `Ctrl+Maj+P` → tapez **Python: Sélectionner l’interpréteur**.
-  > 2. Sélectionnez l’interpréteur situé dans le dossier `.venv` de votre projet (par exemple, `.\.venv\Scripts\python.exe` sur Windows).
+> ⚠️ **Important : sélectionnez votre interpréteur Python**
+> Si vous obtenez « ModuleNotFoundError » ou si le débogueur ne démarre pas, vous devez indiquer à VS Code d’utiliser votre environnement virtuel :
+  > 1. Appuyez sur `Ctrl+Shift+P` $\rightarrow$ saisissez **Python: Select Interpreter**.
+  > 2. Sélectionnez l’interpréteur situé dans le dossier `.venv` de votre projet (par exemple, `.\.venv\Scripts\python.exe` sous Windows).
   > 3. Redémarrez la session de débogage.
-> Si vous avez toujours des erreurs, mettez à jour manuellement votre fichier `tasks.json` de la manière suivante :
-  > 1. Allez dans le fichier `.vscode/tasks.json`
-  > 2. Trouvez la commande intitulée : `Run Agent/Workflow HTTP Server`
-  > 3. Modifiez la valeur de la commande comme suit : `"value": "${workspaceFolder}/.venv/bin/python",`
+> Si vous obtenez toujours des erreurs, mettez manuellement à jour votre fichier `tasks.json` comme suit :
+  > 1. Accédez au `.vscode/tasks.json` fichier
+  > 2. Accédez à la tâche intitulée : `Run Agent HTTP Server`
+  > 3. Mettez à jour la valeur de la commande comme suit :
+  >    - **Windows:** `"value": "${workspaceFolder}/.venv/Scripts/python.exe",`
+  >    - **macOS/Linux:** `"value": "${workspaceFolder}/.venv/bin/python",`
 
 ### Ce qui se passe
 
 1. Le serveur HTTP démarre sur `http://localhost:8088/responses`.
-2. Le panneau **Agent Inspector** s’ouvre automatiquement - une interface de chat visuelle pour tester.
+2. Le panneau **Agent Inspector** s’ouvre automatiquement : une interface de discussion visuelle pour effectuer des tests.
 3. Les points d’arrêt sont activés dans `main.py`.
 
-Surveillez le Terminal pour :
+Surveillez le terminal pour voir apparaître :
 ```
 Starting executive summary hosted agent
 Executive agent server running on http://localhost:8088
 ```
 
-> **Si Agent Inspector ne s’ouvre pas :** Appuyez sur `Ctrl+Maj+P` → **Foundry Toolkit : Ouvrir Agent Inspector**.
+> **Si Agent Inspector ne s’ouvre pas:** Appuyez sur `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
 
-![Agent Inspector connecté à localhost:8088 affichant une réponse Executive Summary](../../../../../translated_images/fr/05-agent-inspector-response.9d761cc9bd77818b.webp)
+![Agent Inspector connecté à localhost:8088, affichant une réponse de synthèse exécutive](../../../../../translated_images/fr/05-agent-inspector-response.9d761cc9bd77818b.webp)
 
-> *La capture d’écran peut montrer une ancienne marque 'AI TOOLKIT' d’une version précédente de l’extension.*
+> *La capture d’écran peut afficher l’ancienne marque « AI TOOLKIT », issue d’une version antérieure de l’extension.*
 
 ---
 
-## Option 2 : Test via Terminal (alternative)
+## Option 2 : tester depuis le terminal (autre possibilité)
 
-Lancez l’agent dans un terminal, envoyez les requêtes depuis un autre :
+Démarrez l’agent dans un terminal et envoyez des requêtes depuis un autre :
 
 ```bash
-# Terminal 1 : Démarrer l'agent
+# Terminal 1: Start agent
 cd executive-summary-agent/
 source .venv/bin/activate
 python main.py
 ```
 
 ```bash
-# Terminal 2 : Envoyer un test (curl)
+# Terminal 2: Send test (curl)
 curl -sS -X POST http://localhost:8088/responses \
   -H "Content-Type: application/json" \
   -d '{"input": "The API latency increased due to thread pool exhaustion caused by sync calls in v3.2.", "stream": false}'
@@ -82,100 +84,100 @@ curl -sS -X POST http://localhost:8088/responses \
 
 ---
 
-## Tests de scénario : Validation fonctionnelle du chemin heureux
+## Tests de scénarios : validation fonctionnelle du parcours nominal
 
-Exécutez **les trois** scénarios ci-dessous. Ils valident que votre agent produit des résultats corrects et structurés pour des entrées réalistes.
+Exécutez **les trois** scénarios ci-dessous. Ils vérifient que votre agent produit des réponses correctes et structurées pour des entrées réalistes.
 
-![Panneau Exécuter et Déboguer de VS Code montrant Agent Inspector en cours d’exécution avec réponse Executive Summary](../../../../../translated_images/fr/04-local-testing.0c9b1b37b14b0b25.webp)
+![Panneau Exécuter et déboguer de VS Code affichant Agent Inspector en cours d’exécution avec une réponse de synthèse exécutive](../../../../../translated_images/fr/04-local-testing.0c9b1b37b14b0b25.webp)
 
-### Scénario 1 : Incident IT - Pic de latence API
+### Scénario 1 : incident informatique - pic de latence de l’API
 
-**Entrée :**
+**Entrée:**
 ```
 The API latency increased from 200ms to 2s after deploying v3.2.
 Root cause: thread pool starvation from synchronous calls in /orders.
 Rolled back at 10:14.
 ```
 
-**Comportement attendu :**
-- ✅ Suit la structure "Executive Summary" (Ce qui s’est passé / Impact business / Étape suivante)
-- ✅ Pas de jargon technique (pas de "thread pool", pas de "/orders", pas de "v3.2")
-- ✅ Impact business clairement indiqué (ex., les utilisateurs ont subi des délais)
-- ✅ Contient une étape suivante (ex., correctif déployé, surveillance en place)
+**Comportement attendu:**
+- ✅ Respecte la structure « Executive Summary » (Ce qui s’est passé / Impact commercial / Étape suivante)
+- ✅ N’utilise pas de jargon technique (pas de « thread pool », pas de «/orders », pas de « v3.2 »)
+- ✅ Indique clairement l’impact commercial (par exemple, les utilisateurs ont subi des retards)
+- ✅ Inclut une étape suivante (par exemple, correctif déployé, surveillance en place)
 
 ---
 
-### Scénario 2 : Pipeline de données - Échec ETL
+### Scénario 2 : pipeline de données - échec de l’ETL
 
-**Entrée :**
+**Entrée:**
 ```
 The nightly ETL job failed because the upstream schema changed. APAC dashboards show missing data.
 ```
 
-**Comportement attendu :**
-- ✅ Résume l’échec de la mise à jour des données en langage clair
+**Comportement attendu:**
+- ✅ Résume l’échec de l’actualisation des données en termes simples
 - ✅ Mentionne l’impact sur le tableau de bord APAC
-- ✅ Contient une étape de remédiation suivante
-- ✅ NE mentionne PAS "ETL", "schéma" ou autres termes techniques
+- ✅ Inclut une prochaine étape pour remédier au problème
+- ✅ NE mentionne PAS « ETL », « schema » ni d’autres termes techniques
 
 ---
 
-### Scénario 3 : Sécurité - Identifiant exposé
+### Scénario 3 : sécurité - identifiant exposé
 
-**Entrée :**
+**Entrée:**
 ```
 Static analysis flagged a hardcoded secret in the repository.
 The secret may have been exposed in commit history.
 ```
 
-**Comportement attendu :**
-- ✅ Décrit un problème d’identifiant/sécurité en langage accessible aux cadres
-- ✅ Signale un risque potentiel (accès non autorisé)
-- ✅ Indique une action de remédiation (rotation d’identifiants, audit)
-- ✅ NE comprend PAS des termes comme "analyse statique", "historique des commits" ou "codé en dur"
+**Comportement attendu:**
+- ✅ Décrit un problème de sécurité lié à un/identifiant dans un langage adapté aux dirigeants
+- ✅ Signale un risque potentiel (d’accès non autorisé)
+- ✅ Indique la mesure corrective (rotation des identifiants, audit)
+- ✅ N’inclut PAS de termes tels que « static analysis », « commit history » ou « hardcoded »
 
 ---
 
 ## Critères de validation
 
-Pour chaque scénario, vérifiez :
+Pour chaque scénario, vérifiez les éléments suivants :
 
-| # | Critères | Condition de réussite |
-|---|----------|---------------------|
-| 1 | **Structure** | La réponse utilise le format "Executive Summary" avec les trois points |
-| 2 | **Langage clair** | Pas de jargon technique qu’un cadre ne comprendrait pas |
-| 3 | **Exactitude** | Le résumé reflète l’entrée - aucun détail fabriqué |
-| 4 | **Concision** | La réponse fait moins de 100 mots |
-| 5 | **Prochaine étape** | Une action claire ou une mesure d’atténuation est indiquée |
+| # | Critère | Condition de réussite |
+|---|----------|---------------|
+| 1 | **Structure** | La réponse suit le format « Executive Summary » et comporte les trois puces |
+| 2 | **Langage simple** | Aucun jargon technique qu’un dirigeant ne comprendrait pas |
+| 3 | **Exactitude** | Le résumé reflète les informations fournies, sans détails inventés |
+| 4 | **Concision** | La réponse comporte moins de 100 mots |
+| 5 | **Étape suivante** | Une mesure ou une action d’atténuation claire est indiquée |
 
 ---
 
-## Astuces pour déboguer
+## Conseils de débogage
 
 | Problème | Solution |
-|---------|---------|
-| L’agent ne démarre pas | Vérifiez les valeurs dans `.env`, assurez-vous que le venv est activé, exécutez `pip install -r requirements.txt` |
-| Réponse vide ou générique | Vérifiez les instructions dans `main.py` - assurez-vous que le format de sortie est spécifié |
-| La réponse contient du jargon | Renforcez les règles “supprimer les termes techniques” dans les instructions |
-| Agent Inspector ne s’ouvre pas | `Ctrl+Maj+P` → **Foundry Toolkit : Ouvrir Agent Inspector** |
-| Erreurs de modèle dans le Terminal | Vérifiez que `AZURE_AI_MODEL_DEPLOYMENT_NAME` correspond exactement (respect de la casse) |
+|-------|-----|
+| L’agent ne démarre pas | Vérifiez les `.env` valeurs, vérifiez que l’environnement virtuel est activé, exécutez `pip install -r requirements.txt` |
+| Réponse vide ou générique | Relisez les instructions dans `main.py` - vérifiez que le format de sortie est précisé |
+| La réponse contient du jargon | Renforcez les consignes « supprimer les termes techniques » dans les instructions |
+| Agent Inspector ne s’ouvre pas | `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector** |
+| Erreurs du modèle dans le terminal | Vérifiez que `AZURE_AI_MODEL_DEPLOYMENT_NAME` correspond exactement (respect de la casse) |
 
 ---
 
 ### ✅ Point de contrôle
 
-- [ ] L’agent démarre localement sans erreurs
-- [ ] Agent Inspector s’ouvre et affiche une interface de chat (si utilisation de F5)
-- [ ] **Scénario 1** (incident IT) - Executive Summary structuré, sans jargon
-- [ ] **Scénario 2** (pipeline de données) - résumé pertinent avec impact business
-- [ ] **Scénario 3** (alerte sécurité) - communication adaptée des risques
-- [ ] Toutes les réponses suivent la structure de sortie définie
+- [ ] L’agent démarre en local sans erreur
+- [ ] Agent Inspector s’ouvre et affiche une interface de discussion (si vous utilisez F5)
+- [ ] **Scénario 1** (incident informatique) - synthèse exécutive structurée, sans jargon
+- [ ] **Scénario 2** (pipeline de données) - résumé pertinent avec l’impact commercial
+- [ ] **Scénario 3** (alerte de sécurité) - communication du risque appropriée
+- [ ] Toutes les réponses respectent la structure de sortie définie
 
-> **Sauvegardez vos réponses** (copie ou capture d’écran) - vous les comparerez avec les résultats cloud dans le Module 06.
+> **Enregistrez vos réponses** (copie ou capture d’écran) - vous les comparerez aux résultats dans le cloud au module 06.
 
 ---
 
-**Précédent :** [03 - Configuration et codage](03-configure-and-code.md) · **Suivant :** [05 - Déployer vers Foundry →](05-deploy-to-foundry.md)
+**Précédent:** [03 - Configurer et coder](03-configure-and-code.md) · **Suivant:** [05 - Déployer sur Foundry →](05-deploy-to-foundry.md)
 
 ---
 

@@ -1,60 +1,60 @@
-# Moduuli 7 - Vahvista Playgroundissa
+# Moduuli 7 – Vahvista toiminta Playgroundissa
 
 ⏱️ ~10 min
 
-Tässä moduulissa testaat käyttöönotetun moni-agenttisen työnkulun VS Codessa ja Foundry-portaalissa varmistaen, että agentti käyttäytyy samalla tavalla kuin paikallisesti testattaessa.
+Tässä moduulissa testaat käyttöön otettua monen agentin työnkulkua VS Codessa ja Foundry-portaalissa ja varmistat, että agentti toimii samalla tavalla kuin paikallisessa testauksessa.
 
 ---
 
 ## Miksi testata uudelleen käyttöönoton jälkeen?
 
-Isäntäympäristö poikkeaa paikallisesta muutamilla tärkeillä tavoilla:
+Isännöity ympäristö eroaa paikallisesta ympäristöstä muutamalla tärkeällä tavalla:
 
 | | Paikallinen | Isännöity |
-|--|-----------|------------|
-| **Tunniste** | Henkilökohtainen sisäänkirjautumisesi (`DefaultAzureCredential`) | Kullekin agentille omistettu Entra-tunniste (automaattisesti määritetty käyttöönoton yhteydessä) |
-| **Päätepiste** | `http://localhost:8088/responses` | Foundry Agent Service hallinnoima URL |
-| **Verkko** | Laiteesi → Azure OpenAI + MCP | Azure-verkon selkäranka (alhaisempi latenssi) |
+|--|-------|--------|
+| **Tunnistetiedot** | Oma henkilökohtainen kirjautuminen (`DefaultAzureCredential`) | Agenttikohtainen Entra-tunniste (luodaan automaattisesti käyttöönoton yhteydessä) |
+| **Päätepiste** | `http://localhost:8088/responses` | Foundry Agent Servicen hallinnoima URL-osoite |
+| **Verkko** | Oma kone → Azure OpenAI + MCP | Azuren runkoverkko (pienempi viive) |
 
-Väärin määritetty ympäristömuuttuja, RBAC-ongelma tai estetty MCP:n ulospäin suuntautuva kutsu näkyisi ensin täällä.
+Väärin määritetty ympäristömuuttuja, RBAC-ongelma tai estetty MCP:n lähtevä kutsu havaittaisiin ensin täällä.
 
 ---
 
-## Vaihtoehto A: Testaa VS Code Playgroundissa (suositeltava ensin)
+## Vaihtoehto A: Testaa VS Code Playgroundissa (suositellaan ensimmäiseksi)
 
 ### Vaihe 1: Siirry isännöityyn agenttiisi
 
-1. Napsauta **Foundry Toolkit** -kuvaketta Aktiviteettipalkissa.
-2. Laajenna projektisi → **Hosted Agents (Preview)** → etsi agenttisi.
+1. Napsauta **Foundry Toolkit** -kuvaketta toimintopalkissa.
+2. Valitse kohdasta **Omat resurssit**, napsauta **Agentit** projektisi alta ja valitse **Isännöity agentti** -välilehti. Napsauta sitten agenttiasi.
 
-![Foundry Toolkit sivupalkki näyttää Hosted Agents (Preview) -osion, jossa on resume-job-fit-evaluator ja sen käyttöönotetut versiot](../../../../../translated_images/fi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Isännöidyn agentin Playground avoinna Tiedot-välilehdellä. Käyttöönoton tiedot -osiossa agentin tilana näkyy Käynnissä](../../../../../translated_images/fi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Vaihe 2: Valitse versio
+### Vaihe 2: Tarkista tila
 
-1. Napsauta agenttia laajentaaksesi sen versiot.
-2. Napsauta `v1` → varmista, että tila on **active** (sivupalkissa voi näkyä "Running" tai "Started" - molemmat tarkoittavat samaa valmista tilaa).
+1. Isännöidyn agentin **Playground** avautuu **Tiedot** -välilehdellä.
+2. Varmista, että **Käyttöönoton tiedot -osion** → **tila** on **aktiivinen** (VS Code saattaa näyttää tilana ”Running” tai ”Started” – molemmat tarkoittavat, että agentti on valmis).
 
 ### Vaihe 3: Avaa Playground
 
-1. Napsauta **Playground** (tai napsauta versiota hiiren oikealla → **Open in Playground**).
-2. Keskusteluikkuna avautuu VS Code -välilehdelle.
+1. Napsauta **Playground** -välilehteä.
+2. Keskusteluikkuna avautuu VS Coden välilehdelle.
 
 ### Vaihe 4: Suorita savutestit
 
-Käytä samoja 3 testiä kuin [Moduulissa 5](05-test-locally.md). Kirjoita kukin viesti Playground-syötekenttään ja paina **Send** (tai **Enter**).
+Suorita alla olevat kolme savutestiä – testissä 1 käytetään uudelleen kehotetta, joka on peräisin [Moduulista 5](05-test-locally.md). Kirjoita kukin viesti Playgroundin syöttökenttään ja paina **Lähetä** (tai **Enter**).
 
-#### Testi 1 - Täysi ansioluettelo + JD (vakio kulku)
+#### Testi 1 – Koko ansioluettelo + työpaikkakuvaus (vakiotyönkulku)
 
-Liitä kokonainen ansioluettelo + JD -kehotus Moduulin 5 Testi 1 mukaan (Jane Doe + Senior Cloud Engineer Contoso Ltd:llä).
+Liitä koko ansioluettelo + työpaikkakuvaus -kehote moduulin 5 testistä 1 (Jane Doe + vanhempi pilvipalveluinsinööri Contoso Ltd:ssä).
 
-**Odotettu:**
-- Soveltuvuusarvio pisteytyksineen (100 pisteen asteikko)
-- Vastaa taitoja -osio
+**Odotettu tulos:**
+- Sopivuuspisteet erittelylaskelmineen (100 pisteen asteikko)
+- Täsmäävät taidot -osio
 - Puuttuvat taidot -osio
-- **Yksi aukko-kortti jokaista puuttuvaa taitoa kohden** Microsoft Learn -URL-osoitteilla
+- **Yksi puutekortti kutakin puuttuvaa taitoa kohti** ja Microsoft Learn -URL-osoitteet
 - Oppimispolku aikatauluineen
 
-#### Testi 2 - Pikatesti (minimaalinen syöte)
+#### Testi 2 – Nopea lyhyt testi (minimaalinen syöte)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**Odotettu:**
-- Alhaisempi soveltuvuusarvio (< 40)
-- Rehellinen arviointi vaiheistetulla oppimispolulla
-- Useita aukko-kortteja (AWS, Kubernetes, Terraform, CI/CD, kokemusaukko)
+**Odotettu tulos:**
+- Matalammat sopivuuspisteet (< 40)
+- Rehellinen arvio ja vaiheistettu oppimispolku
+- Useita puutekortteja (AWS, Kubernetes, Terraform, CI/CD, kokemusvaje)
 
-#### Testi 3 - Hyvin soveltuva ehdokas
+#### Testi 3 – Erittäin sopiva ehdokas
 
 ```
 RESUME:
@@ -79,125 +79,125 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**Odotettu:**
-- Korkea soveltuvuusarvio (≥ 80)
-- Keskittyy haastatteluun valmistautumiseen ja hiomiseen
-- Vähän tai ei lainkaan aukko-kortteja
-- Lyhyt aikataulu keskittyen valmistautumiseen
+**Odotettu tulos:**
+- Korkeat sopivuuspisteet (≥ 80)
+- Keskity haastatteluun valmistautumiseen ja viimeistelyyn
+- Vähän puutekortteja tai ei lainkaan puutekortteja
+- Lyhyt, valmistautumiseen keskittyvä aikataulu
 
 ### Vaihe 5: Vertaa paikallisiin tuloksiin
 
-Avaa muistiinpanosi tai selainvälilehtesi Moduulista 5, johon tallensit paikalliset vastaukset. Jokaiselle testille:
+Avaa muistiinpanosi tai selaimen välilehti moduulista 5, johon tallensit paikalliset vastaukset. Tarkista jokaisen testin kohdalla:
 
-- Onko vastauksessa **sama rakenne** (soveltuvuusarvio, aukko-kortit, oppimispolku)?
-- Noudettaako se **samaa pisteytyssysteemiä** (100 pisteen erittely)?
-- Onko **Microsoft Learn -URL-osoitteet** edelleen mukana aukko-korteissa?
-- Onko **yksi aukko-kortti per puuttuva taito** (ei katkaistu)?
+- Onko vastauksessa **sama rakenne** (sopivuuspisteet, puutekortit, oppimispolku)?
+- Noudattaako se **samaa pisteytysrubriikkia** (100 pisteen erittely)?
+- Ovatko **Microsoft Learn -URL-osoitteet** edelleen puutekorteissa?
+- Onko **jokaiselle puuttuvalle taidolle yksi puutekortti** (eikä niitä ole katkaistu?)?
 
-> **Pienet sanamuutokset ovat normaaleja** - malli ei ole deterministinen. Keskity rakenteeseen, pisteytyksen yhdenmukaisuuteen ja MCP-työkalun käyttöön.
+> **Pienet sanamuotoerot ovat normaaleja** – malli ei ole deterministinen. Keskity rakenteeseen, pisteytyksen johdonmukaisuuteen ja MCP-työkalujen käyttöön.
 
 ---
 
 ## Vaihtoehto B: Testaa Foundry-portaalissa
 
-[Foundry Portal](https://ai.azure.com) tarjoaa verkkopohjaisen playgroundin, joka on hyödyllinen tiimikavereiden tai sidosryhmien kanssa jaettavaksi.
+-pohjainen [Foundry-portaali](https://ai.azure.com) tarjoaa verkkopohjaisen Playgroundin, jota on kätevä käyttää tiimin jäsenten tai sidosryhmien kanssa.
 
-### Vaihe 1: Avaa Foundry Portal
+### Vaihe 1: Avaa Foundry-portaali
 
 1. Avaa selain ja siirry osoitteeseen [https://ai.azure.com](https://ai.azure.com).
 2. Kirjaudu sisään samalla Azure-tilillä, jota olet käyttänyt koko työpajan ajan.
 
 ### Vaihe 2: Siirry projektiisi
 
-1. Kotisivulla etsi vasemman sivupalkin kohdalta **Recent projects**.
+1. Etsi etusivulta kohta **Viimeisimmät projektit** vasemmasta sivupalkista.
 2. Napsauta projektisi nimeä (esim. `workshop-agents`).
-3. Jos et näe projektia, napsauta **All projects** ja hae sitä.
+3. Jos et näe projektia, napsauta **Kaikki projektit** ja hae sitä.
 
 ### Vaihe 3: Etsi käyttöönotettu agenttisi
 
-1. Valitse projektin vasemmassa navigaatiossa **Build** → **Agents** (tai etsi **Agents**-osio).
-2. Sinun pitäisi nähdä lista agenteista. Etsi käyttöönotettu agenttisi (esim. `resume-job-fit-evaluator`).
-3. Napsauta agentin nimeä avataksesi sen tiedot.
+1. Napsauta projektin vasemman reunan siirtymisvalikossa **Koosta** → **Agentit** (tai etsi **Agentit** -osio).
+2. Näet luettelon agenteista. Etsi käyttöönotettu agenttisi (esim. `PersonalCareerCopilot`).
+3. Avaa agentin tietosivu napsauttamalla sen nimeä.
 
 ### Vaihe 4: Avaa Playground
 
-1. Agentin tietosivulla katso yläreunan työkalupalkkia.
-2. Napsauta **Open in playground** (tai **Try in playground**).
-3. Keskusteluikkuna aukeaa.
+1. Agenttisivu avautuu **Playground** -välilehdelle. Jos jokin toinen välilehti on valittuna, napsauta **Playground**.
+2. Tarkista, että oikean yläkulman **Versio** -valitsimessa näkyy juuri käyttöön ottamasi versio.
+3. Keskustelukäyttöliittymä avautuu.
 
 ### Vaihe 5: Suorita samat savutestit
 
-Toista kaikki 3 testiä VS Code Playground -osiosta yllä. Vertaa kutakin vastausta sekä paikallisiin tuloksiin (Moduuli 5) että VS Code Playgroundin tuloksiin (vaihtoehto A yllä).
+Toista kaikki kolme testiä yllä olevassa VS Code Playground -osiossa. Vertaa kutakin vastausta sekä paikallisiin tuloksiin (moduulissa 5) että VS Code Playgroundin tuloksiin (yllä olevassa vaihtoehdossa A).
 
 ---
 
-## Moni-agentti-spesifinen varmennus
+## Monen agentin toiminnan erityisvarmennus
 
-Peruskelpoisuuden lisäksi varmista nämä moni-agentille ominaiset käyttäytymiset:
+Perustoimivuuden lisäksi varmista seuraavat monen agentin toiminnalle ominaiset asiat:
 
-### MCP työkalun suoritus
+### MCP-työkalun suoritus
 
-| Tarkista | Miten varmistaa | Läpäisyehto |
-|---------|-----------------|-------------|
-| MCP-kutsut onnistuvat | Aukko-korteissa osoitteet `learn.microsoft.com` | Oikeat URL-osoitteet, ei korvaavia viestejä |
-| Useita MCP-kutsuja | Jokaisella Korkea/Keskitason prioriteetin aukolla on resursseja | Ei vain ensimmäinen aukko-kortti |
-| MCP-fallback toimii | Jos URL-osoitteet puuttuvat, tarkista korvaava teksti | Agentti tuottaa aukko-kortit (URL-osoitteista riippumatta) |
+| Tarkistettava asia | Varmennusmenetelmä | Hyväksymisehto |
+|-------|---------------|----------------|
+| MCP-kutsut onnistuvat | Puutekorteissa on `learn.microsoft.com` URL-osoitteet | Oikeat URL-osoitteet, ei varaviestejä |
+| Useita MCP-kutsuja | Jokaisessa korkean/tai keskitason prioriteetin puutteessa on resursseja | Ei vain ensimmäisessä puutekortissa |
+| MCP-varatoiminto toimii | Jos URL-osoitteita puuttuu, tarkista varateksti | Agentti tuottaa silti puutekortteja (URL-osoitteiden kanssa tai ilman niitä) |
 
 ### Agenttien koordinointi
 
-| Tarkista | Miten varmistaa | Läpäisyehto |
-|---------|-----------------|-------------|
-| Kaikki 4 agenttia käynnissä | Tuloste sisältää soveltuvuusarvion JA aukko-kortit | Arvio tulee MatchingAgentilta, kortit GapAnalyzerilta |
-| Peräkkäinen suoritus | Vastausaika on kohtuullinen (< 2 min) | Jos > 3 min, tarkista virheet terminaalin lokista |
-| Datan eheys | Aukko-korteissa viitataan taitoihin matching-raportista | Ei kuvitteellisia taitoja, joita ei ole JD:ssä |
+| Tarkistettava asia | Varmennusmenetelmä | Hyväksymisehto |
+|-------|---------------|----------------|
+| Kaikki 4 agenttia suoritettiin | Tuloste sisältää sopivuuspisteet JA puutekortit | Pisteet tulevat MatchingAgentilta, kortit GapAnalyzerilta |
+| Peräkkäinen suoritus | Vastausaika on kohtuullinen (< 2 min) | Jos > 3 min, tarkista virheet päätelokista |
+| Tietovirran eheys | Puutekortit viittaavat täsmäytysraportissa mainittuihin taitoihin | Ei kuvitteellisia taitoja, joita ei mainita työpaikkakuvauksessa |
 
 ---
 
-## Varmennusrubriikki
+## Validointirubriikki
 
-Käytä tätä rubriikkia arvioidessasi moni-agenttisen työnkulun isännöityä käyttäytymistä:
+Arvioi tämän rubriikin avulla isännöidyn monen agentin työnkulkusi toimintaa:
 
-| # | Kriteeri | Läpäisyehto | Läpäisy? |
-|---|----------|-------------|----------|
-| 1 | **Toiminnallinen oikeellisuus** | Agentti vastaa ansioluettelo + JD:hen soveltuvuusarviolla ja aukkoanalyysilla | |
-| 2 | **Pisteytyksen yhdenmukaisuus** | Soveltuvuusarvio käyttää 100 pisteen asteikkoa erittelyineen | |
-| 3 | **Aukko-korttien täydellisyys** | Yksi kortti jokaista puuttuvaa taitoa kohden (ei katkaistu tai yhdistetty) | |
-| 4 | **MCP työkalun integraatio** | Aukko-korteissa on oikeat Microsoft Learn -URL-osoitteet | |
-| 5 | **Rakenteen yhdenmukaisuus** | Tulosteen rakenne vastaa paikallisen ja isännöidyn suorituksen välillä | |
-| 6 | **Vastausaika** | Isännöity agentti vastaa täydessä arvioinnissa 2 minuutin sisällä | |
-| 7 | **Ei virheitä** | Ei HTTP 500 virheitä, aikakatkaisuja tai tyhjiä vastauksia | |
+| # | Kriteeri | Hyväksymisehto | Hyväksytty? |
+|---|----------|---------------|-------|
+| 1 | **Toiminnallinen oikeellisuus** | Agentti vastaa ansioluetteloon + työpaikkakuvaukseen sopivuuspisteillä ja puuteanalyysilla | |
+| 2 | **Pisteytyksen johdonmukaisuus** | Sopivuuspisteet perustuvat 100 pisteen asteikkoon, ja mukana on erittelylaskelma | |
+| 3 | **Puutekorttien kattavuus** | Yksi kortti kutakin puuttuvaa taitoa kohti (niitä ei ole katkaistu tai yhdistetty) | |
+| 4 | **MCP-työkalujen integrointi** | Puutekorteissa on oikeita Microsoft Learn -URL-osoitteita | |
+| 5 | **Rakenteen johdonmukaisuus** | Tulosteen rakenne on sama paikallisessa ja isännöidyssä suorituksessa | |
+| 6 | **Vastausaika** | Isännöity agentti vastaa koko arviointiin 2 minuutissa | |
+| 7 | **Ei virheitä** | Ei HTTP 500 -virheitä, aikakatkaisuja tai tyhjiä vastauksia | |
 
-> "Läpimenolla" tarkoitetaan, että kaikki 7 kriteeriä täyttyvät kaikissa 3 savutestissä vähintään yhdessä playgroundissa (VS Code tai Portaali).
+> ”Hyväksytty” tarkoittaa, että kaikki 7 kriteeriä täyttyvät kaikissa kolmessa savutestissä vähintään yhdessä Playgroundissa (VS Codessa tai portaalissa).
 
 ---
 
 ## Playground-ongelmien vianmääritys
 
 | Oire | Todennäköinen syy | Korjaus |
-|-------|---------------|---------|
-| Playground ei lataudu | Säiliö ei ole `active`-tilassa | Palaa [Moduuli 6](06-deploy-to-foundry.md) sivulle, vahvista käyttöönoton tila. Odota jos `creating` |
-| Agentti palauttaa tyhjän vastauksen | Mallin käyttöönoton nimi ei vastaa | Tarkista `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` vastaa käyttöönotettua mallia |
-| Agentti palauttaa virheilmoituksen | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) -käyttöoikeus puuttuu | Määritä **[Foundry User](https://aka.ms/foundry-ext-project-role)** (aiemmin Azure AI User) projektin tasolla |
-| Ei Microsoft Learn -URL-osoitteita aukko-korteissa | MCP:n ulospäin suuntautuva liikenne estetty tai MCP-palvelin ei käytettävissä | Tarkista, että säiliö pääsee `learn.microsoft.com` -osoitteeseen. Katso [Moduuli 8](08-troubleshooting.md) |
-| Vain 1 aukko-kortti (katkaistu) | GapAnalyzer-ohjeesta puuttuu "CRITICAL" -lohko | Tarkista [Moduuli 3, Vaihe 2.4](03-configure-agents.md) |
-| Soveltuvuusarvio poikkeaa paikallisesta suuresti | Eri malli tai ohjeet otettu käyttöön | Vertaa `agent.yaml`-ympäristömuuttujia paikalliseen `.env`-tiedostoon. Ota käyttöön uudelleen tarpeen mukaan |
-| "Agentti ei löydy" portaalissa | Käyttöönotto on vielä leviämässä tai epäonnistui | Odota 2 minuuttia, päivitä sivu. Jos puuttuu edelleen, ota uudelleen käyttöön [Moduuli 6](06-deploy-to-foundry.md) sivulta |
+|---------|-------------|-----|
+| Playground ei lataudu | Säilö ei ole tilassa `active` state | Palaa kohteeseen [Moduuli 6](06-deploy-to-foundry.md), tarkista käyttöönoton tila. Odota, jos `creating` |
+| Agentti palauttaa tyhjän vastauksen | Mallin käyttöönottonimen ristiriita | Tarkista, että `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` vastaa käyttöön ottamaasi mallia |
+| Agentti palauttaa virheilmoituksen | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) käyttöoikeus puuttuu | Määritä rooli **[Foundry User](https://aka.ms/foundry-ext-project-role)** (aiemmin Azure AI User) projektin laajuudessa |
+| Puutekorteissa ei ole Microsoft Learn -URL-osoitteita | MCP:n lähtevä liikenne estetty tai MCP-palvelin ei ole käytettävissä | Tarkista, pystyykö säilö muodostamaan yhteyden osoitteeseen `learn.microsoft.com`. Katso [Moduuli 8](08-troubleshooting.md) |
+| Vain 1 puutekortti (katkaistu) | GapAnalyzer-ohjeista puuttuu ”CRITICAL”-lohko | Tarkista [Moduuli 3, vaihe 2.4](03-configure-agents.md) |
+| Sopivuuspisteet eroavat huomattavasti paikallisista | Käyttöön otettu malli tai ohjeet ovat erilaiset | Vertaa `agent.yaml` ympäristömuuttujia paikallisiin `.env`. Ota tarvittaessa uudelleen käyttöön |
+| Portaalissa näkyy ”Agent not found” | Käyttöönoton leviäminen on vielä kesken tai se epäonnistui | Odota 2 minuuttia ja päivitä sivu. Jos agentti puuttuu yhä, ota se uudelleen käyttöön kohteesta [Moduuli 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Tarkistuspiste
 
-- [ ] Testattu agentti VS Code Playgroundissa - kaikki 3 savutestiä läpäisty
-- [ ] Testattu agentti [Foundry Portaalissa](https://ai.azure.com) Playgroundissa - kaikki 3 savutestiä läpäisty
-- [ ] Vastaukset ovat rakenteellisesti yhteneväiset paikallisen testauksen kanssa (soveltuvuusarvio, aukko-kortit, oppimispolku)
-- [ ] Microsoft Learn -URL-osoitteet ovat läsnä aukko-korteissa (MCP työkalu toimii isännöidyssä ympäristössä)
-- [ ] Yksi aukko-kortti jokaista puuttuvaa taitoa kohden (ei katkaisua)
-- [ ] Ei virheitä tai aikakatkaisuja testauksen aikana
-- [ ] Täytetty varmistusrubriikki (kaikki 7 kriteeriä läpäisty)
+- [ ] Testasin agentin VS Code Playgroundissa – kaikki 3 savutestiä läpäistiin
+- [ ] Testasin agentin [Foundry-portaalin](https://ai.azure.com) Playgroundissa – kaikki 3 savutestiä läpäistiin
+- [ ] Vastaukset ovat rakenteeltaan johdonmukaisia paikallisen testauksen kanssa (sopivuuspisteet, puutekortit, oppimispolku)
+- [ ] Puutekorteissa on Microsoft Learn -URL-osoitteet (MCP-työkalu toimii isännöidyssä ympäristössä)
+- [ ] Yksi puutekortti kutakin puuttuvaa taitoa kohti (ei katkaisuja)
+- [ ] Testauksen aikana ei esiintynyt virheitä tai aikakatkaisuja
+- [ ] Validointirubriikki suoritettu (kaikki 7 kriteeriä hyväksytty)
 
 ---
 
-**Edellinen:** [06 - Käyttöönotto Foundryssa](06-deploy-to-foundry.md) · **Seuraava:** [08 - Vianmääritys →](08-troubleshooting.md)
+**Edellinen:** [06 – Ota käyttöön Foundryssa](06-deploy-to-foundry.md) · **Seuraava:** [08 – Vianmääritys →](08-troubleshooting.md)
 
 ---
 

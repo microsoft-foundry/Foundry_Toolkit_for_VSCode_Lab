@@ -1,50 +1,50 @@
-# Module 6 - Triển khai tới Dịch vụ Foundry Agent
+# Mô-đun 6 - Triển khai lên Foundry Agent Service
 
 ⏱️ ~10 phút
 
-Trong module này, bạn triển khai workflow đa tác nhân đã được thử nghiệm cục bộ của mình lên [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) như một **Tác nhân được lưu trữ**. Quá trình triển khai xây dựng một hình ảnh container Docker, đẩy nó lên [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) và tạo phiên bản tác nhân được lưu trữ trong [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Trong mô-đun này, bạn triển khai quy trình làm việc đa tác tử đã kiểm thử cục bộ lên [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) dưới dạng một **tác tử được lưu trữ**. Quy trình triển khai tạo một image Docker, đẩy image đó lên [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)và tạo một phiên bản tác tử được lưu trữ trong [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Khác biệt chính so với Lab 01:** Quá trình triển khai là giống nhau. Foundry coi workflow đa tác nhân của bạn như một tác nhân được lưu trữ duy nhất - sự phức tạp nằm bên trong container, nhưng bề mặt triển khai vẫn là điểm cuối `/responses` giống nhau.
+> **Điểm khác biệt chính so với Lab 01:** Quy trình triển khai giống hệt nhau. Foundry xem quy trình làm việc đa tác tử của bạn như một tác tử được lưu trữ duy nhất - độ phức tạp nằm bên trong container, nhưng quy trình triển khai vẫn như nhau `/responses` endpoint.
 
-### Chuỗi triển khai
+### Quy trình triển khai
 
 ```mermaid
 flowchart LR
-    A[VS Code: Triển khai Agent được lưu trữ] --> B[Xây dựng Docker & đẩy lên ACR]
-    B --> C[Foundry Agent Service: Tạo phiên bản agent được lưu trữ]
-    C --> D[Container agent được lưu trữ bắt đầu trong Foundry]
-    D --> E[WorkflowBuilder chạy 4 agent tuần tự bên trong container]
-    E --> F[Agent phản hồi các yêu cầu /responses]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## Kiểm tra điều kiện tiên quyết
 
-Trước khi triển khai, hãy kiểm tra từng mục bên dưới:
+Trước khi triển khai, hãy xác minh từng mục dưới đây:
 
-1. **Tác nhân vượt qua các kiểm tra thử cục bộ:**
-   - Bạn đã hoàn thành cả 3 bài kiểm tra trong [Module 5](05-test-locally.md) và workflow đã tạo ra đầu ra đầy đủ với các thẻ gap và URL Microsoft Learn.
+1. **Tác tử vượt qua các bài kiểm thử nhanh cục bộ:**
+   - Bạn đã hoàn thành cả hai bài kiểm thử nhanh trong [Mô-đun 5](05-test-locally.md) và quy trình làm việc đã tạo ra đầu ra đầy đủ, có các thẻ khoảng trống và URL Microsoft Learn.
 
-2. **Bạn có vai trò [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (để triển khai, bạn cần tối thiểu là **Foundry Project Manager** ở phạm vi dự án):
+2. **Bạn có vai trò [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) để triển khai** (tối thiểu, bạn cần vai trò **Foundry Project Manager** ở phạm vi dự án):
 
-   > **Lưu ý:** Các vai trò RBAC của Foundry gần đây được đổi tên - **Foundry User**, **Foundry Owner**, và **Foundry Project Manager** trước đây là Azure AI User, Azure AI Owner, và Azure AI Project Manager. ID vai trò và quyền hạn không đổi.
+   > **Lưu ý:** Các vai trò RBAC của Foundry gần đây đã được đổi tên - **Foundry User**, **Foundry Owner**, và **Foundry Project Manager** trước đây có tên lần lượt là Azure AI User, Azure AI Owner và Azure AI Project Manager. ID vai trò và quyền không thay đổi.
 
-   - Xác nhận trong [Azure Portal](https://portal.azure.com) → tài nguyên **dự án** Foundry của bạn → **Truy cập kiểm soát (IAM)** → **Phân công vai trò** → xác nhận **Foundry User** (hoặc cao hơn) có trong tài khoản của bạn.
+   - Xác minh trong [Azure Portal](https://portal.azure.com) → tài nguyên **dự án** Foundry của bạn → **Access control (IAM)** → **Role assignments** → xác nhận rằng **Foundry User** (hoặc vai trò cao hơn) được liệt kê cho tài khoản của bạn.
 
-3. **Bạn đã đăng nhập vào Azure trong VS Code:**
-   - Kiểm tra biểu tượng Tài khoản ở góc dưới bên trái của VS Code. Tên tài khoản của bạn nên hiển thị.
+3. **Bạn đã đăng nhập Azure trong VS Code:**
+   - Kiểm tra biểu tượng Tài khoản ở góc dưới bên trái của VS Code. Tên tài khoản của bạn sẽ hiển thị.
 
-4. **`agent.yaml` có giá trị đúng:**
-   - Mở `PersonalCareerCopilot/agent.yaml` và kiểm tra:
+4. **`agent.yaml` có các giá trị chính xác:**
+   - Mở `PersonalCareerCopilot/agent.yaml` và xác minh:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` **không** được liệt kê ở đây - Foundry sẽ tiêm nó khi chạy. Chỉ `AZURE_AI_MODEL_DEPLOYMENT_NAME` cần được khai báo.
+   - `FOUNDRY_PROJECT_ENDPOINT` là **không** được liệt kê ở đây - Foundry chèn giá trị này trong thời gian chạy. Chỉ `AZURE_AI_MODEL_DEPLOYMENT_NAME` cần được khai báo.
 
-5. **`requirements.txt` có phiên bản đúng:**
+5. **`requirements.txt` có các phiên bản chính xác:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -56,58 +56,58 @@ Trước khi triển khai, hãy kiểm tra từng mục bên dưới:
 
 ## Bước 1: Bắt đầu triển khai
 
-### Lựa chọn A: Triển khai từ Agent Inspector (khuyên dùng)
+### Tùy chọn A: Triển khai từ Agent Inspector (được khuyến nghị)
 
-Nếu tác nhân đang chạy qua F5 với Agent Inspector mở:
+Nếu tác tử đang chạy bằng F5 và Agent Inspector đang mở:
 
 1. Nhìn vào **góc trên bên phải** của bảng Agent Inspector.
-2. Nhấn nút **Deploy** (biểu tượng đám mây có mũi tên lên ↑).
-3. Hộp thoại triển khai mở ra.
+2. Nhấp vào nút **Deploy** (biểu tượng đám mây có mũi tên hướng lên ↑) (biểu tượng đám mây có mũi tên hướng lên).
+3. Trình hướng dẫn triển khai sẽ mở ra.
 
 ![Góc trên bên phải của Agent Inspector hiển thị nút Deploy (biểu tượng đám mây)](../../../../../translated_images/vi/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Lựa chọn B: Triển khai từ Command Palette
+### Tùy chọn B: Triển khai từ Command Palette
 
 1. Nhấn `Ctrl+Shift+P` để mở **Command Palette**.
-2. Gõ: **Foundry Toolkit: Deploy Hosted Agent** và chọn.
-3. Hộp thoại triển khai mở ra.
+2. Nhập: **Foundry Toolkit: Deploy Hosted Agent** rồi chọn mục đó.
+3. Trình hướng dẫn triển khai sẽ mở ra.
 
 ---
 
 ## Bước 2: Cấu hình triển khai
 
-### 2.1 Chọn dự án mục tiêu
+### 2.1 Chọn dự án đích
 
-1. Một hộp thả xuống hiển thị các dự án Foundry của bạn.
-2. Chọn dự án bạn đã sử dụng trong suốt hội thảo (ví dụ: `workshop-agents`).
+1. Danh sách thả xuống hiển thị các dự án Foundry của bạn.
+2. Chọn dự án bạn đã sử dụng trong suốt buổi thực hành (ví dụ: `workshop-agents`).
 
-### 2.2 Chọn tệp tác nhân container
+### 2.2 Chọn tệp tác tử container
 
-1. Bạn sẽ được yêu cầu chọn điểm nhập của tác nhân.
-2. Điều hướng tới `workshop/lab02-multi-agent/PersonalCareerCopilot/` và chọn **`main.py`**.
+1. Bạn sẽ được yêu cầu chọn điểm vào của tác tử.
+2. Điều hướng đến `workshop/lab02-multi-agent/PersonalCareerCopilot/` và chọn **`main.py`**.
 
 ### 2.3 Cấu hình tài nguyên
 
-| Cài đặt | Giá trị đề xuất | Ghi chú |
-|---------|------------------|---------|
-| **Phương pháp Triển khai** | **Container** (khuyên dùng) hoặc **Code** | Container xây dựng hình ảnh Docker; Code tải mã nguồn lên dưới dạng ZIP (xem trước) |
-| **Container Registry** | **ACR Mặc định** | Foundry tạo và quản lý registry cho bạn |
-| **CPU** | `0.25` | Mặc định. Workflow đa tác nhân không cần thêm CPU vì các cuộc gọi mô hình bị giới hạn I/O |
-| **Bộ nhớ** | `0.5Gi` | Mặc định. Tăng lên `1Gi` nếu bạn thêm các công cụ xử lý dữ liệu lớn |
+| Cài đặt | Giá trị khuyến nghị | Ghi chú |
+|---------|------------------|-------|
+| **Phương thức triển khai** | **Container** (được khuyến nghị) hoặc **Code** | Container tạo image Docker; Code tải mã nguồn lên dưới dạng tệp ZIP (bản xem trước) |
+| **Container Registry** | **ACR mặc định** | Foundry sẽ tạo và quản lý một registry thay bạn |
+| **CPU** | `0.5` | Mặc định. Quy trình làm việc đa tác tử không cần thêm CPU vì các lệnh gọi mô hình bị giới hạn bởi I/O |
+| **Bộ nhớ** | `1.0Gi` | Mặc định. Tăng lên nếu bạn thêm các công cụ xử lý dữ liệu lớn |
 
 ---
 
 ## Bước 3: Xác nhận và triển khai
 
-1. Hộp thoại hiển thị tóm tắt triển khai.
-2. Xem lại và nhấn **Confirm and Deploy**.
+1. Trình hướng dẫn hiển thị bản tóm tắt triển khai.
+2. Xem lại rồi nhấp vào **Confirm and Deploy**.
 3. Theo dõi tiến trình trong VS Code.
 
-### Những gì xảy ra trong lúc triển khai
+### Điều gì xảy ra trong quá trình triển khai
 
-Theo dõi bảng **Output** của VS Code (chọn dropdown "Microsoft Foundry"):
+Theo dõi bảng **Output** của VS Code (chọn danh sách thả xuống "Microsoft Foundry"):
 
-1. **Xây dựng Docker** - Xây dựng container từ `Dockerfile` của bạn
+1. **Tạo bản dựng Docker** - Tạo container từ `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,54 +115,53 @@ Theo dõi bảng **Output** của VS Code (chọn dropdown "Microsoft Foundry"):
    Successfully built abc123def456
    ```
 
-2. **Đẩy Docker** - Đẩy hình ảnh lên ACR (1-3 phút lần đầu triển khai).
+2. **Đẩy Docker lên** - Đẩy image lên ACR (Lần triển khai đầu tiên mất 1-3 phút).
 
-3. **Đăng ký tác nhân** - Foundry tạo tác nhân được lưu trữ sử dụng metadata trong `agent.yaml`. Tên tác nhân là `resume-job-fit-evaluator`.
+3. **Đăng ký tác tử** - Foundry tạo một tác tử được lưu trữ bằng cách sử dụng `agent.yaml` metadata. Tên tác tử là `PersonalCareerCopilot`.
 
-4. **Khởi động container** - Container bắt đầu trong hạ tầng được quản lý của Foundry với danh tính được quản lý hệ thống.
+4. **Khởi động container** - Container khởi động trong cơ sở hạ tầng do Foundry quản lý bằng danh tính do hệ thống quản lý.
 
-> **Lần triển khai đầu tiên chậm hơn** (Docker đẩy tất cả các lớp). Các lần sau dùng lại các lớp cache nên nhanh hơn.
+> **Lần triển khai đầu tiên mất nhiều thời gian hơn** (Docker đẩy tất cả các lớp). Các lần triển khai sau dùng lại các lớp đã lưu trong bộ nhớ đệm nên nhanh hơn.
 
-### Ghi chú riêng cho đa tác nhân
+### Ghi chú dành riêng cho đa tác tử
 
-- **Tất cả bốn tác nhân nằm trong một container.** Foundry nhìn thấy một tác nhân được lưu trữ duy nhất. Đồ thị WorkflowBuilder chạy bên trong.
-- **Cuộc gọi MCP đi ra ngoài.** Container cần quyền truy cập internet để đến `https://learn.microsoft.com/api/mcp`. Hạ tầng quản lý của Foundry cung cấp quyền này mặc định.
-- **[Danh tính được quản lý](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry tự động tạo **danh tính Entra riêng cho từng tác nhân** cho mỗi tác nhân được lưu trữ khi triển khai. Trong môi trường lưu trữ, `DefaultAzureCredential` tự động giải quyết thành danh tính tác nhân này - không cần cấu hình danh tính được quản lý thủ công.
+- **Cả bốn tác tử đều nằm trong một container.** Foundry chỉ thấy một tác tử được lưu trữ. Đồ thị WorkflowBuilder chạy bên trong.
+- **Các lệnh gọi MCP đi ra ngoài.** Container cần truy cập internet để kết nối với `https://learn.microsoft.com/api/mcp`. Cơ sở hạ tầng do Foundry quản lý cung cấp khả năng này theo mặc định.
+- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry tự động tạo một **danh tính Entra riêng cho từng tác tử** cho mỗi tác tử được lưu trữ tại thời điểm triển khai. Trong môi trường được lưu trữ, `DefaultAzureCredential` được tự động ánh xạ thành danh tính của tác tử này - không cần cấu hình managed identity thủ công.
 
 ---
 
-## Bước 4: Kiểm tra trạng thái triển khai
+## Bước 4: Xác minh trạng thái triển khai
 
-1. Mở thanh bên **Microsoft Foundry** (nhấn biểu tượng Foundry trên Thanh Hoạt động).
-2. Mở rộng **Hosted Agents (Preview)** trong dự án của bạn.
-3. Tìm **resume-job-fit-evaluator** (hoặc tên tác nhân của bạn).
-4. Nhấp vào tên tác nhân → mở rộng các phiên bản (ví dụ: `v1`).
-5. Nhấp vào phiên bản → kiểm tra **Chi tiết Container** → **Trạng thái**:
+1. Mở thanh bên **Foundry Toolkit** (nhấp vào biểu tượng Foundry Toolkit trên Activity Bar) (nhấp vào biểu tượng Foundry Toolkit trên Activity Bar).
+2. Trong phần dự án của bạn ở **My Resources**, nhấp vào **Agents**, sau đó chọn thẻ **Hosted Agent** .
+3. Nhấp vào **PersonalCareerCopilot** (hoặc tên tác tử của bạn).
+4. Môi trường chạy thử tác tử **được lưu trữ** mở ở thẻ **Details** . Kiểm tra **Deployment Details** → **Status**:
 
-![Thanh bên Foundry hiển thị Hosted Agents mở rộng với phiên bản tác nhân và trạng thái](../../../../../translated_images/vi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Môi trường chạy thử tác tử được lưu trữ mở ở thẻ Details, với Deployment Details cho biết trạng thái tác tử là Running](../../../../../translated_images/vi/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | Trạng thái | Ý nghĩa |
-|-----------|---------|
-| **active** | Tác nhân đang chạy và sẵn sàng nhận yêu cầu |
+|--------|---------|
+| **active** | Tác tử đang chạy và sẵn sàng nhận yêu cầu |
 | **creating** | Container đang khởi động (chờ 30–60 giây) |
-| **failed** | Container không khởi động được (xem nhật ký - phía dưới) |
+| **failed** | Container không khởi động được (kiểm tra nhật ký - xem bên dưới) |
 
-> **Lưu ý:** Thanh bên VS Code có thể hiện nhãn như "Running" hoặc "Started" trong khi trạng thái API thấp hơn dùng `active`/`creating`. Cả hai cách hiển thị đều chỉ trạng thái giống nhau.
+> **Lưu ý:** Thẻ **Details** có thể hiển thị các nhãn như "Running" hoặc "Started" trong khi trạng thái API bên dưới sử dụng `active`/`creating`. Cả hai cách hiển thị đều biểu thị cùng một trạng thái.
 
-> **Khởi động đa tác nhân mất thời gian hơn** so với tác nhân đơn vì container tạo 4 thể hiện tác nhân lúc khởi động. Trạng thái `creating` trong tới 2 phút là bình thường.
+> **Quá trình khởi động đa tác tử mất nhiều thời gian hơn** so với tác tử đơn vì container tạo 4 phiên bản tác tử khi khởi động. `creating` chờ tối đa 2 phút là bình thường.
 
 ---
 
-## Các lỗi triển khai phổ biến và cách khắc phục
+## Các lỗi triển khai thường gặp và cách khắc phục
 
-### Lỗi 1: Permission denied - `agents/write`
+### Lỗi 1: Không có quyền - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Khắc phục:** Gán vai trò **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (trước đây là **Azure AI User**) ở cấp **dự án**. Xem [Module 8 - Khắc phục sự cố](08-troubleshooting.md) để xem hướng dẫn từng bước.
+**Cách khắc phục:** Gán vai trò **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (vai trò (trước đây là **Azure AI User**) ) ở cấp **dự án** . Xem [Mô-đun 8 - Khắc phục sự cố](08-troubleshooting.md) để biết hướng dẫn từng bước.
 
 ### Lỗi 2: Docker không chạy
 
@@ -170,20 +169,20 @@ Microsoft.CognitiveServices/accounts/AIServices/agents/write
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Khắc phục:**
+**Cách khắc phục:**
 1. Khởi động Docker Desktop.
-2. Chờ đến khi hiện "Docker Desktop is running".
-3. Xác nhận: `docker info`
+2. Chờ đến khi xuất hiện thông báo "Docker Desktop is running".
+3. Xác minh: `docker info`
 4. **Windows:** Đảm bảo backend WSL 2 được bật trong cài đặt Docker Desktop.
 5. Thử lại.
 
-### Lỗi 3: pip install thất bại trong quá trình xây dựng Docker
+### Lỗi 3: pip install thất bại trong quá trình tạo Docker
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Khắc phục:** Kiểm tra `requirements.txt` khớp như sau:
+**Cách khắc phục:** Xác minh rằng `requirements.txt` khớp:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Nếu xây dựng vẫn thất bại, mạng Docker của bạn có thể đang chặn PyPI. Kiểm tra cài đặt proxy bằng `docker info`.
+Nếu quá trình tạo bản dựng vẫn thất bại, mạng Docker của bạn có thể đang chặn PyPI. Kiểm tra `docker info` cài đặt proxy.
 
-### Lỗi 4: Công cụ MCP thất bại trong tác nhân lưu trữ
+### Lỗi 4: Công cụ MCP không hoạt động trong tác tử được lưu trữ
 
-Nếu Gap Analyzer dừng việc tạo URL Microsoft Learn sau khi triển khai:
+Nếu Gap Analyzer ngừng tạo URL Microsoft Learn sau khi triển khai:
 
-**Nguyên nhân:** Chính sách mạng có thể chặn HTTPS đi ra từ container.
+**Nguyên nhân gốc:** Chính sách mạng có thể chặn HTTPS đi ra từ container.
 
-**Khắc phục:**
-1. Thường thì không có vấn đề gì với cấu hình mặc định của Foundry.
-2. Nếu xảy ra, kiểm tra xem mạng ảo dự án Foundry có NSG chặn HTTPS đi ra không.
-3. Công cụ MCP có URL dự phòng tích hợp sẵn, nên tác nhân vẫn tạo đầu ra (không có URL trực tiếp).
+**Cách khắc phục:**
+1. Thông thường, vấn đề này không xảy ra với cấu hình mặc định của Foundry.
+2. Nếu gặp phải, hãy kiểm tra xem mạng ảo của dự án Foundry có NSG chặn HTTPS đi ra hay không.
+3. Công cụ MCP có các URL dự phòng tích hợp sẵn, vì vậy tác tử vẫn sẽ tạo đầu ra (mà không cần URL trực tiếp).
 
 ---
 
 ### Điểm kiểm tra
 
-- [ ] Lệnh triển khai hoàn tất không lỗi trong VS Code
-- [ ] Tác nhân xuất hiện trong **Hosted Agents (Preview)** ở thanh bên Foundry
-- [ ] Tên tác nhân là `resume-job-fit-evaluator` (hoặc tên bạn chọn)
+- [ ] Lệnh triển khai hoàn tất mà không có lỗi trong VS Code
+- [ ] Tác tử xuất hiện trên thẻ **Hosted Agent** khi bạn nhấp vào **Agents** trong dự án của bạn ở thanh bên Foundry Toolkit
+- [ ] Tên tác tử là `PersonalCareerCopilot` (hoặc tên bạn đã chọn)
 - [ ] Trạng thái container hiển thị **Started** hoặc **Running**
-- [ ] (Nếu lỗi) Bạn đã xác định lỗi, áp dụng sửa lỗi và triển khai lại thành công
+- [ ] (Nếu có lỗi) Bạn đã xác định lỗi, áp dụng cách khắc phục và triển khai lại thành công
 
 ---
 
-**Trước:** [05 - Test Locally](05-test-locally.md) · **Tiếp:** [07 - Verify in Playground →](07-verify-in-playground.md)
+**Trước:** [05 - Kiểm thử cục bộ](05-test-locally.md) · **Tiếp theo:** [07 - Xác minh trong Playground →](07-verify-in-playground.md)
 
 ---
 

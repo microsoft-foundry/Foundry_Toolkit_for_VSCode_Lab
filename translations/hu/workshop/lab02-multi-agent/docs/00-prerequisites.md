@@ -1,109 +1,109 @@
-# Modul 0 - Bevezetés
+# 0. modul – Bevezetés
 
 ⏱️ ~10 perc
 
 > [!WARNING]
-> **Előzetes verzió és korlátozások:** A [Hosztolt Ügynökök](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) jelenleg **nyilvános előzetes** állapotban vannak – nem ajánlott éles munkaterhelésekhez. A műhelyben bemutatott néhány funkció változhat, amint a szolgáltatás eléri a GA állapotot.
+> **Előzetes verzió és korlátozások:** [Hosztolt ügynökök](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) jelenleg **nyilvános előzetes verzióban vannak** – éles környezetben való használatuk nem ajánlott. A műhelyben bemutatott funkciók némelyike változhat, amíg a szolgáltatás el nem éri az általános rendelkezésre állást.
 
-## Amit építeni fogsz
+## Amit létrehozol
 
-Ebben a laborban kiterjeszted az első labor 01 egy-ügynökös képességeit, hogy egy **több-ügynökös munkafolyamatot** építs – az Önéletrajz → Munkakör Megfelelőség Értékelőt.
+Ebben a laborban az 01. laborban elsajátított együgynökös készségeket bővítve egy **többügynökös munkafolyamatot** építesz – ez az önéletrajz és az állás megfelelőségének értékelője.
 
-Beillesztesz egy **önéletrajzot** és egy **állásleírást**. Négy specializált ügynök szekvenciálisan feldolgozza a bemeneteket, majd visszaküldik:
-- Egy megfelelőségi pontszámot (0–100 pontozási lebontással)
-- A képesség- és tanúsítványhiányok listáját
-- Egy személyre szabott tanulási útitervet valós Microsoft Learn hivatkozásokkal minden hiányra
+Beillesztesz egy **önéletrajzot** és egy **állásleírást**. Négy specializált ügynök egymás után dolgozza fel a bemenetet, majd visszaadja a következőket:
+- Megfelelőségi pontszám (0–100, pontozási bontással)
+- A hiányzó készségek és képesítések listája
+- Személyre szabott tanulási terv, minden hiányossághoz valós Microsoft Learn-hivatkozásokkal
 
-**A munkafolyamat használja:**
-- **Microsoft Agent Framework** - `WorkflowBuilder` a szekvenciális pipeline menedzsmenthez
-- **Foundry Toolkit for VS Code** - sablon létrehozása, helyi tesztelés, telepítés
-- **Egy mesterséges intelligencia modell** (pl. `gpt-4.1-mini`) - mind a négy ügynök használja
-- **Microsoft Learn MCP szerver** - valós tanulási erőforrás linkeket biztosít minden képességhiányhoz
+**A munkafolyamat a következőket használja::**
+- **Microsoft Agent Framework** - `WorkflowBuilder` szekvenciális folyamatok vezényléséhez
+- **Foundry Toolkit for VS Code** – váz létrehozása, helyi tesztelés, üzembe helyezés
+- **Egy AI-modell** (például: `gpt-4.1-mini`) – mind a négy ügynök ezt használja
+- **Microsoft Learn MCP-kiszolgáló** – valós tanulási forrásokra mutató hivatkozásokat biztosít minden készséghiányhoz
 
 ---
 
-## Válaszd ki az utadat
+## Válaszd ki az útvonalat
 
-> ⚠️ **Folytasd ugyanazzal az úttal, amit az 01-es laborban használtál.**
+> ⚠️ **Folytasd ugyanazzal az útvonallal, amelyet az 01. laborban használtál.**
 
 <details open>
-<summary><strong>🅰️ A út - Azure felhő (Azure előfizetés szükséges)</strong></summary>
+<summary><strong>🅰️ A útvonal – Azure-felhő (Azure-előfizetés szükséges)</strong></summary>
 
 | | Részletek |
 |---|---|
-| **Kinek szól?** | Az 01-es labor teljesítése Azure előfizetéssel |
-| **Modell** | Azure OpenAI a Foundry-n keresztül (pl. `gpt-4.1-mini`) |
-| **Foglalt modulok** | Minden modul (00–09) |
-| **Felhőbe telepítés?** | ✅ Igen - teljes végponttól végpontig telepítés |
+| **Kinek szól?** | Az 01. labort Azure-előfizetéssel végezted el |
+| **Modell** | Azure OpenAI a Foundryn keresztül (például: `gpt-4.1-mini`) |
+| **Lefedett modulok** | Minden modul (00–09) |
+| **Üzembe helyezés a felhőben?** | ✅ Igen – teljes körű, végpontok közötti üzembe helyezés |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ B út - Foundry helyi használat (nem szükséges Azure előfizetés)</strong></summary>
+<summary><strong>🅱️ B útvonal – Foundry Local (nincs szükség Azure-előfizetésre)</strong></summary>
 
 | | Részletek |
 |---|---|
-| **Kinek szól?** | Az 01-es labor teljesítése Foundry Local használatával |
-| **Modell** | Foundry Local (ingyenes, a gépeden fut) |
-| **Foglalt modulok** | Modulok 00–05 (kihagyva 06–07 - telepítés és felhő ellenőrzése) |
-| **Felhőbe telepítés?** | ❌ Nem - csak helyi tesztelés Agent Inspectorral |
+| **Kinek szól?** | Az 01. labort Foundry Local használatával végezted el |
+| **Modell** | Foundry Local (ingyenes, a saját gépeden fut) |
+| **Lefedett modulok** | 00–05. modul (hagyd ki a 06–07. modult – üzembe helyezés és felhőbeli ellenőrzés) |
+| **Üzembe helyezés a felhőben?** | ❌ Nem – csak helyi tesztelés az Agent Inspectorral |
 
 </details>
 
 ---
 
-## 01-es labor ellenőrzése
+## Az 01. labor ellenőrzése
 
-A 02-es labor közvetlenül az 01-esre épül. Kérjük, először végezd el az 01-es labort.
+A 02. labor közvetlenül az 01. laborra épül. Először végezd el az 01. labort, és csak utána kezdd el ezt.
 
-Még nem végezted el az 01-es labort? Kezd itt: [Lab 01 - Bevezetés](../../lab01-single-agent/docs/00-prerequisites.md)
+Még nem végezted el az 01. labort? Kezdd itt: [01. labor – Bevezetés](../../lab01-single-agent/docs/00-prerequisites.md)
 
 <details open>
-<summary><strong>🅰️ A út - Azure felhő</strong></summary>
+<summary><strong>🅰️ A útvonal – Azure-felhő</strong></summary>
 
 ```powershell
 az account show --query "{name:name, id:id}" --output table
 ```
 
-Ha ez nem sikerül, futtasd az `az login` parancsot. Ezután ellenőrizd a VS Code-ban:
+Ha ez nem sikerül, futtasd a következőt: `az login`. Ezután ellenőrizd a VS Code-ban:
 
-1. `Ctrl+Shift+P` → írd be **Foundry Toolkit** → győződj meg róla, hogy megjelennek a parancsok.
-2. Kattints a **Foundry Toolkit** ikonra → a projekted és a telepített modell **Sikeres** státuszt mutat.
+1. `Ctrl+Shift+P` → írd be ezt: **Foundry Toolkit** → ellenőrizd, hogy megjelennek-e a parancsok.
+2. Kattints a **Foundry Toolkit** ikonra → megjelenik a projekted és az üzembe helyezett modelled **Sikeres**.
 
-![Foundry Toolkit oldalsáv, amely az ÉN ERŐFORRÁSAIM szakaszt mutatja a projekt választó modállal](../../../../../translated_images/hu/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
+![A Foundry Toolkit oldalsávja, amelyen a projekt a My Resources alatt látható, a Switch project / Create project választó megnyitva](../../../../../translated_images/hu/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
 
-> **RBAC:** A 01-es labor során kijelölted a **Foundry User** szerepkört. Ha újra kell jelölni, lásd [Lab 01, Modul 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). A szerepkör korábban **Azure AI User** néven volt ismert – ugyanazokkal a jogosultságokkal.
+> **RBAC:** Hozzárendelted a **Foundry User** szerepkört az 01. laborban. Ha újra hozzá kell rendelned, lásd: [01. labor, 1. modul](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). A szerepkör korábbi neve **Azure AI User** volt – ugyanazokkal az engedélyekkel.
 
 </details>
 
 <details open>
-<summary><strong>🅱️ B út - Foundry helyi használat</strong></summary>
+<summary><strong>🅱️ B útvonal – Foundry Local</strong></summary>
 
 ```powershell
 Invoke-WebRequest -Uri "http://localhost:5273/v1/health" -UseBasicParsing | Select-Object StatusCode
 ```
 
-Várt eredmény: `StatusCode: 200`. Ha nem, indítsd újra a Foundry Local-t a Foundry Toolkit oldalsávjából.
+Elvárt érték: `StatusCode: 200`. Ha nem ezt látod, indítsd újra a Foundry Local szolgáltatást a Foundry Toolkit oldalsávjából.
 
-> Az összes lekérdezés a gépeden fut. Az egyetlen kimenő hívás az MCP eszköz a `https://learn.microsoft.com/api/mcp` címre.
+> Minden következtetés a saját gépeden fut. Az egyetlen kimenő hívás az MCP-eszköz hívása ide: `https://learn.microsoft.com/api/mcp`.
 
 </details>
 
 ---
 
-## Mi újság a 02-es laborban
+## Újdonságok a 02. laborban
 
-| | Labor 01 | Labor 02 |
+| | 01. labor | 02. labor |
 |--|--------|--------|
-| Ügynökök | 1 | 4 (WorkflowBuilderrel láncolva) |
-| Sablon | Alap - Agent Framework | Munkafolyamatok - Agent Framework |
+| Ügynökök | 1 | 4 (WorkflowBuilderrel összefűzve) |
+| Vázsablon | Alapszintű – Agent Framework | Munkafolyamatok – Agent Framework |
 | Új csomag | - | `mcp` |
-| Orkesztráció | Egyetlen beszélgető ügynök | Szekvenciális pipeline (WorkflowBuilder) |
+| Vezénylés | Egyetlen társalgási ügynök | Szekvenciális folyamat (WorkflowBuilder) |
 | Új eszköz | - | `search_microsoft_learn_for_plan` (MCP) |
 
 ---
 
-**Következő:** [01 - Az architektúra megértése →](01-understand-multi-agent.md)
+**Következő:** [01 – Az architektúra megismerése →](01-understand-multi-agent.md)
 
 ---
 

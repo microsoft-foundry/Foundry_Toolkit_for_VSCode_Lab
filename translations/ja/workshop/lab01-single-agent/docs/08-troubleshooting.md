@@ -1,57 +1,57 @@
-# モジュール 8 - トラブルシューティング
+# モジュール8 - トラブルシューティング
 
-このモジュールはよくある問題のリファレンスガイドです。ブックマークして、問題が発生したときに戻ってきてください。
+本モジュールは一般的な問題のリファレンスガイドです。ブックマークして、問題が起きたときに戻って確認してください。
 
 ---
 
 ## 1. 権限エラー
 
-### 1.1 `agents/write` 権限拒否
+### 1.1 `agents/write` permission denied
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**原因：** <strong>プロジェクト</strong> レベルで `Azure AI User` ロールが欠落しています。これはワークショップで最も多いエラーです。
+**根本原因:** 不足している `Azure AI User` ロールは <strong>プロジェクト</strong> レベルです。これは #ワークショップで最も多いエラーです。
 
-**修正方法：**
-1. [portal.azure.com](https://portal.azure.com) を開きます。
-2. Foundry <strong>プロジェクト</strong> 名を検索 → 種類が **"Microsoft Foundry project"** の結果をクリック（親アカウントではありません）。
-3. **アクセス制御 (IAM)** → **+ 追加** → <strong>ロールの割り当てを追加</strong>。
-4. ロール：**Azure AI User** → 次へ。
-5. メンバー：自分を選択 → レビュー + 割り当て → レビュー + 割り当て。
-6. **1～2分待機** → 再試行。
+**修正方法:**
+1. 開く [portal.azure.com](https://portal.azure.com).
+2. Foundryプロジェクトを検索 <strong>プロジェクト</strong> 名前 → 種類が **"Microsoft Foundry project"** (親アカウントではない).
+3. **アクセス制御 (IAM)** → **+ 追加** → <strong>ロールの割り当てを追加</strong>.
+4. ロール： **Azure AI User** → 次へ。
+5. メンバー：自分を選択 → 確認と割り当て → 確認と割り当て。
+6. **1～2分待つ** → 再試行。
 
-> **なぜ Owner/Contributor では不十分か：** これらのロールは<em>管理</em>アクションのみを付与します。エージェント操作には `agents/write` <em>データアクション</em> が必要で、これは `Azure AI User`、`Azure AI Developer`、または `Azure AI Owner` のみが持ちます。詳細は [Foundry RBAC docs](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) を参照。
+> **Ownerや/Contributorだけでは不十分な理由:** これらのロールで許可されるのは <em>管理</em> 操作のみです。エージェント操作には `agents/write` <em>データ操作</em>, が必要で、これは `Azure AI User`, `Azure AI Developer`、または `Azure AI Owner`。 [Foundry RBACのドキュメント](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
 
-### 1.2 プロビジョニング中の `AuthorizationFailed`
+### 1.2 `AuthorizationFailed` プロビジョニング中
 
-**修正方法：** 管理者にリソースグループに対して **Contributor** を割り当ててもらうか、プロジェクトを作成してもらい、その上に **Azure AI User** を付与してもらいます。
+**修正方法:** 管理者に依頼して **Contributor** をリソースグループに割り当ててもらうか、プロジェクトを作成してもらい、そこに **Azure AI User** を割り当ててもらいます。
 
 ### 1.3 `SubscriptionNotRegistered`
 
 ```bash
 az provider register --namespace Microsoft.CognitiveServices
 az provider show --namespace Microsoft.CognitiveServices --query "registrationState"
-# 「登録済み」になるまで待ちます
+# Wait until: "Registered"
 ```
 
 ---
 
-## 2. Docker エラー
+## 2. Dockerのエラー
 
-> Docker は<strong>オプション</strong>です。Docker Desktop がインストールされて拡張機能がローカルビルドを試みる場合のみ適用されます。
+> Dockerは <strong>任意です</strong>. これらは、Docker Desktopがインストールされていて、拡張機能がローカルビルドを試みる場合にのみ該当します。
 
-### 2.1 Docker デーモンが動作していない
+### 2.1 Dockerデーモンが実行されていない
 
-**修正方法：** Docker Desktop を起動 → 「実行中」ステータスになるまで待つ → `docker info` で確認 → 再試行。
+**修正方法:** Docker Desktopを起動 → 「running」状態になるまで待機 → 次のコマンドで確認 `docker info` → 再試行。
 
-### 2.2 依存関係エラーでビルド失敗
+### 2.2 依存関係のエラーでビルドに失敗する
 
-**修正方法：** `requirements.txt` のスペルを確認し、まずローカルでテスト：`pip install -r requirements.txt`。
+**修正方法:** スペルを確認し、まずローカルでテストします： `requirements.txt` 確認 `pip install -r requirements.txt`.
 
-### 2.3 プラットフォーム不一致（Apple Silicon）
+### 2.3 プラットフォームの不一致 (Apple Silicon)
 
 ```bash
 docker build --platform linux/amd64 -t myagent:v1 .
@@ -61,85 +61,85 @@ docker build --platform linux/amd64 -t myagent:v1 .
 
 ## 3. 認証エラー
 
-### 3.1 `DefaultAzureCredential` が失敗する
+### 3.1 `DefaultAzureCredential` 失敗する
 
-**修正方法（順に試す）：**
-1. `az login`（再認証）
-2. `az account set --subscription "<id>"`（正しいサブスクリプション指定）
-3. VS Code → アカウント → サインアウト → 再サインイン
-4. 確認：`az account get-access-token --resource https://cognitiveservices.azure.com`
+**修正方法 (順番に試す):**
+1. `az login` (再認証する)
+2. `az account set --subscription "<id>"` (正しいサブスクリプション)
+3. VS Code → アカウント → サインアウト → 再度サインイン
+4. 確認： `az account get-access-token --resource https://cognitiveservices.azure.com`
 
-### 3.2 トークンはローカルで有効だがホスト環境で無効
+### 3.2 ローカルではトークンが機能するが、ホスト環境では機能しない
 
-**想定される状況：** ホスト型エージェントはシステム管理の ID（Managed Identity）を使用し、あなたの認証情報は使いません。ホスト型エージェントで認証エラーが出た場合：
-- `agent.yaml` の `AZURE_AI_PROJECT_ENDPOINT` が正しいか確認
-- プロジェクトのマネージド ID にモデルアクセスがあるか確認
+**想定される動作:** ホストされたエージェントは、ユーザーの認証情報ではなく、システム管理のIDを使用します。ホストされたエージェントで認証エラーが発生した場合：
+- 確認 `AZURE_AI_MODEL_DEPLOYMENT_NAME` 内の `agent.yaml` がモデルのデプロイ名に解決されること (`FOUNDRY_PROJECT_ENDPOINT` は実行時にFoundryによって注入されます。内で宣言しないでください `agent.yaml`)
+- プロジェクトのマネージドIDにモデルへのアクセス権があることを確認する
 
 ---
 
 ## 4. モデルエラー
 
-### 4.1 モデルのデプロイメントが見つからない
+### 4.1 モデルのデプロイが見つからない
 
-**修正方法：** 名前は<strong>大文字・小文字を区別</strong>します。`.env` 内の `AZURE_AI_MODEL_DEPLOYMENT_NAME` と Foundry サイドバー → Models にある正確な名前を比較してください。
+**修正方法:** 名前では大文字と小文字が <strong>区別されます</strong>. と `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` Foundryのサイドバー → モデルに表示される正確な名前を比較します。
 
 ### 4.2 予期しないモデル出力
 
-**修正方法：** `main.py` の `AGENT_INSTRUCTIONS` を確認（切れていませんか？）。別のモデル（`gpt-4.1` と `gpt-4.1-mini` など）を試してください。
+**修正方法:** 確認 `AGENT_INSTRUCTIONS` 内の `main.py` (切り詰められていないか？)。別のモデルを試してください (`gpt-4.1` と `gpt-4.1-mini`).
 
 ---
 
-## 5. デプロイメントエラー
+## 5. デプロイエラー
 
-### 5.1 ACR プルが未認証
+### 5.1 ACRのプルが未承認
 
-**修正方法：** Azure ポータル → コンテナ レジストリ → アクセス制御 (IAM) → Foundry プロジェクトのマネージド ID に **AcrPull** ロールを追加。
+**修正方法:** Azure Portal → Container Registry → アクセス制御 (IAM) → 追加 **AcrPull** ロールをFoundryプロジェクトのマネージドIDに割り当てます。
 
-### 5.2 エージェント起動失敗（"Pending" または "Failed" のまま）
+### 5.2 エージェントが起動しない (「Pending」または「Failed」のままになる)
 
-サイドバーでコンテナログを確認。一般的な原因：
+サイドバーでコンテナーのログを確認します。一般的な原因：
 
-| ログメッセージ | 修正 |
+| ログメッセージ | 修正方法 |
 |-------------|-----|
-| `ModuleNotFoundError` | `requirements.txt` に不足パッケージを追加し、再デプロイ |
-| `KeyError: 'AZURE_AI_PROJECT_ENDPOINT'` | `agent.yaml` の `environment_variables` に環境変数追加 |
-| `Address already in use` | ポート 8088 をバインドするプロセスが一つだけであることを確認 |
+| `ModuleNotFoundError` | 不足しているパッケージを `requirements.txt`に追加して再デプロイ |
+| `ValueError: Missing required environment variables` | 確認 `AZURE_AI_MODEL_DEPLOYMENT_NAME` が `agent.yaml` の下で宣言されていること `environment_variables` および値が設定されていることを確認してから、再デプロイします。 `FOUNDRY_PROJECT_ENDPOINT` は実行時にFoundryによって注入されます |
+| `Address already in use` | ポート8088にバインドするプロセスが1つだけであることを確認する |
 
-### 5.3 デプロイメントがタイムアウトする
+### 5.3 デプロイがタイムアウトする
 
-**修正方法：** インターネット接続を確認。初回デプロイは >100MB をアップロードします。プロキシ環境の場合は Docker Desktop のプロキシ設定を構成。
-
----
-
-## 6. パス B - Foundry Local
-
-### 6.1 Foundry Local が起動しない
-
-| 問題 | 修正 |
-|-------|-----|
-| `foundry: command not found` | 再インストール：`winget install Microsoft.FoundryLocal` |
-| リソース不足 | Foundry Local は約4GBの空きRAMが必要。他のアプリを閉じる。 |
-| モデルのダウンロード失敗 | ディスク容量を確認（モデルは2〜8GB）。再試行：`foundry local models pull <name>` |
-
-### 6.2 Foundry Local モデルエラー
-
-| 問題 | 修正 |
-|-------|-----|
-| 反応が遅い | 予想される動作 - ローカルモデルはGPUがなければCPUで動作。気長に待つ。 |
-| 出力の品質が悪い | ハードウェアが許せばより大型モデルを試す。`phi-4-mini` はバランスが良い。 |
-| 接続拒否 | Foundry Local が起動中か確認：`foundry local status`。必要なら再起動。 |
+**修正方法:** インターネット接続を確認します。初回デプロイでは >100MBをプッシュします。プロキシ経由の場合は、Docker Desktopのプロキシ設定を構成してください。
 
 ---
 
-## 7. クイックリファレンス：RBAC ロール
+## 6. パスB - Foundry Local
 
-| ロール | スコープ | 権限 |
+### 6.1 Foundry Localが起動しない
+
+| 問題 | 修正方法 |
+|-------|-----|
+| `foundry: command not found` | 再インストール： `winget install Microsoft.FoundryLocal` |
+| リソース不足 | Foundry Localの実行には ~4GBの空きRAMが必要です。他のアプリを閉じてください。 |
+| モデルのダウンロードに失敗する | ディスクの空き容量を確認してください (モデルのサイズは2～8 GBです)。再試行： `foundry local models pull <name>` |
+
+### 6.2 Foundry Localのモデルエラー
+
+| 問題 | 修正方法 |
+|-------|-----|
+| 応答が遅い | 想定どおりです。ローカルモデルは、GPUがない場合、CPUで実行されます。しばらくお待ちください。 |
+| 出力品質が低い | ハードウェアが対応していれば、より大きなモデルを試してください。 `phi-4-mini` はバランスの良い選択肢です。 |
+| 接続が拒否される | Foundry Localが実行中であることを確認してください： `foundry local status`。必要に応じて再起動してください。 |
+
+---
+
+## 7. クイックリファレンス：RBACロール
+
+| ロール | スコープ | 付与される権限 |
 |------|-------|--------|
-| **Azure AI User** | プロジェクト | データアクション：`agents/write`, `agents/read` |
-| **Azure AI Developer** | プロジェクト/アカウント | データアクション + プロジェクト作成 |
+| **Azure AI User** | プロジェクト | データ操作： `agents/write`, `agents/read` |
+| **Azure AI Developer** | プロジェクト/アカウント | データ操作 + プロジェクトの作成 |
 | **Azure AI Owner** | アカウント | フルアクセス + ロール管理 |
-| **Contributor** | サブスクリプション/RG | 管理アクションのみ（データアクション<strong>なし</strong>） |
-| **Owner** | サブスクリプション/RG | 管理 + ロール割り当て（データアクション<strong>なし</strong>） |
+| **Contributor** | サブスクリプション/RG | 管理操作のみ (<strong>データ操作は</strong> ありません) |
+| **Owner** | サブスクリプション/RG | 管理 + ロールの割り当て (<strong>データ操作は</strong> ありません) |
 
 ---
 
@@ -147,18 +147,18 @@ docker build --platform linux/amd64 -t myagent:v1 .
 
 | # | 項目 | モジュール |
 |---|------|--------|
-| 1 | 前提条件のインストールと確認 | [00](00-prerequisites.md) |
-| 2 | Foundry Toolkit 拡張機能のインストール、プロジェクト接続（またはパス B の設定） | [01](01-setup.md) |
-| 3 | ホスト型エージェントのスカフォールド作成 | [02](02-create-hosted-agent.md) |
-| 4 | `.env` 設定、指示文作成、依存関係インストール | [03](03-configure-and-code.md) |
-| 5 | ローカルでエージェントをテスト - 3つの機能シナリオを通過 | [04](04-test-locally.md) |
-| 6 | Foundry へのデプロイ（パス A のみ） | [05](05-deploy-to-foundry.md) |
-| 7 | クラウドでのエッジケース/安全性テストを通過（パス A のみ） | [06](06-verify-in-playground.md) |
-| 8 | サマリー確認、次のステップの明確化 | [07](07-summary.md) |
+| 1 | 前提条件をインストールして確認済み | [00](00-prerequisites.md) |
+| 2 | Foundry Toolkit拡張機能をインストールし、プロジェクトに接続済み (またはパスBを構成済み) | [01](01-setup.md) |
+| 3 | ホストされたエージェントのひな形を作成済み | [02](02-create-hosted-agent.md) |
+| 4 | `.env` 構成済み、手順を記述済み、依存関係をインストール済み | [03](03-configure-and-code.md) |
+| 5 | エージェントをローカルでテスト済み - 3つの機能シナリオに合格 | [04](04-test-locally.md) |
+| 6 | Foundryにデプロイ済み (パスAのみ) | [05](05-deploy-to-foundry.md) |
+| 7 | エッジケースと/安全性のテストにクラウドで合格 (パスAのみ) | [06](06-verify-in-playground.md) |
+| 8 | 概要を確認し、次のステップを特定済み | [07](07-summary.md) |
 
 ---
 
-**前へ：** [07 - まとめ](07-summary.md) · **ホーム：** [ワークショップのREADME](../../../README.md)
+**前へ:** [07 - まとめ](07-summary.md) · **ホーム:** [ワークショップのREADME](../../../README.md)
 
 ---
 

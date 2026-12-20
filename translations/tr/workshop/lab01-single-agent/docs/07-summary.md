@@ -1,53 +1,53 @@
-# Modül 7 - Özet & Sonraki Adımlar
+# Modül 7 - Özet ve Sonraki Adımlar
 
 ⏱️ ~5 dk
 
-**Tebrikler!** Microsoft Foundry ve VS Code için Foundry Toolkit kullanarak barındırılan bir yapay zeka ajanı oluşturdunuz, test ettiniz ve (Eğer Yol A'daysanız) dağıttınız.
+**Tebrikler!** Microsoft Foundry ve Foundry Toolkit for VS Code'u kullanarak barındırılan bir yapay zekâ aracısı oluşturdunuz, test ettiniz ve (Path A'daysanız) dağıttınız.
 
 ---
 
-## Ne inşa ettiniz
+## Oluşturduklarınız
 
-Bir **"Bir Yönetici Gibi Açıkla"** ajanı:
-- Teknik olay raporları veya operasyonel güncellemeleri HTTP üzerinden alır (`POST /responses`)
-- Bunları sade ve anlaşılır yönetici özetlerine çevirir
-- Yapılandırılmış bir çıktı formatını takip eder (Ne oldu / İş etkisi / Sonraki adım)
-- Konuyla alakasız istekleri ve istem enjeksiyonu girişimlerini reddeder
-- Microsoft Foundry Agent Service içinde konteynerlenmiş barındırılan ajan olarak çalışır
+Bir **"Bir Yöneticiye Anlatır Gibi Açıkla"** aracısı:
+- HTTP üzerinden teknik olay raporları veya operasyonel güncellemeler alır (`POST /responses`)
+- Bunları sade bir dille yazılmış yönetici özetlerine dönüştürür
+- Yapılandırılmış bir çıktı biçimini izler (Ne oldu / İş etkisi / Sonraki adım)
+- Konu dışı istekleri ve istem enjeksiyonu girişimlerini reddeder
+- Microsoft Foundry Agent Service'te kapsayıcı olarak paketlenmiş, barındırılan bir aracı olarak çalışır
 
 ---
 
-## Öğrendiğiniz temel kavramlar
+## Öğrenilen temel kavramlar
 
-| Kavram | Pratik yaptığınız şey |
+| Kavram | Uyguladıklarınız |
 |---------|-------------------|
-| **Agent Framework mimarisi** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` iş akışı |
-| **Barındırılan Ajan yaşam döngüsü** | İskele oluşturma → Yapılandırma → Yerelde test → Dağıtım → Bulutta doğrulama |
-| **Sistem prompt mühendisliği** | Rol, hedef kitle, çıktı formatı, kurallar, güvenlik kısıtlamaları ve örnekler |
-| **Yerel ve barındırılan farkları** | Kimlik (kişisel kimlik bilgisi vs. yönetilen kimlik), uç noktalar, ağ yolu |
-| **Güvenlik sınırları** | İstem enjeksiyon savunması, rol uyumu, sınır durumların zarif yönetimi |
-| **Foundry Toolkit iş akışı** | Proje oluşturma, model dağıtımı, ajan iskele oluşturma, Agent Inspector, tek tıklama ile dağıtım |
+| **Agent Framework mimarisi** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` işlem hattı |
+| **Barındırılan Aracı yaşam döngüsü** | İskelet oluştur → Yapılandır → Yerel olarak test et → Dağıt → Bulutta doğrula |
+| **Sistem istemi mühendisliği** | Rol, hedef kitle, çıktı biçimi, kurallar, güvenlik kısıtlamaları ve örnekler |
+| **Yerel ve barındırılan ortamlar arasındaki farklar** | Kimlik (kişisel kimlik bilgisi ve yönetilen kimlik), uç nokta, ağ yolu |
+| **Güvenlik sınırları** | İstem enjeksiyonuna karşı koruma, role bağlılık, uç durumları uygun şekilde ele alma |
+| **Foundry Toolkit iş akışı** | Proje oluşturma, model dağıtımı, aracı iskeleti oluşturma, Agent Inspector, tek tıklamayla dağıtım |
 
 ---
 
-## Tamamladığınız işler
+## Tamamladıklarınız
 
-### Yol A (Foundry aboneliği)
+### Path A (Foundry aboneliği)
 
-- [x] Foundry Toolkit’i kurdunuz ve dağıtılmış bir model ile Foundry projesi oluşturdunuz
-- [x] Otomatik oluşturulmuş proje yapısıyla barındırılan agent iskele yaptınız
-- [x] Güvenlik kuralları ile yapılandırılmış agent talimatları yazdınız
-- [x] 3 işlevsel senaryoyla yerelde test ettiniz (Agent Inspector)
-- [x] Foundry Agent Service’e (konteynerlenmiş) dağıttınız
-- [x] Bulut oyun alanında 4 sınır durumu/güvenlik testi ile doğruladınız
+- [x] Foundry Toolkit'i kurdunuz ve dağıtılmış bir model içeren Foundry projesi oluşturdunuz
+- [x] Otomatik oluşturulan proje yapısıyla barındırılan bir aracının iskeletini oluşturdunuz
+- [x] Güvenlik kuralları içeren yapılandırılmış aracı yönergeleri yazdınız
+- [x] 3 işlevsel senaryoyla yerel olarak test ettiniz (Agent Inspector)
+- [x] Foundry Agent Service'e dağıttınız (kapsayıcı olarak paketlenmiş)
+- [x] Bulut oyun alanında 4 uç durum/güvenlik testiyle doğruladınız
 
-### Yol B (Foundry Yerel)
+### Path B (Foundry Local)
 
-- [x] Yerel model uç noktası ile Foundry Toolkit’i kurdunuz
-- [x] Barındırılan agent projesi iskele yaptınız
-- [x] Güvenlik kuralları ile yapılandırılmış agent talimatları yazdınız
-- [x] 3 işlevsel senaryoyla yerelde test ettiniz
-- [x] Bulut kaynaklarına ihtiyaç duymadan agent davranışını doğruladınız
+- [x] Foundry Toolkit'i yerel bir model uç noktasıyla kurdunuz
+- [x] Barındırılan bir aracı projesinin iskeletini oluşturdunuz
+- [x] Güvenlik kuralları içeren yapılandırılmış aracı yönergeleri yazdınız
+- [x] 3 işlevsel senaryoyla yerel olarak test ettiniz
+- [x] Bulut kaynaklarına gerek kalmadan aracı davranışını doğruladınız
 
 ---
 
@@ -57,56 +57,56 @@ Bir **"Bir Yönetici Gibi Açıkla"** ajanı:
 
 | Kaynak | Açıklama |
 |----------|-------------|
-| **[Lab 02 - Çoklu Ajan Orkestrasyonu](../../lab02-multi-agent/docs/README.md)** | Orkestrasyon desenleri ile 4 ajanlık iş akışı oluşturun (Özgeçmiş → İş Uygunluk Değerlendiricisi) |
-| **[Ajanınıza araçlar ekleyin](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | API’ler, veritabanları veya özel fonksiyonları Araç Kataloğu üzerinden bağlayın |
-| **[Bilgi ekleyin (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Ajanınızı dökümanlar, vektör mağazaları veya Bing araması ile güçlendirin |
-| **[Microsoft Foundry dokümantasyonu](https://learn.microsoft.com/azure/foundry/)** | Tam platform referansı |
-| **[Agent Framework SDK referansı](https://learn.microsoft.com/agent-framework/)** | `agent-framework` paketi için API dokümantasyonu |
-| **[Foundry Toolkit - Neler Yeni](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Eklenti sürüm notları ve değişiklik listesi |
+| **[Laboratuvar 02 - Çoklu Aracı Orkestrasyonu](../../lab02-multi-agent/docs/README.md)** | 4 aracılı bir iş akışı oluşturun (Özgeçmiş → İş Uygunluğu Değerlendiricisi) orkestrasyon kalıplarıyla |
+| **[Aracınıza araçlar ekleyin](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Tool Catalog aracılığıyla API'lere, veritabanlarına veya özel işlevlere bağlanın |
+| **[Bilgi ekleyin (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Belgeler, vektör depoları veya Bing aramasıyla aracınızın yanıtlarını temellendirin |
+| **[Microsoft Foundry belgeleri](https://learn.microsoft.com/azure/foundry/)** | Platformun tüm başvuru belgeleri |
+| **[Agent Framework SDK başvuru belgeleri](https://learn.microsoft.com/agent-framework/)** | API belgeleri: `agent-framework` paket |
+| **[Foundry Toolkit - Yenilikler](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Uzantı sürüm notları ve değişiklik günlüğü |
 
-### Ajanınızı geliştirmek için fikirler
+### Aracınızı geliştirmek için fikirler
 
-- **Bir tarih aracı ekleyin** - Ajanın özetlere “bugün itibariyle” bağlamını dahil etmesini sağlayın
-- **Bir olay veritabanına bağlanın** - Araç fonksiyonu ile gerçek olay detaylarını çekin
-- **Bir Bing temelli araç ekleyin** - Ajanın ek bağlam için güncel haberleri araştırmasını sağlayın
-- **Farklı modelleri deneyin** - `gpt-4.1` vs. `gpt-4.1-mini` çıktı kalitesini karşılaştırın
-- **Foundry ile değerlendirin** - Değerlendirme özelliğini kullanarak ajan kalitesini ölçekli ölçün
+- **Bir tarih aracı ekleyin** - Aracının özetlere "bugün itibarıyla" bağlamı eklemesini sağlayın
+- **Bir olay veritabanına bağlanın** - Bir araç işleviyle gerçek olay ayrıntılarını alın
+- **Bing ile temellendirme aracı ekleyin** - Aracının ek bağlam için güncel haberleri aramasını sağlayın
+- **Farklı modeller deneyin** - Çıktı kalitesini karşılaştırmak için `gpt-4.1` ile `gpt-4.1-mini` karşılaştırın
+- **Foundry ile değerlendirin** - Aracı kalitesini geniş ölçekte ölçmek için Değerlendirmeler özelliğini kullanın
 
-### Yol B kullanıcıları için: Bulut dağıtımına geçiş yapın
+### Path B kullanıcıları için: Bulut dağıtımına yükseltin
 
-Buluta dağıtıma hazır olduğunuzda:
-1. Bir Azure aboneliği edinin ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. [Modül 01, Kurulum](01-setup.md#step-2-set-up-based-on-your-access) adımını tamamlayın (proje oluşturun, modeli dağıtın, RBAC atayın)
-3. `.env` dosyanızı Foundry proje uç noktası ve model dağıtım adıyla güncelleyin
-4. [Modül 05 - Foundry’ye dağıtım](05-deploy-to-foundry.md) bölümünden devam edin
+Buluta dağıtmaya hazır olduğunuzda:
+1. Bir Azure aboneliği alın ([azure.microsoft.com/ücretsiz](https://azure.microsoft.com/free/))
+2. Tamamlayın [Modül 01, Kurulum](01-setup.md#step-2-set-up-based-on-your-access) (proje oluşturma, model dağıtımı, RBAC atama)
+3. öğesini güncelleyin `.env` Foundry proje uç noktası ve model dağıtım adıyla
+4. Şuradan devam edin: [Modül 05 - Foundry'ye dağıtma](05-deploy-to-foundry.md)
 
 ---
 
 ## Kaynakları temizleme (isteğe bağlı)
 
-Bu atölye sırasında oluşturulan Azure kaynaklarını kaldırmak isterseniz:
+Bu atölye çalışması sırasında oluşturulan Azure kaynaklarını kaldırmak isterseniz:
 
-### Seçenek 1: Kaynak grubunu silin (her şeyi kaldırır)
+### 1. seçenek: Kaynak grubunu silin (her şeyi kaldırır)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Seçenek 2: Sadece barındırılan ajanı silin
+### 2. seçenek: Yalnızca barındırılan aracıyı silin
 
-1. [ai.azure.com](https://ai.azure.com) → projenize → **Build** → **Agents** menüsünü açın.
-2. Ajanınıza tıklayın → **Delete** butonuna tıklayın.
+1. Şunu açın: [ai.azure.com](https://ai.azure.com) → projeniz → **Oluştur** → **Aracılar**.
+2. Aracınıza tıklayın → **Sil**.
 
-### Seçenek 3: Model dağıtımını silin
+### 3. seçenek: Model dağıtımını silin
 
-1. Foundry kenar çubuğunda projenizi genişletin → **Models**.
-2. Model dağıtımına sağ tıklayın → **Delete**.
+1. Foundry kenar çubuğunda projenizi genişletin → **Modeller**.
+2. Model dağıtımına sağ tıklayın → **Sil**.
 
-> **Maliyet notu:** Barındırılan ajanlar yalnızca çalıştıklarında maliyet oluşturur. Ajanı durdurur ya da silerseniz, devam eden bir ücret olmaz. Model dağıtımı, ayrılmış kapasite için küçük bir ücret oluşturabilir - işlemi bitirdiyseniz silin.
+> **Maliyet notu:** Barındırılan aracılar yalnızca çalışırken maliyet oluşturur. Aracıyı durdurur veya silerseniz devam eden bir ücret alınmaz. Model dağıtımı, ayrılmış kapasite için küçük bir ücrete neden olabilir; işiniz bittiyse silin.
 
 ---
 
-**Önceki:** [06 - Oyun Alanında Doğrulama](06-verify-in-playground.md) · **Sonraki:** [08 - Sorun Giderme (Referans) →](08-troubleshooting.md)
+**Önceki:** [06 - Oyun Alanında Doğrulama](06-verify-in-playground.md) · **Sonraki:** [08 - Sorun Giderme (Başvuru) →](08-troubleshooting.md)
 
 ---
 

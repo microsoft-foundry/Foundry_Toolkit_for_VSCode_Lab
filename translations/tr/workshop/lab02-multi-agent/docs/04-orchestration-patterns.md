@@ -1,39 +1,39 @@
-# Modül 4 - Orkestrasyon Desenleri
+# Modül 4 - Orkestrasyon Kalıpları
 
-⏱️ ~10 dakika
+⏱️ ~10 dk
 
-Bu modülde, Resume İş Uyumu Değerlendiricisinde kullanılan orkestrasyon desenlerini keşfedecek ve iş akışı grafiğini nasıl okuyacağınızı, değiştireceğinizi ve genişleteceğinizi öğreneceksiniz. Bu desenleri anlamak, veri akışı sorunlarını hatadan arındırmak ve kendi [çoklu ajan iş akışlarınızı](https://learn.microsoft.com/agent-framework/workflows/) oluşturmak için hayati öneme sahiptir.
+Bu modülde, Resume Job Fit Evaluator'da kullanılan orkestrasyon kalıplarını inceleyecek ve iş akışı grafiğini nasıl okuyacağınızı, değiştireceğinizi ve genişleteceğinizi öğreneceksiniz. Bu kalıpları anlamak, veri akışı sorunlarını ayıklamak ve kendi [çok etmenli iş akışlarınızı](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
-## Desen 1: Ardışık zincir
+## Kalıp 1: Sıralı zincir
 
-İş akışındaki temel desen **ardışık zincir**dir - her ajanın çıktısı doğrudan bir sonraki ajana beslenir.
+İş akışındaki temel kalıp, bir **sıralı zincirdir** ; her etmenin çıktısı doğrudan bir sonrakine aktarılır.
 
 ```mermaid
 flowchart LR
-    RP[Özgeçmiş Ayrıştırıcı] --> JD[İŞ İlani Temsilcisi]
-    JD --> MA[Eşleştirme Temsilcisi]
-    MA --> GA[Boşluk Analizörü]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-Kodda, her `add_edge()` çağrısı zincirde bir adım yaratır:
+Kodda, her `add_edge()` çağrısı zincirde bir adım oluşturur:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # ResumeParser çıktısı → JD Agent
-.add_edge(jd_executor, matching_executor)     # JD Agent çıktısı → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # MatchingAgent çıktısı → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **Neden ardışık, neden dağıtım/toplanma değil?** `WorkflowBuilder` gelen kenarlar için **VEYA-semantik (OR-semantics)** kullanır: aşağıdaki çalıştırıcı herhangi bir önceki işlem tamamlanır tamamlanmaz tetiklenir. Eğer `matching_executor` iki giriş kenarına sahip olsaydı (hem `resume_executor` hem `jd_executor`'dan), birisi ResumeParser bittiğinde, diğeri JD Agent bittiğinde olmak üzere iki kez tetiklenirdi - bu da GapAnalyzer'ın iki kez çalışmasına ve çıktının iki kez görünmesine neden olur. Ardışık boru hattı bunu tamamen önler.
+> **Neden sıralı, fan-out/fan-in değil??** `WorkflowBuilder` kullanır **VEYA semantiğini** gelen kenarlar için: aşağı akıştaki bir yürütücü, **herhangi bir** öncül tamamlanır tamamlanmaz çalışır. Eğer `matching_executor` iki gelen kenarı olsaydı (hem `resume_executor` hem de `jd_executor`)olacak şekilde, ResumeParser tamamlandığında bir kez, JD Agent tamamlandığında da bir kez çalışırdı; bu da GapAnalyzer'ın iki kez çalışmasına ve çıktının iki kez görünmesine yol açardı. Sıralı işlem hattı bu durumu tamamen önler.
 
-## Desen 2: İçerik Aktarımı
+## Kalıp 2: İçerik Aktarımı
 
-Çünkü `context_mode="last_agent"` her çalıştırıcının sadece **doğrudan önceki ajanın çıktısını** görmesini sağlıyor, bu yüzden ardışık zincirde bulunan ajanlar aşağıdaki ajanların ihtiyaç duyduğu verileri açıkça iletmek zorundadır.
+Çünkü `context_mode="last_agent"` her yürütücünün yalnızca **doğrudan önceki yürütücünün çıktısını**, görmesini sağlar; bu nedenle sıralı zincirdeki etmenler, aşağı akıştaki etmenlerin ihtiyaç duyduğu verileri açıkça ileri aktarmalıdır.
 
 Bu iş akışında:
-- **ResumeParser** JD'yi tam olarak `[JOB DESCRIPTION PASS-THROUGH]` içine kopyalar (böylece JD Agent onu bulabilir).
-- **JD Agent** `[PARSED RESUME]`'yi tam olarak `[PARSED RESUME PASS-THROUGH]` içine kopyalar (böylece MatchingAgent iki profili karşılaştırabilir).
+- **ResumeParser** JD'yi olduğu gibi `[JOB DESCRIPTION PASS-THROUGH]` (içine kopyalar; böylece JD Agent onu bulabilir).
+- **JD Agent** ise `[PARSED RESUME]` içine olduğu gibi kopyalar; böylece MatchingAgent iki profili de karşılaştırabilir `[PARSED RESUME PASS-THROUGH]` (içine).
 
 ```
 ResumeParser output
@@ -45,89 +45,89 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Her aktarma bölümü **tam olarak** kopyalanmalıdır - özetlemek veya farklı ifade etmek, ona bağlı olan aşağıdaki ajanı bozar.
+Her aktarım bölümü **olduğu gibi** kopyalanmalıdır; özetlemek veya başka sözcüklerle ifade etmek, ona bağlı olan aşağı akış etmeninin çalışmasını bozar.
 
 ---
 
-## Tam grafik
+## Grafiğin tamamı
 
-Ardışık zincir ve içerik aktarımı desenlerinin birleştirilmesi tam iş akışını oluşturur:
+Sıralı zincir ve içerik aktarımı kalıplarını birleştirmek, iş akışının tamamını oluşturur:
 
 ```mermaid
 flowchart LR
-    U[Kullanıcı Girişi] --> RP[Özgeçmiş Ayrıştırıcı]
-    RP --> JD[İş Tanımı Ajanı]
-    JD --> MA[Eşleştirme Ajanı]
-    MA --> GA[Boşluk Analizörü + MCP]
-    GA --> O[Nihai Çıktı]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Agent Inspector, ajan yerel olarak çalışırken bu aynı grafik yapısını gösterir. Ekran görüntüleri için [Modül 5 - Yerel Test](05-test-locally.md) bölümüne bakın.
+Etmen çalışırken Agent Inspector, aynı grafik yapısını yerel ortamda da gösterir. Ekran görüntüleri için [Modül 5 - Yerel Olarak Test Et](05-test-locally.md) bölümüne bakın.
 
 ---
 
 ## WorkflowBuilder kodunu okuma
 
-Tam `create_workflow()` fonksiyonu [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) dosyasında bulunur. Üç `add_edge()` çağrısı ardışık boru hattını oluşturur:
+İş akışı grafiği, `main()` içindeki [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)işlevinde oluşturulur. Üç `add_edge()` çağrısı, sıralı işlem hattını oluşturur:
 
-| # | Kenar | Etki |
-|---|-------|-------|
-| 1 | `resume_executor → jd_executor` | JD Agent `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` alır |
-| 2 | `jd_executor → matching_executor` | MatchingAgent `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` alır |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer uyum raporu + boşluk listesi alır |
+| # | Kenar | Etkisi |
+|---|------|--------|
+| 1 | `resume_executor → jd_executor` | JD Agent şunu alır: `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgent şunu alır: `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer, uygunluk raporunu ve boşluk listesini alır |
 
 ---
 
 ## Grafiği değiştirme
 
-### Yeni bir ajan ekleme
+### Yeni bir etmen ekleme
 
-Beşinci bir ajan eklemek için (örneğin GapAnalyzer'dan sonra bir **InterviewPrepAgent**):
+Beşinci bir etmen eklemek için (ör. bir **InterviewPrepAgent'i** GapAnalyzer'dan sonra eklemek için):
 
-1. Bir `INTERVIEW_PREP_INSTRUCTIONS` sabitini tanımlayın.
-2. `Agent` + `AgentExecutor` nesneleri oluşturun (mevcut dört ajandaki aynı desen gibi).
-3. `WorkflowBuilder` içine `.add_edge(gap_executor, interview_exec)` ekleyin.
-4. `output_executors=[interview_exec]`'i güncelleyin.
+1. Bir `INTERVIEW_PREP_INSTRUCTIONS` sabiti tanımlayın.
+2. Mevcut dört etmendekiyle `Agent` + `AgentExecutor` aynı kalıbı izleyen nesneler oluşturun (gibi).
+3. ekleyin `.add_edge(gap_executor, interview_exec)` içine `WorkflowBuilder`.
+4. güncelleyin `output_executors=[interview_exec]`.
 
-> **Önemli:** `start_executor` ham kullanıcı girdisi alan tek ajandır. Diğer tüm ajanlar yukarı akış kenarlarından çıktı alır.
-
----
-
-## Yaygın grafik hataları
-
-| Hata | Belirti | Çözüm |
-|-------|----------|-------|
-| `output_executors`'e eksik kenar | Ajan çalışır ama çıktı boş | `start_executor`'dan `output_executors` içindeki her ajana bir yol olduğundan emin olun |
-| Döngüsel bağımlılık | Sonsuz döngü veya zaman aşımı | Hiçbir ajanın yukarı akıştaki bir ajana geribildirim vermediğini kontrol edin |
-| Gelen kenarı olmayan `output_executors` ajanı | Boş çıktı | En az bir `add_edge(kaynak, o_ajan)` ekleyin |
-| Fan-in olmayan birden çok `output_executors` | Çıktı sadece bir ajanın yanıtını içerir | Toplayan tek bir çıktı ajanı kullanın veya birden fazla çıktıyı kabul edin |
-| Eksik `start_executor` | Oluşturma zamanında `ValueError` | Her zaman `WorkflowBuilder()`'da `start_executor`'ı belirtin |
+> **Önemli:** `start_executor` ham kullanıcı girdisini alan tek etmendir. Diğer tüm etmenler, yukarı akıştaki kenarlarından gelen çıktıyı alır.
 
 ---
 
-## Grafiği hata ayıklama
+## Sık karşılaşılan grafik hataları
 
-### Agent Inspector kullanımı
+| Hata | Belirti | Düzeltme |
+|---------|---------|-----|
+| Şuna giden kenar eksik: `output_executors` | Etmen çalışıyor ancak çıktısı boş | Şundan `start_executor` içindeki her etmene giden bir yol bulunduğundan emin olun `output_executors` |
+| Döngüsel bağımlılık | Sonsuz döngü veya zaman aşımı | Hiçbir etmenin yukarı akıştaki bir etmene geri besleme yapmadığını kontrol edin |
+| İçindeki etmen `output_executors` gelen kenarı yok | Boş çıktı | En az bir tane ekleyin `add_edge(source, that_agent)` |
+| Birden fazla `output_executors` fan-in olmadan | Çıktı yalnızca bir etmenin yanıtını içeriyor | Yanıtları bir araya getiren tek bir çıktı etmeni kullanın veya birden fazla çıktıyı kabul edin |
+| Eksik `start_executor` | `ValueError` oluşturma sırasında | Her zaman belirtin `start_executor` içinde `WorkflowBuilder()` |
 
-1. Ajanı yerel olarak F5 ile başlatın.
-2. Agent Inspector'ı açın (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
-3. Test mesajı gönderin.
-4. Inspector yanıt panelinde, ajanın sıralı katkısını gösteren **akışkan çıktı**yı arayın.
+---
+
+## Grafikte hata ayıklama
+
+### Agent Inspector'ı kullanma
+
+1. Etmeni F5 ile yerel olarak başlatın.
+2. Agent Inspector'ı açın (`Ctrl+Shift+P` → **Foundry Toolkit: Agent Inspector'ı Aç**).
+3. Bir test mesajı gönderin.
+4. Inspector'ın yanıt panelinde **akış çıktısını** arayın; bu çıktı, her etmenin katkısını sırasıyla gösterir.
 
 
-### Günlük kaydı kullanımı
+### Günlük kaydını kullanma
 
-Veri akışını izlemek için `main.py` dosyasına günlük kaydı ekleyin:
+Veri akışını izlemek için `main.py` öğesine günlük kaydı ekleyin:
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# main() içinde, iş akışı oluşturulduktan sonra:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-Sunucu günlükleri ajan yürütme sırasını ve MCP araç çağrılarını gösterir:
+Sunucu günlükleri, etmenlerin yürütülme sırasını ve MCP araç çağrılarını gösterir:
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -144,15 +144,15 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ### Kontrol noktası
 
-- [ ] İş akışındaki iki orkestrasyon desenini tanımlayabilirsiniz: ardışık zincir ve içerik aktarımı
-- [ ] `context_mode="last_agent"`'ın neden ajanlar arasında açık veri aktarımı gerektirdiğini anlarsınız
-- [ ] `WorkflowBuilder` kodunu okuyabilir ve her `add_edge()` çağrısını görsel grafikle eşleştirebilirsiniz
-- [ ] Boru hattının sonuna yeni bir ajan eklemeyi biliyorsunuz
-- [ ] Yaygın grafik hatalarını ve belirtilerini tanımlayabilirsiniz
+- [ ] İş akışındaki iki orkestrasyon kalıbını belirleyebilirsiniz: sıralı zincir ve içerik aktarımı
+- [ ] Neden `context_mode="last_agent"` etmenler arasında açık veri aktarımı gerektiğini anlıyorsunuz
+- [ ] kodunu okuyabilir ve her `WorkflowBuilder` çağrısını görsel grafikteki karşılığıyla eşleştirebilirsiniz `add_edge()` kodunu
+- [ ] İşlem hattının sonuna yeni bir etmen eklemeyi biliyorsunuz
+- [ ] Sık karşılaşılan grafik hatalarını ve belirtilerini belirleyebilirsiniz
 
 ---
 
-**Önceki:** [03 - Ajanları ve Ortamı Yapılandırma](03-configure-agents.md) · **Sonraki:** [05 - Yerel Test →](05-test-locally.md)
+**Önceki:** [03 - Etmenleri ve Ortamı Yapılandırma](03-configure-agents.md) · **Sonraki:** [05 - Yerel Olarak Test Et →](05-test-locally.md)
 
 ---
 

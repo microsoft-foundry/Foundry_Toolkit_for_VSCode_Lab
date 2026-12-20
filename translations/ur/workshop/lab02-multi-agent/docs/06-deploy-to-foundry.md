@@ -1,48 +1,48 @@
-# ماڈیول 6 - فاؤنڈری ایجنٹ سروس پر تعیناتی
+# ماڈیول 6 - Foundry Agent Service پر تعیناتی
 
 ⏱️ ~10 منٹ
 
-اس ماڈیول میں، آپ اپنے مقامی طور پر آزمایا ہوا ملٹی ایجنٹ ورک فلو کو [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) میں بطور **Hosted Agent** تعینات کرتے ہیں۔ تعیناتی کا عمل ایک ڈوکر کنٹینر امیج بناتا ہے، اسے [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) پر دھکیلتا ہے، اور [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent) میں ایک ہوسٹڈ ایجنٹ ورژن تخلیق کرتا ہے۔
+اس ماڈیول میں، آپ اپنے مقامی طور پر آزمودہ ملٹی ایجنٹ ورک فلو کو [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) کے بطور **Hosted Agent**. تعیناتی کا عمل Docker کنٹینر امیج بناتا ہے، اسے [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)میں بھیجتا ہے، اور [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **لیب 01 سے اہم فرق:** تعیناتی کا عمل بالکل ایک جیسا ہے۔ فاؤنڈری آپ کے ملٹی ایجنٹ ورک فلو کو ایک واحد ہوسٹڈ ایجنٹ کے طور پر دیکھتا ہے - پیچیدگی کنٹینر کے اندر ہے، لیکن تعیناتی کا انٹرفیس وہی `/responses` اینڈپوائنٹ ہے۔
+> **Lab 01 سے اہم فرق:** تعیناتی کا عمل یکساں ہے۔ Foundry آپ کے ملٹی ایجنٹ ورک فلو کو ایک واحد ہوسٹڈ ایجنٹ سمجھتا ہے—پیچیدگی کنٹینر کے اندر ہوتی ہے، لیکن تعیناتی کا طریقہ وہی رہتا ہے `/responses` اینڈپوائنٹ۔
 
-### تعیناتی کا پائپ لائن
+### تعیناتی پائپ لائن
 
 ```mermaid
 flowchart LR
-    A[VS Code: میزبان ایجنٹ کو تعینات کریں] --> B[ڈوکر بلڈ اور ACR کو پش کریں]
-    B --> C[Foundry Agent Service: میزبان ایجنٹ کا ورژن بنائیں]
-    C --> D[میزبان ایجنٹ کنٹینر فاؤنڈری میں شروع ہوتا ہے]
-    D --> E[ورک فلو بلڈر کنٹینر کے اندر 4 ایجنٹس کو تسلسل کے ساتھ چلاتا ہے]
-    E --> F[ایجنٹ /responses درخواستوں کا جواب دیتا ہے]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## ضروریات کی جانچ
+## پیشگی تقاضوں کی جانچ
 
-تعیناتی سے قبل، درج ذیل تمام اشیاء کی تصدیق کریں:
+تعیناتی سے پہلے، نیچے دی گئی ہر چیز کی تصدیق کریں:
 
-1. **ایجنٹ مقامی سموک ٹیسٹ پاس کرتا ہے:**
-   - آپ نے [Module 5](05-test-locally.md) میں تمام 3 ٹیسٹ مکمل کیے ہیں اور ورک فلو نے مکمل آؤٹ پٹ پیدا کیا ہے جس میں گیپ کارڈز اور Microsoft Learn کے URLs شامل ہیں۔
+1. **ایجنٹ کے مقامی اسموک ٹیسٹ کامیاب ہیں:**
+   - آپ نے دونوں اسموک ٹیسٹ مکمل کیے ہیں [ماڈیول 5](05-test-locally.md) اور ورک فلو نے گیپ کارڈز اور Microsoft Learn URLs کے ساتھ مکمل آؤٹ پٹ تیار کیا ہے۔
 
-2. **آپ کے پاس [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) کا کردار ہے** (تعیناتی کے لیے، آپ کو کم از کم پروجیکٹ سکوپ پر **Foundry Project Manager** درکار ہے):
+2. **آپ کے پاس [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) کا کردار ہے** (تعیناتی کے لیے، کم از کم یہ درکار ہے **Foundry Project Manager** پروجیکٹ کی سطح پر):
 
-   > **نوٹ:** فاؤنڈری RBAC کرداروں کے نام حال ہی میں تبدیل کیے گئے ہیں - **Foundry User**، **Foundry Owner**، اور **Foundry Project Manager** پہلے Azure AI User، Azure AI Owner، اور Azure AI Project Manager کہلاتے تھے۔ کردار کی شناخت اور اجازتیں بے تبدیل ہیں۔
+   > **نوٹ:** Foundry کے RBAC کرداروں کے نام حال ہی میں تبدیل کیے گئے ہیں— **Foundry User**, **Foundry Owner**, اور **Foundry Project Manager** کے سابقہ نام بالترتیب Azure AI User، Azure AI Owner، اور Azure AI Project Manager تھے۔ کردار کی IDs اور اجازتیں تبدیل نہیں ہوئیں۔
 
-   - [Azure Portal](https://portal.azure.com) میں تصدیق کریں → آپ کے Foundry **پروجیکٹ** ریسورس → **Access control (IAM)** → **Role assignments** → تصدیق کریں کہ آپ کے اکاؤنٹ کے لیے **Foundry User** (یا اس سے اوپر) موجود ہے۔
+   - یہاں تصدیق کریں: [Azure Portal](https://portal.azure.com) → اپنا Foundry **پروجیکٹ** ریسورس → **رسائی کا کنٹرول (IAM)** → **کردار کی تفویضیں** → تصدیق کریں کہ **Foundry User** (یا اس سے اعلیٰ کردار) آپ کے اکاؤنٹ کے لیے درج ہے۔
 
 3. **آپ VS Code میں Azure میں سائن ان ہیں:**
-   - VS Code کے نیچے بائیں کونے میں اکاؤنٹس آئیکون چیک کریں۔ آپ کے اکاؤنٹ کا نام دکھائی دینا چاہیے۔
+   - VS Code کے نیچے بائیں جانب Accounts آئیکن دیکھیں۔ آپ کے اکاؤنٹ کا نام نظر آنا چاہیے۔
 
-4. **`agent.yaml` میں درست اقدار ہیں:**
-   - `PersonalCareerCopilot/agent.yaml` کھولیں اور تصدیق کریں:
+4. **`agent.yaml` میں درست قدریں ہیں:**
+   - کھولیں `PersonalCareerCopilot/agent.yaml` اور تصدیق کریں:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` یہاں فہرست میں شامل نہیں ہے - فاؤنڈری اسے رن ٹائم پر داخل کرتا ہے۔ صرف `AZURE_AI_MODEL_DEPLOYMENT_NAME` کا اعلان کرنا ضروری ہے۔
+   - `FOUNDRY_PROJECT_ENDPOINT` ہے **نہیں** یہاں درج ہے—Foundry اسے رن ٹائم پر شامل کرتا ہے۔ صرف `AZURE_AI_MODEL_DEPLOYMENT_NAME` کا اعلان کرنا ضروری ہے۔
 
 5. **`requirements.txt` میں درست ورژنز ہیں:**
    ```
@@ -56,58 +56,58 @@ flowchart LR
 
 ## مرحلہ 1: تعیناتی شروع کریں
 
-### آپشن A: ایجنٹ انسپیکٹر سے تعیناتی (تجویز کردہ)
+### آپشن A: Agent Inspector سے تعیناتی (تجویز کردہ)
 
-اگر ایجنٹ F5 کے ذریعے ایجنٹ انسپیکٹر کے کھلے ہونے پر چل رہا ہے:
+اگر ایجنٹ Agent Inspector کھول کر F5 کے ذریعے چل رہا ہے:
 
-1. ایجنٹ انسپیکٹر پینل کے **اوپر دائیں کونے** کو دیکھیں۔
-2. **Deploy** بٹن (بادل کا آئیکون جس پر اوپر کی طرف تیر ↑ ہے) پر کلک کریں۔
-3. تعیناتی وزرڈ کھل جائے گا۔
+1. Agent Inspector پینل کے **اوپری دائیں کونے** کو دیکھیں۔
+2. پر کلک کریں **Deploy** بٹن (اوپر تیر ↑ والے کلاؤڈ آئیکن).
+3. تعیناتی کا وزرڈ کھل جائے گا۔
 
-![ایجنٹ انسپیکٹر کے اوپر دائیں کونے میں Deploy بٹن دکھا رہا ہے (بادل کا آئیکون)](../../../../../translated_images/ur/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Agent Inspector کا اوپری دایاں کونا، جس میں Deploy بٹن دکھائی دے رہا ہے (کلاؤڈ آئیکن)](../../../../../translated_images/ur/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### آپشن B: کمانڈ پیلیٹ سے تعیناتی
+### آپشن B: Command Palette سے تعیناتی
 
-1. کمانڈ پیلیٹ کھولنے کے لیے `Ctrl+Shift+P` دبائیں۔
-2. لکھیں: **Foundry Toolkit: Deploy Hosted Agent** اور اسے منتخب کریں۔
-3. تعیناتی وزرڈ کھل جائے گا۔
+1. دبائیں `Ctrl+Shift+P` کھولنے کے لیے **Command Palette**.
+2. یہ ٹائپ کریں: **Foundry Toolkit: Deploy Hosted Agent** اور اسے منتخب کریں۔
+3. تعیناتی کا وزرڈ کھل جائے گا۔
 
 ---
 
-## مرحلہ 2: تعیناتی کی ترتیب
+## مرحلہ 2: تعیناتی ترتیب دیں
 
 ### 2.1 ہدف پروجیکٹ منتخب کریں
 
-1. ایک ڈراپ ڈاؤن آپ کے Foundry پروجیکٹس دکھاتا ہے۔
-2. وہ پروجیکٹ منتخب کریں جو آپ نے ورکشاپ کے دوران استعمال کیا ہے (مثلاً `workshop-agents`)۔
+1. ایک ڈراپ ڈاؤن میں آپ کے Foundry پروجیکٹس دکھائی دیں گے۔
+2. وہ پروجیکٹ منتخب کریں جو آپ نے پوری ورکشاپ کے دوران استعمال کیا (مثلاً، `workshop-agents`).
 
 ### 2.2 کنٹینر ایجنٹ فائل منتخب کریں
 
-1. آپ سے ایجنٹ کا داخلہ نقطہ منتخب کرنے کو کہا جائے گا۔
-2. `workshop/lab02-multi-agent/PersonalCareerCopilot/` پر جائیں اور **`main.py`** منتخب کریں۔
+1. آپ سے ایجنٹ کا انٹری پوائنٹ منتخب کرنے کو کہا جائے گا۔
+2. پر جائیں `workshop/lab02-multi-agent/PersonalCareerCopilot/` اور منتخب کریں **`main.py`**.
 
-### 2.3 وسائل کی ترتیب
+### 2.3 وسائل ترتیب دیں
 
-| سیٹنگ | تجویز کردہ قیمت | نوٹس |
+| ترتیب | تجویز کردہ قدر | نوٹس |
 |---------|------------------|-------|
-| **تعیناتی کا طریقہ** | **کنٹینر** (تجویز کردہ) یا **کوڈ** | کنٹینر ڈوکر امیج بناتا ہے؛ کوڈ سورس کو ZIP کے طور پر اپ لوڈ کرتا ہے (پریویو) |
-| **کنٹینر رجسٹری** | **پہلا ACR** | فاؤنڈری آپ کے لیے ایک بناتا اور منظم کرتا ہے |
-| **CPU** | `0.25` | ڈیفالٹ۔ ملٹی ایجنٹ ورک فلو کو زیادہ CPU کی ضرورت نہیں کیونکہ ماڈل کالز I/O پر منحصر ہوتی ہیں |
-| **میموری** | `0.5Gi` | ڈیفالٹ۔ اگر آپ بڑے ڈیٹا پراسیسنگ ٹولز شامل کرتے ہیں تو `1Gi` کریں |
+| **تعیناتی کا طریقہ** | **کنٹینر** (تجویز کردہ) یا **کوڈ** | Container ایک Docker امیج بناتا ہے؛ Code سورس کو ZIP کے طور پر اپ لوڈ کرتا ہے (پیش نظارہ) |
+| **کنٹینر رجسٹری** | **ڈیفالٹ ACR** | Foundry آپ کے لیے ایک بناتا اور اس کا انتظام کرتا ہے |
+| **CPU** | `0.5` | ڈیفالٹ۔ ملٹی ایجنٹ ورک فلوز کو زیادہ CPU درکار نہیں، کیونکہ ماڈل کالز/I/O پر منحصر ہیں |
+| **میموری** | `1.0Gi` | ڈیفالٹ۔ اگر آپ بڑے ڈیٹا پروسیسنگ ٹولز شامل کریں تو اسے بڑھائیں |
 
 ---
 
 ## مرحلہ 3: تصدیق کریں اور تعینات کریں
 
 1. وزرڈ تعیناتی کا خلاصہ دکھاتا ہے۔
-2. جائزہ لیں اور **Confirm and Deploy** پر کلک کریں۔
+2. جائزہ لیں اور کلک کریں **Confirm and Deploy**.
 3. VS Code میں پیش رفت دیکھیں۔
 
 ### تعیناتی کے دوران کیا ہوتا ہے
 
-VS Code کی **Output** پینل دیکھیں (ڈراپ ڈاؤن سے "Microsoft Foundry" منتخب کریں):
+VS Code کے **Output** پینل کو دیکھیں (ڈراپ ڈاؤن میں "Microsoft Foundry" منتخب کریں):
 
-1. **ڈوکر تعمیر** - آپ کے `Dockerfile` سے کنٹینر بناتا ہے
+1. **Docker کی تعمیر** - آپ کی `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ VS Code کی **Output** پینل دیکھیں (ڈراپ ڈاؤن سے "Microsoft
    Successfully built abc123def456
    ```
 
-2. **ڈوکر دھکیلنا** - امیج کو ACR پر دھکیلتا ہے (پہلی بار تعیناتی میں 1-3 منٹ لگ سکتے ہیں)۔
+2. **Docker پر پش** - امیج کو ACR پر بھیجتا ہے (پہلی تعیناتی پر 1-3 منٹ).
 
-3. **ایجنٹ رجسٹریشن** - فاؤنڈری `agent.yaml` میٹا ڈیٹا کا استعمال کرتے ہوئے ایک ہوسٹڈ ایجنٹ بناتا ہے۔ ایجنٹ کا نام `resume-job-fit-evaluator` ہے۔
+3. **ایجنٹ کی رجسٹریشن** - Foundry، `agent.yaml` میٹا ڈیٹا استعمال کرتے ہوئے ایک ہوسٹڈ ایجنٹ بناتا ہے۔ ایجنٹ کا نام `PersonalCareerCopilot`.
 
-4. **کنٹینر شروع** - کنٹینر فاؤنڈری کی منظم انفراسٹرکچر میں سسٹم مینیجڈ شناخت کے ساتھ شروع ہوتا ہے۔
+4. **کنٹینر کا آغاز** - کنٹینر Foundry کے زیرِ انتظام انفراسٹرکچر میں سسٹم کے زیرِ انتظام شناخت کے ساتھ شروع ہوتا ہے۔
 
-> **پہلی تعیناتی آہستہ ہوتی ہے** (ڈوکر تمام پرتیں دھکیلتا ہے)۔ بعد کی تعیناتیاں کیشڈ پرتیں دوبارہ استعمال کرتی ہیں اور تیز ہوتی ہیں۔
+> **پہلی تعیناتی میں زیادہ وقت لگتا ہے** (Docker تمام لیئرز پش کرتا ہے)۔ بعد کی تعیناتیاں کیش شدہ لیئرز دوبارہ استعمال کرتی ہیں اور تیز ہوتی ہیں۔
 
-### ملٹی ایجنٹ کے لیے مخصوص نوٹس
+### ملٹی ایجنٹ سے متعلق اہم نوٹس
 
-- **تمام چار ایجنٹ ایک کنٹینر کے اندر ہیں۔** فاؤنڈری ایک واحد ہوسٹڈ ایجنٹ دیکھتا ہے۔ WorkflowBuilder گراف اندرونی طور پر چلتا ہے۔
-- **MCP کالز اوٹ باؤنڈ جاتی ہیں۔** کنٹینر کو `https://learn.microsoft.com/api/mcp` تک انٹرنیٹ رسائی درکار ہے۔ فاؤنڈری کی منظم انفراسٹرکچر یہ بطور ڈیفالٹ مہیا کرتی ہے۔
-- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** فاؤنڈری خودکار طور پر ہر Hosted ایجنٹ کے لیے ایک **مخصوص per-agent Entra شناخت** تعیناتی کے وقت بناتا ہے۔ ہوسٹڈ ماحول میں، `DefaultAzureCredential` خود بخود اس ایجنٹ کی شناخت کو حل کرتا ہے - کسی دستی managed identity ترتیب کی ضرورت نہیں۔
+- **چاروں ایجنٹس ایک ہی کنٹینر میں ہیں.** Foundry کو ایک واحد ہوسٹڈ ایجنٹ نظر آتا ہے۔ WorkflowBuilder گراف اندرونی طور پر چلتا ہے۔
+- **MCP کالز باہر جاتی ہیں.** کنٹینر کو `https://learn.microsoft.com/api/mcp`تک پہنچنے کے لیے انٹرنیٹ رسائی درکار ہے۔ Foundry کا زیرِ انتظام انفراسٹرکچر یہ سہولت بطورِ ڈیفالٹ فراہم کرتا ہے۔
+- **[منظم شناخت](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry خودکار طور پر ایک **ہر ایجنٹ کے لیے مخصوص Entra شناخت** تعیناتی کے وقت ہر Hosted agent کے لیے بناتا ہے۔ ہوسٹڈ ماحول میں، `DefaultAzureCredential` خودکار طور پر اس ایجنٹ کی شناخت پر حل ہوتا ہے—منظم شناخت کی دستی ترتیب درکار نہیں۔
 
 ---
 
 ## مرحلہ 4: تعیناتی کی حالت کی تصدیق کریں
 
-1. **Microsoft Foundry** سائیڈبار کھولیں (Activity Bar میں Foundry آئیکون پر کلک کریں)۔
-2. اپنے پروجیکٹ کے تحت **Hosted Agents (Preview)** کو پھیلائیں۔
-3. **resume-job-fit-evaluator** (یا آپ کے ایجنٹ کا نام) تلاش کریں۔
-4. ایجنٹ کے نام پر کلک کریں → ورژنز پھیلائیں (مثلاً `v1`)۔
-5. ورژن پر کلک کریں → **Container Details** → **Status** چیک کریں:
+1. کھولیں **Foundry Toolkit** سائیڈبار (Activity Bar میں Foundry Toolkit آئیکن پر کلک کریں).
+2. اپنے پروجیکٹ کے تحت **My Resources**, میں کلک کریں **Agents**, پھر منتخب کریں **Hosted Agent** ٹیب۔
+3. کلک کریں **PersonalCareerCopilot** (یا اپنے ایجنٹ کا نام).
+4. Hosted agent playground **کھلتا ہے** Details **ٹیب پر۔ دیکھیں** Deployment Details **کی حالت** → **کی حیثیت**:
 
-![Foundry سائیڈبار جس میں Hosted Agents پھیلائے گئے، ایجنٹ ورژن اور حالت دکھائی دے رہی ہے](../../../../../translated_images/ur/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Hosted agent playground، Details ٹیب پر کھلا ہوا ہے، جہاں Deployment Details میں ایجنٹ کی حالت Running دکھائی دے رہی ہے](../../../../../translated_images/ur/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | حالت | مطلب |
 |--------|---------|
-| **active** | ایجنٹ چل رہا ہے اور درخواستیں قبول کرنے کے لیے تیار ہے |
-| **creating** | کنٹینر شروع ہو رہا ہے (30–60 سیکنڈ انتظار کریں) |
-| **failed** | کنٹینر شروع نہیں ہو سکا (لاگز چیک کریں - نیچے دیکھیں) |
+| **فعال** | ایجنٹ چل رہا ہے اور درخواستیں قبول کرنے کے لیے تیار ہے |
+| **بن رہا ہے** | کنٹینر شروع ہو رہا ہے (30–60 سیکنڈ انتظار کریں) |
+| **ناکام** | کنٹینر شروع نہیں ہو سکا (لاگز دیکھیں—نیچے ملاحظہ کریں) |
 
-> **نوٹ:** VS Code سائیڈبار "Running" یا "Started" جیسا لیبل دکھا سکتا ہے جب کہ API کی حالت `active`/`creating` استعمال کرتی ہے۔ دونوں کا مطلب ایک جیسا ہوتا ہے۔
+> **نوٹ:** Details **ٹیب پر** "Running" یا "Started" جیسے لیبل دکھائی دے سکتے ہیں، جبکہ بنیادی API کی حالت یہ استعمال کرتی ہے `active`/`creating`۔ دونوں میں سے کوئی بھی ڈسپلے ایک ہی حالت ظاہر کرتا ہے۔
 
-> **ملٹی ایجنٹ اسٹارٹ اپ زیادہ وقت لیتا ہے** کیونکہ کنٹینر شروع ہوتے وقت 4 ایجنٹ انسٹانسز بناتا ہے۔ `creating` کا 2 منٹ تک رہنا معمول ہے۔
+> **ملٹی ایجنٹ کو شروع ہونے میں زیادہ وقت لگتا ہے** کیونکہ آغاز کے وقت کنٹینر 4 ایجنٹ انسٹینسز بناتا ہے۔ `creating` 2 منٹ تک معمول کی بات ہے۔
 
 ---
 
-## عام تعیناتی کی غلطیاں اور درستیاں
+## تعیناتی کی عام خرابیاں اور ان کے حل
 
-### غلطی 1: اجازت نہیں دی گئی - `agents/write`
+### خرابی 1: اجازت سے انکار - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**درستگی:** **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** کا کردار (جو پہلے **Azure AI User** تھا) **پروجیکٹ** سطح پر تفویض کریں۔ مرحلہ وار ہدایات کے لیے [Module 8 - Troubleshooting](08-troubleshooting.md) دیکھیں۔
+**حل:** یہ کردار تفویض کریں **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** کا (سابقہ نام **Azure AI User**) کو **پروجیکٹ** کی سطح پر۔ ہدایات دیکھیں [ماڈیول 8 - خرابیوں کا سراغ لگانا](08-troubleshooting.md) مرحلہ وار ہدایات کے لیے۔
 
-### غلطی 2: ڈوکر چل نہیں رہا
+### خرابی 2: Docker نہیں چل رہا
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**درستگی:**
+**حل:**
 1. Docker Desktop شروع کریں۔
-2. انتظار کریں جب تک "Docker Desktop is running" ظاہر نہ ہو۔
+2. "Docker Desktop is running" آنے تک انتظار کریں۔
 3. تصدیق کریں: `docker info`
-4. **ونڈوز:** یقینی بنائیں کہ Docker Desktop کی ترتیبات میں WSL 2 بیک اینڈ فعال ہے۔
+4. **Windows:** یقینی بنائیں کہ Docker Desktop کی ترتیبات میں WSL 2 بیک اینڈ فعال ہے۔
 5. دوبارہ کوشش کریں۔
 
-### غلطی 3: Docker build کے دوران pip install ناکام ہو گیا
+### خرابی 3: Docker کی تعمیر کے دوران pip install ناکام ہو جاتا ہے
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**درستگی:** تصدیق کریں کہ `requirements.txt` درج ذیل سے میل کھاتا ہے:
+**حل:** تصدیق کریں کہ `requirements.txt` سے مطابقت رکھتا ہے:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-اگر تعمیر پھر بھی ناکام ہو رہی ہے، تو ممکنہ طور پر آپ کے ڈوکر نیٹ ورک میں PyPI بلاک ہے۔ پراکسی سیٹنگز کے لیے `docker info` چیک کریں۔
+اگر تعمیر پھر بھی ناکام ہو تو ممکن ہے کہ آپ کا Docker نیٹ ورک PyPI کو بلاک کر رہا ہو۔ پراکسی کی ترتیبات کے لیے `docker info` دیکھیں۔
 
-### غلطی 4: MCP ٹول ہوسٹڈ ایجنٹ میں ناکام
+### خرابی 4: ہوسٹڈ ایجنٹ میں MCP ٹول ناکام ہو جاتا ہے
 
-اگر تعیناتی کے بعد Gap Analyzer Microsoft Learn URLs پیدا کرنا بند کر دیتا ہے:
+اگر تعیناتی کے بعد Gap Analyzer، Microsoft Learn URLs بنانا بند کر دے:
 
-**بنیادی وجہ:** نیٹ ورک پالیسی کنٹینر سے اوٹ باؤنڈ HTTPS بلاک کر رہی ہے۔
+**بنیادی وجہ:** نیٹ ورک پالیسی کنٹینر سے باہر جانے والے HTTPS کو بلاک کر سکتی ہے۔
 
-**درستگی:**
-1. عام طور پر یہ فاؤنڈری کی ڈیفالٹ ترتیب میں مسئلہ نہیں ہوتا۔
-2. اگر ہوتا ہے تو چیک کریں کہ کیا فاؤنڈری پروجیکٹ کے ورچوئل نیٹ ورک میں کوئی NSG اوٹ باؤنڈ HTTPS بلاک کر رہا ہے۔
-3. MCP ٹول میں فیل بیک URLs شامل ہیں، اس لیے ایجنٹ پھر بھی آؤٹ پٹ دے گا (بغیر لائیو URLs کے)۔
-
----
-
-### چیک پوائنٹ
-
-- [ ] VS Code میں بغیر غلطیوں کے تعیناتی کمانڈ مکمل ہوا
-- [ ] ایجنٹ فاؤنڈری سائیڈبار میں **Hosted Agents (Preview)** کے تحت ظاہر ہو رہا ہے
-- [ ] ایجنٹ کا نام `resume-job-fit-evaluator` (یا آپ کا منتخب کردہ نام) ہے
-- [ ] کنٹینر کی حالت **Started** یا **Running** دکھا رہی ہے
-- [ ] (اگر غلطیاں ہیں) آپ نے غلطی کو پہچانا، درستگی لگائیں، اور کامیابی سے دوبارہ تعینات کیا
+**حل:**
+1. عام طور پر یہ Foundry کی ڈیفالٹ ترتیب کا مسئلہ نہیں ہوتا۔
+2. اگر ایسا ہو تو دیکھیں کہ آیا Foundry پروجیکٹ کا ورچوئل نیٹ ورک NSG کے ذریعے باہر جانے والے HTTPS کو بلاک کر رہا ہے۔
+3. MCP ٹول میں متبادل URLs موجود ہیں، اس لیے ایجنٹ پھر بھی آؤٹ پٹ تیار کرے گا (براہِ راست URLs کے بغیر).
 
 ---
 
-**پچھلا:** [05 - Test Locally](05-test-locally.md) · **اگلا:** [07 - Verify in Playground →](07-verify-in-playground.md)
+### جانچ پڑتال
+
+- [ ] VS Code میں تعیناتی کی کمانڈ بغیر کسی خرابی کے مکمل ہوئی
+- [ ] ایجنٹ **Hosted Agent** ٹیب پر دکھائی دیتا ہے، جب آپ کلک کرتے ہیں **Agents** پر، Foundry Toolkit سائیڈبار میں اپنے پروجیکٹ کے تحت
+- [ ] ایجنٹ کا نام `PersonalCareerCopilot` (یا آپ کا منتخب کردہ نام ہے)
+- [ ] کنٹینر کی حالت **Started** یا **Running**
+- [ ] (اگر خرابیاں ہوں) آپ نے خرابی کی شناخت کی، حل لاگو کیا، اور کامیابی سے دوبارہ تعیناتی کی
+
+---
+
+**پچھلا:** [05 - مقامی طور پر ٹیسٹ کریں](05-test-locally.md) · **اگلا:** [07 - Playground میں تصدیق کریں →](07-verify-in-playground.md)
 
 ---
 

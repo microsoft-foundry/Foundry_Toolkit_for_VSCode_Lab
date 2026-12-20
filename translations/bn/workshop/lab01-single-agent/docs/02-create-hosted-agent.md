@@ -1,26 +1,27 @@
-# মডিউল ২ - একটি নতুন হোস্টেড এজেন্ট তৈরি করুন
+# মডিউল ২ - নতুন হোস্টেড এজেন্ট তৈরি করুন
 
 ⏱️ ~৫ মিনিট
 
-এই মডিউলটিতে, আপনি Foundry Toolkit ব্যবহার করে **একটি হোস্টেড এজেন্ট প্রকল্পের জন্য স্ক্যাফোল্ড তৈরি করবেন**। স্ক্যাফোল্ড সম্পূর্ণ প্রকল্প কাঠামো তৈরি করে - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, এবং VS Code ডিবাগ কনফিগারেশন - যাতে আপনি এজেন্টের আচরণ কাস্টমাইজ করতে মনোযোগ দিতে পারেন।
+এই মডিউলে, আপনি Foundry Toolkit ব্যবহার করে **একটি হোস্টেড এজেন্ট প্রকল্পের প্রাথমিক কাঠামো তৈরি করবেন**. প্রাথমিক কাঠামোটি পুরো প্রকল্পের কাঠামো তৈরি করে - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, এবং VS Code ডিবাগ কনফিগারেশন - যাতে আপনি এজেন্টের আচরণ নিজের মতো করে সাজানোর ওপর মনোযোগ দিতে পারেন।
 
-> **মূল ধারণা:** এই ল্যাবে `agent/` ফোল্ডারটি Foundry Toolkit দ্বারা তৈরি একটি উদাহরণ। আপনি এই ফাইলগুলি স্ক্র্যাচ থেকে লিখবেন না।
+> **মূল ধারণা:** এই ল্যাবের `agent/` ফোল্ডারটি Foundry Toolkit কী তৈরি করে তার একটি উদাহরণ। আপনি এই ফাইলগুলো একেবারে শুরু থেকে তৈরি করবেন না।
 
-### স্ক্যাফোল্ড উইজার্ড প্রবাহ
+### প্রাথমিক কাঠামো তৈরির উইজার্ডের ধাপ
 
 ```mermaid
 flowchart LR
     A["Command Palette:
-    Create new Hosted Agent"] --> বি["Language:
+    Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["মডেল নির্বাচন করুন"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["তৈরি প্রকল্প"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -35,47 +36,47 @@ flowchart LR
 
 ## ধাপ ১: Create Hosted Agent উইজার্ড খুলুন
 
-১. `Ctrl+Shift+P` চাপুন **Command Palette** খুলতে।
-২. টাইপ করুন: **Foundry Toolkit: Create new Hosted Agent** এবং এটি নির্বাচন করুন।
+1. চাপুন `Ctrl+Shift+P` খুলতে **Command Palette**.
+2. টাইপ করুন: **Foundry Toolkit: Create new Hosted Agent** এবং এটি নির্বাচন করুন।
 
-> **অন্য উপায়: Foundry Portal থেকে তৈরি করুন**
-> আপনি যদি ব্রাউজার পছন্দ করেন, তাহলে আপনার প্রকল্পটি [https://ai.azure.com](https://ai.azure.com) এ তৈরি করতে পারেন। প্রকল্প প্রোভিশন হওয়ার পর, VS Code এ ফিরে এসে **Foundry Toolkit** সাইডবার ব্যবহার করে এটি সংযোগ করুন।
+> **বিকল্প: Foundry Portal দিয়ে তৈরি করুন**
+> আপনি ব্রাউজার ব্যবহার করতে চাইলে, এখানে আপনার প্রকল্প তৈরি করতে পারেন [https://ai.azure.com](https://ai.azure.com)। প্রকল্পটি প্রস্তুত হয়ে গেলে, VS Code-এ ফিরে এসে **Foundry Toolkit** সাইডবার ব্যবহার করে এতে সংযোগ করুন।
 
-> **অন্য উপায়:** Foundry Toolkit সাইডবারে **Hosted Agents (Preview)** এর পাশে থাকা **+** আইকনে ক্লিক করুন।
+> **বিকল্প:** Foundry Toolkit সাইডবারে, আপনার প্রকল্পের অধীনে **Agents** এর ওপর মাউস রাখুন, **+** আইকনে ক্লিক করুন, তারপর নির্বাচন করুন **Create in Code With Template**.
 
 ## ধাপ ২: সেটিংস নির্বাচন করুন
 
-![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/bn/02-hosted-agents-sample.0aabd1638936c591.webp)
+![নমুনা থেকে হোস্টেড এজেন্ট তৈরি করুন - Language, Framework, Protocol এবং Template ফিল্টার দেখানো Agent Details ট্যাব](../../../../../translated_images/bn/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-১. বাম নেভিগেশন/অপশন্স সেকশনে নিম্নলিখিত নির্বাচন করুন:
-
-| মেনু | নির্বাচন | নোট |
-|--------|-----------|-------|
-| **Language** | Python | C# ও সমর্থিত |
-| **Framework** | Agent Framework | Agent Framework SDK দিয়ে সহজ শুরু |
-| **API type** | Response API | `POST /responses` - কথোপকথন ভিত্তিক, প্ল্যাটফর্ম-পরিচালিত ইতিহাস সহ |
-| **Template** | Basic | Agent Framework SDK ব্যবহার করে সহজ শুরু |
-
-২. একবার নির্বাচন করলে, **Next** ক্লিক করুন
-
-![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/bn/02-create-hosted-agents.9f10b6a566df3053.webp)
-
-৩. পরবর্তী উইন্ডোতে নিম্নলিখিত নির্বাচন করুন:
+1. বামদিকের নেভিগেশনের/বিকল্প বিভাগে নিচেরগুলো নির্বাচন করুন:
 
 | মেনু | নির্বাচন | নোট |
 |--------|-----------|-------|
-| **Workspace folder** | একটি লক্ষ্য ফোল্ডার নির্বাচন করুন | উদাহরণস্বরূপ, `/workspace/Foundry_Toolkit_for_VSCode_Lab/` অথবা এই রিপো এর একটি সাবফোল্ডার |
-| **Agent name** | একটি নাম লিখুন | উদাহরণস্বরূপ, `executive-summary-agent` |
-| **Environment Setup** | আপাতত সেটআপ স্কিপ করুন |  |
+| **ভাষা** | Python | C# এটিও সমর্থিত |
+| **ফ্রেমওয়ার্ক** | Agent Framework | Agent Framework SDK ব্যবহার করে সহজ সূচনাবিন্দু |
+| **API-এর ধরন** | Response API | `POST /responses` - কথোপকথনভিত্তিক, যেখানে প্ল্যাটফর্ম ইতিহাস পরিচালনা করে |
+| **টেমপ্লেট** | Basic | Agent Framework SDK ব্যবহার করে সহজ সূচনাবিন্দু |
 
-আমাদের এজেন্ট তৈরি করতে **create** ক্লিক করুন। একটি নতুন ফোল্ডার হোস্টেড এজেন্ট নামে তৈরি হবে।
+2. নির্বাচন করার পর, ক্লিক করুন **পরবর্তী**
 
-## ধাপ ৩: তৈরি প্রকল্প পরিদর্শন করুন
+![হোস্টেড এজেন্ট তৈরি করুন - Workspace Folder, Folder Name এবং Environment Setup বিকল্প দেখানো Create ট্যাব](../../../../../translated_images/bn/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-স্ক্যাফোল্ড সম্পন্ন হওয়ার পর, Explorer এ (`Ctrl+Shift+E`) নিম্নলিখিত ফাইলগুলি আছে কিনা যাচাই করুন:
+3. পরের উইন্ডোতে, নিচেরগুলো নির্বাচন করুন:
+
+| মেনু | নির্বাচন | নোট |
+|--------|-----------|-------|
+| **ওয়ার্কস্পেস ফোল্ডার** | একটি লক্ষ্য ফোল্ডার বেছে নিন | যেমন, `/workspace/Foundry_Toolkit_for_VSCode_Lab/` অথবা এই রিপোজিটরির একটি সাবফোল্ডার |
+| **এজেন্টের নাম** | একটি নাম লিখুন | যেমন, `executive-summary-agent` |
+| **Environment Setup** | আপাতত সেটআপ এড়িয়ে যান |  |
+
+ক্লিক করুন **তৈরি করুন** আমাদের এজেন্ট তৈরি করতে। হোস্টেড এজেন্টের নামে একটি নতুন ফোল্ডার তৈরি হবে।
+
+## ধাপ ৩: তৈরি করা প্রকল্পটি পরীক্ষা করুন
+
+প্রাথমিক কাঠামো তৈরি সম্পন্ন হলে, Explorer-এ এই ফাইলগুলো আছে কি না যাচাই করুন (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -86,29 +87,29 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-### মূল ফাইলগুলির ব্যাখ্যা
+### গুরুত্বপূর্ণ ফাইলের ব্যাখ্যা
 
 | ফাইল | উদ্দেশ্য |
 |------|---------|
-| `agent.yaml` | এজেন্টকে `kind: hosted` হিসেবে ঘোষণা করে, পরিবেশ ভেরিয়েবল নির্ণয় করে, `/responses` প্রটোকল সংজ্ঞায়িত করে |
-| `main.py` | একটি `FoundryChatClient` তৈরি করে → এটিকে একটি `Agent` এর ভিতরে নির্দেশনা সহ মোড়কে দেয় → `ResponsesHostServer` দ্বারা পোর্ট 8088 এ সার্ভ করে |
-| `Dockerfile` | `python:3.12-slim` ব্যবহার করে, নির্ভরশীলতা ইনস্টল করে, পোর্ট 8088 এক্সপোজ করে, `main.py` চালায় |
+| `agent.yaml` | এজেন্টটিকে ঘোষণা করে `kind: hosted`, পরিবেশ ভেরিয়েবল ম্যাপ করে, এবং `/responses` প্রোটোকল নির্ধারণ করে |
+| `main.py` | একটি তৈরি করে `FoundryChatClient` → এটিকে একটি `Agent` নির্দেশনাসহ মোড়কবদ্ধ করে → এর মাধ্যমে পরিবেশন করে `ResponsesHostServer` পোর্ট 8088-এ |
+| `Dockerfile` | ব্যবহার করে `python:3.12-slim`, নির্ভরতাগুলো ইনস্টল করে, পোর্ট 8088 প্রকাশ করে, চালায় `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **গুরুত্বপূর্ণ:** স্ক্যাফোল্ড করা এজেন্ট ফোল্ডারটি সরাসরি VS Code এ খুলুন (`agent/` ফোল্ডার নিজেই) যাতে `.vscode/launch.json` এবং `tasks.json` ঠিকমতো F5 ডিবাগিং ভাবে কাজ করে।
+> **গুরুত্বপূর্ণ:** প্রাথমিক কাঠামো তৈরি করা এজেন্ট ফোল্ডারটি সরাসরি VS Code-এ খুলুন (এর `agent/` ফোল্ডারটিই) যাতে `.vscode/launch.json` এবং `tasks.json` F5 ডিবাগিংয়ের জন্য সঠিকভাবে কাজ করে।
 
 ---
 
-### ✅ চেকপয়েন্ট
+### ✅ যাচাইপর্ব
 
-- [ ] সমস্ত প্রত্যাশিত ফাইলসহ স্ক্যাফোল্ড প্রকল্প তৈরি হয়েছে
-- [ ] `agent.yaml` এ `kind: hosted` এবং `protocol: responses` দেখাচ্ছে
-- [ ] `main.py` এ `Agent`, `FoundryChatClient`, `ResponsesHostServer` ইমপোর্ট করা হয়েছে
-- [ ] এজেন্ট ফোল্ডারটি VS Code এ ওয়ার্কস্পেস রুট হিসেবে খোলা রয়েছে
+- [ ] প্রত্যাশিত সব ফাইলসহ প্রাথমিক কাঠামো তৈরি করা প্রকল্প প্রস্তুত
+- [ ] `agent.yaml` দেখায় `kind: hosted` এবং `protocol: responses`
+- [ ] `main.py` ইমপোর্ট করে `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] এজেন্ট ফোল্ডারটি VS Code-এ ওয়ার্কস্পেস রুট হিসেবে খোলা আছে
 
 ---
 
-**পূর্ববর্তী:** [01 - Setup](01-setup.md) · **পরবর্তী:** [03 - Configure & Code →](03-configure-and-code.md)
+**পূর্ববর্তী:** [০১ - সেটআপ](01-setup.md) · **পরবর্তী:** [০৩ - কনফিগার ও কোড →](03-configure-and-code.md)
 
 ---
 

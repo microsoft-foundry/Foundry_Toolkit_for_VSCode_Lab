@@ -2,59 +2,59 @@
 
 ⏱️ ~10 min
 
-In deze module test je je gedeployde multi-agent workflow in VS Code en het Foundry-portaal, om te bevestigen dat de agent zich hetzelfde gedraagt als bij lokaal testen.
+In deze module test je je geïmplementeerde multi-agentworkflow in VS Code en de Foundry Portal en bevestig je dat de agent zich hetzelfde gedraagt als tijdens lokale tests.
 
 ---
 
-## Waarom opnieuw testen na deployen?
+## Waarom opnieuw testen na het implementeren?
 
-De gehoste omgeving verschilt op een paar belangrijke manieren van lokaal:
+De gehoste omgeving verschilt op een paar belangrijke punten van de lokale omgeving:
 
 | | Lokaal | Gehost |
 |--|-------|--------|
-| **Identiteit** | Je persoonlijke aanmelding (`DefaultAzureCredential`) | Toegewijde per-agent Entra-identiteit (automatisch voorzien bij deploy) |
+| **Identiteit** | Je persoonlijke aanmelding (`DefaultAzureCredential`) | Een toegewezen Entra-identiteit per agent (automatisch ingericht tijdens het implementeren) |
 | **Eindpunt** | `http://localhost:8088/responses` | Door Foundry Agent Service beheerde URL |
-| **Netwerk** | Je machine → Azure OpenAI + MCP | Azure backbone (lagere latency) |
+| **Netwerk** | Je computer → Azure OpenAI + MCP | Azure-backbone (lagere latentie) |
 
-Een verkeerd geconfigureerde omgevingsvariabele, RBAC-probleem, of geblokkeerde MCP-uitgaande oproep zou hier als eerste zichtbaar zijn.
+Een verkeerd geconfigureerde omgevingsvariabele, een RBAC-probleem of een geblokkeerde uitgaande MCP-aanroep wordt hier als eerste zichtbaar.
 
 ---
 
-## Optie A: Test in VS Code Playground (aanbevolen eerste stap)
+## Optie A: testen in VS Code Playground (eerst aanbevolen)
 
-### Stap 1: Navigeer naar je gehoste agent
+### Stap 1: navigeer naar je gehoste agent
 
-1. Klik op het **Foundry Toolkit**-icoon in de Activiteitenbalk.
-2. Vouw je project uit → **Hosted Agents (Preview)** → zoek je agent.
+1. Klik op het **Foundry Toolkit** pictogram in de activiteitenbalk.
+2. Klik onder **Mijn resources**, op **Agents** selecteer onder je project het tabblad **Gehoste agent** en klik vervolgens op je agent.
 
-![Foundry Toolkit zijbalk toont Hosted Agents (Preview) met resume-job-fit-evaluator en zijn gedeployde versies](../../../../../translated_images/nl/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![De Playground voor de gehoste agent is geopend op het tabblad Details, met Deployment Details waarin de status van de agent als Running wordt weergegeven](../../../../../translated_images/nl/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Stap 2: Selecteer een versie
+### Stap 2: controleer de status
 
-1. Klik op de agent om zijn versies uit te vouwen.
-2. Klik op `v1` → controleer of de status **actief** is (de zijbalk kan "Running" of "Started" tonen - beide geven dezelfde gereedheidsstatus aan).
+1. De **Playground voor de gehoste agent** wordt geopend op het tabblad **Details** .
+2. Controleer of **Deployment Details** → **Status** de status **actief** (is. VS Code kan "Running" of "Started" weergeven - beide geven dezelfde gereedstatus aan).
 
-### Stap 3: Open de Playground
+### Stap 3: open Playground
 
-1. Klik op **Playground** (of rechtsklik versie → **Open in Playground**).
-2. Er opent zich een chatvenster in een VS Code tabblad.
+1. Klik op het tabblad **Playground** .
+2. Er wordt een chatvenster geopend in een VS Code-tabblad.
 
-### Stap 4: Voer je smoke tests uit
+### Stap 4: voer je rooktests uit
 
-Gebruik dezelfde 3 tests als in [Module 5](05-test-locally.md). Typ elk bericht in het invoerveld van de Playground en druk op **Verzenden** (of **Enter**).
+Voer de drie rooktests hieronder uit - Test 1 gebruikt opnieuw de prompt uit [Module 5](05-test-locally.md). Typ elk bericht in het invoervak van Playground en druk op **Verzenden** (of **Enter**).
 
-#### Test 1 - Volledig cv + JD (standaard flow)
+#### Test 1 - Volledig cv + vacatureomschrijving (standaardstroom)
 
-Plak de volledige prompt voor cv + JD uit Module 5, Test 1 (Jane Doe + Senior Cloud Engineer bij Contoso Ltd).
+Plak de prompt voor het volledige cv + de vacatureomschrijving uit Module 5, Test 1 (Jane Doe + Senior Cloud Engineer bij Contoso Ltd).
 
 **Verwacht:**
-- Fit score met uitsplitsende berekening (100-punten schaal)
-- Matched Skills sectie
-- Missing Skills sectie
-- **Één gap card per ontbrekende vaardigheid** met Microsoft Learn URL's
-- Leerplan met tijdlijn
+- Passendheidsscore met uitsplitsing van de berekening (schaal van 100 punten)
+- gedeelte met overeenkomende vaardigheden
+- gedeelte met ontbrekende vaardigheden
+- **Eén vaardigheidskaart per ontbrekende vaardigheid** met Microsoft Learn-URL's
+- Leertraject met tijdlijn
 
-#### Test 2 - Snelle korte test (minimale invoer)
+#### Test 2 - Korte snelle test (minimale invoer)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -63,11 +63,11 @@ JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years 
 ```
 
 **Verwacht:**
-- Lagere fit score (< 40)
-- Eerlijke beoordeling met gefaseerd leerpad
-- Meerdere gap cards (AWS, Kubernetes, Terraform, CI/CD, ervaringstekort)
+- Lagere passendheidsscore (< 40)
+- Eerlijke beoordeling met een gefaseerd leertraject
+- Meerdere vaardigheidskaarten (AWS, Kubernetes, Terraform, CI/CD, ervaringstekort)
 
-#### Test 3 - Hoog passende kandidaat
+#### Test 3 - Kandidaat met hoge passendheid
 
 ```
 RESUME:
@@ -80,124 +80,124 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 ```
 
 **Verwacht:**
-- Hoge fit score (≥ 80)
-- Focus op interviewvoorbereiding en verfijning
-- Weinig of geen gap cards
+- Hoge passendheidsscore (≥ 80)
+- Focus op voorbereiding op het sollicitatiegesprek en bijschaven
+- Weinig of geen vaardigheidskaarten
 - Korte tijdlijn gericht op voorbereiding
 
-### Stap 5: Vergelijk met lokale resultaten
+### Stap 5: vergelijk met lokale resultaten
 
-Open je notities of browsertabblad van Module 5 waar je lokale antwoorden hebt opgeslagen. Voor elke test:
+Open je notities of browsertabblad uit Module 5 waarin je de lokale antwoorden hebt opgeslagen. Controleer voor elke test het volgende:
 
-- Heeft het antwoord dezelfde **structuur** (fit score, gap cards, roadmap)?
-- Volgt het dezelfde **score rubric** (100-punten uitsplitsing)?
-- Zijn **Microsoft Learn URL's** nog aanwezig in gap cards?
-- Is er **één gap card per ontbrekende vaardigheid** (niet ingekort)?
+- Heeft het antwoord **dezelfde structuur** (passendheidsscore, vaardigheidskaarten, leertraject)?
+- Volgt het **dezelfde beoordelingsnorm** (uitsplitsing van 100 punten)?
+- Zijn de **Microsoft Learn-URL's** nog steeds aanwezig op de vaardigheidskaarten?
+- Is er **één vaardigheidskaart per ontbrekende vaardigheid** (zonder afkapping?)?
 
-> **Kleine woordkeuzeverschillen zijn normaal** - het model is niet-deterministisch. Focus op structuur, consistente scoring en MCP-tool gebruik.
+> **Kleine verschillen in formulering zijn normaal** - het model is niet-deterministisch. Let op de structuur, consistentie van de scores en het gebruik van MCP-hulpmiddelen.
 
 ---
 
-## Optie B: Test in het Foundry-portaal
+## Optie B: testen in de Foundry Portal
 
-Het [Foundry-portaal](https://ai.azure.com) biedt een webgebaseerde playground die handig is om te delen met teamleden of belanghebbenden.
+De [Foundry Portal](https://ai.azure.com) biedt een webgebaseerde Playground die handig is om te delen met teamleden of belanghebbenden.
 
-### Stap 1: Open het Foundry-portaal
+### Stap 1: open de Foundry Portal
 
 1. Open je browser en ga naar [https://ai.azure.com](https://ai.azure.com).
-2. Meld je aan met hetzelfde Azure-account dat je tijdens de workshop hebt gebruikt.
+2. Meld je aan met hetzelfde Azure-account dat je tijdens de hele workshop hebt gebruikt.
 
-### Stap 2: Navigeer naar je project
+### Stap 2: navigeer naar je project
 
-1. Zoek op de startpagina in de linkerzijbalk naar **Recent projects**.
-2. Klik op de naam van je project (bijv. `workshop-agents`).
-3. Zie je het niet, klik dan op **All projects** en zoek het op.
+1. Zoek op de startpagina naar **Recente projecten** in de linkerzijbalk.
+2. Klik op de naam van je project (bijvoorbeeld `workshop-agents`).
+3. Als je het niet ziet, klik je op **Alle projecten** en zoek je ernaar.
 
-### Stap 3: Zoek je gedeployde agent
+### Stap 3: zoek je geïmplementeerde agent
 
-1. Klik in de linker navigatie van het project op **Build** → **Agents** (of zoek de sectie **Agents**).
-2. Je ziet een lijst met agents. Zoek je gedeployde agent (bijv. `resume-job-fit-evaluator`).
-3. Klik op de agentnaam om de detailpagina te openen.
+1. Klik in de linkernavigatie van het project op **Bouwen** → **Agents** (of zoek naar het gedeelte **Agents** .).
+2. Je ziet een lijst met agents. Zoek je geïmplementeerde agent (bijvoorbeeld `PersonalCareerCopilot`).
+3. Klik op de naam van de agent om de detailpagina te openen.
 
-### Stap 4: Open de Playground
+### Stap 4: open Playground
 
-1. Kijk op de topwerkbalk van de agent detailpagina.
-2. Klik op **Open in playground** (of **Try in playground**).
-3. Er opent een chatinterface.
+1. De agentpagina wordt geopend op het tabblad **Playground** . Als een ander tabblad is geselecteerd, klik je op **Playground**.
+2. Controleer of de **Versie** selector rechtsboven de versie weergeeft die je zojuist hebt geïmplementeerd.
+3. Er wordt een chatinterface geopend.
 
-### Stap 5: Voer dezelfde smoke tests uit
+### Stap 5: voer dezelfde rooktests uit
 
-Herhaal alle 3 tests uit het VS Code Playground-gedeelte hierboven. Vergelijk elk antwoord met zowel de lokale resultaten (Module 5) als de VS Code Playground-resultaten (Optie A hierboven).
-
----
-
-## Multi-agent specifieke verificatie
-
-Naast basiscorrectheid, verifieer deze multi-agent-specifieke gedragingen:
-
-### MCP tool uitvoering
-
-| Controle | Hoe te verifiëren | Voldoet aan voorwaarde |
-|-------|---------------|----------------|
-| MCP-oproepen slagen | Gap cards bevatten `learn.microsoft.com` URL's | Echt URL's, geen fallback-berichten |
-| Meerdere MCP-oproepen | Elke High/Middle-prioriteit gap heeft resources | Niet alleen de eerste gap card |
-| MCP fallback werkt | Bij ontbrekende URL's fallback-tekst controleren | Agent produceert nog steeds gap cards (met of zonder URL's) |
-
-### Agent coördinatie
-
-| Controle | Hoe te verifiëren | Voldoet aan voorwaarde |
-|-------|---------------|----------------|
-| Alle 4 agents draaiden | Output bevat fit score EN gap cards | Score komt van MatchingAgent, cards van GapAnalyzer |
-| Sequentiële uitvoering | Reactietijd is redelijk (< 2 min) | Als > 3 min, controleer foutmeldingen in terminal log |
-| Dataflow integriteit | Gap cards refereren aan skills uit matching rapport | Geen gehallucineerde skills die niet in de JD staan |
+Herhaal alle 3 tests uit het bovenstaande gedeelte VS Code Playground. Vergelijk elk antwoord met zowel de lokale resultaten (Module 5) als de resultaten van VS Code Playground (uit Optie A).
 
 ---
 
-## Validatie rubric
+## Specifieke verificatie voor meerdere agents
 
-Gebruik deze rubric om het gehoste gedrag van je multi-agent workflow te evalueren:
+Controleer naast de algemene juistheid ook het volgende gedrag dat specifiek is voor meerdere agents:
 
-| # | Criteria | Voldoet aan voorwaarde | Voldoet? |
+### Uitvoering van MCP-hulpmiddelen
+
+| Controle | Zo verifieer je dit | Voorwaarde voor slagen |
+|-------|---------------|----------------|
+| MCP-aanroepen slagen | De vaardigheidskaarten bevatten `learn.microsoft.com` URL's | Echte URL's, geen terugvalberichten |
+| Meerdere MCP-aanroepen | Elke vaardigheid met prioriteit Hoog/of Gemiddeld heeft bronnen | Niet alleen de eerste vaardigheidskaart |
+| MCP-terugval werkt | Als URL's ontbreken, controleer dan op terugvaltekst | De agent genereert nog steeds vaardigheidskaarten (met of zonder URL's) |
+
+### Coördinatie tussen agents
+
+| Controle | Zo verifieer je dit | Voorwaarde voor slagen |
+|-------|---------------|----------------|
+| Alle 4 agents zijn uitgevoerd | De uitvoer bevat zowel een passendheidsscore ALS vaardigheidskaarten | De score komt van MatchingAgent, de kaarten van GapAnalyzer |
+| Sequentiële uitvoering | De responstijd is redelijk (< 2 min) | Als > 3 min, controleer dan het terminallogboek op fouten |
+| Integriteit van de gegevensstroom | Vaardigheidskaarten verwijzen naar vaardigheden uit het matchingrapport | Geen verzonnen vaardigheden die niet in de vacatureomschrijving staan |
+
+---
+
+## Beoordelingsrubriek
+
+Gebruik deze rubriek om het gedrag van je gehoste multi-agentworkflow te beoordelen:
+
+| # | Criteria | Voorwaarde voor slagen | Geslaagd? |
 |---|----------|---------------|-------|
-| 1 | **Functionele correctheid** | Agent reageert op cv + JD met fit score en gap analyse | |
-| 2 | **Consistentie in scoring** | Fit score gebruikt 100-puntsschaal met uitsplitsende berekening | |
-| 3 | **Volledigheid gap cards** | Één kaart per ontbrekende vaardigheid (niet afgekapt of gecombineerd) | |
-| 4 | **Integratie MCP tool** | Gap cards bevatten echte Microsoft Learn URL's | |
-| 5 | **Structurele consistentie** | Output structuur komt overeen tussen lokaal en gehost | |
-| 6 | **Reactietijd** | Gehoste agent reageert binnen 2 minuten voor volledige beoordeling | |
-| 7 | **Geen fouten** | Geen HTTP 500 fouten, time-outs of lege reacties | |
+| 1 | **Functionele juistheid** | De agent reageert op het cv + de vacatureomschrijving met een passendheidsscore en een analyse van vaardigheidstekorten | |
+| 2 | **Consistentie van scores** | De passendheidsscore gebruikt een schaal van 100 punten met een uitsplitsing van de berekening | |
+| 3 | **Volledigheid van vaardigheidskaarten** | Eén kaart per ontbrekende vaardigheid (niet afgekapt of samengevoegd) | |
+| 4 | **Integratie van MCP-hulpmiddelen** | Vaardigheidskaarten bevatten echte Microsoft Learn-URL's | |
+| 5 | **Structurele consistentie** | De uitvoerstructuur komt overeen tussen lokale en gehoste uitvoeringen | |
+| 6 | **Responstijd** | De gehoste agent reageert binnen 2 minuten op een volledige beoordeling | |
+| 7 | **Geen fouten** | Geen HTTP 500-fouten, time-outs of lege antwoorden | |
 
-> Een "voldoet" betekent dat aan alle 7 criteria wordt voldaan voor alle 3 smoke tests in ten minste één playground (VS Code of Portaal).
+> Een "geslaagd" betekent dat aan alle 7 criteria is voldaan voor alle 3 rooktests in ten minste één Playground (VS Code of Portal).
 
 ---
 
-## Problemen oplossen met playground
+## Problemen met Playground oplossen
 
-| Symptom | Waarschijnlijke oorzaak | Oplossing |
+| Symptoom | Waarschijnlijke oorzaak | Oplossing |
 |---------|-------------|-----|
-| Playground laadt niet | Container niet in `active` staat | Ga terug naar [Module 6](06-deploy-to-foundry.md), controleer deploystatus. Wacht als `creating` |
-| Agent geeft lege respons | Model deployment naam komt niet overeen | Controleer `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` komt overeen met je gedeployde model |
-| Agent geeft foutmelding | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) permissie ontbreekt | Wijs **[Foundry User](https://aka.ms/foundry-ext-project-role)** toe (voorheen Azure AI User) op projectniveau |
-| Geen Microsoft Learn URL's in gap cards | MCP uitgaand verkeer geblokkeerd of MCP server onbereikbaar | Controleer of container toegang heeft tot `learn.microsoft.com`. Zie [Module 8](08-troubleshooting.md) |
-| Slechts 1 gap card (afgekapt) | GapAnalyzer instructies missen "CRITICAL" blok | Bekijk [Module 3, Stap 2.4](03-configure-agents.md) |
-| Fit score sterk verschillend van lokaal | Ander model of instructies gedeployd | Vergelijk `agent.yaml` env vars met lokale `.env`. Herdeploy indien nodig |
-| "Agent niet gevonden" in Portaal | Deployment is nog aan het propagateren of mislukt | Wacht 2 minuten, vernieuw de pagina. Bij uitblijven herdeploy uit [Module 6](06-deploy-to-foundry.md) |
+| Playground wordt niet geladen | Container heeft niet de status `active` de juiste | Ga terug naar [Module 6](06-deploy-to-foundry.md), controleer de implementatiestatus. Wacht als `creating` |
+| Agent geeft een leeg antwoord | Naam van modelimplementatie komt niet overeen | Controleer of `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` overeenkomt met je geïmplementeerde model |
+| Agent geeft een foutmelding | [RBAC-](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) machtiging ontbreekt | Wijs de rol **[Foundry User](https://aka.ms/foundry-ext-project-role)** (voorheen Azure AI User) toe op projectniveau |
+| Geen Microsoft Learn-URL's op vaardigheidskaarten | Uitgaande MCP-verbinding geblokkeerd of MCP-server niet beschikbaar | Controleer of de container verbinding kan maken met `learn.microsoft.com`. Zie [Module 8](08-troubleshooting.md) |
+| Slechts 1 vaardigheidskaart (afgekapt) | Instructies voor GapAnalyzer missen het blok "CRITICAL" | Raadpleeg [Module 3, stap 2.4](03-configure-agents.md) |
+| Passendheidsscore wijkt sterk af van lokaal | Ander model of andere instructies geïmplementeerd | Vergelijk de `agent.yaml` omgevingsvariabelen met lokaal `.env`. Implementeer zo nodig opnieuw |
+| "Agent niet gevonden" in Portal | Implementatie wordt nog doorgevoerd of is mislukt | Wacht 2 minuten en vernieuw de pagina. Ontbreekt de agent nog steeds, implementeer dan opnieuw vanuit [Module 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Controlepunt
 
-- [ ] Agent getest in VS Code Playground - alle 3 smoke tests geslaagd
-- [ ] Agent getest in [Foundry Portal](https://ai.azure.com) Playground - alle 3 smoke tests geslaagd
-- [ ] Antwoorden zijn structureel consistent met lokaal testen (fit score, gap cards, roadmap)
-- [ ] Microsoft Learn URL's zijn aanwezig in gap cards (MCP tool werkt in gehoste omgeving)
-- [ ] Één gap card per ontbrekende vaardigheid (geen truncatie)
-- [ ] Geen fouten of time-outs tijdens testen
-- [ ] Validatie rubric ingevuld (alle 7 criteria voldaan)
+- [ ] Agent getest in VS Code Playground - alle 3 rooktests geslaagd
+- [ ] Agent getest in [Foundry Portal](https://ai.azure.com) Playground - alle 3 rooktests geslaagd
+- [ ] Antwoorden zijn structureel consistent met lokale tests (passendheidsscore, vaardigheidskaarten, leertraject)
+- [ ] Microsoft Learn-URL's zijn aanwezig op vaardigheidskaarten (MCP-hulpmiddel werkt in de gehoste omgeving)
+- [ ] Eén vaardigheidskaart per ontbrekende vaardigheid (geen afkapping)
+- [ ] Geen fouten of time-outs tijdens het testen
+- [ ] Beoordelingsrubriek ingevuld (alle 7 criteria geslaagd)
 
 ---
 
-**Vorige:** [06 - Deploy naar Foundry](06-deploy-to-foundry.md) · **Volgende:** [08 - Problemen oplossen →](08-troubleshooting.md)
+**Vorige:** [06 - Implementeren in Foundry](06-deploy-to-foundry.md) · **Volgende:** [08 - Problemen oplossen →](08-troubleshooting.md)
 
 ---
 

@@ -1,53 +1,53 @@
-# Module 7 - Tóm tắt & Các bước tiếp theo
+# Mô-đun 7 - Tóm tắt & Các bước tiếp theo
 
 ⏱️ ~5 phút
 
-**Chúc mừng!** Bạn đã xây dựng, kiểm thử, và (nếu theo Lộ trình A) triển khai một đại lý AI được lưu trữ sử dụng Microsoft Foundry và Bộ công cụ Foundry cho VS Code.
+**Chúc mừng!** Bạn đã xây dựng, kiểm thử và (nếu đang theo Lộ trình A) triển khai một tác tử AI được lưu trữ bằng Microsoft Foundry và Foundry Toolkit cho VS Code.
 
 ---
 
-## Những gì bạn đã xây dựng
+## Bạn đã xây dựng gì
 
-Một đại lý **"Giải thích Như Tôi Là Giám đốc"** mà:
-- Nhận báo cáo sự cố kỹ thuật hoặc cập nhật vận hành qua HTTP (`POST /responses`)
-- Dịch chúng thành tóm tắt ngôn ngữ đơn giản dành cho giám đốc
-- Tuân theo định dạng đầu ra có cấu trúc (Chuyện đã xảy ra / Tác động kinh doanh / Bước tiếp theo)
-- Từ chối các yêu cầu ngoài chủ đề và các cố gắng tiêm lệnh nhắc
-- Chạy như một đại lý lưu trữ trong container trên Dịch vụ Đại lý Foundry của Microsoft
+Một **"Giải thích như thể tôi là lãnh đạo cấp cao"** tác tử có thể:
+- Nhận báo cáo sự cố kỹ thuật hoặc thông tin cập nhật hoạt động qua HTTP (`POST /responses`)
+- Chuyển chúng thành bản tóm tắt dễ hiểu dành cho lãnh đạo
+- Tuân theo định dạng đầu ra có cấu trúc (Điều gì đã xảy ra / Tác động đến doanh nghiệp / Bước tiếp theo)
+- Từ chối các yêu cầu ngoài chủ đề và những nỗ lực chèn lời nhắc
+- Chạy dưới dạng tác tử được lưu trữ trong vùng chứa trên Microsoft Foundry Agent Service
 
 ---
 
 ## Các khái niệm chính đã học
 
-| Khái niệm | Những gì bạn đã thực hành |
+| Khái niệm | Bạn đã thực hành gì |
 |---------|-------------------|
-| **Kiến trúc Agent Framework** | Pipeline `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Vòng đời Đại lý lưu trữ** | Scaffold → Cấu hình → Kiểm thử cục bộ → Triển khai → Xác minh trên đám mây |
-| **Kỹ thuật prompt cho hệ thống** | Vai trò, đối tượng, định dạng đầu ra, quy tắc, giới hạn an toàn, và ví dụ |
-| **Khác biệt giữa cục bộ và lưu trữ** | Định danh (chứng chỉ cá nhân so với định danh quản lý), điểm cuối, đường mạng |
-| **Ranh giới an toàn** | Phòng chống tiêm prompt, tuân thủ vai trò, xử lý uyển chuyển các trường hợp cạnh |
-| **Quy trình làm việc Foundry Toolkit** | Tạo dự án, triển khai mô hình, scaffold đại lý, Agent Inspector, triển khai một lần nhấp |
+| **Kiến trúc Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` pipeline |
+| **Vòng đời Hosted Agent** | Khởi tạo khung → Cấu hình → Kiểm thử cục bộ → Triển khai → Xác minh |
+| **Kỹ thuật xây dựng lời nhắc hệ thống** | Vai trò, đối tượng, định dạng đầu ra, quy tắc, ràng buộc an toàn và ví dụ |
+| **Khác biệt giữa cục bộ và được lưu trữ** | Danh tính (thông tin xác thực cá nhân so với danh tính được quản lý), điểm cuối, đường dẫn mạng |
+| **Ranh giới an toàn** | Phòng vệ trước hành vi chèn lời nhắc, tuân thủ vai trò, xử lý linh hoạt các trường hợp ngoại lệ |
+| **Quy trình làm việc với Foundry Toolkit** | Tạo dự án, triển khai mô hình, khởi tạo khung tác tử, Agent Inspector, triển khai chỉ với một cú nhấp |
 
 ---
 
-## Những gì bạn đã hoàn thành
+## Bạn đã hoàn thành
 
-### Lộ trình A (Đăng ký Foundry)
+### Lộ trình A (Gói đăng ký Foundry)
 
-- [x] Thiết lập Foundry Toolkit và tạo dự án Foundry với mô hình đã triển khai
-- [x] Scaffold đại lý lưu trữ với cấu trúc dự án tự động tạo
-- [x] Viết hướng dẫn đại lý có cấu trúc với các quy tắc an toàn
-- [x] Kiểm thử cục bộ với 3 kịch bản chức năng (Agent Inspector)
-- [x] Triển khai lên Dịch vụ Đại lý Foundry (containerized)
-- [x] Xác minh trên playground đám mây với 4 bài kiểm tra trường hợp cạnh / an toàn
+- [x] Thiết lập Foundry Toolkit và tạo dự án Foundry có mô hình đã triển khai
+- [x] Khởi tạo khung cho tác tử được lưu trữ với cấu trúc dự án tự động tạo
+- [x] Soạn hướng dẫn có cấu trúc cho tác tử, kèm quy tắc an toàn
+- [x] Kiểm thử cục bộ với 3 tình huống chức năng (Agent Inspector)
+- [x] Triển khai lên Foundry Agent Service (được đóng gói trong vùng chứa)
+- [x] Xác minh trên môi trường thử nghiệm đám mây với 4 trường hợp ngoại lệ/kiểm thử an toàn
 
 ### Lộ trình B (Foundry Local)
 
 - [x] Thiết lập Foundry Toolkit với điểm cuối mô hình cục bộ
-- [x] Scaffold dự án đại lý lưu trữ
-- [x] Viết hướng dẫn đại lý có cấu trúc với các quy tắc an toàn
-- [x] Kiểm thử cục bộ với 3 kịch bản chức năng
-- [x] Xác thực hành vi đại lý mà không cần tài nguyên đám mây
+- [x] Khởi tạo khung cho dự án tác tử được lưu trữ
+- [x] Soạn hướng dẫn có cấu trúc cho tác tử, kèm quy tắc an toàn
+- [x] Kiểm thử cục bộ với 3 tình huống chức năng
+- [x] Xác thực hành vi của tác tử mà không cần tài nguyên đám mây
 
 ---
 
@@ -57,56 +57,56 @@ Một đại lý **"Giải thích Như Tôi Là Giám đốc"** mà:
 
 | Tài nguyên | Mô tả |
 |----------|-------------|
-| **[Lab 02 - Điều phối đa đại lý](../../lab02-multi-agent/docs/README.md)** | Xây dựng quy trình 4 đại lý (Resume → Đánh giá phù hợp công việc) với các mẫu điều phối |
-| **[Thêm công cụ vào đại lý của bạn](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Kết nối API, cơ sở dữ liệu, hoặc hàm tùy chỉnh qua Công cụ Catalog |
-| **[Thêm kiến thức (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Nền tảng cho đại lý với tài liệu, kho vector, hoặc tìm kiếm Bing |
-| **[Tài liệu Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Tham khảo đầy đủ nền tảng |
-| **[Tham khảo SDK Agent Framework](https://learn.microsoft.com/agent-framework/)** | Tài liệu API cho gói `agent-framework` |
-| **[Foundry Toolkit - Những cập nhật mới](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Ghi chú phát hành và nhật ký thay đổi tiện ích mở rộng |
+| **[Bài thực hành 02 - Điều phối nhiều tác tử](../../lab02-multi-agent/docs/README.md)** | Xây dựng quy trình gồm 4 tác tử (Sơ yếu lý lịch → Đánh giá mức độ phù hợp với công việc) bằng các mẫu điều phối |
+| **[Thêm công cụ vào tác tử](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Kết nối API, cơ sở dữ liệu hoặc hàm tùy chỉnh qua Tool Catalog |
+| **[Thêm kiến thức (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Bổ sung thông tin nền cho tác tử bằng tài liệu, kho vectơ hoặc tìm kiếm Bing |
+| **[Tài liệu Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Tài liệu tham khảo đầy đủ về nền tảng |
+| **[Tài liệu tham khảo Agent Framework SDK](https://learn.microsoft.com/agent-framework/)** | Tài liệu API cho `agent-framework` gói |
+| **[Foundry Toolkit - Có gì mới](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Ghi chú phát hành và nhật ký thay đổi của phần mở rộng |
 
-### Ý tưởng mở rộng đại lý của bạn
+### Ý tưởng mở rộng tác tử của bạn
 
-- **Thêm công cụ ngày tháng** - Cho phép đại lý bao gồm ngữ cảnh "tính đến hôm nay" trong tóm tắt
-- **Kết nối với cơ sở dữ liệu sự cố** - Lấy thông tin sự cố thực tế qua hàm công cụ
-- **Thêm công cụ nguồn Bing** - Cho phép đại lý tra cứu tin tức gần đây để bổ sung ngữ cảnh
-- **Thử mô hình khác nhau** - So sánh chất lượng đầu ra `gpt-4.1` và `gpt-4.1-mini`
-- **Đánh giá với Foundry** - Dùng tính năng Đánh giá để đo lường chất lượng đại lý ở quy mô lớn
+- **Thêm công cụ ngày tháng** - Cho phép tác tử bổ sung ngữ cảnh “tính đến hôm nay” vào bản tóm tắt
+- **Kết nối với cơ sở dữ liệu sự cố** - Lấy thông tin sự cố thực tế thông qua một hàm công cụ
+- **Thêm công cụ cung cấp thông tin nền từ Bing** - Cho phép tác tử tra cứu tin tức mới nhất để bổ sung ngữ cảnh
+- **Thử các mô hình khác nhau** - So sánh `gpt-4.1` với `gpt-4.1-mini` chất lượng đầu ra
+- **Đánh giá bằng Foundry** - Dùng tính năng Evaluations để đo lường chất lượng tác tử ở quy mô lớn
 
 ### Dành cho người dùng Lộ trình B: Nâng cấp lên triển khai đám mây
 
-Khi bạn sẵn sàng triển khai lên đám mây:
-1. Đăng ký Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Hoàn thành [Module 01, Thiết lập](01-setup.md#step-2-set-up-based-on-your-access) (tạo dự án, triển khai mô hình, gán RBAC)
-3. Cập nhật `.env` với điểm cuối dự án Foundry và tên triển khai mô hình
-4. Tiếp tục từ [Module 05 - Triển khai lên Foundry](05-deploy-to-foundry.md)
+Khi sẵn sàng triển khai lên đám mây:
+1. Tạo gói đăng ký Azure ([azure.microsoft.com/miễn phí](https://azure.microsoft.com/free/))
+2. Hoàn thành [Mô-đun 01, Thiết lập](01-setup.md#step-2-set-up-based-on-your-access) (tạo dự án, triển khai mô hình, gán RBAC)
+3. Cập nhật `.env` bằng điểm cuối dự án Foundry và tên triển khai mô hình
+4. Tiếp tục từ [Mô-đun 05 - Triển khai lên Foundry](05-deploy-to-foundry.md)
 
 ---
 
-## Dọn dẹp tài nguyên (tuỳ chọn)
+## Dọn dẹp tài nguyên (không bắt buộc)
 
-Nếu bạn muốn xóa các tài nguyên Azure đã tạo trong khóa học này:
+Nếu muốn xóa các tài nguyên Azure đã tạo trong buổi thực hành này:
 
-### Tuỳ chọn 1: Xóa nhóm tài nguyên (xóa mọi thứ)
+### Tùy chọn 1: Xóa nhóm tài nguyên (xóa mọi thứ)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Tuỳ chọn 2: Xóa chỉ đại lý lưu trữ
+### Tùy chọn 2: Chỉ xóa tác tử được lưu trữ
 
-1. Mở [ai.azure.com](https://ai.azure.com) → dự án của bạn → **Xây dựng** → **Các đại lý**.
-2. Nhấp vào đại lý của bạn → nhấp **Xóa**.
+1. Mở [ai.azure.com](https://ai.azure.com) → dự án của bạn → **Xây dựng** → **Tác tử**.
+2. Nhấp vào tác tử của bạn → nhấp **Xóa**.
 
-### Tuỳ chọn 3: Xóa triển khai mô hình
+### Tùy chọn 3: Xóa triển khai mô hình
 
-1. Trong thanh bên Foundry, mở rộng dự án của bạn → **Mô hình**.
-2. Nhấp phải vào triển khai mô hình → **Xóa**.
+1. Trong thanh bên của Foundry, mở rộng dự án của bạn → **Mô hình**.
+2. Nhấp chuột phải vào triển khai mô hình → **Xóa**.
 
-> **Lưu ý chi phí:** Đại lý lưu trữ chỉ phát sinh chi phí khi đang chạy. Nếu bạn dừng hoặc xóa đại lý, sẽ không còn phí phát sinh. Việc triển khai mô hình có thể phát sinh phí nhỏ cho dung lượng đặt trước - hãy xóa nếu bạn đã hoàn tất.
+> **Lưu ý về chi phí:** Tác tử được lưu trữ chỉ phát sinh chi phí khi đang chạy. Nếu bạn dừng hoặc xóa tác tử, sẽ không có phí định kỳ. Triển khai mô hình có thể phát sinh một khoản phí nhỏ cho dung lượng được đặt trước — hãy xóa triển khai nếu bạn không còn cần dùng.
 
 ---
 
-**Trước đó:** [06 - Xác minh trên Playground](06-verify-in-playground.md) · **Tiếp theo:** [08 - Khắc phục sự cố (Tham khảo) →](08-troubleshooting.md)
+**Trước:** [06 - Xác minh trong Playground](06-verify-in-playground.md) · **Tiếp:** [08 - Khắc phục sự cố (Tài liệu tham khảo) →](08-troubleshooting.md)
 
 ---
 

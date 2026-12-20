@@ -1,92 +1,92 @@
-# 7. modul - Összefoglaló és következő lépések
+# 7. modul – Összefoglalás és következő lépések
 
 ⏱️ ~5 perc
 
-**Gratulálunk!** Létrehoztál, teszteltél, és (ha az A útvonalon vagy) üzembe helyeztél egy hosztolt AI ügynököt a Microsoft Foundry és a Foundry Toolkit for VS Code segítségével.
+**Gratulálunk!** Létrehoztál, teszteltél és (ha az A útvonalon haladsz) üzembe helyeztél egy hosztolt AI-ügynököt a Microsoft Foundry és a Foundry Toolkit for VS Code használatával.
 
 ---
 
 ## Amit létrehoztál
 
-Egy **„Magyarázd el, mintha vezető lennék”** ügynököt, amely:
-- Műszaki eseményjelentéseket vagy operatív frissítéseket fogad HTTP-n keresztül (`POST /responses`)
-- Egyszerű, vezetői összefoglalókra fordítja őket
-- Egy strukturált kimeneti formátumot követ (Mi történt / Üzleti hatás / Következő lépés)
-- Elutasítja a témán kívüli kéréseket és a prompt injekciós kísérleteket
-- Konténerizált hosztolt ügynökként fut a Microsoft Foundry Agent Service-ben
+Egy **"Magyarázd el úgy, mintha vezető lennék"** ügynököt, amely:
+- HTTP-n keresztül fogad műszaki incidensjelentéseket vagy működési frissítéseket (`POST /responses`)
+- Ezeket közérthető vezetői összefoglalókká alakítja
+- Strukturált kimeneti formátumot követ (Mi történt / Üzleti hatás / Következő lépés)
+- Elutasítja a témán kívüli kéréseket és a promptinjekciós kísérleteket
+- Konténerizált, hosztolt ügynökként fut a Microsoft Foundry Agent Service-ben
 
 ---
 
-## Fontos fogalmak, amiket megtanultál
+## Elsajátított alapfogalmak
 
-| Fogalom | Mit gyakoroltál |
+| Fogalom | Amit gyakoroltál |
 |---------|-------------------|
-| **Agent Framework architektúra** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` folyamat |
-| **Hosztolt ügynök életciklus** | Vázlatkészítés → Konfigurálás → Helyi tesztelés → Üzembe helyezés → Felhőben ellenőrzés |
-| **Rendszer prompt tervezés** | Szerep, célközönség, kimeneti formátum, szabályok, biztonsági korlátok, példák |
-| **Helyi vs. hosztolt különbségek** | Identitás (személyes hitelesítő vs. kezelt identitás), végpont, hálózati útvonal |
-| **Biztonsági határok** | Prompt injekció elleni védelem, szerep megtartása, szélsőséges helyzetek elegáns kezelése |
-| **Foundry Toolkit munkafolyamat** | Projekt létrehozása, modell üzembe helyezése, ügynök vázlatkészítése, Agent Inspector, egérkattintásos üzembe helyezés |
+| **Az Agent Framework architektúrája** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` folyamat |
+| **A hosztolt ügynök életciklusa** | Váz létrehozása → Konfigurálás → Helyi tesztelés → Üzembe helyezés → Ellenőrzés a felhőben |
+| **Rendszerprompt-tervezés** | Szerep, célközönség, kimeneti formátum, szabályok, biztonsági korlátozások és példák |
+| **Helyi és hosztolt környezet közötti különbségek** | Identitás (személyes hitelesítő adat vagy felügyelt identitás), végpont, hálózati útvonal |
+| **Biztonsági korlátok** | Védekezés a promptinjekció ellen, szerepkövetés, szélső esetek megfelelő kezelése |
+| **A Foundry Toolkit munkafolyamata** | Projekt létrehozása, modell üzembe helyezése, ügynökváz létrehozása, Agent Inspector, üzembe helyezés egyetlen kattintással |
 
 ---
 
-## Amit befejeztél
+## Amit elvégeztél
 
-### A út (Foundry előfizetés)
+### A útvonal (Foundry-előfizetés)
 
-- [x] Beállítottad a Foundry Toolkit-et és létrehoztál egy Foundry projektet egy üzembe helyezett modellel
-- [x] Vázoltál egy hosztolt ügynököt automatikusan generált projektstruktúrával
-- [x] Megírtál strukturált ügynök utasításokat biztonsági szabályokkal
-- [x] Helyileg tesztelted három funkcionális forgatókönyvvel (Agent Inspector)
+- [x] Beállítottad a Foundry Toolkitet, létrehoztál egy Foundry-projektet üzembe helyezett modellel
+- [x] Létrehoztál egy hosztolt ügynökvázat automatikusan generált projektstruktúrával
+- [x] Biztonsági szabályokat tartalmazó, strukturált utasításokat írtál az ügynöknek
+- [x] Helyileg tesztelted 3 működési forgatókönyvvel (Agent Inspector)
 - [x] Üzembe helyezted a Foundry Agent Service-ben (konténerizált)
-- [x] Felhős környezetben ellenőrizted négy szélsőséges/biztonsági teszttel
+- [x] Ellenőrizted a felhőbeli játszótéren 4 szélső esetet vizsgáló/biztonsági teszttel
 
-### B út (Foundry Local)
+### B útvonal (Foundry Local)
 
-- [x] Beállítottad a Foundry Toolkit-et helyi modell végponttal
-- [x] Vázoltál egy hosztolt ügynök projektet
-- [x] Megírtál strukturált ügynök utasításokat biztonsági szabályokkal
-- [x] Helyileg tesztelted három funkcionális forgatókönyvvel
-- [x] Ellenőrizted az ügynök viselkedését felhő alapú erőforrások nélkül
+- [x] Beállítottad a Foundry Toolkitet egy helyi modellvégponttal
+- [x] Létrehoztál egy hosztolt ügynökprojektet
+- [x] Biztonsági szabályokat tartalmazó, strukturált utasításokat írtál az ügynöknek
+- [x] Helyileg tesztelted 3 működési forgatókönyvvel
+- [x] Ellenőrizted az ügynök viselkedését felhőerőforrások nélkül
 
 ---
 
 ## Következő lépések
 
-### Tanulás folytatása
+### Folytasd a tanulást
 
-| Forrás | Leírás |
+| Erőforrás | Leírás |
 |----------|-------------|
-| **[Lab 02 - Multi-Agent Orchestration](../../lab02-multi-agent/docs/README.md)** | Négy ügynökös munkafolyamat építése (Önéletrajz → Munkaalkalmasság értékelő) összehangolási mintákkal |
-| **[Eszközök hozzáadása az ügynöködhöz](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | API-k, adatbázisok vagy egyedi funkciók csatlakoztatása az Eszköztár segítségével |
-| **[Tudás hozzáadása (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Ügynököd megalapozása dokumentumokkal, vektortárolókkal vagy Bing kereséssel |
-| **[Microsoft Foundry dokumentáció](https://learn.microsoft.com/azure/foundry/)** | Teljes platform referencia |
-| **[Agent Framework SDK referencia](https://learn.microsoft.com/agent-framework/)** | `agent-framework` csomag API dokumentáció |
-| **[Foundry Toolkit - Újdonságok](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Bővítmény kiadási jegyzetek és változásnapló |
+| **[02. labor – Többügynökös összehangolás](../../lab02-multi-agent/docs/README.md)** | Hozz létre egy 4 ügynökből álló munkafolyamatot (Önéletrajz → Álláshoz való illeszkedés értékelő) összehangolási mintákkal |
+| **[Adj eszközöket az ügynöködhöz](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Kapcsolj hozzá API-kat, adatbázisokat vagy egyéni függvényeket az Eszközkatalóguson keresztül |
+| **[Adj hozzá tudásanyagot (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Alapozd meg az ügynök válaszait dokumentumokkal, vektortárolókkal vagy Bing-kereséssel |
+| **[A Microsoft Foundry dokumentációja](https://learn.microsoft.com/azure/foundry/)** | A platform teljes referenciája |
+| **[Az Agent Framework SDK referenciája](https://learn.microsoft.com/agent-framework/)** | API-dokumentáció a `agent-framework` csomaghoz |
+| **[Foundry Toolkit – Újdonságok](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Bővítménykiadások megjegyzései és változásnaplója |
 
-### Ötletek az ügynököd bővítéséhez
+### Ötletek az ügynököd továbbfejlesztéséhez
 
-- **Adj hozzá dátumeszközt** - Engedd, hogy az ügynök „mai napon” kontextust foglaljon összegekbe
-- **Csatlakozz egy eseményadatbázishoz** - Valós eseményadatokat húzz eszköz funkción keresztül
-- **Adj hozzá Bing megalapozó eszközt** - Engedd, hogy az ügynök frissebb híreket nézzen meg további kontextusért
-- **Próbálj ki különböző modelleket** - Hasonlítsd össze a `gpt-4.1` és `gpt-4.1-mini` kimeneti minőségét
-- **Értékeld a Foundry segítségével** - Használd az Értékelések funkciót az ügynök minőségének mérése érdekében nagy skálán
+- **Adj hozzá dátumkezelő eszközt** – Az ügynök az összefoglalókban jelezheti, hogy „a mai napon” mi a helyzet
+- **Kapcsold össze egy incidensadatbázissal** – Eszközfüggvényen keresztül kérhet le valós incidensadatokat
+- **Adj hozzá Bing-alapú háttérinformáció-kereső eszközt** – Az ügynök további kontextusért rákereshet a friss hírekre
+- **Próbálj ki különböző modelleket** – Hasonlítsd össze a `gpt-4.1` és a `gpt-4.1-mini` kimenetének minőségét
+- **Értékeld a Foundry használatával** – Az Értékelések funkcióval nagy léptékben mérheted az ügynök minőségét
 
-### B útvonal használóinak: Frissítés felhős üzembe helyezésre
+### B útvonalon haladóknak: áttérés felhőbeli üzembe helyezésre
 
-Ha készen állsz a felhőbe történő telepítésre:
-1. Szerezz egy Azure előfizetést ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Fejezd be az [1. modult, Beállítás](01-setup.md#step-2-set-up-based-on-your-access) (projekt létrehozása, modell üzembe helyezése, RBAC hozzárendelése)
-3. Frissítsd a `.env` fájlodat a Foundry projekt végpontjával és a modell üzembe helyezés nevével
-4. Folytasd a [5. modul - Foundry-be telepítés](05-deploy-to-foundry.md) anyaggal
+Ha készen állsz a felhőbeli üzembe helyezésre:
+1. Szerezz be egy Azure-előfizetést ([azure.microsoft.com/ingyenes](https://azure.microsoft.com/free/))
+2. Végezd el a [01. modul – Beállítás](01-setup.md#step-2-set-up-based-on-your-access) (projekt létrehozása, modell üzembe helyezése, RBAC-hozzárendelés)
+3. Frissítsd a `.env` a Foundry-projekt végpontjával és az üzembe helyezett modell nevével
+4. Folytasd innen: [05. modul – Üzembe helyezés a Foundryban](05-deploy-to-foundry.md)
 
 ---
 
-## Erőforrások tisztítása (opcionális)
+## Erőforrások törlése (nem kötelező)
 
-Ha el szeretnéd távolítani az ebben a workshopban létrehozott Azure erőforrásokat:
+Ha el szeretnéd távolítani a műhelymunka során létrehozott Azure-erőforrásokat:
 
-### 1. lehetőség: Erőforráscsoport törlése (mindent eltávolít)
+### 1. lehetőség: Az erőforráscsoport törlése (mindent eltávolít)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
@@ -94,19 +94,19 @@ az group delete --name rg-hosted-agents-workshop --yes --no-wait
 
 ### 2. lehetőség: Csak a hosztolt ügynök törlése
 
-1. Nyisd meg az [ai.azure.com](https://ai.azure.com) oldalt → a projekted → **Build** → **Agents**.
-2. Kattints az ügynöködre → majd a **Törlés** gombra.
+1. Nyisd meg a [ai.azure.com](https://ai.azure.com) oldalt → a projektedet → **Létrehozás** → **Ügynökök**.
+2. Kattints az ügynöködre → kattints a **Törlés**.
 
-### 3. lehetőség: A modell üzembe helyezés törlése
+### 3. lehetőség: A modell üzembe helyezésének törlése
 
-1. A Foundry oldalsávban bontsd ki a projektedet → **Models**.
+1. A Foundry oldalsávján bontsd ki a projektedet → **Modellek**.
 2. Kattints jobb gombbal a modell üzembe helyezésére → **Törlés**.
 
-> **Költség megjegyzés:** A hosztolt ügynökök csak futás közben generálnak költséget. Ha leállítod vagy törlöd az ügynököt, nincs folyamatos díj. A modell üzembe helyezés kis díjat vonhat maga után a fenntartott kapacitásért — töröld, ha már nincs rá szükség.
+> **Költségekkel kapcsolatos megjegyzés:** A hosztolt ügynökök csak futás közben járnak költséggel. Ha leállítod vagy törlöd az ügynököt, nem keletkezik folyamatos díj. A modell üzembe helyezése kis díjjal járhat a lefoglalt kapacitásért – töröld, ha már nincs rá szükséged.
 
 ---
 
-**Előző:** [06 - Playground Ellenőrzés](06-verify-in-playground.md) · **Következő:** [08 - Hibakeresés (Referencia) →](08-troubleshooting.md)
+**Előző:** [06 – Ellenőrzés a játszótéren](06-verify-in-playground.md) · **Következő:** [08 – Hibaelhárítás (Referencia) →](08-troubleshooting.md)
 
 ---
 

@@ -1,62 +1,62 @@
-# 9. modul - Összefoglaló & Következő lépések
+# 9. modul – összefoglaló és következő lépések
 
 ⏱️ ~5 perc
 
-**Gratulálunk!** Elkészítetted, letesztelted, és (Path A esetén) üzembe helyezted egy többügynökös munkafolyamatot a Microsoft Foundry és a Foundry Toolkit for VS Code használatával.
+**Gratulálunk!** Felépítettél, teszteltél és (ha az A útvonalon vagy) üzembe helyeztél egy többügynökös munkafolyamatot a Microsoft Foundry és a Foundry Toolkit for VS Code használatával.
 
 ---
 
-## Amit építettél
+## Amit felépítettél
 
-A **Önéletrajz → Munkakör-alkalmasság értékelő** - egy többügynökös hosztolt munkafolyamat, amely:
-- Önéletrajzot + munkaköri leírást fogad HTTP-n keresztül (`POST /responses`)
-- Négy specializált ügynököt futtat egymás után - minden ügynök továbbítja az adatokat a következőnek
-- Visszaad egy alkalmassági pontszámot (0–100 bontásban), egy készség- és tanúsítványhiány listát, és egy személyre szabott tanulási térképet valódi Microsoft Learn linkekkel minden hiányhoz
-- Meghívja a Microsoft Learn MCP szervert (`https://learn.microsoft.com/api/mcp`), hogy hivatalos tanulási forrásokat szerezzen minden azonosított készséghiányhoz
-- Egyetlen konténerizált hosztolt ügynökként fut a Microsoft Foundry Agent Service-ben
-
----
-
-## Főbb tanult fogalmak
-
-| Fogalom | Mit gyakoroltál |
-|---------|---------------|
-| **Többügynökös koordináció** | `WorkflowBuilder` egymás utáni feldolgozási lánc `add_edge()` használatával |
-| **Ügynök specializáció** | Négy fókuszált ügynök jobb teljesítményű, mint egy általános célú |
-| **Content Router minta** | A ResumeParser router szerepét is betölti - megőrzi az JD szöveget egy `[JOB DESCRIPTION PASS-THROUGH]` szakaszban, hogy a későbbi ügynökök hozzáférhessenek (szükséges, mert `context_mode="last_agent"` esetén csak a `start_executor` látja a felhasználó nyers üzenetét) |
-| **Content Relay minta** | A JD Agent továbbítja a `[PARSED RESUME PASS-THROUGH]` adatot, így a MatchingAgent mindkét profilt megkapja; elkerüli az OR-szemantika dupla triggerelést, amit a fan-in gráfok okoznak |
-| **MCP eszköz integráció** | `@tool` + `streamable_http_client` egy külső MCP szerver hívásához |
-| **Hosztolt ügynök életciklusa** | Vázlat készítés → Konfigurálás → Helyi tesztelés → Telepítés → Ellenőrzés a felhőben |
-| **`context_mode="last_agent"`** | Minden futtató csak közvetlen elődje kimenetét látja |
-| **Foundry Toolkit munkafolyamat** | Vázlat varázsló, Ügynök Ellenőrző, Munkafolyamat Vizualizáló, egykattintásos üzembe helyezés |
+A **Önéletrajz–állásilleszkedés-értékelő** – egy többügynökös, üzemeltetett munkafolyamat, amely:
+- HTTP-n keresztül fogad önéletrajzot és álláshirdetést (`POST /responses`)
+- Négy specializált ügynököt futtat egymás utáni folyamatban – mindegyik továbbítja a szükséges adatokat a következő ügynöknek
+- Illeszkedési pontszámot ad vissza (0–100 közötti, részletezéssel), készség- és tanúsítványhiány-listát, valamint személyre szabott tanulási útvonalat, amely minden hiányhoz valódi Microsoft Learn-hivatkozásokat tartalmaz
+- Meghívja a Microsoft Learn MCP-kiszolgálót (`https://learn.microsoft.com/api/mcp`) hivatalos tananyagok lekéréséhez minden azonosított készséghiányhoz
+- Egyetlen konténerizált, üzemeltetett ügynökként fut a Microsoft Foundry Agent Service-ben
 
 ---
 
-## Amit befejeztél
+## Elsajátított alapfogalmak
+
+| Fogalom | Mit próbáltál ki |
+|---------|-------------------|
+| **Többügynökös vezénylés** | `WorkflowBuilder` egymás utáni folyamat a következővel: `add_edge()` |
+| **Ügynökök specializációja** | Négy célzott ügynök többre képes, mint egy általános célú ügynök |
+| **Tartalom-útválasztó minta** | A ResumeParser útválasztóként is működik – megőrzi a JD szövegét egy `[JOB DESCRIPTION PASS-THROUGH]` szakaszban, hogy a későbbi ügynökök hozzáférhessenek (szükséges, mert `context_mode="last_agent"` azt jelenti, hogy csak a `start_executor` látja a nyers felhasználói üzenetet) |
+| **Tartalomtovábbítási minta** | A JD Agent továbbítja `[PARSED RESUME PASS-THROUGH]` előre, így a MatchingAgent mindkét profilt megkapja; elkerüli azt a fan-in gráfok okozta kettős aktiválást, amelyet a VAGY-szemantika vált ki |
+| **MCP-eszköz integrációja** | `@tool` + `streamable_http_client` külső MCP-kiszolgáló meghívásával |
+| **Üzemeltetett ügynök életciklusa** | Váz létrehozása → Konfigurálás → Helyi tesztelés → Üzembe helyezés → Ellenőrzés a felhőben |
+| **`context_mode="last_agent"`** | Minden végrehajtó csak a közvetlenül előtte álló elem kimenetét látja |
+| **Foundry Toolkit-munkafolyamat** | Vázlétrehozó varázsló, Agent Inspector, Workflow Visualizer, üzembe helyezés egyetlen kattintással |
+
+---
+
+## Amit elvégeztél
 
 <details open>
-<summary><strong>🅰️ A útvonal - Foundry előfizetés</strong></summary>
+<summary><strong>🅰️ A útvonal – Foundry-előfizetés</strong></summary>
 
-- [x] Ellenőrizted az 01-es labor környezetet: projekt, modell és RBAC továbbra is aktív
-- [x] Többügynökös projekt alapvázat hoztál létre a Workflows sablon alapján
-- [x] Négy ügynök utasítás készletet írtál (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [x] Integráltad a Microsoft Learn MCP eszközt a `streamable_http_client` segítségével
-- [x] Összekötötted a munkafolyamat gráfot a `WorkflowBuilder`-rel (egymás utáni csővezeték tartalom továbbítással)
-- [x] Helyi tesztelés 3 gyakorlati teszttel (Ügynök Ellenőrző) - alkalmassági pont, hiánykártyák, és MCP URL-ek
-- [x] Üzembe helyezted a Foundry Agent Service-ben (konténerizált, kezelt identitással)
-- [x] Ellenőrizted a felhő playground-ban - szerkezeti összhang a helyi eredményekkel
+- [x] Ellenőrizted az 01. labor beállítását: a projekt, a modell és az RBAC továbbra is aktív
+- [x] Többügynökös projektet hoztál létre a Workflows-sablonnal
+- [x] Megírtad négy ügynök utasításkészletét (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
+- [x] Integráltad a Microsoft Learn MCP-eszközt a következővel: `streamable_http_client`
+- [x] Összekötötted a munkafolyamat gráfját a következővel: `WorkflowBuilder` (egymás utáni folyamat tartalomtovábbítással)
+- [x] Helyben tesztelted 2 ellenőrző teszttel (Agent Inspector) – illeszkedési pontszám, hiánykártyák és MCP-URL-ek
+- [x] Üzembe helyezted a Foundry Agent Service-ben (konténerizálva, felügyelt identitással)
+- [x] Ellenőrizted a felhőbeli játszótéren – az eredmények szerkezete megegyezik a helyi eredményekével
 
 </details>
 
 <details open>
-<summary><strong>🅱️ B útvonal - Foundry Local</strong></summary>
+<summary><strong>🅱️ B útvonal – Foundry Local</strong></summary>
 
-- [x] Ellenőrizted az 01-es labor környezetet: Foundry Local fut helyi modellel
-- [x] Többügynökös projekt alapvázat hoztál létre a Workflows sablon alapján
-- [x] Négy ügynök utasítás készletet írtál és összekapcsoltad a munkafolyamat gráfot
-- [x] Integráltad a Microsoft Learn MCP eszközt
-- [x] Helyi tesztelés 3 gyakorlati teszttel
-- [x] Érvényesítetted a többügynökös viselkedést felhő erőforrások nélkül
+- [x] Ellenőrizted az 01. labor beállítását: a Foundry Local egy helyi modellel fut
+- [x] Többügynökös projektet hoztál létre a Workflows-sablonnal
+- [x] Megírtad a négy ügynök utasításkészletét, és összekötötted a munkafolyamat gráfját
+- [x] Integráltad a Microsoft Learn MCP-eszközt
+- [x] Helyben tesztelted 2 ellenőrző teszttel
+- [x] Ellenőrizted a többügynökös működést felhőerőforrások nélkül
 
 </details>
 
@@ -66,58 +66,58 @@ A **Önéletrajz → Munkakör-alkalmasság értékelő** - egy többügynökös
 
 ### Folytasd a tanulást
 
-| Forrás | Leírás |
-|----------|---------|
-| **[Agent Framework SDK referencia](https://learn.microsoft.com/agent-framework/)** | API dokumentáció az `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor`-hez |
-| **[MCP eszközkatalógus](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Ügynökök csatlakoztatása más MCP szerverekhez (Bing, GitHub, egyedi) |
-| **[Tudás hozzáadása (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Ügynökök alapozása dokumentumokkal, vektor tárolókkal vagy Bing kereséssel |
-| **[Foundry értékelések](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | Ügynök minőség mérés nagy skálán automatizált értékelőkkel |
-| **[Microsoft Foundry dokumentáció](https://learn.microsoft.com/azure/foundry/)** | Teljes platform referencia |
-| **[Foundry Toolkit - újdonságok](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Bővítmény kiadási jegyzék és változásnapló |
+| Erőforrás | Leírás |
+|----------|-------------|
+| **[Agent Framework SDK-referencia](https://learn.microsoft.com/agent-framework/)** | API-dokumentáció a következőhöz: `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[MCP-eszközkatalógus](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Ügynökök csatlakoztatása más MCP-kiszolgálókhoz (Bing, GitHub, egyéni) |
+| **[Tudás hozzáadása (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Dokumentumokkal, vektortárakkal vagy Bing-kereséssel alapozd meg az ügynökök válaszait |
+| **[Foundry Evaluations](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | Mérd az ügynökök minőségét nagy léptékben, automatizált kiértékelőkkel |
+| **[Microsoft Foundry-dokumentáció](https://learn.microsoft.com/azure/foundry/)** | A teljes platform referenciája |
+| **[Foundry Toolkit – Újdonságok](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | A bővítmény kiadási megjegyzései és változásnaplója |
 
 ### Ötletek a munkafolyamat bővítésére
 
-- **Adj hozzá egy 5. ügynököt** - Egy interjú coach-ot, amely valószínű interjú kérdéseket készít a hiányjelentés alapján
-- **Adj hozzá egy Bing alapozó eszközt** - Hagyd, hogy a JD Agent hasonló álláshirdetések között keressen, hogy bővítse a követelményeket
-- **Csatlakozz egy önéletrajz adatbázishoz** - Húzz le jelölt profilokat adatbázisból egy egyedi `@tool` segítségével
-- **Próbálj ki különböző modelleket** - Összehasonlítva a `gpt-4.1` és a `gpt-4.1-mini` kimeneti minőségét és késleltetését
-- **Értékeld a Foundry-val** - Használd az Értékelési funkciót, hogy pontozd az alkalmassági jelentéseket egy arany adathalmaz alapján
+- **Adj hozzá egy ötödik ügynököt** – Egy interjúfelkészítő, amely a hiányjelentés alapján várható interjúkérdéseket állít össze
+- **Adj hozzá egy Bing-alapú adatforrás-eszközt** – Engedd, hogy a JD Agent hasonló álláshirdetésekre keressen, és ezekkel egészítse ki a követelményeket
+- **Csatlakozz egy önéletrajz-adatbázishoz** – Töltsd be a jelöltek profilját egy adatbázisból egy egyéni `@tool`
+- **Próbálj ki különböző modelleket** – Hasonlítsd össze a `gpt-4.1` és a `gpt-4.1-mini` kimeneti minőségét és késleltetését
+- **Értékeld a Foundry használatával** – A Foundry Evaluations funkciójával pontozd az illeszkedési jelentéseket egy arany standard adatkészlet alapján
 
-### Path B felhasználók számára: Frissítés felhőbe történő telepítéshez
+### B útvonal felhasználóinak: áttérés felhőbeli üzembe helyezésre
 
-Ha készen állsz a felhőbe telepítésre:
-1. Szerezz egy Azure előfizetést ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Fejezd be az [01-es labor, 01-es modul](../../lab01-single-agent/docs/01-setup.md) lépéseit (projekt létrehozása, modell telepítése, RBAC hozzárendelés)
-3. Frissítsd az `.env` fájlodat a Foundry projekt végpontjával és a modell telepítés nevével
-4. Folytasd a [06 - Telepítés Foundry-ba](06-deploy-to-foundry.md) modulból
+Ha készen állsz a felhőbeli üzembe helyezésre:
+1. Szerezz be egy Azure-előfizetést ([azure.microsoft.com/ingyenes](https://azure.microsoft.com/free/))
+2. Végezd el a következőt: [01. labor, 01. modul](../../lab01-single-agent/docs/01-setup.md) (projekt létrehozása, modell üzembe helyezése, RBAC-hozzárendelés)
+3. Frissítsd a következőt: `.env` a Foundry-projekt végpontjával és a modell üzembe helyezésének nevével
+4. Folytasd innen: [06. modul – Üzembe helyezés a Foundryban](06-deploy-to-foundry.md)
 
 ---
 
-## Erőforrások tisztítása (opcionális)
+## Erőforrások törlése (nem kötelező)
 
-Ha törölni szeretnéd az ebben a workshopban létrehozott Azure erőforrásokat:
+Ha el szeretnéd távolítani a műhelymunka során létrehozott Azure-erőforrásokat:
 
-### 1. lehetőség: Töröld az erőforráscsoportot (mindent eltávolít)
+### 1. lehetőség: Az erőforráscsoport törlése (mindent eltávolít)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### 2. lehetőség: Csak a hosztolt ügynök törlése
+### 2. lehetőség: Csak az üzemeltetett ügynök törlése
 
-1. Nyisd meg a [ai.azure.com](https://ai.azure.com) oldalt → a projekted → **Build** → **Agents**.
-2. Találd meg a **PersonalCareerCopilot** → kattints a **Törlés** gombra.
+1. Nyisd meg ezt: [ai.azure.com](https://ai.azure.com) → a projekted → **Build** → **Agents**.
+2. Keresd meg ezt: **PersonalCareerCopilot** → kattints a **Delete gombra**.
 
-### 3. lehetőség: A modell telepítésének törlése
+### 3. lehetőség: A modell üzembe helyezésének törlése
 
-1. A Foundry oldalsávban bontsd ki a projekted → **Models**.
-2. Kattints jobb gombbal a modell telepítésére → **Törlés**.
+1. A Foundry oldalsávján bontsd ki a projektedet → **Models**.
+2. Kattints jobb gombbal a modell üzembe helyezésére → **Delete**.
 
-> **Költség megjegyzés:** A hosztolt ügynökök csak futás közben generálnak költséget. Ha leállítod vagy törlöd az ügynököt, nincs további díj. A modell telepítés kis díjat vonhat maga után a fenntartott kapacitásért – töröld, ha végeztél vele.
+> **Költségekkel kapcsolatos megjegyzés:** Az üzemeltetett ügynökök csak futás közben járnak költséggel. Ha leállítod vagy törlöd az ügynököt, nem merül fel folyamatos díj. A modell üzembe helyezése kis díjjal járhat a lefoglalt kapacitásért – ha már nincs rá szükséged, töröld.
 
 ---
 
-**Előző:** [08 - Hibakeresés](08-troubleshooting.md) · **Főoldal:** [Lab 02 README](../README.md) · [Workshop főoldal](../../../README.md)
+**Előző:** [08 – Hibaelhárítás](08-troubleshooting.md) · **Kezdőlap:** [02. labor – README](../README.md) · [A műhelymunka kezdőlapja](../../../README.md)
 
 ---
 

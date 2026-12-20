@@ -3,96 +3,96 @@
 ⏱️ 約10分
 
 > [!WARNING]
-> **プレビューと制限事項:** [Hosted Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) は現在 <strong>パブリックプレビュー</strong> です - 本番ワークロードには推奨されません。以下に注意してください:
-> - <strong>対応リージョンが限定されています</strong> - リソース作成前に [リージョンの可用性](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) を確認してください。非対応リージョンを選ぶとデプロイが失敗します。
-> - `azure-ai-agentserver-agentframework` パッケージはプレリリース版です - バージョン間でAPIが変わる可能性があります。
-> - スケール制限: ホステッドエージェントは0～5レプリカをサポートしています（スケール・トゥ・ゼロ含む）。
-> - このワークショップで示す機能の一部はサービスのGAに向けて変更される可能性があります。
+> **プレビューと制限事項:** [ホステッド エージェント](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) 現在 **パブリック プレビュー** 段階にあり、本番環境のワークロードには推奨されません。以下の点にご注意ください:
+> - <strong>利用可能なリージョンは限られています</strong> - リソースを作成する前に [リージョンの利用状況](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) を確認してください。サポートされていないリージョンを選ぶと、デプロイに失敗します。
+> - この `agent-framework-foundry-hosting` パッケージはプレリリース版です。API はバージョン間で変更される可能性があります。
+> - スケール制限: ホステッド エージェントがサポートするレプリカ数は0～5です (ゼロへのスケールダウンを含む).
+> - このワークショップで紹介する機能は、サービスが一般提供 (GA) に向けて進む中で変更される可能性があります。
 
 ## 作成するもの
 
-このワークショップでは、複雑な技術的アップデートを平易な英語の経営層向けサマリーに書き換えるホステッドAIエージェント、**「経営層向けに説明する」** エージェントを構築します。
+このワークショップでは、 **"経営幹部向けにわかりやすく説明"** するエージェントを作成します。これは、複雑な技術的な更新情報を平易な英語の経営幹部向け要約に書き換える、ホステッド AI エージェントです。
 
 ```mermaid
 flowchart LR
-    A["🧑‍💻 あなたは技術的なアップデートを送信します"] --> B["🤖 エグゼクティブサマリーエージェント"]
-    B --> C["📝 わかりやすい一般向けのエグゼクティブサマリー"]
+    A["🧑‍💻 You send a\ntechnical update"] --> B["🤖 Executive Summary\nAgent"]
+    B --> C["📝 Plain-English\nexecutive summary"]
 ```
 
-**このエージェントは以下を使用します:**
-- **Microsoft Agent Framework** - エージェントのロジックと構造用
-- **Foundry Toolkit for VS Code** - スキャフォールディング、ローカルテスト、デプロイ用
-- **AIモデル**（例: `gpt-4.1-mini/gpt-5-mini`） - サマリー生成用
+**このエージェントでは次を使用します:**
+- **Microsoft Agent Framework** - エージェントのロジックと構造に使用
+- **Foundry Toolkit for VS Code** - ひな形の作成、ローカルでのテスト、デプロイに使用
+- **AI モデル** (例: `gpt-4.1-mini/gpt-5-mini`) - 要約の生成に使用
 
-このラボの最後には、Agent Inspector でローカルテスト可能な動作するエージェントが完成し、必要に応じてクラウドにデプロイできます。
+このラボを終えると、Agent Inspector でローカルにテストでき、必要に応じてクラウドにデプロイできる、動作するエージェントが完成します。
 
 ---
 
-## ホステッドエージェントとは？
+## ホステッド エージェントとは
 
-<strong>ホステッドエージェント</strong> とは、Microsoft Foundry上でマネージドサービスとして動作するAIエージェントです。インフラを自分で管理する代わりに、コードをコンテナに詰めてFoundryに渡すと、スケール、ホスティング、標準HTTPエンドポイント公開をFoundryが処理します。
+ホステッド <strong>エージェント</strong> は、Microsoft Foundry でマネージド サービスとして実行される AI エージェントです。独自のインフラストラクチャを管理する代わりに、エージェントのコードをコンテナーにパッケージ化すると、Foundry がスケーリングとホスティングを行い、標準の HTTP エンドポイントを介して公開します。
 
 | 概念 | 意味 |
 |---------|--------------|
-| <strong>エージェント</strong> | ユーザーメッセージを受け取り、AIモデルを呼び出し、構造化レスポンスを返すPythonコード |
-| <strong>ホステッド</strong> | Foundryがコンテナを実行するため、VM・Kubernetes・インフラ管理不要 |
-| <strong>レスポンスプロトコル</strong> | 標準HTTP API (`POST /responses`) で任意のクライアントが対話可能 |
-| **Agent Inspector** | Foundry Toolkitに組み込まれたローカルテストUIで、デプロイ前にエージェントとチャット可能 |
+| <strong>エージェント</strong> | ユーザー メッセージを受け取り、AI モデルを呼び出して、構造化された応答を返す Python コード |
+| <strong>ホステッド</strong> | Foundry がコンテナーを実行するため、VM、Kubernetes、管理が必要なインフラストラクチャはありません |
+| **Responses プロトコル** | 標準の HTTP API (`POST /responses`) を使って、あらゆるクライアントがエージェントとやり取りできます |
+| **Agent Inspector** | ローカル テスト用 UI (Foundry Toolkit に組み込まれており、) デプロイ前にエージェントとチャットできます |
 
-このワークショップでは、ゼロからフルホステッドエージェントまで完成させるか、ローカルテストで止めるか選択できます。
+このワークショップでは、ゼロから完全にホステッドされたエージェントを作成します。必要に応じて、ローカル テストまでで終了することもできます。
 
 ---
 
-## パスを選択
+## 進め方を選択
 
-> ⚠️ **続行前にどちらかのパスを選んでください。** 選択によってインストールするツールや該当モジュールが決まります。後からPath B→Path Aに変更可能です（サブスクリプション取得時）。
+> ⚠️ **続行する前に、いずれかの進め方を選んでください.** 選択した進め方によって、インストールするツールと対象となるモジュールが決まります。サブスクリプションを取得した後で、パス B からパス A に切り替えることもできます。
 
 <details open>
-<summary><strong>🅰️ パスA - Azureクラウド（Azureサブスクリプションが必要）</strong></summary>
+<summary><strong>🅰️ パス A - Azure クラウド (Azure サブスクリプションが必要)</strong></summary>
 
 | | 詳細 |
 |---|---|
-| <strong>対象者</strong> | 有効なAzureサブスクリプションを持ち、Foundryリソースを作成できる人 |
-| <strong>モデル</strong> | Foundry経由のAzure OpenAI（例: `gpt-4.1-mini/gpt-5-mini`） |
-| <strong>カバーされるモジュール</strong> | 全モジュール（00～07） |
-| **クラウドにデプロイする？** | ✅ はい - 完全なエンドツーエンドのデプロイ |
+| **対象者?** | 有効な Azure サブスクリプションがあり、Foundry リソースを作成できる方 |
+| <strong>モデル</strong> | Foundry 経由の Azure OpenAI (例: `gpt-4.1-mini/gpt-5-mini`) |
+| <strong>対象モジュール</strong> | すべてのモジュール (00–07) |
+| **クラウドへのデプロイ?** | ✅ はい - エンドツーエンドで完全にデプロイ |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ パスB - ローカル／無料枠（Azureサブスクリプション不要）</strong></summary>
+<summary><strong>🅱️ パス B - ローカル / 無料枠 (Azure サブスクリプション不要)</strong></summary>
 
 | | 詳細 |
 |---|---|
-| <strong>対象者</strong> | MVP、学生、Azureアクセス権がない人 |
-| <strong>モデル</strong> | **Foundry Local**（無料、ローカルマシンで動作） |
-| <strong>カバーされるモジュール</strong> | モジュール00～04（デプロイ＆クラウド検証はスキップ） |
-| **クラウドにデプロイする？** | ❌ いいえ - Agent Inspector によるローカルテストのみ |
+| **対象者?** | MVP、学生、または Azure にアクセスできない方 |
+| <strong>モデル</strong> | **Foundry Local** (無料で、マシン上で実行) |
+| <strong>対象モジュール</strong> | モジュール 00～04 (デプロイとクラウドでの検証はスキップ) |
+| **クラウドへのデプロイ?** | ❌ いいえ - Agent Inspector によるローカル テストのみ |
 
 </details>
 
 ---
 
-## 全パス共通：必要なツール
+## すべての進め方で必要なツール
 
-下記ツールをそれぞれインストールしてください。インストール後、チェックコマンドで動作確認を行います。
+以下の各ツールをインストールしてください。インストール後、確認コマンドを実行して正常に動作することを確かめてください。
 
-| # | ツール | バージョン | インストール | 動作確認（期待出力） |
+| # | ツール | バージョン | インストール | 確認 (期待される出力) |
 |---|------|---------|---------|---------------------------|
 | 1 | **Visual Studio Code** | 最新 | [code.visualstudio.com](https://code.visualstudio.com/) | エラーなく起動する |
-| 2 | **Python** | 3.12以降 | [python.org/downloads](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
-| 3 | **Foundry Toolkit for VS Code** | 最新 | 拡張機能ID: `ms-windows-ai-studio.windows-ai-studio` | Activity BarにFoundryアイコン表示 |
-| 4 | **Python拡張機能 （VS Code）** | 最新 | 拡張機能ID: `ms-python.python` | 拡張機能パネルにインストール済み表示 |
+| 2 | **Python** | 3.12 以上| [python.org/ダウンロード](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
+| 3 | **Foundry Toolkit for VS Code** | 最新 | 拡張機能 ID: `ms-windows-ai-studio.windows-ai-studio` | アクティビティ バーに Foundry アイコンが表示される |
+| 4 | **VS Code 用 Python 拡張機能** | 最新 | 拡張機能 ID: `ms-python.python` | 拡張機能パネルにインストール済みと表示される |
 
 > [!TIP]
-> **インストールのプロ向けヒント:**
-> - **Python PATH（Windows）:** Pythonインストーラーの最初の画面で必ず **「Add Python to PATH」** をチェックしてください。これをしないとターミナルで `python` が認識されません。
-> - **複数Pythonバージョン:** Python 3.10 と 3.12 両方インストール済みの場合、仮想環境作成は `python3.12 -m venv .venv` として正しいバージョンを使います。
-> - **Docker WSL 2（Windows）:** Docker Desktopセットアップ時に **WSL 2 backend** を選択してください。Hyper-V版Dockerは遅く、Foundryのコンテナビルドが問題になることがあります。
-> - **Dockerが起動しない？** Docker Desktop起動後30～60秒待ってください。`docker info`実行時に「Cannot connect to the Docker daemon」が出る場合はまだ初期化中です。
-> - **VS Code拡張機能が読み込まれない？** インストール後はウィンドウをリロードしてください：`Ctrl+Shift+P` → `Developer: Reload Window`
+> **インストールのヒント:**
+> - **Python の PATH (Windows):** 必ず **"Add Python to PATH"** を Python インストーラーの最初の画面で選択してください。これを設定しないと、 `python` がターミナルで認識されません。
+> - **複数の Python バージョン:** Python 3.10 と 3.12 の両方がインストールされている場合は、 `python3.12 -m venv .venv` を使って、仮想環境に正しいバージョンが使用されるようにしてください。
+> - **Docker WSL 2 (Windows):** Docker Desktop のインストール時に、 **WSL 2 バックエンド** が選択されていることを確認してください。Hyper-V を使った Docker は動作が遅く、Foundry のコンテナー ビルドで問題が発生する可能性があります。
+> - **Docker が起動しない?** Docker Desktop の起動後、30～60 秒待ってください。 `docker info` を実行してください。「Cannot connect to the Docker daemon」と表示される場合、Docker はまだ初期化中です。
+> - **VS Code の拡張機能が読み込まれない?** 拡張機能をインストールした後、ウィンドウを再読み込みしてください: `Ctrl+Shift+P` → `Developer: Reload Window`.
 
-> **Windowsユーザー:** Pythonインストール時に **「Add Python to PATH」** を必ずチェックしてください。
+> **Windows ユーザー:** Python のインストール中に **"Add Python to PATH"** が選択されていることを確認してください。
 
 
 

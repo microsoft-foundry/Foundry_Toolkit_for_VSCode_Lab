@@ -1,62 +1,62 @@
-# Moodul 9 - Kokkuvõte & Järgmised sammud
+# Moodul 9 – kokkuvõte ja järgmised sammud
 
 ⏱️ ~5 min
 
-**Palju õnne!** Olete loonud, testinud ja (kui kasutasite A-rada) juurutanud mitme agendi töövoo, kasutades Microsoft Foundry ja Foundry Toolkit VS Code jaoks.
+**Palju õnne!** Olete loonud, testinud ja (kui valisite raja A) juurutanud mitme agendiga töövoo, kasutades Microsoft Foundryt ja VS Code'i Foundry tööriistakomplekti.
 
 ---
 
-## Mida te ehitasite
+## Mida lõite
 
-**CV → Töö sobivuse hindaja** - mitme agendi majutatud töövoog, mis:
-- Võtab vastu CV + töö kirjelduse HTTP kaudu (`POST /responses`)
-- Käitab nelja spetsialiseerunud agenti järjestikusest torujuhtmes - iga agent edastab andmed oma järglasele
-- Tagastab sobivusskoori (0–100 koos jaotusega), oskuste ja sertifikaatide puudujääkide nimekirja ning isikupärastatud õppekava, millel on iga puudujäägi kohta ametlikud Microsoft Learn lingid
-- Kutsub Microsoft Learn MCP serverit (`https://learn.microsoft.com/api/mcp`), et hankida iga tuvastatud oskuse puudujäägi ametlikke õppematerjale
-- Käib kui üksik konteineris majutatud agent Microsoft Foundry Agent Service'is
+See **Resume → Job Fit Evaluator** – mitme agendiga majutatud töövoog, mis:
+- Võtab HTTP kaudu vastu CV ja ametijuhendi (`POST /responses`)
+- Käitab järjestikuses konveieris nelja spetsialiseeritud agenti – iga agent edastab andmed, mida järgmine vajab
+- Tagastab sobivusskoori (0–100 koos jaotusega), oskuste ja sertifikaatide puudujääkide loendi ning isikupärastatud õpiteekonna, kus on iga puudujäägi jaoks Microsoft Learni tegelikud lingid
+- Kutsub Microsoft Learn MCP serverit (`https://learn.microsoft.com/api/mcp`) et hankida iga tuvastatud oskuste puudujäägi jaoks ametlikke õppematerjale
+- Töötab ühe konteinerisse pakendatud majutatud agendina Microsoft Foundry Agent Service'is
 
 ---
 
-## Põhikontseptsioonid, mida õppisite
+## Õpitud põhimõisted
 
-| Kontseptsioon | Mida harjutasite |
+| Põhimõiste | Mida harjutasite |
 |---------|-------------------|
-| **Mitme agendi orkestreerimine** | `WorkflowBuilder` järjestikus torujuhtmes koos `add_edge()` |
-| **Agendi spetsialiseerumine** | Neli fookustatud agenti annavad ühe üldotstarbelise agendiga võrreldes parema tulemuse |
-| **Sisu marsruuteri muster** | ResumeParser toimib ka marsruuterina - säilitab töö kirjelduse teksti jaotises `[JOB DESCRIPTION PASS-THROUGH]`, et allpool olevad agendid saaksid sellele juurde pääseda (vajalik, kuna `context_mode="last_agent"` tähendab, et ainult `start_executor` näeb kasutaja sõnumi toorelt) |
-| **Sisu edastamise muster** | JD Agent edastab `[PARSED RESUME PASS-THROUGH]` edasi, nii et MatchingAgent saab mõlema profiili; väldib OR-semantikaga topeltkäivitust, mille põhjustavad fan-in graafid |
-| **MCP tööriista integreerimine** | `@tool` + `streamable_http_client`, mis kutsub välise MCP serveri |
-| **Majutatud agendi elutsükkel** | Raamistiku loomine → Konfigureerimine → Kohalik testimine → Juurutamine → Kinnitus pilves |
-| **`context_mode="last_agent"`** | Iga käitaja näeb ainult oma otsest eelkäijat väljundit |
-| **Foundry Toolkit töövoog** | Raamistiku viisard, Agent Inspector, töövoo visualiseerija, ühe klõpsuga juurutus |
+| **Mitme agendi orkestreerimine** | `WorkflowBuilder` järjestikune konveier, milles kasutatakse `add_edge()` |
+| **Agentide spetsialiseerumine** | Neli kindla fookusega agenti saavad paremini hakkama kui üks üldotstarbeline agent |
+| **Sisu suunamise muster** | ResumeParser toimib ka suunajana – see säilitab ametijuhendi teksti `[JOB DESCRIPTION PASS-THROUGH]` jaotises, et järgnevad agendid sellele ligi pääseksid (on vajalik, sest `context_mode="last_agent"` tähendab, et ainult `start_executor` näeb kasutaja algset sõnumit) |
+| **Sisu edastamise muster** | JD Agent edastab ametijuhendi `[PARSED RESUME PASS-THROUGH]` edasi, et MatchingAgent saaks mõlemad profiilid; nii välditakse fännisissevooluga graafide põhjustatud OR-semantika topeltkäivitust |
+| **MCP-tööriistade integreerimine** | `@tool` + `streamable_http_client` välise MCP-serveri kutsumine |
+| **Majutatud agendi elutsükkel** | Malliprojekti loomine → seadistamine → kohalik testimine → juurutamine → pilves kontrollimine |
+| **`context_mode="last_agent"`** | Iga täitur näeb ainult oma otsese eelkäija väljundit |
+| **Foundry tööriistakomplekti töövoog** | Malliprojekti loomise viisard, Agent Inspector, Workflow Visualizer, juurutamine ühe klõpsuga |
 
 ---
 
-## Mida lõpetasite
+## Mida tegite
 
 <details open>
-<summary><strong>🅰️ A-rada - Foundry tellimus</strong></summary>
+<summary><strong>🅰️ Rada A – Foundry tellimus</strong></summary>
 
-- [x] Kontrollis Lab 01 seadistust: projekt, mudel ja RBAC on endiselt aktiivsed
-- [x] Raamistikult mootoriga mitme agendi projekti töövoo mallega
-- [x] Kirjutas neli agendi juhiste komplekti (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [x] Integreeris Microsoft Learn MCP tööriista koos `streamable_http_client`-iga
-- [x] Ühendatud töövoograaf `WorkflowBuilder`-iga (järjestikune torujuhe koos sisu edastusega)
-- [x] Testitud kohapeal 3 suitsutestiga (Agent Inspector) - sobivusskoor, puudujääkide kaardid ja MCP URLid
-- [x] Juurutatud Foundry Agent Service'i (konteineriseeritud, haldusidentiteet)
-- [x] Kontrollitud pilve mänguväljakul - struktuurne vastavus kohalikele tulemustele
+- [x] Kontrollisite, et labori 01 seadistus – projekt, mudel ja RBAC – on endiselt aktiivne
+- [x] Lõite Workflowsi malli abil mitme agendiga projekti
+- [x] Kirjutasite nelja agendi juhised (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
+- [x] Integreerisite Microsoft Learn MCP tööriista `streamable_http_client`
+- [x] Ühendasite töövoograafi, kasutades `WorkflowBuilder` (järjestikust konveierit koos sisu edastamisega)
+- [x] Testisite kohalikult kahe suitsutestiga (Agent Inspectorit) – sobivusskoor, puudujääkide kaardid ja MCP URL-id
+- [x] Juurutasite Foundry Agent Service'i (konteinerisse pakendatud, hallatav identiteet)
+- [x] Kontrollisite pilve mänguväljakul, et tulemuste struktuur on kohalike tulemustega kooskõlas
 
 </details>
 
 <details open>
-<summary><strong>🅱️ B-rada - Foundry kohalik</strong></summary>
+<summary><strong>🅱️ Rada B – Foundry Local</strong></summary>
 
-- [x] Kontrollis Lab 01 seadistust: Foundry Local töötab kohalikuga mudeliga
-- [x] Raamistiku mitme agendi projekti töövoo malli järgi
-- [x] Kirjutas neli agendi juhist ja ühendas töövoograafiga
-- [x] Integreeris Microsoft Learn MCP tööriista
-- [x] Testis kohapeal 3 suitsutestiga
-- [x] Kinnitas mitme agendi käitumise ilma pilve ressurssideta
+- [x] Kontrollisite, et labori 01 seadistus on korras: Foundry Local töötab kohaliku mudeliga
+- [x] Lõite Workflowsi malli abil mitme agendiga projekti
+- [x] Kirjutasite nelja agendi juhised ja ühendasite töövoograafi
+- [x] Integreerisite Microsoft Learn MCP tööriista
+- [x] Testisite kohalikult kahe suitsutestiga
+- [x] Kontrollisite mitme agendi toimimist ilma pilveressursse vajamata
 
 </details>
 
@@ -64,60 +64,60 @@
 
 ## Järgmised sammud
 
-### Jätka õppimist
+### Jätkake õppimist
 
 | Ressurss | Kirjeldus |
 |----------|-------------|
-| **[Agent Framework SDK viide](https://learn.microsoft.com/agent-framework/)** | API dokumentatsioon `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` kohta |
-| **[MCP tööriistakataloog](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Ühenda agendid teiste MCP serveritega (Bing, GitHub, kohandatud) |
-| **[Lisa teadmisi (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Kanna agendid dokumentide, vektorite poodide või Bing otsinguga seotud teadmistega sisse |
-| **[Foundry hindamised](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | Mõõda agentide kvaliteeti automaatsete hindajate abil suures mahus |
-| **[Microsoft Foundry dokumentatsioon](https://learn.microsoft.com/azure/foundry/)** | Täielik platvormi viide |
-| **[Foundry Toolkit - Mis on uut](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Laienduse väljalasete märkmed ja muudatuste logi |
+| **[Agent Framework SDK viitedokumentatsioon](https://learn.microsoft.com/agent-framework/)** | API dokumentatsioon `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[MCP-tööriistade kataloog](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Ühendage agendid teiste MCP-serveritega (Bing, GitHub, kohandatud) |
+| **[Lisage teadmisi (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Andke agentidele konteksti dokumentide, vektorsalvede või Bingi otsingu abil |
+| **[Foundry hindamised](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | Mõõtke automatiseeritud hindajate abil agentide kvaliteeti suures mahus |
+| **[Microsoft Foundry dokumentatsioon](https://learn.microsoft.com/azure/foundry/)** | Platvormi täielik viitedokumentatsioon |
+| **[Foundry Toolkit – mis on uut](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Laienduse väljalaskemärkmed ja muudatuste logi |
 
 ### Ideid töövoo laiendamiseks
 
-- **Lisa 5. agent** - Intervjuu treener, kes genereerib tõenäolisi intervjuu küsimusi puudujääkide aruande põhjal
-- **Lisa Bing põhistamistööriist** - Luba JD Agentil otsida sarnaseid töökuulutusi, et rikastada nõudeid
-- **Ühendu CV andmebaasiga** - Tõmba kandidaadi profiile andmebaasist läbi kohandatud `@tool`
-- **Proovi erinevaid mudeleid** - Võrdle `gpt-4.1` ja `gpt-4.1-mini` väljundi kvaliteeti ja latentsust
-- **Hinda Foundryga** - Kasuta Hindamiste funktsiooni, et anda sobivusaruannetele hinnang kuldse andmekogu vastu
+- **Lisage viies agent** – intervjuu ettevalmistamise abiline, kes koostab puudujääkide aruande põhjal tõenäolisi intervjuuküsimusi
+- **Lisage Bingi kontekstiotsingu tööriist** – lubage JD Agentil otsida sarnaseid töökuulutusi, et nõudeid täiendada
+- **Ühendage CV-andmebaasiga** – tooge kandidaatide profiilid andmebaasist kohandatud `@tool`
+- **Proovige erinevaid mudeleid** – võrrelge `gpt-4.1` versus `gpt-4.1-mini` väljundikvaliteeti ja latentsust
+- **Hinnake Foundry abil** – kasutage hindamisfunktsiooni sobivusaruannete hindamiseks võrdlusandmestiku alusel
 
-### B-rada kasutajatele: uuendage pilve juurutuseks
+### Raja B kasutajatele: minge üle pilvejuurutusele
 
-Kui olete valmis pilve juurutamiseks:
-1. Hangi Azure tellimus ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Lõpeta [Lab 01, Moodul 01](../../lab01-single-agent/docs/01-setup.md) (loo projekt, juuruta mudel, määra RBAC)
-3. Uuenda oma `.env` fail Foundry projekti lõpp-punkti ja mudeli juurutuse nimega
-4. Jätka [Moodul 06 - Juuruta Foundry’le](06-deploy-to-foundry.md)
+Kui olete valmis pilve juurutama:
+1. Hankige Azure'i tellimus ([azure.microsoft.com/tasuta](https://azure.microsoft.com/free/))
+2. Tehke läbi [labor 01, moodul 01](../../lab01-single-agent/docs/01-setup.md) (projekti loomine, mudeli juurutamine, RBAC-i määramine)
+3. Uuendage oma `.env` Foundry projekti lõpp-punkti ja mudelijuurutuse nimega
+4. Jätkake moodulist [moodul 06 – juurutamine Foundrysse](06-deploy-to-foundry.md)
 
 ---
 
 ## Ressursside puhastamine (valikuline)
 
-Kui soovite eemaldada selle töötoa käigus loodud Azure ressursid:
+Kui soovite selle töötoa käigus loodud Azure'i ressursid eemaldada:
 
-### Valik 1: Kustuta ressursside grupp (eemaldab kõik)
+### 1. võimalus: kustutage ressursirühm (eemaldab kõik)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Valik 2: Kustuta ainult majutatud agent
+### 2. võimalus: kustutage ainult majutatud agent
 
-1. Ava [ai.azure.com](https://ai.azure.com) → oma projekt → **Build** → **Agents**.
-2. Leia **PersonalCareerCopilot** → klõpsa **Delete**.
+1. Avage [ai.azure.com](https://ai.azure.com) → oma projekt → **Koosta** → **Agendid**.
+2. Otsige üles **PersonalCareerCopilot** → klõpsake **Kustuta**.
 
-### Valik 3: Kustuta mudeli juurutus
+### 3. võimalus: kustutage mudelijuurutus
 
-1. Foundry küljeribal ava oma projekt → **Models**.
-2. Paremklõps mudeli juurutusel → **Delete**.
+1. Laiendage Foundry külgribal oma projekti → **Mudelid**.
+2. Paremklõpsake mudelijuurutusel → **Kustuta**.
 
-> **Kulu märkus:** Majutatud agendid põhjustavad kulutusi ainult töö ajal. Kui peatad või kustutad agendi, siis kulusid ei teki. Mudeli juurutus võib põhjustada väikese tasu reservitud mahtuvuse eest - kustuta see, kui oled lõpetanud.
+> **Märkus kulude kohta:** Majutatud agendid tekitavad kulusid ainult töötamise ajal. Kui peatate või kustutate agendi, ei kaasne sellega jooksvaid kulusid. Mudelijuurutus võib tekitada väikese tasu reserveeritud mahu eest – kui olete lõpetanud, kustutage see.
 
 ---
 
-**Eelmine:** [08 - Veaotsing](08-troubleshooting.md) · **Kodu:** [Lab 02 LUGEME](../README.md) · [Töötoa avaleht](../../../README.md)
+**Eelmine:** [08 – tõrkeotsing](08-troubleshooting.md) · **Avaleht:** [Labori 02 README](../README.md) · [Töötoa avaleht](../../../README.md)
 
 ---
 

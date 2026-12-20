@@ -1,206 +1,206 @@
 # Seadistamine: laiendus, projekt ja mudel
 
-⏱️ ~15 minutit
+⏱️ ~15 min
 
-Selles moodulis paigaldate ja kontrollite Foundry Toolkit laiendust, loote (või ühendate) Foundry projekti ja kasutusele võtate mudeli, mida teie agent kasutab.
+Selles moodulis installite ja kontrollite Foundry Toolkiti laiendust, loote (või loote ühenduse) Foundry projektiga ning juurutate mudeli, mida teie agent kasutab.
 
-## Samm 1: Paigalda Foundry Toolkit
+## 1. samm: Foundry Toolkiti installimine
 
-**Foundry Toolkit for VS Code** on selle töötuba peamine laiendus. See pakub projekti loomist, mudeli juurutamist, agendi alustamist, kohalikku testimist (Agent Inspector) ja pilve juurutamist – kõik VS Code’is.
+**Foundry Toolkit for VS Code** on selle töötoa peamine laiendus. See võimaldab luua projekte ja juurutada mudeleid, luua agentide põhistruktuure, neid kohapeal testida (Agent Inspector)ning juurutada pilve – kõike seda VS Code’ist.
 
-1. Ava VS Code ja vajuta `Ctrl+Shift+X`, et avada **Laienduste** paneel.
-2. Otsi **Foundry Toolkit**.
-3. Paigalda **Foundry Toolkit for VS Code** (väljaandja: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
-4. Pärast paigaldamist ilmub **Foundry Toolkit** ikoon tegevusribale (vasak küljeriba).
+1. Avage VS Code ja vajutage klahve `Ctrl+Shift+X` et avada **Laienduste** paan.
+2. Otsige **Foundry Toolkit**.
+3. Installige **Foundry Toolkit for VS Code** (Väljaandja: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
+4. Pärast installimist ilmub **Foundry Toolkiti** ikoon tegevusribale (vasakusse külgribasse).
 
-> *Märkus: Vanemates laiendusversioonides võib tegevusribal olla tekst "AI TOOLKIT". Funktsionaalsus on identne.*
+> *Märkus: vanemates laienduse versioonides võib tegevusribal olla tekst „AI TOOLKIT“. Funktsioonid on samad.*
 
-![Foundry Toolkit ikoon VS Code tegevusribal, küljeribaga, kus näidatakse MINU RESSURSID, ARENDUSTÖÖRIISTAD ja Hostitud Agendid jaotised](../../../../../translated_images/et/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![VS Code’i tegevusribal valitud Foundry Toolkiti ikoon ja külgribal kuvatud My Resources (projekt koos jaotistega Models, Agents, Tools, Knowledge ja Evaluations) ning Developer Tools](../../../../../translated_images/et/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## Samm 2: Seadista vastavalt oma juurdepääsule
+## 2. samm: seadistamine vastavalt teie juurdepääsule
 
-> **Vali oma tee:** Laienda allolevat jaotist, mis vastab sinu seadistusele. Vaja on täita vaid **üks** tee.
+> **Valige oma töövoog:** Avage allpool jaotis, mis vastab teie seadistusele. Peate läbima ainult **ühe** töövoo.
 
 <details>
-<summary><strong>🅰️ Tee A - Azure pilv (nõuab Azure tellimust)</strong></summary>
+<summary><strong>🅰️ Töövoog A – Azure’i pilv (vajab Azure’i tellimust)</strong></summary>
 
 ### Azure CLI
 
-1. Paigalda aadressilt [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
-2. Kontrolli: `az --version` (ootuspäraselt 2.80.0+).
-3. Logi sisse: `az login`
+1. Installige siit: [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. Kontrollige: `az --version` (oodatav versioon 2.80.0 või uuem).
+3. Logige sisse: `az login`
 
 ### Autentimisvalikud
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) kasutab [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview), mis proovib järjest mitut autentimismeetodit. Vali endale sobiv:
+Microsofti [Agent Framework](https://learn.microsoft.com/agent-framework/overview/) kasutab [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) mis proovib mitut autentimismeetodit kindlas järjekorras. Valige oma keskkonnale sobiv meetod:
 
-#### Variant 1: VS Code kontod (soovitatav töötubade puhul)
-1. Klõpsa VS Code vasakpoolses alumises nurgas ikoonil **Accounts** (isikute siluett).
-2. Vali **Sign in to use Microsoft Foundry** (või **Sign in with Azure**).
-3. Avaneb brauser – logi sisse Azure kontoga, millel on juurdepääs tellimusele.
-4. Naase VS Code’i. Nurgas peaks nägema oma kontonime.
+#### Valik 1: VS Code’i kontod (töötubade jaoks soovitatav)
+1. Klõpsake **Accounts** ikooni (inimese siluett) VS Code’i vasakus allnurgas.
+2. Valige **Sign in to use Microsoft Foundry** (või **Sign in with Azure**).
+3. Avaneb brauser – logige sisse Azure’i kontoga, millel on juurdepääs teie tellimusele.
+4. Naaske VS Code’i. Vasakus allnurgas peaks olema näha teie konto nimi.
 
-#### Variant 2: Azure CLI
+#### Valik 2: Azure CLI
 ```bash
 az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### Variant 3: Teenusepõhine isik (Enterprise/CI)
-Tugevalt piiratud keskkondades või CI/CD torudeks määra need keskkonnamuutujad oma `.env` failis:
+#### Valik 3: teenuse põhisubjekt (ettevõttekeskkonnad/CI)
+Piiratud juurdepääsuga keskkondades või CI-/CD konveierites määrake need keskkonnamuutujad oma `.env` failis:
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **Kuidas `DefaultAzureCredential` töötab:** Esmalt kontrollib keskkonnamuutujaid, siis hallatud identiteeti, siis VS Code sisselogimist, siis Azure CLI’d – ja kasutab esimest edukat meetodit. Vaata [autentimisahela dokumentatsiooni](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
+> **Kuidas `DefaultAzureCredential` see toimib:** Esmalt proovib see keskkonnamuutujaid, seejärel hallatavat identiteeti, siis VS Code’i sisselogimist ja lõpuks Azure CLI-d – kasutusele võetakse esimene edukas meetod. Vt [mandaadijada dokumentatsiooni](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
-### Azure arendaja CLI (azd)
+### Azure Developer CLI (azd)
 
-1. Paigalda: `winget install microsoft.azd` (Windows) või vaata [paigaldusdokumente](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
-2. Kontrolli: `azd version`
-3. Logi sisse: `azd auth login`
+1. Installimine: `winget install microsoft.azd` (Windows) või vaadake [installimisjuhendit](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+2. Kontrollige: `azd version`
+3. Logige sisse: `azd auth login`
 
-### Docker Desktop (vabatahtlik)
+### Docker Desktop (valikuline)
 
-Dockerit vajad ainult siis, kui tahad lokaalselt konteineid ehitada. Foundry laiendus teeb ehitused automaatselt juurutamise ajal.
+Dockerit on vaja ainult siis, kui soovite konteinereid kohapeal luua. Foundry laiendus tegeleb järgu loomisega juurutamise ajal automaatselt.
 
-1. Paigalda aadressilt [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
-2. Kontrolli: `docker info`
+1. Installige siit: [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+2. Kontrollige: `docker info`
 
-### Azure tellimus & RBAC
+### Azure’i tellimus ja RBAC
 
-1. Logi sisse aadressil [portal.azure.com](https://portal.azure.com).
-2. Liigu menüüsse **Subscriptions** ja kontrolli, et vähemalt üks on **Aktiivne**.
-3. Märgi üles oma **Subscription ID** – seda vajad moodulis 01.
+1. Logige sisse aadressil [portal.azure.com](https://portal.azure.com).
+2. Liikuge jaotisse **Subscriptions** ja veenduge, et vähemalt üks tellimus oleks olekus **Active**.
+3. Märkige üles oma **Subscription ID** – seda läheb vaja moodulis 01.
 
-![Azure portaal Tellimuste vaade, aktiivse tellimusega ja Tellimuse ID-ga](../../../../../translated_images/et/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Azure’i portaali tellimuste vaade, kus on aktiivne tellimus ja selle Subscription ID](../../../../../translated_images/et/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### RBAC stsenaariumitabel
+#### RBAC-i stsenaariumitabel
 
-[Hostitud agendi](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) juurutamiseks on vajalikud **andmetöötluse** õigused, mida tavalised Azure `Owner` ja `Contributor` rollid ei hõlma. Kasuta allolevat tabelit, et määrata vajalikud rollid:
+[Majutatud agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) juurutamiseks on vaja **andmetoimingu** õigusi, mida tavalised Azure’i `Owner` ja `Contributor` rollid ei **sisalda. Kasutage allolevat tabelit vajalike rollide määramiseks:** ei
 
-| Stsenaarium | Vajalikud rollid | Kus määrata |
-|------------|-----------------|-------------|
-| Uue Foundry projekti loomine | **Azure AI Owner** Foundry ressursil | Foundry ressurss Azure portaali sees |
-| Juurutamine olemasolevale projektile (uued ressursid) | **Azure AI Owner** + **Contributor** tellimusel | Tellimus + Foundry ressurss |
-| Täielikult seadistatud projekti juurutamine | **Reader** kontol + **Azure AI User** projektis | Konto + Projekt Azure portaali sees |
-| Ainult kohalik testimine (ilma juurutamiseta) | **Azure AI User** projektis | Projekt Azure portaali sees |
+| Stsenaarium | Vajalikud rollid | Kus need määrata |
+|----------|---------------|----------------------|
+| Uue Foundry projekti loomine | **Azure AI Owner** Foundry ressursile | Foundry ressurss Azure’i portaalis |
+| Olemasolevasse projekti juurutamine (uued ressursid) | **Azure AI Owner** + **Contributor** tellimusele | Tellimus + Foundry ressurss |
+| Täielikult seadistatud projekti juurutamine | **Reader** kontole + **Azure AI User** projektile | Konto + projekt Azure’i portaalis |
+| Ainult kohapealne testimine (juurutamiseta) | **Azure AI User** projektile | Projekt Azure’i portaalis |
 
-> **Oluline:** Azure `Owner` ja `Contributor` rollid hõlmavad ainult *haldusõigusi* (ARM toimingud). Andmetöötluse jaoks on vaja [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (või kõrgemat rolli), näiteks `agents/write`, mis on vajalik agentide loomiseks ja juurutamiseks.
+> **Põhipunkt:** Azure’i `Owner` ja `Contributor` rollid hõlmavad ainult *halduse* õigusi (ARM-i toimingud). Teil on vaja rolli [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (või kõrgemat) jaoks *andmetoimingute* näiteks `agents/write` mis on vajalik agentide loomiseks ja juurutamiseks.
 
-## Ühenda või loo Foundry projekt
+## Ühenduse loomine Foundry projektiga või projekti loomine
 
-![Foundry Toolkit käsud VS Code käskude paletis](../../../../../translated_images/et/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![Foundry Toolkiti käsud VS Code’i käsupaletis](../../../../../translated_images/et/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. Vajuta `Ctrl+Shift+P` → kirjuta **Foundry Toolkit: Create Project** → vali see.
-2. Vali rippmenüüst oma **Azure tellimus**.
-3. Vali või loo **ressursigrupp** (nt `rg-hosted-agents-workshop`).
-4. Vali **regioon**, mis toetab hostitud agente: `East US`, `West US 2` või `Sweden Central`. Vaata [regiooni saadavust](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-5. Sisesta projekti nimi (nt `workshop-agents`).
-6. Oota 2–5 minutit, kuni ülesehitus toimub. VS Code’is ilmub edenemisinfo.
-7. Kui valmib, kuvatakse su projekt **Foundry Toolkit** küljeribal **MINU RESSURSID** all.
+1. Vajutage `Ctrl+Shift+P` → tippige **Foundry Toolkit: Create Project** → valige see.
+2. Valige rippmenüüst oma **Azure’i tellimus** .
+3. Valige või looge **ressursirühm** (nt `rg-hosted-agents-workshop`).
+4. Valige **regioon** , mis toetab majutatud agente: `East US`, `West US 2`, või `Sweden Central`. Vt [regioonide saadavust](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+5. Sisestage projekti nimi (nt `workshop-agents`).
+6. Oodake eraldamise lõpuleviimist 2–5 minutit. VS Code’is kuvatakse edenemisteatis.
+7. Kui see on valmis, ilmub projekt **Foundry Toolkiti** külgribal jaotise **My Resources**.
 
-![Foundry Toolkit küljeriba, kus näidatakse äsja loodud projekti MINU RESSURSID all koos Mudelid ja Agendid sektsioonidega](../../../../../translated_images/et/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![alla](../../../../../translated_images/et/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## Juuruta mudel ja määra RBAC
+## Foundry Toolkiti külgriba, kus projekt on jaotises My Resources ning selle all kuvatakse sõlmed Models ja Agents
 
-Su hostitud agent vajab AI mudelit vastuste genereerimiseks.
+Majutatud agent vajab vastuste genereerimiseks tehisintellekti mudelit.
 
-#### Mudelite valiku maatriks
-Vajalike omaduste põhjal saad valida erinevate mudelitasemete vahel:
+#### Mudeli valimise maatriks
+Vastavalt oma vajadustele saate valida eri mudelitasemete vahel:
 
-| Mudel | Sobib kõige paremini | Hind | Märkused |
-|-------|---------------------|------|----------|
-| `gpt-4.1` | Kvaliteetsed ja nüansirohked vastused | Kõrgem | Parim tulemused, soovitatav lõplikuks testimiseks |
-| `gpt-4.1-mini/gpt-5-mini` | Kiired iteratsioonid, madalam hind | Madalam | Hea töötuba arendamiseks ja kiireks testimiseks |
-| `gpt-4.1-nano` | Kerged ülesanded | Kõige madalam | Kõige kulutõhusam, kuid lihtsamad vastused |
+| Mudel | Sobib kõige paremini | Maksumus | Märkused |
+|-------|----------|------|-------|
+| `gpt-4.1` | Kvaliteetsed ja nüansirikkad vastused | Kõrgem | Parimad tulemused, soovitatav lõplikuks testimiseks |
+| `gpt-4.1-mini/gpt-5-mini` | Kiire arendus, väiksem kulu | Madalam | Sobib hästi töötoa arenduseks ja kiireks testimiseks |
+| `gpt-4.1-nano` | Lihtsad ülesanded | Madalaim | Kõige kulutõhusam, kuid vastused on lihtsamad |
 
-1. Vajuta `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (või klõpsa küljeribal DEVELOPER TOOLS all **Model Catalog** → Discover).
-2. Otsi kataloogist **gpt-4.1**.
-3. Leia **OpenAI GPT-4.1-mini** (või `gpt-5-mini` parema kvaliteedi saamiseks) ja klõpsa **Deploy**.
+1. Vajutage `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (või klõpsake külgriba jaotises **Model Catalog** üksusel **Developer Tools** → **Discover**).
+2. Otsige kataloogist **gpt-4.1** .
+3. Leidke **OpenAI GPT-4.1-mini** (või `gpt-5-mini` parema kvaliteedi jaoks) ja klõpsake **Deploy**.
 
-![Mudeli kataloog, kus kuvatakse gpt-4.1 mudelid Microsoft Foundry juurutamiseks](../../../../../translated_images/et/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Mudelikataloog, kus on näha Microsoft Foundrys juurutamiseks saadaolevad gpt-4.1 mudelid](../../../../../translated_images/et/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
 4. Juurutuse konfiguratsioonis:
-   - **Juurutuse nimi:** Kasuta vaikimisi nime või sisesta enda valitud nimi. **Jäta see nimi meelde.**
-   - **Siht:** Vali **Deploy to Foundry Toolkit** → vali oma projekt.
-5. Klõpsa **Deploy** ja oota 1–3 minutit.
+   - **Juurutuse nimi:** Jätke vaikenimi või sisestage kohandatud nimi. **Jätke see nimi meelde.**
+   - **Sihtkoht:** Valige **Deploy to Foundry Toolkit** → valige oma projekt.
+5. Klõpsake **Deploy** ja oodake 1–3 minutit.
 
-> **Soovitus:** Kasuta töötuba jaoks mudelit `gpt-4.1-mini/gpt-5-mini` – see on kiire, taskukohane ja annab häid tulemusi.
+> **Soovitus:** Kasutage `gpt-4.1-mini/gpt-5-mini` töötoa jaoks – see on kiire, taskukohane ja annab häid tulemusi.
 
-### Märgi oma väärtused üles
+### Märkige väärtused üles
 
-Pärast juurutust märgi üles need kaks väärtust (vajad neid moodulis 03):
+Pärast juurutamist märkige üles need kaks väärtust (neid läheb vaja moodulis 03):
 
-| Väärtus | Kus seda leida |
-|---------|----------------|
-| **Projekti lõpp-punkt** | Klõpsa projektil küljeribal → detailvaates kuvatakse URL (nt `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **Mudeli juurutuse nimi** | Ava projekt → **Models** → nimi koos juurutatud mudeliga (nt `gpt-4.1-mini/gpt-5-mini`) |
+| Väärtus | Kust leida |
+|-------|-----------------|
+| **Projekti lõpp-punkt** | Klõpsake külgribal oma projektil → üksikasjavaates kuvatakse URL (nt `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **Mudeli juurutuse nimi** | Laiendage projekti → **Models** → juurutatud mudeli kõrval olev nimi (nt `gpt-4.1-mini/gpt-5-mini`) |
 
-### Määra RBAC roll
+### RBAC-rolli määramine
 
-> ⚠️ **See on kõige sagedamini tähelepanuta jäetud samm.** Ilma õige rollita ebaõnnestub juurutus moodulis 05.
+> ⚠️ **See samm jääb kõige sagedamini tegemata.** Ilma õige rollita nurjub moodulis 05 juurutamine.
 
 #### Millist rolli ma vajan?
-Sõltuvalt olukorrast vajad järgmisi rollide kombinatsioone:
+Olenevalt stsenaariumist vajate järgmisi rollikombinatsioone:
 
-| Stsenaarium | Vajalikud rollid | Kus määrata |
-|------------|-----------------|-------------|
-| Uue Foundry projekti loomine | **Azure AI Owner** Foundry ressursil | Foundry ressurss Azure portaali sees |
-| Juurutamine olemasolevale projektile (uued ressursid) | **Azure AI Owner** + **Contributor** tellimusel | Tellimus + Foundry ressurss |
-| Täielikult seadistatud projekti juurutamine | **Reader** kontol + **Azure AI User** projektis | Konto + Projekt Azure portaali sees |
+| Stsenaarium | Vajalikud rollid | Kus need määrata |
+|----------|---------------|----------------------|
+| Uue Foundry projekti loomine | **Azure AI Owner** Foundry ressursile | Foundry ressurss Azure’i portaalis |
+| Olemasolevasse projekti juurutamine (uued ressursid) | **Azure AI Owner** + **Contributor** tellimusele | Tellimus + Foundry ressurss |
+| Täielikult seadistatud projekti juurutamine | **Reader** kontole + **Azure AI User** projektile | Konto + projekt Azure’i portaalis |
 
-**Oluline:** Azure `Owner` ja `Contributor` rollid hõlmavad ainult haldusõigusi. Andmetöötluse jaoks vajad **Azure AI User** rolli (või kõrgemat), näiteks `agents/write`, mis on vajalik agentide loomiseks ja juurutamiseks.
+**Põhipunkt:** Azure’i `Owner` ja `Contributor` rollid hõlmavad ainult *halduse* õigusi. Teil on vaja rolli **Azure AI User** (või kõrgemat) jaoks *andmetoimingute* näiteks `agents/write` agentide loomiseks ja juurutamiseks.
 
-1. Ava [portal.azure.com](https://portal.azure.com).
-2. Otsi oma **Foundry projekti** nime → klõpsa tulemusele tüübiga **"Foundry Toolkit project"** (MITTE vanemkonto).
-3. Klikka vasakul navigeerimises **Access control (IAM)**.
-4. Klõpsa **+ Add** → **Add role assignment**.
-5. **Rolli sakk:** Otsi **Azure AI User**, vali see, klõpsa **Next**.
-6. **Liikmete sakk:** Vali **User, group, or service principal** → klõpsa **+ Select members** → leia ja vali end → klõpsa **Select**.
-7. Klõpsa **Review + assign** → uuesti **Review + assign**.
-8. **Oota 1–2 minutit**, et muudatused jõustuksid.
+1. Avage [portal.azure.com](https://portal.azure.com).
+2. Otsige oma **Foundry projekti** nime järgi → klõpsake kirjel, mille tüüp on **"Foundry Toolkit project"** (MITTE ülemkonto).
+3. Klõpsake **Access control (IAM)** vasakpoolses navigeerimismenüüs.
+4. Klõpsake **+ Add** → **Add role assignment**.
+5. **vahekaarti Role:** Otsige **Azure AI User**, valige see ja klõpsake **Next**.
+6. **vahekaarti Members:** Valige **User, group, or service principal** → klõpsake **+ Select members** → leidke ja valige iseennast → klõpsake **Select**.
+7. Klõpsake **Review + assign** → **Review + assign** uuesti.
+8. **Oodake 1–2 minutit** muudatuse rakendumist.
 
-> **Miks see roll?** Azure `Owner`/`Contributor` annavad ainult haldusõigused. **Azure AI User** roll annab `agents/write` andmetöötluse õiguse, mis on vajalik agentide loomiseks ja juurutamiseks. Vaata [Foundry RBAC dokumentatsiooni](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
+> **Miks seda rolli vaja on?** Azure’i `Owner`/`Contributor` rollid annavad ainult haldusõigused. Roll **Azure AI User** annab `agents/write` andmetoimingu õiguse, mida on vaja agentide loomiseks ja juurutamiseks. Vt [Foundry RBAC-i dokumentatsiooni](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure portaali Juurdepääsu kontroll IAM leht, kus määratakse Azure AI User roll](../../../../../translated_images/et/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Azure’i portaali Access Control IAM-i leht, kus on näha Azure AI User rolli määramine](../../../../../translated_images/et/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ Tee B - Kohalik / tasuta kava (pole vaja Azure tellimust)</strong></summary>
+<summary><strong>🅱️ Töövoog B – kohalik / tasuta pakett (Azure’i tellimust pole vaja)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local võimaldab sul jooksutada AI mudeleid oma arvutis – pilvekontot pole vaja. Saad Foundry Local mudeleid kasutada Foundry Toolkit’i kaudu, mudelikataloogi vahendusel järgmiselt:
+Foundry Local võimaldab käitada tehisintellekti mudeleid teie enda arvutis – pilvekontot pole vaja. Foundry Locali mudelitele pääseb Foundry Toolkiti kaudu juurde mudelikataloogist järgmiselt:
 
-1. Mine Foundry Toolkit laiendusse.
-2. Navigeeri Foundry Toolkitis **Developer Tools** > ja vali **Model Catalog**
-3. Uues aknas vali navigeerimisribal **local**.
-4. Kerige alla **Phi 4 Mini** juurde ja klõpsake **lisamise nuppu**; ilmub hüpik, mis näitab, et mudelit alla laaditakse.
-5. Kui mudel on alla laaditud, saad jätkata järgmise sammuga.
+1. Avage Foundry Toolkiti laiendus.
+2. Liikuge Foundry Toolkiti navigeerimismenüüs jaotisse **Developer Tools** > ja valige **Model Catalog**
+3. Valige avanevas aknas **local** navigeerimisribalt. 
+4. Kerige alla jaotiseni **Phi 4 Mini,** ja klõpsake **lisamisnuppu** ilmub hüpikaken, mis näitab, et mudelit laaditakse alla.
+5. Kui mudel on alla laaditud, saate järgmise sammuga jätkata.
 
 </details>
 
 ### ✅ Kontrollpunkt
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" kuvab saadaolevad käsud
-- [ ] Foundry Toolkit laiendus on paigaldatud ja küljeriba laeb ilma vigadeta
+- [ ] `Ctrl+Shift+P` → „Foundry Toolkit“ kuvab saadaolevad käsud
+- [ ] Foundry Toolkiti laiendus on installitud ja külgriba avaneb tõrgeteta
 - [ ] VS Code avaneb ja töötab korrektselt
-- [ ] `python --version` näitab 3.10+
-- [ ] Foundry Toolkit ikoon on nähtav VS Code tegevusribal
-- [ ] **Tee A:** `az login` õnnestub, tellimus on aktiivne
-- [ ] **Tee B:** Foundry Local töötab (`foundry local status`)
-- [ ] **Tee A:** Foundry projekt nähtav küljeribal, mudel juurutatud, Azure AI User roll määratud
-- [ ] **Tee B:** Foundry Local töötab mudeliga
-- [ ] Oled märkinud üles oma **lõpp-punkti** ja **mudeli juurutuse nime**
+- [ ] `python --version` kuvab versiooni 3.12 või uuem
+- [ ] Foundry Toolkiti ikoon on VS Code’i tegevusribal nähtaval
+- [ ] **Töövoog A:** `az login` õnnestus, tellimuse olek on Active
+- [ ] **Töövoog B:** Foundry Local töötab (`foundry local status`)
+- [ ] **Töövoog A:** Foundry projekt on külgribal nähtaval, mudel juurutatud ja Azure AI User roll määratud
+- [ ] **Töövoog B:** Foundry Local töötab koos mudeliga
+- [ ] Olete märkinud üles oma **lõpp-punkti** ja **mudeli juurutuse nime**
 
 
 
-**Eelmine:** [00 - Nõuded](00-prerequisites.md) · **Järgmine:** [02 - Loo hostitud agent →](02-create-hosted-agent.md)
+**Eelmine:** [00 – Eeltingimused](00-prerequisites.md) · **Järgmine:** [02 – Majutatud agendi loomine →](02-create-hosted-agent.md)
 
 ---
 

@@ -1,39 +1,39 @@
-# 模組 4 - 編排模式
+# 模組 4 - 協調模式
 
-⏱️ 約 10 分鐘
+⏱️ ~10 分鐘
 
-在本模組中，您將探索在履歷職缺適配評估器中使用的編排模式，並學習如何閱讀、修改及擴充工作流程圖。了解這些模式對除錯資料流問題及構建您自己的[多代理工作流程](https://learn.microsoft.com/agent-framework/workflows/)至關重要。
+在本模組中，你會探索 Resume Job Fit Evaluator 使用的協調模式，並學習如何讀取、修改及擴展工作流程圖。了解這些模式對偵錯資料流程問題，以及建立自己的 [多代理程式工作流程](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
-## 模式 1：順序鏈
+## 模式 1：循序鏈
 
-工作流程中的基本模式是 <strong>順序鏈</strong> — 每個代理的輸出直接傳遞到下一個代理。
+工作流程中的基本模式是 <strong>循序鏈</strong> －每個代理程式的輸出會直接傳送至下一個代理程式。
 
 ```mermaid
 flowchart LR
-    RP[履歷解析器] --> JD[職位描述代理]
-    JD --> MA[匹配代理]
-    MA --> GA[差距分析器]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-在程式碼中，每次呼叫 `add_edge()` 都建立了鏈中的一個步驟：
+在程式碼中，每個 `add_edge()` 呼叫都會建立鏈中的一個步驟：
 
 ```python
-.add_edge(resume_executor, jd_executor)       # ResumeParser 輸出 → JD Agent
-.add_edge(jd_executor, matching_executor)     # JD Agent 輸出 → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # MatchingAgent 輸出 → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **為什麼是順序鏈，而不是放射狀彙集？** `WorkflowBuilder` 對傳入邊使用 **OR 語義**：下游執行器只要有 <strong>任意</strong> 一個前置節點完成就觸發。如果 `matching_executor` 有兩條傳入邊（分別來自 `resume_executor` 和 `jd_executor`），它會觸發兩次—一次是 ResumeParser 結束時，一次是 JD Agent 結束時—導致 GapAnalyzer 也運行兩次，輸出也會重複出現。順序管線完全避免了此問題。
+> **為何使用循序模式，而非扇出/扇入?** `WorkflowBuilder` 採用 **OR 語義** 處理傳入邊：下游執行器只要在 <strong>任何一個</strong> 前置節點完成後便會執行。如果 `matching_executor` 有兩條傳入邊 (分別來自 `resume_executor` 和 `jd_executor`)，它就會觸發兩次－一次在 ResumeParser 完成時，另一次在 JD Agent 完成時，令 GapAnalyzer 也執行兩次，輸出亦會出現兩次。循序管道可完全避免這個問題。
 
-## 模式 2：內容轉接
+## 模式 2：內容傳遞
 
-因為 `context_mode="last_agent"` 意味著每個執行器只能看見其<strong>直接前任的輸出</strong>，順序鏈中的代理必須明確向前傳遞下游代理所需的任何資料。
+由於 `context_mode="last_agent"` 表示每個執行器只會看到其 <strong>直接前置節點的輸出</strong>, 因此循序鏈中的代理程式必須明確傳遞下游代理程式所需的資料。
 
-在這個工作流程中：
-- **ResumeParser** 將 JD 原文複製到 `[JOB DESCRIPTION PASS-THROUGH]` 中（讓 JD Agent 能找到它）。
-- **JD Agent** 將 `[PARSED RESUME]` 原文複製到 `[PARSED RESUME PASS-THROUGH]` 中（讓 MatchingAgent 可以比較兩個資料檔案）。
+在此工作流程中：
+- **ResumeParser** 會將 JD 原文複製到 `[JOB DESCRIPTION PASS-THROUGH]` (，讓 JD Agent 可以找到它).
+- **JD Agent** 會將 `[PARSED RESUME]` 原文複製到 `[PARSED RESUME PASS-THROUGH]` (，讓 MatchingAgent 可以比較兩份個人檔案).
 
 ```
 ResumeParser output
@@ -45,89 +45,89 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-每個轉接階段必須<strong>逐字複製</strong>—摘要或轉述會破壞依賴該內容的下游代理。
+每個傳遞區段都必須原樣複製 <strong>原文</strong> －摘要或改寫會令依賴該內容的下游代理程式無法正常運作。
 
 ---
 
-## 完整圖形
+## 完整圖表
 
-結合順序鏈與內容轉接模式即可產生完整工作流程：
+將循序鏈和內容傳遞模式結合起來，即可形成完整的工作流程：
 
 ```mermaid
 flowchart LR
-    U[用戶輸入] --> RP[履歷解析器]
-    RP --> JD[職位描述代理]
-    JD --> MA[配對代理]
-    MA --> GA[差距分析器 + MCP]
-    GA --> O[最終輸出]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-代理檢視器在代理本地運行時會顯示相同的圖形結構。請參考[模組 5 - 本地測試](05-test-locally.md)瞭解截圖。
+代理程式檢查器會在代理程式於本機執行時顯示相同的圖表結構。請參閱 [模組 5 - 在本機測試](05-test-locally.md) 中的螢幕截圖。
 
 ---
 
 ## 閱讀 WorkflowBuilder 程式碼
 
-完整的 `create_workflow()` 函數位於 [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) 中。三次 `add_edge()` 呼叫組成順序管線：
+工作流程圖是在 `main()` 函式中，於 [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)中建立。三個 `add_edge()` 呼叫會建立循序管道：
 
-| # | 邊 | 功能 |
+| # | 邊 | 效果 |
 |---|------|--------|
-| 1 | `resume_executor → jd_executor` | JD Agent 接收 `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
-| 2 | `jd_executor → matching_executor` | MatchingAgent 接收 `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer 接收適配報告 + 差距清單 |
+| 1 | `resume_executor → jd_executor` | JD Agent 會收到 `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgent 會收到 `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer 會收到配對報告和差距清單 |
 
 ---
 
-## 修改圖形
+## 修改圖表
 
-### 新增代理
+### 新增代理程式
 
-若要新增第五個代理（例如 GapAnalyzer 之後的 **InterviewPrepAgent**）：
+如要新增第五個代理程式 (例如，在 GapAnalyzer 之後新增 **InterviewPrepAgent** ：):
 
 1. 定義 `INTERVIEW_PREP_INSTRUCTIONS` 常數。
-2. 建立 `Agent` 與 `AgentExecutor` 物件（和現有四個模式相同）。
-3. 在 `WorkflowBuilder` 裡加上 `.add_edge(gap_executor, interview_exec)`。
-4. 更新 `output_executors=[interview_exec]`。
+2. 建立 `Agent` + `AgentExecutor` 物件 (，採用與現有四個代理程式相同的模式).
+3. 在 `.add_edge(gap_executor, interview_exec)` 中新增 `WorkflowBuilder`.
+4. 更新 `output_executors=[interview_exec]`.
 
-> **重要：** `start_executor` 是唯一接收原始使用者輸入的代理。其他代理皆接收其上游邊的輸出。
+> **重要:** `start_executor` 是唯一會接收原始使用者輸入的代理程式。所有其他代理程式都會接收來自其上游邊的輸出。
 
 ---
 
-## 常見圖形錯誤
+## 常見圖表錯誤
 
-| 錯誤 | 症狀 | 解決方法 |
+| 錯誤 | 徵狀 | 修正方法 |
 |---------|---------|-----|
-| 缺少通往 `output_executors` 的邊 | 代理運行但輸出為空 | 確保從 `start_executor` 到所有 `output_executors` 的代理都有路徑 |
-| 迴圈依賴 | 無限迴圈或逾時 | 確認沒有代理反饋到上游代理 |
-| `output_executors` 中代理沒有傳入邊 | 輸出為空 | 至少新增一條 `add_edge(source, 該代理)` |
-| 多個 `output_executors` 無彙集 | 輸出只包含一個代理的回應 | 使用單一輸出代理進行匯總，或接受多重輸出 |
-| 缺少 `start_executor` | 建構時出現 `ValueError` | 在 `WorkflowBuilder()` 中務必指定 `start_executor` |
+| 缺少連至 `output_executors` | 代理程式有執行，但輸出為空 | 確保從 `start_executor` 到「中」的每個代理程式都有路徑 `output_executors` |
+| 循環相依 | 無限迴圈或逾時 | 檢查是否有代理程式連回上游代理程式 |
+| 位於 `output_executors` 中，但沒有傳入邊的代理程式 | 輸出為空 | 至少新增一條 `add_edge(source, that_agent)` |
+| 多個 `output_executors` 但沒有扇入 | 輸出只包含一個代理程式的回應 | 使用單一輸出代理程式進行彙總，或接受多個輸出 |
+| 缺少 `start_executor` | `ValueError` 於建置時 | 務必指定 `start_executor` 於 `WorkflowBuilder()` |
 
 ---
 
-## 除錯圖形
+## 偵錯圖表
 
-### 使用代理檢視器
+### 使用代理程式檢查器
 
-1. 使用 F5 在本地啟動代理。
-2. 開啟代理檢視器（`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**）。
+1. 按 F5 在本機啟動代理程式。
+2. 開啟代理程式檢查器 (`Ctrl+Shift+P` → **Foundry Toolkit：開啟代理程式檢查器**).
 3. 傳送測試訊息。
-4. 在檢視器的回應面板中，尋找<strong>串流輸出</strong> — 它會依序顯示每個代理的貢獻。
+4. 在檢查器的回應窗格中，查看 <strong>串流輸出</strong> －它會依序顯示每個代理程式的貢獻。
 
 
-### 使用日誌紀錄
+### 使用記錄
 
-對 `main.py` 加入日誌，追蹤資料流：
+在 `main.py` 中加入記錄，以追蹤資料流程：
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# 在 main() 中，建立工作流程之後：
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-伺服器日誌會顯示代理執行順序與 MCP 工具呼叫：
+伺服器記錄會顯示代理程式執行次序和 MCP 工具呼叫：
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -144,15 +144,15 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ### 檢查點
 
-- [ ] 您可以辨識工作流程中的兩種編排模式：順序鏈與內容轉接
-- [ ] 您了解為何 `context_mode="last_agent"` 需要代理間明確的資料中繼
-- [ ] 您可以閱讀 `WorkflowBuilder` 程式碼並將每個 `add_edge()` 呼叫對應至視覺化圖形
-- [ ] 您知道如何在管線末端新增代理
-- [ ] 您可以辨識常見的圖形錯誤及其症狀
+- [ ] 你能辨識工作流程中的兩種協調模式：循序鏈和內容傳遞
+- [ ] 你了解為何 `context_mode="last_agent"` 需要在代理程式之間明確傳遞資料
+- [ ] 你能閱讀 `WorkflowBuilder` 程式碼，並將每個 `add_edge()` 呼叫對應至視覺化圖表
+- [ ] 你知道如何在管道末端新增代理程式
+- [ ] 你能辨識常見的圖表錯誤及其徵狀
 
 ---
 
-**上一節：** [03 - 配置代理及環境](03-configure-agents.md) · **下一節：** [05 - 本地測試 →](05-test-locally.md)
+**上一節:** [03 - 設定代理程式及環境](03-configure-agents.md) · **下一節:** [05 - 在本機測試 →](05-test-locally.md)
 
 ---
 

@@ -1,68 +1,68 @@
-# ماڈیول 8 - مسائل کا حل
+# ماڈیول 8 - خرابیوں کا ازالہ
 
-یہ ماڈیول عام غلطیوں، اصلاحات، اور ملٹی ایجنٹ ورک فلو سے متعلق خاص ڈیبگنگ حکمت عملیوں کا احاطہ کرتا ہے۔
+یہ ماڈیول ملٹی ایجنٹ ورک فلو سے متعلق عام غلطیوں، ان کے حل اور ڈیبگنگ کی حکمتِ عملیوں کا احاطہ کرتا ہے۔
 
 ## ایجنٹ کے آؤٹ پٹ کے مسائل
 
-### GapAnalyzer کہتا ہے "میرے پاس ابھی تک میچنگ رپورٹ نہیں ہے"
+### GapAnalyzer کہتا ہے: “میرے پاس اب بھی مماثل رپورٹ نہیں ہے”
 
-**علامت:** GapAnalyzer کا جواب آپ کو "غیر موجود مہارتیں" اور "سرٹیفیکیشن خلا" والی میچنگ رپورٹ چسپاں کرنے کو کہتا ہے۔ یہ اس وقت بھی ہوتا ہے جب آپ نے ریزیومے اور جاب کی تفصیل دونوں بھیجی ہوں۔
+**علامت:** GapAnalyzer کا جواب آپ سے “Missing Skills” اور “Certification Gaps” والی مماثل رپورٹ پیسٹ کرنے کو کہتا ہے۔ ایسا تب بھی ہوتا ہے جب آپ نے ریزیومے اور ملازمت کی تفصیل، دونوں بھیجی ہوں۔
 
-**سبب:** JD متن کو JD ایجنٹ کو نیچے نہیں بھیجا گیا۔ `context_mode="last_agent"` کے ساتھ، `resume_executor` واحد ایگزیکیوٹر ہے جو صارف کا اصل پیغام دیکھتا ہے۔ اگر `RESUME_PARSER_INSTRUCTIONS` اپنی آؤٹ پٹ میں JD متن شامل نہیں کرتا تو JD ایجنٹ کے پاس تجزیہ کرنے کے لئے JD نہیں ہوتا، MatchingAgent فٹ اسکور حساب نہیں کر سکتا، اور GapAnalyzer کو بے معنی ان پٹ ملتا ہے۔
+**وجہ:** JD کا متن آگے JD Agent کو نہیں بھیجا گیا۔ `context_mode="last_agent"`, `resume_executor` ہی واحد executor ہے جو صارف کا اصل پیغام دیکھتا ہے۔ اگر `RESUME_PARSER_INSTRUCTIONS` اپنے آؤٹ پٹ میں JD کا متن شامل نہیں کرتا، تو JD Agent کے پاس تجزیے کے لیے کوئی JD نہیں ہوگا، MatchingAgent مطابقت کا اسکور نہیں نکال سکے گا، اور GapAnalyzer کو بے معنی اِن پٹ ملے گا۔
 
 **تشخیص:**
 
-سرور لاگز میں MatchingAgent اسپین کو تلاش کریں۔ اگر اس میں:
+سرور لاگز میں MatchingAgent span تلاش کریں۔ اگر اس میں یہ ہو:
 ```
 Cannot compute a numeric fit score because no job description (JD) was provided
 ```
-پاس-تھرو غائب یا خراب ہے۔
+تو آگے بھیجنے کا عمل غائب ہے یا خراب ہے۔
 
-**اصلاح:** تصدیق کریں کہ `main.py` میں `RESUME_PARSER_INSTRUCTIONS` میں `[JOB DESCRIPTION PASS-THROUGH]` سیکشن اور قاعدہ موجود ہے:
+**حل:** تصدیق کریں کہ `RESUME_PARSER_INSTRUCTIONS` میں `main.py` ایک `[JOB DESCRIPTION PASS-THROUGH]` سیکشن اور یہ اصول موجود ہیں:
 ```
 The [JOB DESCRIPTION PASS-THROUGH] section MUST contain the FULL, UNMODIFIED JD text.
 ```
-اسی طرح تصدیق کریں کہ `JOB_DESCRIPTION_INSTRUCTIONS` میں `[PARSED RESUME PASS-THROUGH]` ریلے قاعدہ موجود ہے:
+یہ بھی تصدیق کریں کہ `JOB_DESCRIPTION_INSTRUCTIONS` میں ایک `[PARSED RESUME PASS-THROUGH]` relay اصول موجود ہے:
 ```
 Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.
 ```
-اگر کوئی بھی ہدایت بلاک سکہ ساز جادوگر سے نکلا ہوا اسٹب ہے، تو اسے [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) سے مکمل ورژن سے بدل دیں۔
+اگر ان میں سے کوئی ہدایتی بلاک scaffold wizard کا عارضی نمونہ ہے، تو اسے مکمل ورژن سے بدل دیں جو [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### MatchingAgent آؤٹ پٹ دیتا ہے "fit score حساب نہیں کر سکتا - کوئی JD فراہم نہیں کیا گیا"
+### MatchingAgent کا آؤٹ پٹ ہے: “Cannot compute fit score - no JD provided”
 
-یہ اوپر والے ہی بنیادی سبب کا نتیجہ ہے۔ MatchingAgent کو JD Agent کی آؤٹ پٹ موصول ہوئی لیکن `[PARSED RESUME PASS-THROUGH]` سیکشن غائب یا خالی تھا، اس لئے وہ دونوں پروفائلز کا موازنہ نہیں کر سکا۔ تصدیق کریں:
-1. `JOB_DESCRIPTION_INSTRUCTIONS` میں ریلے قاعدہ شامل ہے: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
-2. `MATCHING_AGENT_INSTRUCTIONS` ایجنٹ کو `[JD REQUIREMENTS]` اور `[PARSED RESUME PASS-THROUGH]` سیکشنز کو تلاش کرنے کو کہتا ہے۔
+یہ وہی بنیادی وجہ ہے جو اوپر بیان ہوئی ہے۔ MatchingAgent کو JD Agent کا آؤٹ پٹ تو ملا، لیکن `[PARSED RESUME PASS-THROUGH]` سیکشن غائب تھا یا خالی تھا، اس لیے یہ دونوں پروفائلز کا موازنہ نہیں کر سکا۔ تصدیق کریں کہ:
+1. `JOB_DESCRIPTION_INSTRUCTIONS` میں relay اصول شامل ہے: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
+2. `MATCHING_AGENT_INSTRUCTIONS` ایجنٹ کو ہدایت ہے کہ وہ `[JD REQUIREMENTS]` اور `[PARSED RESUME PASS-THROUGH]` سیکشنز تلاش کرے۔
 
-دونوں ہدایت بلاکس کو [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) سے مکمل ورژنز سے بدل دیں۔
+دونوں ہدایتی بلاکس کو مکمل ورژنز سے بدل دیں جو [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
 ### جواب دو بار ظاہر ہوتا ہے
 
-**علامت:** Agent Inspector کے جواب میں GapAnalyzer کا آؤٹ پٹ (یا پورا پائپ لائن آؤٹ پٹ) دو بار ظاہر ہوتا ہے۔
+**علامت:** GapAnalyzer کا آؤٹ پٹ (یا پوری پائپ لائن کا آؤٹ پٹ) Agent Inspector کے جواب میں دو بار ظاہر ہوتا ہے۔
 
-**سبب:** `WorkflowBuilder` ان پٹ ایجز کے لیے OR-سیمانٹکس استعمال کرتا ہے - ایک نیچے والا ایگزیکیوٹر اس وقت چل پڑتا ہے جب **کوئی بھی** پریڈیسیسر مکمل ہو جائے۔ اگر `matching_executor` کے دو ان پٹ ایجز ہوں (ایک `resume_executor` سے اور ایک `jd_executor` سے)، تو یہ دو بار چلتا ہے: ایک بار جب ResumeParser مکمل ہو اور دوسری بار جب JD ایجنٹ مکمل ہو۔ پھر GapAnalyzer بھی دو بار چلتا ہے۔
+**وجہ:** `WorkflowBuilder` incoming edges کے لیے OR semantics استعمال کرتا ہے—downstream executor جیسے ہی **کسی بھی** پیش رو کام کی تکمیل پر چل پڑتا ہے۔ اگر `matching_executor` کے پاس آنے والے دو edges ہوں (ایک `resume_executor` سے اور ایک `jd_executor`)سے، تو یہ دو بار چلتا ہے: ایک بار ResumeParser کے مکمل ہونے پر اور پھر JD Agent کے مکمل ہونے پر۔ اس کے بعد GapAnalyzer بھی دو بار چلتا ہے۔
 
-**اصلاح:** اس بات کو یقینی بنائیں کہ `WorkflowBuilder` گراف صرف یک بعدی پائپ لائن ہو بغیر فین-ان کے:
+**حل:** یقینی بنائیں کہ `WorkflowBuilder` گراف ایک سختی سے ترتیب وار پائپ لائن ہو، جس میں fan-in نہ ہو:
 
 ```python
 workflow_agent = (
     WorkflowBuilder(start_executor=resume_executor, output_executors=[gap_executor])
     .add_edge(resume_executor, jd_executor)
-    .add_edge(jd_executor, matching_executor)    # ریزیومے ایگزیکییوٹر سے نہیں
+    .add_edge(jd_executor, matching_executor)    # NOT from resume_executor
     .add_edge(matching_executor, gap_executor)
     .build().as_agent()
 )
 ```
 
-اگر آپ کے پاس کوئی غیر ضروری `.add_edge(resume_executor, matching_executor)` لائن ہے، تو اسے ہٹا دیں۔ JD ایجنٹ کے آؤٹ پٹ میں `[PARSED RESUME PASS-THROUGH]` ریلے پہلے ہی MatchingAgent کو ریزیومے تک رسائی دیتا ہے۔
+اگر کوئی اضافی `.add_edge(resume_executor, matching_executor)` لائن موجود ہو، تو اسے ہٹا دیں۔ JD Agent کے آؤٹ پٹ میں موجود `[PARSED RESUME PASS-THROUGH]` relay پہلے ہی MatchingAgent کو ریزیومے تک رسائی دیتا ہے۔
 
 ---
 
-## ماحول اور کنفیگریشن مسائل
+## ماحول اور کنفیگریشن کے مسائل
 
-### غائب یا غلط `.env` ویلیوز
+### غائب یا غلط `.env` قدریں
 
-`.env` فائل `PersonalCareerCopilot/` ڈائریکٹری میں ہونی چاہیے (وہی سطح جہاں `main.py` ہے):
+فائل `.env` فائل `PersonalCareerCopilot/` ڈائریکٹری میں ہونی چاہیے (اسی سطح پر جہاں `main.py`):
 
 ```
 PersonalCareerCopilot/
@@ -75,48 +75,48 @@ PersonalCareerCopilot/
 
 متوقع `.env` مواد:
 
-**راستہ A - Foundry کلاؤڈ:**
+**راستہ A - Foundry cloud:**
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-project-name>.services.ai.azure.com/api/projects/<your-project-id>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-**راستہ B - Foundry لوکل:**
+**راستہ B - Foundry Local:**
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-> دونوں راستے `FOUNDRY_PROJECT_ENDPOINT` استعمال کرتے ہیں۔ ویلیو مختلف ہے: کلاؤڈ میں `https://` Foundry اینڈ پوائنٹ ہے؛ لوکل میں `http://localhost:5273/v1` ہے۔ Path B کے لئے درست ماڈل علیاس کی تصدیق کے لئے `foundry model list` چلائیں۔
+> دونوں راستے استعمال کرتے ہیں `FOUNDRY_PROJECT_ENDPOINT`۔ قدر مختلف ہوتی ہے: cloud میں `https://` Foundry endpoint استعمال ہوتا ہے؛ local میں `http://localhost:5273/v1`چلائیں `foundry model list` تاکہ راستہ B کے لیے ماڈل کا بالکل درست alias معلوم ہو سکے۔
 
-> **اپنے `FOUNDRY_PROJECT_ENDPOINT` کو تلاش کرنا:** 
-- VS Code میں **Foundry Toolkit** سائڈ بار کھولیں → اپنے پروجیکٹ پر رائٹ کلک کریں → **Copy Project Endpoint**۔ 
-- یا [Azure پورٹل](https://portal.azure.com) پر جائیں → اپنا Foundry پروجیکٹ → **Overview** → **Project endpoint**۔
+> **اپنا `FOUNDRY_PROJECT_ENDPOINT`:** 
+- کھولیں **Foundry Toolkit** VS Code میں sidebar → اپنے project پر دایاں کلک کریں → **Copy Project Endpoint**. 
+- یا جائیں [Azure Portal](https://portal.azure.com) → اپنے Foundry project میں → **Overview** → **Project endpoint**.
 
-> **اپنے `AZURE_AI_MODEL_DEPLOYMENT_NAME` کو تلاش کرنا:** Foundry Toolkit سائڈبار میں، اپنے پروجیکٹ کو پھیلائیں → **Models** → اپنا تعینات کردہ ماڈل نام تلاش کریں (مثلاً `gpt-4.1-mini`)۔
+> **اپنا `AZURE_AI_MODEL_DEPLOYMENT_NAME`:** Foundry Toolkit sidebar میں اپنے project کو پھیلائیں → **Models** → اپنے deployed model کا نام تلاش کریں (مثلاً، `gpt-4.1-mini`).
 
-### Env ویری ایبل کی ترجیح
+### ماحولیاتی متغیرات کی ترجیح
 
-`main.py` میں `load_dotenv(override=True)` استعمال ہوتا ہے، جس کا مطلب ہے:
+`main.py` استعمال کرتا ہے `load_dotenv(override=True)`، جس کا مطلب ہے:
 
-| ترجیح | ماخذ | جب دونوں سیٹ ہوں تو کون جیتے گا؟ |
+| ترجیح | ماخذ | دونوں سیٹ ہوں تو کون سی قدر مؤثر ہوگی؟ |
 |----------|--------|------------------------|
 | 1 (سب سے زیادہ) | `.env` فائل | ہاں |
-| 2 | شیل / کنٹینر ماحول متغیر | جب اسی کلید کی `.env` میں موجودگی نہ ہو تب استعمال ہوتا ہے |
+| 2 | شیل / container کا ماحولیاتی متغیر | تب استعمال ہوتا ہے جب یہی کلید `.env` |
 
-مقامی ترقی میں، اس کا مطلب ہے کہ `.env` حقائق کا ماخذ ہے (`.env` کی تبدیلیاں فوری طور پر رنز پر اثر انداز ہوتی ہیں)۔ ہوسٹڈ تعیناتی میں، Foundry کنٹینر سطح پر ماحول کے متغیرات ڈالتی ہے؛ چونکہ `.env` اس لیب سیٹ اپ کے لیے تعینات تصویر کا حصہ نہیں ہے، اس لئے ڈالے گئے کنٹینر ویلیوز استعمال ہوتے ہیں۔
+مقامی ڈیولپمنٹ میں، اس کا مطلب ہے کہ `.env` اصل ماخذ ہے (ترمیم سے `.env` رنز فوراً متاثر ہوتے ہیں)۔ hosted deployment میں، Foundry container کی سطح پر ماحولیاتی متغیرات شامل کرتا ہے؛ چونکہ `.env` اس lab setup کے deployed image کا حصہ نہیں ہے، اس لیے container میں شامل کردہ قدریں استعمال ہوتی ہیں۔
 
 ---
 
-## ورژن مطابقت
+## ورژن کی مطابقت
 
-### پیکج ورژن میٹرکس
+### پیکیج ورژنز کا جدول
 
-ملٹی ایجنٹ ورک فلو مخصوص پیکج ورژنز کا تقاضا کرتا ہے۔ مختلف ورژنز رن ٹائم غلطیاں پیدا کرتے ہیں۔
+ملٹی ایجنٹ ورک فلو کے لیے مخصوص پیکیج ورژنز درکار ہیں۔ غیر مماثل ورژنز رن ٹائم کی غلطیوں کا سبب بنتے ہیں۔
 
-| پیکج | مطلوبہ ورژن | چیک کرنے کا حکم |
+| پیکیج | مطلوبہ ورژن | جانچنے کی کمانڈ |
 |---------|-----------------|---------------|
 | `agent-framework-foundry` | تازہ ترین | `pip show agent-framework-foundry` |
 | `agent-framework-foundry-hosting` | تازہ ترین | `pip show agent-framework-foundry-hosting` |
@@ -129,18 +129,18 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 **`ImportError: cannot import name 'WorkflowBuilder' from 'agent_framework'`**
 
 ```powershell
-# حل: ایجنٹ-فریم ورک-فاؤنڈری دوبارہ انسٹال کریں
+# Fix: reinstall agent-framework-foundry
 pip install agent-framework-foundry agent-framework-foundry-hosting
 ```
 
 **`AttributeError: module 'mcp.client' has no attribute 'streamable_http'`**
 
 ```powershell
-# درست کریں: mcp پیکیج کو اپ گریڈ کریں
+# Fix: upgrade mcp package
 pip install mcp --upgrade
 ```
 
-### تمام ورژنز کی ایک ساتھ تصدیق کریں
+### تمام ورژنز ایک ساتھ تصدیق کریں
 
 ```powershell
 pip list | Select-String "agent-framework|mcp|debugpy"
@@ -159,38 +159,38 @@ mcp                              x.x.x
 
 ## تعیناتی کے مسائل
 
-### تعیناتی کے بعد کنٹینر شروع نہیں ہوتا
+### تعیناتی کے بعد container شروع نہیں ہوتا
 
-1. **کنٹینر لاگز چیک کریں:**
-   - **Foundry Toolkit** سائڈبار کھولیں → **Hosted Agents (Preview)** کو پھیلائیں → اپنے ایجنٹ پر کلک کریں → ورژن کو پھیلائیں → **Container Details** → **Logs**۔
-   - Python اسٹیک ٹریس یا غائب ماڈیول کی غلطیاں تلاش کریں۔
+1. **container کے لاگز دیکھیں:**
+   - کھولیں **Foundry Toolkit** sidebar → اپنے project کے تحت، کلک کریں **Agents** → **Hosted Agent** ٹیب → اپنے agent پر کلک کریں۔ **Status** کو **Details** ٹیب پر دیکھیں، پھر کھولیں **Playground** ٹیب اور استعمال کریں **Logs** ٹیب، جو **Session Details** پینل میں ہے، تاکہ container کا آؤٹ پٹ دیکھا جا سکے۔
+   - Python stack traces یا غائب module کی غلطیاں تلاش کریں۔
 
-2. **عام کنٹینر اسٹارٹ اپ کی ناکامیاں:**
+2. **container شروع ہونے میں ناکامی کی عام وجوہات:**
 
-   | لاگز میں خرابی | سبب | اصلاح |
+   | لاگز میں خرابی | وجہ | حل |
    |--------------|-------|-----|
-   | `ModuleNotFoundError` | `requirements.txt` میں پیکج غائب | پیکج شامل کریں، دوبارہ تعینات کریں |
-   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | `agent.yaml` یا `.env` کے env ویری ایبل سیٹ نہیں | `agent.yaml` میں **environment_variables** سیکشن (ہوسٹڈ) یا `.env` (لوکل) اپڈیٹ کریں |
-   | `azure.identity.CredentialUnavailableError` | مینیجڈ شناخت مرتب نہیں ہوئی | Foundry خودکار طریقے سے سیٹ کرتا ہے - توسیع کے ذریعے تعیناتی یقینی بنائیں |
-   | `OSError: port 8088 already in use` | Dockerfile میں غلط پورٹ یا پورٹ تنازعہ | Dockerfile میں `EXPOSE 8088` اور `CMD ["python", "main.py"]` چیک کریں |
-   | کنٹینر کوڈ 1 کے ساتھ بند ہوتا ہے | `main()` میں ناتحمل شدہ استثناء | پہلے مقامی طور پر جانچیں ([Module 5](05-test-locally.md)) تاکہ تعیناتی سے پہلے غلطیاں پکڑی جا سکیں |
+   | `ModuleNotFoundError` | `requirements.txt` ایک پیکیج غائب ہے | پیکیج شامل کریں، پھر دوبارہ تعینات کریں |
+   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | `agent.yaml` یا `.env` env vars سیٹ نہیں ہیں | اپ ڈیٹ کریں `agent.yaml` → `environment_variables` سیکشن (hosted) یا `.env` (local) |
+   | `azure.identity.CredentialUnavailableError` | Managed Identity کنفیگر نہیں ہے | Foundry اسے خودکار طور پر سیٹ کرتا ہے—یقینی بنائیں کہ آپ extension کے ذریعے تعینات کر رہے ہیں |
+   | `OSError: port 8088 already in use` | Dockerfile میں غلط port دیا گیا ہے یا port کا تصادم ہے | تصدیق کریں `EXPOSE 8088` Dockerfile میں اور `CMD ["python", "main.py"]` |
+   | container کوڈ 1 کے ساتھ بند ہو جاتا ہے | میں غیر ہینڈل شدہ exception `main()` | تعیناتی سے پہلے مقامی طور پر ٹیسٹ کریں ([ماڈیول 5](05-test-locally.md)) تاکہ تعیناتی سے پہلے غلطیاں پکڑی جا سکیں |
 
-3. **اصلاح کے بعد دوبارہ تعینات کریں:**
-   - `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → وہی ایجنٹ منتخب کریں → نیا ورژن تعینات کریں۔
+3. **درست کرنے کے بعد دوبارہ تعینات کریں:**
+   - `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → وہی agent منتخب کریں → نیا ورژن تعینات کریں۔
 
-### تعیناتی میں بہت وقت لگنا
+### تعیناتی میں بہت زیادہ وقت لگتا ہے
 
-ملٹی ایجنٹ کنٹینرز اس لئے زیادہ وقت لیتے ہیں کیونکہ وہ اسٹارٹ اپ پر 4 ایجنٹ انسٹینسز بناتے ہیں۔ معمول کے اسٹارٹ اپ اوقات:
+ملٹی ایجنٹ containers کو شروع ہونے میں زیادہ وقت لگتا ہے کیونکہ آغاز کے وقت یہ 4 agent instances بناتے ہیں۔ آغاز کا معمول کا وقت:
 
 | مرحلہ | متوقع دورانیہ |
 |-------|------------------|
-| کنٹینر امیج بنانا | 1-3 منٹ |
-| ACR کو امیج پش کرنا | 30-60 سیکنڈ |
-| کنٹینر اسٹارٹ (سنگل ایجنٹ) | 15-30 سیکنڈ |
-| کنٹینر اسٹارٹ (ملٹی ایجنٹ) | 30-120 سیکنڈ |
-| ایجنٹ کھیل کے میدان میں دستیاب | "شروع ہو گیا" کے 1-2 منٹ بعد |
+| container image کی تیاری | 1-3 منٹ |
+| image کو ACR پر بھیجنا | 30-60 سیکنڈ |
+| container کا آغاز (ایک agent) | 15-30 سیکنڈ |
+| container کا آغاز (ملٹی ایجنٹ) | 30-120 سیکنڈ |
+| Playground میں agent دستیاب ہونا | "Started" کے بعد 1-2 منٹ |
 
-> اگر "منتظر" کی حالت 5 منٹ سے زیادہ برقرار رہے، تو کنٹینر لاگز میں خرابیوں کو چیک کریں۔
+> اگر "Pending" کی حالت 5 منٹ سے زیادہ برقرار رہے، تو غلطیوں کے لیے container لاگز دیکھیں۔
 
 ---
 
@@ -198,93 +198,93 @@ mcp                              x.x.x
 
 ### `403 Forbidden` یا `AuthorizationFailed`
 
-آپ کو اپنے Foundry پروجیکٹ پر **[Foundry User](https://aka.ms/foundry-ext-project-role)** رول کی ضرورت ہے (جو پہلے **Azure AI User** کہلاتا تھا - رول ID تبدیل نہیں ہوا):
+آپ کو اپنے Foundry project پر **[Foundry User](https://aka.ms/foundry-ext-project-role)** رول درکار ہے (جسے پہلے کہا جاتا تھا **Azure AI User** — رول ID تبدیل نہیں ہوئی):
 
-1. [Azure پورٹل](https://portal.azure.com) پر جائیں → اپنا Foundry **پروجیکٹ** ریسورس۔
-2. **Access control (IAM)** → **Role assignments** پر کلک کریں۔
-3. اپنا نام تلاش کریں → تصدیق کریں کہ **Foundry User** (یا پرانا نام **Azure AI User**) فہرست میں ہے۔
-4. اگر موجود نہیں ہے: **Add** → **Add role assignment** → **Foundry User** تلاش کریں → اپنے اکاؤنٹ کو تفویض کریں۔
+1. جائیں [Azure Portal](https://portal.azure.com) → اپنے Foundry **project** resource میں۔
+2. کلک کریں **Access control (IAM)** → **Role assignments**.
+3. اپنا نام تلاش کریں → تصدیق کریں کہ **Foundry User** (یا پرانا لیبل **Azure AI User**) درج ہے۔
+4. اگر موجود نہ ہو: **شامل کریں** → **Add role assignment** → تلاش کریں **Foundry User** → اسے اپنے اکاؤنٹ کو تفویض کریں۔
 
-تفصیلات کے لیے [RBAC for Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) دستاویزات دیکھیں۔
+تفصیلات کے لیے دیکھیں [RBAC for Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) دستاویزات۔
 
-### ماڈل کی تعیناتی قابل رسائی نہیں
+### ماڈل کی تعیناتی تک رسائی نہیں
 
-اگر ایجنٹ ماڈل سے متعلق غلطیاں دیتا ہے:
+اگر agent ماڈل سے متعلق غلطیاں دے:
 
-1. تصدیق کریں کہ ماڈل تعینات شدہ ہے: Foundry سائڈبار → پروجیکٹ پھیلائیں → **Models** → `gpt-4.1-mini` (یا آپ کا ماڈل) کی حیثیت **Succeeded** ہو۔
-2. تعیناتی نام کا موازنہ کریں: `.env` (یا `agent.yaml`) میں `AZURE_AI_MODEL_DEPLOYMENT_NAME` اور سائڈبار میں اصل تعیناتی نام کو موازنہ کریں۔
-3. اگر تعیناتی کی میعاد ختم ہو گئی (مفت سطح): [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) سے دوبارہ تعینات کریں (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**)۔
+1. تصدیق کریں کہ ماڈل تعینات ہے: Foundry sidebar → project پھیلائیں → **Models** → تلاش کریں `gpt-4.1-mini` (یا اپنا ماڈل) جس کی حالت **Succeeded**.
+2. تصدیق کریں کہ deployment کا نام مماثل ہے: موازنہ کریں `AZURE_AI_MODEL_DEPLOYMENT_NAME` میں `.env` (یا `agent.yaml`) اور sidebar میں موجود اصل deployment نام کا۔
+3. اگر deployment کی میعاد ختم ہو گئی ہو (مفت درجے میں): دوبارہ تعینات کریں [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**).
 
 ---
 
-## Foundry لوکل کے مسائل (راستہ B)
+## Foundry Local کے مسائل (راستہ B)
 
-### Foundry لوکل سروس نہیں چل رہی
+### Foundry Local سروس نہیں چل رہی
 
 ```powershell
-# حیثیت چیک کریں
+# Check status
 foundry local status
 
-# اگر سروس بند ہو تو اسے شروع کریں
+# Start the service if it is stopped
 foundry local start
 ```
 
-| علامت | سبب | اصلاح |
+| علامت | وجہ | حل |
 |---------|-------|-----|
-| ہیلتھ چیک `503` دیتا ہے | سروس شروع نہیں ہوئی | `foundry local start` چلائیں یا Foundry Toolkit سائڈبار میں **Start** پر کلک کریں |
-| ہیلتھ چیک ٹائم آؤٹ ہوتا ہے | ماڈل ابھی لوڈ ہو رہا ہے | شروع کرنے کے بعد 30–60 سیکنڈ انتظار کریں؛ بڑے ماڈلز کو زیادہ وقت لگتا ہے |
-| `/v1/health` پر `StatusCode: 404` | غلط پورٹ | ڈیفالٹ `5273` ہے۔ اصل پورٹ کے لیے `foundry local status` چیک کریں |
-| وسائل ناکافی ہیں | Foundry لوکل کو تقریباً 4 GB RAM خالی چاہیے | دوسری ایپلیکیشنز بند کریں |
-| ماڈل ڈاؤن لوڈ ناکام | کم ڈسک اسپیس | ماڈلز 2–8 GB کے ہوتے ہیں۔ جگہ خالی کریں، پھر `foundry model pull <name>` چلائیں |
+| صحت کی جانچ میں یہ آتا ہے `503` | سروس شروع نہیں ہوئی | `foundry local start` یا کلک کریں **Start** Foundry Toolkit sidebar میں |
+| صحت کی جانچ کا وقت ختم ہو جاتا ہے | ماڈل ابھی لوڈ ہو رہا ہے | شروع کرنے کے بعد 30–60 سیکنڈ انتظار کریں؛ بڑے ماڈلز کو زیادہ وقت لگتا ہے |
+| `StatusCode: 404` پر `/v1/health` | غلط port | طے شدہ قدر یہ ہے `5273`۔ دیکھیں `foundry local status` اصل port معلوم کرنے کے لیے |
+| وسائل ناکافی ہیں | Foundry Local کو درکار ہے ~4 GB RAM خالی | دیگر ایپلیکیشنز بند کریں |
+| ماڈل ڈاؤن لوڈ ناکام ہوتا ہے | ڈسک کی جگہ کم ہے | ماڈلز 2–8 GB کے ہوتے ہیں۔ جگہ خالی کریں، پھر `foundry model pull <name>` |
 
-### ماڈل کا نام میل نہیں کھاتا
+### ماڈل کا نام مماثل نہیں
 
 ```powershell
-# ڈاؤن لوڈ کردہ ماڈلز اور ان کے درست القابات کی فہرست بنائیں
+# List downloaded models and their exact aliases
 foundry model list
 ```
 
-`.env` میں `AZURE_AI_MODEL_DEPLOYMENT_NAME` کو وہی علیاس سیٹ کریں جو دکھایا گیا ہے (مثلاً `phi-4-mini`, نہ کہ `Phi-4-mini`)۔
+سیٹ کریں `AZURE_AI_MODEL_DEPLOYMENT_NAME` میں `.env` بالکل اسی alias پر جو دکھایا گیا ہے (مثلاً، `phi-4-mini`، نہ کہ `Phi-4-mini`).
 
-### لوکل رن پر `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` (راستہ B)
+### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` مقامی طور پر چلانے پر (راستہ B)
 
-لیب کا `main.py` `os.environ["FOUNDRY_PROJECT_ENDPOINT"]` استعمال کرتا ہے۔ Foundry لوکل کو یہ ویری ایبل لوکل سروس کی طرف اشارہ کرنا چاہیے - **نہ کہ** `AZURE_AI_PROJECT_ENDPOINT`۔ یقینی بنائیں کہ آپ کا `.env` یہ رکھتا ہو:
+lab کا `main.py` استعمال کرتا ہے `os.environ["FOUNDRY_PROJECT_ENDPOINT"]`۔ Foundry Local کے لیے ضروری ہے کہ یہ متغیر مقامی سروس کی طرف اشارہ کرے— **نہ کہ** `AZURE_AI_PROJECT_ENDPOINT`۔ یقینی بنائیں کہ آپ کے `.env` میں یہ موجود ہے:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-### MCP ٹول اب بھی ایک خارجہ کال بناتا ہے (راستہ B)
+### MCP ٹول اب بھی باہر کی سروس کو کال کرتا ہے (راستہ B)
 
-یہ متوقع ہے۔ `search_microsoft_learn_for_plan` ٹول `https://learn.microsoft.com/api/mcp` سے لرننگ ریسورسز حاصل کرتا ہے۔ **صرف مہارت کے نام کی تلاش کا سوال** نیٹ ورک پر جاتا ہے - ریزیومے اور JD متن مکمل طور پر آپ کے ڈیوائس پر پروسیس ہوتے ہیں اور کبھی منتقل نہیں ہوتے۔ اگر مکمل آف لائن آپریشن ضروری ہو تو ٹول میں ایک `try/except` فول بیک شامل کریں جو جب اینڈپوائنٹ دستیاب نہ ہو تو ایک ساکن `learn.microsoft.com` URL واپس کرے۔
+یہ متوقع ہے۔ `search_microsoft_learn_for_plan` ٹول سیکھنے کے وسائل حاصل کرتا ہے `https://learn.microsoft.com/api/mcp`. **صرف مہارت کے نام کی تلاش** نیٹ ورک پر جاتی ہے—ریزیومے اور JD کا متن مکمل طور پر آپ کے آلے پر پراسیس ہوتا ہے اور کبھی منتقل نہیں کیا جاتا۔ اگر مکمل طور پر آف لائن کام کرنا ضروری ہو، تو ٹول میں ایک `try/except` متبادل شامل کریں جو ایک جامد `learn.microsoft.com` URL واپس کرے، جب endpoint دستیاب نہ ہو۔
 
 ---
 
 ## مدد حاصل کرنا
 
-اگر آپ اوپر دی گئی اصلاحات آزمانے کے بعد پھنس گئے ہیں:
+اگر اوپر دیے گئے حل آزمانے کے بعد بھی مسئلہ حل نہ ہو:
 
-1. **سرور لاگز چیک کریں** - اکثر غلطیاں ٹرمینل میں Python اسٹیک ٹریس فراہم کرتی ہیں۔ پوری ٹریس کو پڑھیں۔
-2. **غلطی کا پیغام تلاش کریں** - غلطی کا متن کاپی کریں اور [Microsoft Q&A برائے Azure AI](https://learn.microsoft.com/answers/tags/azure-ai-services) میں تلاش کریں۔
-3. **مسئلہ کھولیں** - ورکشاپ ریپوزیٹری پر مسئلہ کھولیں: [workshop repository](https://github.com/ShivamGoyal03/ai-toolkit-hosted-agents-workshop/issues) درج ذیل کے ساتھ:
+1. **سرور کے لاگز دیکھیں** - زیادہ تر غلطیوں کے ساتھ ٹرمینل میں Python stack trace آتی ہے۔ مکمل traceback پڑھیں۔
+2. **غلطی کا پیغام تلاش کریں** - غلطی کا متن کاپی کرکے یہاں تلاش کریں [Microsoft Q&A for Foundry Agent Service](https://learn.microsoft.com/answers/tags/1581/foundry-agent-service).
+3. **مسئلہ رپورٹ کریں** - یہاں مسئلے کی رپورٹ درج کریں [workshop repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) اور یہ معلومات شامل کریں:
    - غلطی کا پیغام یا اسکرین شاٹ
-   - آپ کے پیکج ورژنز (`pip list | Select-String "agent-framework"`)
+   - آپ کے پیکیج ورژنز (`pip list | Select-String "agent-framework"`)
    - آپ کا Python ورژن (`python --version`)
-   - یہ مسئلہ لوکل ہے یا تعیناتی کے بعد
+   - آیا مسئلہ مقامی ہے یا تعیناتی کے بعد پیش آیا
 
 ---
 
 ### چیک پوائنٹ
 
-- [ ] آپ جانتے ہیں کہ `.env` کنفیگریشن کے مسائل کو کیسے چیک اور درست کیا جائے
-- [ ] آپ مطلوبہ میٹرکس کے مطابق پیکج ورژنز کی تصدیق کر سکتے ہیں
-- [ ] آپ تعیناتی کی ناکامیوں کے لئے کنٹینر لاگز چیک کرنا جانتے ہیں
-- [ ] آپ Azure پورٹل میں RBAC رولز کی تصدیق کر سکتے ہیں
+- [ ] آپ جانتے ہیں کہ کیسے جانچنا اور درست کرنا ہے `.env` کنفیگریشن کے مسائل
+- [ ] آپ تصدیق کر سکتے ہیں کہ پیکیج ورژنز مطلوبہ جدول کے مطابق ہیں
+- [ ] آپ جانتے ہیں کہ تعیناتی کی ناکامیوں کے لیے container لاگز کیسے دیکھنے ہیں
+- [ ] آپ Azure Portal میں RBAC رولز کی تصدیق کر سکتے ہیں
 
 ---
 
-**پچھلا:** [07 - Verify in Playground](07-verify-in-playground.md) · **اگلا:** [09 - Summary →](09-summary.md) · **ہوم:** [Lab 02 README](../README.md) · [ورکشاپ ہوم](../../../README.md)
+**پچھلا:** [07 - Playground میں تصدیق کریں](07-verify-in-playground.md) · **اگلا:** [09 - خلاصہ →](09-summary.md) · **ہوم:** [Lab 02 README](../README.md) · [ورکشاپ کا ہوم](../../../README.md)
 
 ---
 

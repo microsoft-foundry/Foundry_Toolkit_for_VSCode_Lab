@@ -1,61 +1,62 @@
-# Modulo 5 - Testare in Locale
+# Modulo 5 - Test in locale
 
 ⏱️ ~15 min
 
-In questo modulo, esegui il flusso multi-agente localmente, lo testi con Agent Inspector e verifichi che tutti e quattro gli agenti e lo strumento MCP funzionino correttamente prima di distribuire.
+In questo modulo eseguirai localmente il flusso di lavoro multi-agente, lo testerai con Agent Inspector e verificherai che tutti e quattro gli agenti e lo strumento MCP funzionino correttamente prima della distribuzione.
 
 ---
 
-## Passo 1: Avvia il server agente
+## Passaggio 1: avviare il server dell'agente
 
-### Opzione A: Usare il task di VS Code (consigliato)
+### Opzione A: usare l'attività di VS Code (consigliata)
 
-1. Apri `workshop/lab02-multi-agent/PersonalCareerCopilot/` come cartella in VS Code.
+1. Apri `workshop/lab02-multi-agent/PersonalCareerCopilot/` come cartella di VS Code.
 2. Premi `Ctrl+Shift+P` → digita **Tasks: Run Task** → seleziona **Run Agent HTTP Server**.
-3. Il task avvia il server con debugpy collegato sulla porta `5679` e l'agente sulla porta `8088`.
-4. Attendi che l'output mostri:
+3. L'attività avvia il server con debugpy collegato sulla porta `5679` e l'agente sulla porta `8088`.
+4. Attendi che l'output mostri il messaggio di avvio, seguito dal messaggio di pronto del server (nel frattempo potrebbero comparire altre righe di log):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### Opzione B: Usare F5 (modalità debug)
+### Opzione B: usare F5 (modalità debug)
 
 1. Premi `F5` → seleziona **Debug Local Agent HTTP Server**.
-2. Il server si avvia con pieno supporto ai breakpoint - utile per ispezionare le risposte MCP o gli output degli agenti.
+2. Il server si avvia con il supporto completo ai breakpoint: utile per esaminare le risposte MCP o gli output dell'agente.
 
 ---
 
-## Passo 2: Apri Agent Inspector
+## Passaggio 2: aprire Agent Inspector
 
 1. Premi `Ctrl+Shift+P` → digita **Foundry Toolkit: Open Agent Inspector**.
 2. Agent Inspector si apre come pannello di VS Code collegato a `http://localhost:8088`.
-3. Dovresti vedere l'interfaccia agente pronta per ricevere messaggi.
+3. Dovresti vedere l'interfaccia dell'agente pronta a ricevere messaggi.
 
-![Agent Inspector aperto e pronto - Playground mostra il prompt di benvenuto](../../../../../translated_images/it/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector aperto e pronto: Playground mostra il messaggio di benvenuto](../../../../../translated_images/it/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Se Agent Inspector non si apre:** Assicurati che il server sia completamente avviato (vedi il log "Server running"). Se la porta 5679 è occupata, consulta [Modulo 8 - Risoluzione problemi](08-troubleshooting.md).
+> **Se Agent Inspector non si apre:** Assicurati che il server sia completamente avviato (vedi il `Running on http://0.0.0.0:8088` log). Se la porta 5679 è occupata, consulta [Modulo 8 - Risoluzione dei problemi](08-troubleshooting.md).
 
 ---
 
-## Passo 2b: (Opzionale) Apri il Visualizzatore del Flusso di Lavoro
+## Passaggio 2b: (Facoltativo) aprire Workflow Visualizer
 
-Il Foundry Toolkit include un **Visualizzatore del Flusso di Lavoro** in tempo reale che mostra come gli agenti interagiscono durante l'esecuzione del grafico. È particolarmente utile per il debug multi-agente.
+Foundry Toolkit include un **Workflow Visualizer** in tempo reale, che mostra come interagiscono gli agenti durante l'esecuzione del grafo. È particolarmente utile per il debug multi-agente.
 
 1. Premi `Ctrl+Shift+P` → digita **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Si apre una nuova scheda di VS Code che mostra il grafico di esecuzione live.
-3. Invia messaggi in Agent Inspector: il visualizzatore si aggiorna automaticamente - i nodi verdi indicano agenti completati, e i bordi animati mostrano il flusso dei dati tra essi.
+2. Si apre una nuova scheda di VS Code che mostra il grafo di esecuzione in tempo reale.
+3. Quando invii messaggi in Agent Inspector, il visualizzatore si aggiorna automaticamente: i nodi verdi indicano gli agenti completati, mentre i bordi animati mostrano il flusso dei dati.
 
-> **Conflitto di porta:** Se la porta del visualizzatore è già in uso, cambiala in Impostazioni VS Code → **Estensioni** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Conflitto di porta:** Se la porta del visualizzatore è già in uso, modificala in VS Code Settings → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
 
 ---
 
-## Passo 3: Esegui test rapidi
+## Passaggio 3: eseguire i test smoke
 
-Esegui questi tre test in ordine. Ognuno testa progressivamente più del flusso di lavoro.
+Esegui questi due test nell'ordine indicato. Ciascuno verifica una porzione progressivamente più ampia del flusso di lavoro.
 
-### Test 1: Curriculum base + descrizione lavoro
+### Test 1: CV di base + descrizione del lavoro
 
 Incolla quanto segue in Agent Inspector:
 
@@ -75,33 +76,33 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Struttura output attesa:**
+**Struttura dell'output prevista:**
 
-La risposta dovrebbe contenere output di tutti e quattro gli agenti in sequenza:
+La risposta dovrebbe contenere l'output di tutti e quattro gli agenti, in sequenza:
 
-1. **Output Resume Parser** - Due sezioni etichettate: `[PARSED RESUME]` (profilo candidato con competenze raggruppate) e `[JOB DESCRIPTION PASS-THROUGH]` (testo JD letterale che alimenta l'agente JD)
-2. **Output agente JD** - Requisiti strutturati con competenze richieste e preferite separate
-3. **Output agente Matching** - Punteggio di compatibilità (0-100) con dettagli, competenze abbinate, mancanti, gap
-4. **Output Gap Analyzer** - Schede gap individuali per ogni competenza mancante, ciascuna con URL Microsoft Learn
+1. **Output di Resume Parser** - Due sezioni etichettate: `[PARSED RESUME]` (profilo del candidato con competenze raggruppate) e `[JOB DESCRIPTION PASS-THROUGH]` (testo letterale della descrizione del lavoro che viene passato a JD Agent)
+2. **Output di JD Agent** - Requisiti strutturati con competenze obbligatorie e preferenziali separate
+3. **Output di Matching Agent** - Punteggio di compatibilità (0-100) con dettaglio, competenze corrispondenti, competenze mancanti e lacune
+4. **Output di Gap Analyzer** - Schede individuali delle lacune per ogni competenza mancante, ciascuna con URL di Microsoft Learn
 
-![Agent Inspector mostra risposta completa con punteggio di compatibilità, schede gap e URL Microsoft Learn](../../../../../translated_images/it/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector mostra la risposta completa con punteggio di compatibilità, schede delle lacune e URL di Microsoft Learn](../../../../../translated_images/it/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Pannello risposta Agent Inspector che mostra risorse di apprendimento con link Microsoft Learn](../../../../../translated_images/it/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Pannello della risposta di Agent Inspector con risorse di apprendimento e link a Microsoft Learn](../../../../../translated_images/it/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
 ### Cosa verificare nel Test 1
 
-| Verifica | Atteso | Passa? |
+| Verifica | Risultato atteso | Superato? |
 |-------|----------|-------|
-| La risposta contiene un punteggio di compatibilità | Numero tra 0-100 con dettagli | |
-| Sono elencate le competenze abbinate | Python, CI/CD (parziale), ecc. | |
-| Sono elencate le competenze mancanti | Azure, Kubernetes, Terraform, ecc. | |
-| Esistono schede gap per ogni competenza mancante | Una scheda per competenza | |
-| Sono presenti URL Microsoft Learn | Veri link a `learn.microsoft.com` | |
-| Nessun messaggio di errore nella risposta | Output strutturato pulito | |
+| La risposta contiene un punteggio di compatibilità | Numero compreso tra 0 e 100 con dettaglio | |
+| Le competenze corrispondenti sono elencate | Python, CI/CD (parziale), ecc. | |
+| Le competenze mancanti sono elencate | Azure, Kubernetes, Terraform, ecc. | |
+| Esistono schede delle lacune per ogni competenza mancante | Una scheda per competenza | |
+| Sono presenti gli URL di Microsoft Learn | Link `learn.microsoft.com` reali | |
+| Nessun messaggio di errore nella risposta | Output strutturato e pulito | |
 
-### Test 2: Caso limite - candidato con alta compatibilità
+### Test 2: caso limite - candidato con alta compatibilità
 
-Incolla un curriculum che corrisponde molto strettamente al JD per verificare che GapAnalyzer gestisca scenari ad alta compatibilità:
+Incolla un CV che corrisponda strettamente alla descrizione del lavoro per verificare che GapAnalyzer gestisca gli scenari di alta compatibilità:
 
 ```
 Resume:
@@ -120,40 +121,40 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Comportamento atteso:**
-- Il punteggio di compatibilità dovrebbe essere **80+** (la maggior parte delle competenze corrispondono)
-- Le schede gap dovrebbero concentrarsi su rifiniture/prontezza al colloquio piuttosto che sull'apprendimento di base
-- Le istruzioni del GapAnalyzer dicono: "Se compatibilità >= 80, concentrarsi su rifinitura/prontezza al colloquio"
+**Comportamento previsto:**
+- Il punteggio di compatibilità dovrebbe essere **80+** (la maggior parte delle competenze corrisponde)
+- Le schede delle lacune dovrebbero concentrarsi sul perfezionamento/e sulla preparazione ai colloqui, anziché sull'apprendimento delle basi
+- Le istruzioni di GapAnalyzer dicono: «Se la compatibilità >= 80, concentrati sul perfezionamento/e sulla preparazione ai colloqui»
 
 ---
 
-## Passo 4: Testa con i tuoi dati (opzionale)
+## Passaggio 4: testare con i propri dati (facoltativo)
 
-Prova a incollare il tuo curriculum e una vera descrizione di lavoro. Questo aiuta a verificare:
+Prova a incollare il tuo CV e una descrizione reale del lavoro. In questo modo potrai verificare che:
 
-- Gli agenti gestiscono diversi formati di CV (cronologico, funzionale, ibrido)
-- L'agente JD gestisce diversi stili JD (punti elenco, paragrafi, strutturati)
-- Lo strumento MCP restituisce risorse rilevanti per competenze reali
-- Le schede gap sono personalizzate per il tuo background specifico
+- Gli agenti gestiscano diversi formati di CV (cronologico, funzionale, ibrido)
+- JD Agent gestisca diversi stili di descrizione del lavoro (punti elenco, paragrafi, testo strutturato)
+- Lo strumento MCP restituisca risorse pertinenti per competenze reali
+- Le schede delle lacune siano personalizzate in base al tuo profilo specifico
 
-> **Privacy - Percorso A (Foundry cloud):** Il testo di CV e JD viene inviato al tuo deployment Azure OpenAI per inferenza. Non viene registrato o memorizzato dall'infrastruttura del workshop. Usa nomi fittizi (es. "Jane Doe") se preferisci.
+> **Privacy - Percorso A (Foundry cloud):** Il testo del CV e della descrizione del lavoro viene inviato alla distribuzione Azure OpenAI per l'inferenza. Non viene registrato né archiviato dall'infrastruttura del workshop. Usa nomi segnaposto (ad es. «Jane Doe») se preferisci.
 >
-> **Privacy - Percorso B (Foundry Local):** Tutte e quattro le inferenze degli agenti vengono eseguite interamente sul tuo dispositivo. Il testo del tuo CV e della descrizione di lavoro **non lascia mai la tua macchina**. L'unica chiamata esterna è lo strumento MCP che recupera risorse da `https://learn.microsoft.com/api/mcp`; quella query contiene solo il nome della competenza, non i tuoi dati personali.
+> **Privacy - Percorso B (Foundry Local):** Tutte e quattro le inferenze degli agenti vengono eseguite interamente sul tuo dispositivo. Il testo del CV e della descrizione del lavoro **non lascia mai il tuo computer**. L'unica chiamata in uscita è quella dello strumento MCP per recuperare risorse da `https://learn.microsoft.com/api/mcp`; la query contiene solo il nome della competenza, non i tuoi dati personali.
 
 ---
 
-### Punto di controllo
+### Verifica
 
-- [ ] Server avviato con successo sulla porta `8088` (log mostra "Server running")
+- [ ] Server avviato correttamente sulla porta `8088` (il log mostra `Running on http://0.0.0.0:8088`)
 - [ ] Agent Inspector aperto e connesso all'agente
-- [ ] Test 1: Risposta completa con punteggio di compatibilità, competenze abbinate/mancanti, schede gap e URL Microsoft Learn
-- [ ] Test 2: Candidato ad alta compatibilità ottiene punteggio 80+ con raccomandazioni focalizzate su rifinitura
-- [ ] Tutte le schede gap presenti (una per competenza mancante, nessuna troncatura)
-- [ ] Nessun errore o traceback nel terminale del server
+- [ ] Test 1: risposta completa con punteggio di compatibilità, competenze corrispondenti e/competenze mancanti, schede delle lacune e URL di Microsoft Learn
+- [ ] Test 2: il candidato con alta compatibilità ottiene un punteggio pari o superiore a 80 e raccomandazioni incentrate sul perfezionamento
+- [ ] Tutte le schede delle lacune sono presenti (una per ogni competenza mancante, senza troncamenti)
+- [ ] Nessun errore o stack trace nel terminale del server
 
 ---
 
-**Precedente:** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **Successivo:** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
+**Precedente:** [04 - Modelli di orchestrazione](04-orchestration-patterns.md) · **Successivo:** [06 - Distribuire in Foundry →](06-deploy-to-foundry.md)
 
 ---
 

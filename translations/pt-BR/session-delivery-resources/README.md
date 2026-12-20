@@ -1,204 +1,204 @@
-# Como ministrar esta sessão
+# Como conduzir esta sessão
 
-Obrigado por ministrar esta sessão!
+Agradecemos por conduzir esta sessão!
 
-Antes de ministrar o workshop, por favor:
+Antes de conduzir o workshop, faça o seguinte:
 
 1. Leia este documento e todos os recursos incluídos na íntegra.
-2. Assista à gravação da entrega da sessão e à apresentação completa do workshop.
-3. Realize os dois laboratórios práticos completos em sua própria máquina **pelo menos uma vez** antes do evento.
-4. Valide seu projeto Microsoft Foundry, implantações de modelo e cotas.
-5. Entre em contato com o mantenedor se algo estiver claro.
+2. Assista à gravação da condução da sessão e à demonstração completa do workshop.
+3. Faça os dois laboratórios práticos do início ao fim em sua própria máquina **pelo menos uma vez** antes do evento.
+4. Valide seu projeto do Microsoft Foundry, as implantações de modelos e as cotas.
+5. Entre em contato com a pessoa responsável pela manutenção se algo não estiver claro.
 
 ---
 
-## Resumo do arquivo
+## Resumo dos arquivos
 
 | Recurso                      | Link                                                                             | Descrição                                                                                |
-|-----------------------------|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| Apresentação do workshop     | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                    | Slides da apresentação deste workshop com notas do apresentador e vídeos de demonstração  |
-| Gravação da entrega da sessão | _A ser fornecida pelo mantenedor_                                               | Gravação da introdução e apresentação dos slides do workshop                             |
-| Gravação completa do workshop | _A ser fornecida pelo mantenedor_                                               | Gravação completa dos dois laboratórios do ponto de vista de um participante             |
-| Documentação do workshop     | [Repositório](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Repositório fonte, README dos laboratórios, módulos passo a passo                       |
-| Laboratório 01 - agente único | [Lab 01](../workshop/lab01-single-agent/README.md)                               | Laboratório prático: construir, testar e implantar o agente hospedado *Explain Like I'm an Executive* |
-| Laboratório 02 - fluxo multi-agentes | [Lab 02](../workshop/lab02-multi-agent/README.md)                                | Laboratório prático: construir o fluxo de trabalho *Resume to Job Fit Evaluator* com 4 agentes             |
-| Demo 1: Agente Executivo     | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                            | Demo do Lab 01: traduzir jargão técnico em um resumo executivo                            |
-| Demo 2: Avaliador de Ajuste Currículo-Emprego | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)    | Demo do Lab 02: fluxo com 4 agentes que avalia ajuste currículo-emprego e gera recomendações  |
+|-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| Apresentação de slides do workshop           | [Apresentação do workshop](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Slides da apresentação deste workshop, com notas do apresentador e vídeos de demonstração incorporados        |
+| Gravação da condução da sessão    | _A ser fornecida pela pessoa responsável pela manutenção_                                               | Gravação da introdução ao workshop e da apresentação dos slides                                              |
+| Gravação completa do workshop | _A ser fornecida pela pessoa responsável pela manutenção_                                               | Gravação completa dos dois laboratórios, na perspectiva de quem está aprendendo                              |
+| Documentação do workshop        | [Repositório](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Repositório de origem, READMEs dos laboratórios e módulos passo a passo                                       |
+| Laboratório 01 - agente único         | [Laboratório 01](../workshop/lab01-single-agent/README.md)                               | Laboratório prático: crie, teste e implante o *Explique como se eu fosse um executivo* agente hospedado     |
+| Laboratório 02 - fluxo de trabalho multiagente | [Laboratório 02](../workshop/lab02-multi-agent/README.md)                                | Laboratório prático: crie o fluxo de trabalho com 4 agentes *Avaliador de compatibilidade entre currículo e vaga* fluxo de trabalho                     |
+| Demonstração 1: Agente executivo             | [agente do Lab01](../../../workshop/lab01-single-agent/agent)                                              | Demonstração do Lab 01: transforme jargões técnicos em um resumo executivo                          |
+| Demonstração 2: Avaliador de compatibilidade entre currículo e vaga | [Copiloto de carreira pessoal](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Demonstração do Lab 02: fluxo de trabalho com 4 agentes que avalia a compatibilidade entre currículo e vaga e gera recomendações     |
 
-> **Nota para treinadores:** A apresentação e os links dos vídeos serão adicionados assim que as gravações forem publicadas. Até lá, contate o mantenedor (veja [Contatos](#contatos)) para obter os recursos mais recentes.
+> **Observação para instrutores:** Os links para os slides e vídeos serão adicionados quando as gravações forem publicadas. Até lá, entre em contato com a pessoa responsável pela manutenção (consulte [Contatos](#contacts)) para obter os materiais mais recentes.
 
 ---
 
-## Começando
+## Primeiros passos
 
-Este workshop ensina desenvolvedores a construir, testar e implantar agentes de IA no **Microsoft Foundry Agent Service** como **Agentes Hospedados** inteiramente pelo VS Code, usando a extensão **Microsoft Foundry Toolkit**.
+Este workshop ensina desenvolvedores a criar, testar e implantar agentes de IA no **Microsoft Foundry Agent Service** como **Agentes hospedados** inteiramente no VS Code, usando a extensão **Microsoft Foundry Toolkit** .
 
-O workshop é dividido em várias seções, incluindo slides, **2 demonstrações ao vivo** e **2 laboratórios práticos**.
+O workshop está dividido em várias seções, incluindo slides, **2 demonstrações ao vivo**, e **2 laboratórios práticos**.
 
-### Duração
+### Cronograma
 
-#### Entrega completa (aproximadamente 2 horas)
+#### Apresentação completa (cerca de 2 horas)
 
-| Horário         | Descrição                                                          |
-|-----------------|--------------------------------------------------------------------|
-| 0:00 - 10:00    | Introdução: agentes hospedados, Foundry Agent Service e toolkit    |
-| 10:00 - 20:00   | Demonstração: Agente Executivo de ponta a ponta                   |
-| 20:00 - 60:00   | Lab 01 - agente único (construir, testar localmente, implantar, playground) |
-| 60:00 - 110:00  | Lab 02 - fluxo multi-agentes (Avaliador de Ajuste Currículo-Emprego) |
-| 110:00 - 120:00 | Encerramento, perguntas e respostas, e recursos para aprendizado contínuo |
+| Horário            | Descrição                                                          |
+|-----------------|----------------------------------------------------------------------|
+| 0:00 - 10:00    | Introdução: agentes hospedados, Foundry Agent Service e o kit de ferramentas         |
+| 10:00 - 20:00   | Demonstração: Agente executivo do início ao fim                                     |
+| 20:00 - 60:00   | Lab 01 - agente único (criação, teste local, implantação e playground)     |
+| 60:00 - 110:00  | Lab 02 - fluxo de trabalho multiagente (Avaliador de compatibilidade entre currículo e vaga)         |
+| 110:00 - 120:00 | Encerramento, perguntas e respostas e recursos para continuar aprendendo                       |
 
-#### Entrega curta (aproximadamente 75 minutos)
+#### Apresentação resumida (cerca de 75 minutos)
 
-| Horário         | Descrição                                                      |
-|----------------|----------------------------------------------------------------|
-| 0:00 - 10:00   | Introdução e visão geral                                       |
-| 10:00 - 20:00  | Demonstração: Agente Executivo                                |
-| 20:00 - 70:00  | Apenas Lab 01 (indicar Lab 02 para estudo individual)          |
-| 70:00 - 75:00  | Encerramento e perguntas e respostas                          |
+| Horário          | Descrição                                                  |
+|---------------|--------------------------------------------------------------|
+| 0:00 - 10:00  | Introdução e visão geral                                           |
+| 10:00 - 20:00 | Demonstração: Agente executivo                                        |
+| 20:00 - 70:00 | Somente Lab 01 (indique aos participantes o Lab 02 para fazerem no próprio ritmo)        |
+| 70:00 - 75:00 | Encerramento e perguntas e respostas                                              |
 
 ### Preparação
 
 | Recurso                       | Link                                                                                          | Descrição                                       |
-|------------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------|
-| Documentação do workshop      | [Repositório](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Documentação do workshop e código fonte         |
-| Instruções do Lab 01          | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Laboratório prático: agente hospedado único     |
-| Instruções do Lab 02          | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Laboratório prático: fluxo multi-agentes         |
-| Checklist de pré-requisitos   | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Ferramentas, contas e acesso ao Azure necessários|
-| Guia rápido para agentes hospedados (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Guia oficial para implantar um agente hospedado com `azd`  |
-| Disponibilidade regional dos agentes hospedados | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Regiões suportadas para agentes hospedados (preview)       |
+|--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Documentação do workshop         | [Repositório](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Documentação e código-fonte do workshop                 |
+| Instruções do Lab 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Laboratório prático: agente hospedado único                 |
+| Instruções do Lab 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Laboratório prático: fluxo de trabalho multiagente                |
+| Lista de verificação de pré-requisitos        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Ferramentas, contas e acesso ao Azure necessários        |
+| Início rápido dos agentes hospedados (azd) | [Saiba mais](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Início rápido oficial para implantar um agente hospedado com `azd` |
+| Disponibilidade regional dos agentes hospedados | [Saiba mais](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Regiões com suporte para agentes hospedados (versão prévia)     |
 
-### Pré-requisitos para o treinador
+### Pré-requisitos para instrutores
 
-Antes de ministrar, certifique-se de que você tem:
+Antes de conduzir o workshop, verifique se você tem:
 
-- Uma **assinatura Azure** com permissão para criar recursos (Proprietário ou Colaborador em um grupo de recursos).
-- Acesso a um **projeto Microsoft Foundry** em uma [região que suporta agentes hospedados](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-- Cota para **gpt-4.1** (ou **gpt-4.1-mini**) em seu projeto Foundry.
+- Uma **assinatura do Azure** com permissão para criar recursos (A função de Proprietário ou Colaborador em um grupo de recursos).
+- Acesso a um **projeto do Microsoft Foundry** em uma [região com suporte para agentes hospedados](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Cota para **gpt-4.1** (ou **gpt-4.1-mini**) no seu projeto do Foundry.
 - As seguintes ferramentas instaladas:
   - [Visual Studio Code](https://code.visualstudio.com/)
   - [Extensão Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
-  - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
+  - [CLI do Azure](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
   - [Docker Desktop](https://www.docker.com/) (Opcional)
-  - Python 3.10 ou superior
+  - Python 3.12 ou posterior
 
-Execute o [Guia rápido para agentes hospedados com `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) pelo menos uma vez antes da entrega para ter um projeto Foundry, implantação de modelo e Registro de Contêiner Azure conhecidos bons para referência caso algum participante tenha dificuldades.
+Execute o [início rápido dos agentes hospedados com `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) pelo menos uma vez antes da apresentação, para ter como referência um projeto do Foundry validado, uma implantação de modelo e um Registro de Contêiner do Azure caso alguém tenha dificuldades.
 
 ---
 
-## Passagem pelos slides
+## Apresentação dos slides
 
-O deck segue o mesmo fluxo dos laboratórios. Pontos sugeridos para falar em cada seção:
+A apresentação segue o mesmo fluxo dos laboratórios. Sugestões de tópicos para cada seção:
 
-| Seção                      | Mensagem chave                                                                                               |
-|----------------------------|-------------------------------------------------------------------------------------------------------------|
-| Título e agenda           | Apresente o workshop como *VS Code para Foundry* sem necessidade de trocar de portal.                       |
-| Por que agentes hospedados? | Runtime gerenciado, implantação via ACR, API `/responses` compatível com OpenAI, escopo para projetos Foundry.|
-| Diagrama de arquitetura    | Explique a [arquitetura do README](../README.md#architecture): scaffold, Inspector, ACR, Agent Service.      |
-| Anatomia de um agente hospedado | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - o que cada arquivo faz.                          |
-| Demonstração ao vivo: Agente Executivo | Troque para o VS Code e execute a demo [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) completa (veja [Demo 1](#demo-1-agente-executivo)). |
-| Demonstração ao vivo: Avaliador de Ajuste Currículo-Emprego | Troque para o VS Code e execute a demo de 4 agentes [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) (veja [Demo 2](#demo-2-avaliador-de-ajuste-currículo-emprego)). |
-| Resumo do Lab 01          | Passe a palavra aos participantes. Aponte para [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
-| Padrões multi-agentes     | Sequencial vs concorrente vs handoff - apresente antes do início do Lab 02.                                |
-| Resumo do Lab 02          | Passe a palavra aos participantes. Aponte para [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
-| Encerramento e recursos   | Links para aprendizado contínuo da seção [Recursos adicionais](#recursos-adicionais).                      |
+| Seção                     | Mensagem principal                                                                                                  |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------|
+| Título e agenda            | Apresente o workshop como uma jornada do *VS Code ao Foundry* sem precisar alternar para o portal.                                |
+| Por que agentes hospedados?          | Runtime gerenciado, implantação baseada no ACR e API compatível com OpenAI, `/responses` com escopo limitado aos projetos do Foundry.        |
+| Diagrama de arquitetura        | Apresente a [arquitetura do README](../README.md#architecture): scaffold, Inspector, ACR, Agent Service.   |
+| Anatomia de um agente hospedado   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - o que cada arquivo faz.                              |
+| Demonstração ao vivo: Agente executivo  | Alterne para o VS Code e execute a [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) demonstração do início ao fim (consulte [Demonstração 1](#demo-1-executive-agent)). |
+| Demonstração ao vivo: Avaliador de compatibilidade entre currículo e vaga | Alterne para o VS Code e execute a [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) demonstração com 4 agentes (consulte [Demonstração 2](#demo-2-resume-to-job-fit-evaluator)). |
+| Visão geral do Lab 01                | Deixe os participantes continuarem. Indique [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| Padrões multiagente        | Sequencial versus concorrente versus transferência - apresente uma prévia antes de começar o Lab 02.                                           |
+| Visão geral do Lab 02                | Deixe os participantes continuarem. Indique [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Encerramento e recursos       | Links para continuar aprendendo na seção [Recursos adicionais](#additional-resources) .                      |
 
 ---
 
 ## Demonstrações
 
-Duas demonstrações ao vivo são incluídas na entrega. Reserve 10 minutos para cada uma.
+A apresentação inclui duas demonstrações ao vivo. Reserve 10 minutos para cada uma.
 
-| Demo                 | Lab  | Arquivos                                                                   | O que mostrar                                                |
-|----------------------|------|---------------------------------------------------------------------------|-------------------------------------------------------------|
-| Agente Executivo      | Lab 01| [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Agente hospedado único; traduza jargão técnico em um resumo executivo |
-| Avaliador Ajuste Currículo-Emprego | Lab 02| [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orquestração com 4 agentes; avalia ajuste currículo-emprego e gera recomendação |
+| Demonstração | Laboratório | Arquivos | O que mostrar |
+|------|-----|-------|--------------|
+| Agente executivo | Lab 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Agente hospedado único; transforme jargões técnicos em um resumo executivo |
+| Avaliador de compatibilidade entre currículo e vaga | Lab 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orquestração com 4 agentes; avalie a compatibilidade entre currículo e vaga e gere uma recomendação |
 
-### Demo 1: Agente Executivo
+### Demonstração 1: Agente executivo
 
-Um agente autônomo em [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Use esta demo de 10 minutos antes do Lab 01.
+Um agente independente em [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Use-o como demonstração de 10 minutos antes do Lab 01.
 
-1. Abra [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) e explique a definição do agente (prompt do sistema, modelo, framework).
-2. Pressione `F5` para iniciar localmente o **Agent Inspector**.
-3. Cole o prompt de exemplo do [README](../README.md#see-it-in-action) e mostre a resposta do resumo executivo.
+1. Abra [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) e examine a definição do agente (prompt do sistema, modelo, framework).
+2. Pressione `F5` para iniciar o **Agent Inspector** localmente.
+3. Cole o prompt de exemplo do [README](../README.md#see-it-in-action) e mostre a resposta em formato de resumo executivo.
 4. Mostre [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) e [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) para explicar os artefatos de implantação.
-5. Demonstre o fluxo de implantação (build Docker, push ACR, criação do agente hospedado) sem esperar pela conclusão.
+5. Demonstre o fluxo de implantação (compilação do Docker, envio para o ACR e criação do agente hospedado) sem esperar a conclusão.
 
-### Demo 2: Avaliador de Ajuste Currículo-Emprego
+### Demonstração 2: Avaliador de compatibilidade entre currículo e vaga
 
-Um fluxo de trabalho com 4 agentes em [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Use esta demo de 10 minutos antes do Lab 02.
+Um fluxo de trabalho com 4 agentes em [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Use-o como demonstração de 10 minutos antes do Lab 02.
 
-1. Abra [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) e mostre como os quatro agentes estão conectados em uma orquestração sequencial.
-2. Pressione `F5` para iniciar o **Agent Inspector** para o fluxo multi-agentes.
+1. Abra [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) e mostre como os quatro agentes são conectados em uma orquestração sequencial.
+2. Pressione `F5` para iniciar o **Agent Inspector** para o fluxo de trabalho multiagente.
 3. Cole uma descrição curta de vaga e um currículo de exemplo no chat do Inspector.
-4. Explique a pipeline de quatro agentes: analisador de currículo, extrator de requisitos do trabalho, avaliador de ajuste e gerador de recomendação.
-5. Aponte como a saída de cada sub-agente se torna o contexto do próximo agente, destacando o padrão de handoff.
-6. Mostre [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) para comparar com o equivalente de agente único da Demo 1.
+4. Apresente o pipeline com quatro agentes: analisador de currículos, extrator de requisitos da vaga, avaliador de compatibilidade e redator de recomendações.
+5. Destaque como a saída de cada subagente se torna o contexto do agente seguinte, enfatizando o padrão de transferência.
+6. Mostre [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) para comparar com o equivalente de agente único da Demonstração 1.
 
 ---
 
-## Dicas para a entrega
+## Dicas para conduzir a sessão
 
-- **Defina as expectativas cedo.** Agentes hospedados estão em prévia - informe desde o início as limitações de região e cotas para que os participantes não se surpreendam durante o laboratório.
-- **Execute a tarefa de pré-requisitos primeiro.** Ambos os laboratórios incluem uma tarefa `Validate prerequisites` no VS Code - faça com que os participantes a executem antes de escrever qualquer código.
-- **Mantenha o Agent Inspector visível.** A maioria dos momentos "aha" acontecem quando os participantes veem o tráfego local do endpoint `/responses` acender.
-- **Tenha um projeto reserva.** Se o projeto Foundry de alguém atingir a cota, compartilhe um projeto pré-provisionado para o passo de implantação em vez de travar a sala.
-- **Faça duplas entre os participantes.** O Lab 02 (multi-agente) fica muito mais fácil quando os participantes podem discutir a orquestração com um parceiro.
-- **Use os módulos da documentação como checkpoints.** A pasta `docs/` de cada laboratório está dividida em 8 módulos numerados - use-os como pontos naturais para pausas.
-- **Pré-baixe a imagem base do Docker** nas máquinas compartilhadas para evitar limites de taxa de registro.
+- **Alinhe as expectativas desde o início.** Os agentes hospedados estão em versão prévia - destaque desde o início as limitações regionais e de cota para evitar surpresas durante o laboratório.
+- **Execute primeiro a tarefa de pré-requisitos.** Os dois laboratórios incluem uma tarefa do `Validate prerequisites` VS Code - peça aos participantes que a executem antes de escrever qualquer código.
+- **Mantenha o Agent Inspector visível.** A maioria dos momentos de descoberta acontece quando os participantes veem a ida e volta local `/responses` em ação.
+- **Tenha um projeto de reserva.** Se o projeto do Foundry de alguém atingir o limite de cota, compartilhe um projeto provisionado previamente para a etapa de implantação, em vez de interromper a atividade do grupo.
+- **Forme duplas entre os participantes.** O (multiagente) do Lab 02 fica significativamente mais fácil quando os participantes podem conversar sobre a orquestração com outra pessoa.
+- **Use os módulos da documentação como pontos de verificação.** A pasta `docs/` de cada laboratório está dividida em módulos numerados - use-os como pausas naturais.
+- **Baixe previamente a imagem base do Docker** nas máquinas compartilhadas do laboratório para evitar limites de taxa do registro.
 
 ---
 
-## Solução de problemas durante a entrega
+## Solução de problemas durante a apresentação
 
-| Sintoma                                     | Primeira coisa a tentar                                                                                  |
-|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| Agent Inspector não conecta                   | Confirme que a porta `8088` está livre e que a tarefa `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server` está rodando. |
-| Depurador não conecta                         | Verifique se a porta `5679` está livre; reinicie o VS Code se `debugpy` já estiver ligado.                |
-| `azd up` falha com erro de autenticação       | Execute `az login` e `azd auth login`, certifique-se de que o locatário correto está selecionado.         |
-| Implantação trava no push para o ACR          | Verifique se o Docker Desktop está rodando e o usuário tem permissão `AcrPush` no registro.               |
-| Modelo retorna 404 / deployment-not-found     | O nome da implantação no `agent.yaml` deve coincidir com a implantação no projeto Foundry.                |
-| Agente hospedado travado em `Provisioning`    | Verifique se a região do projeto [suporta agentes hospedados](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) e se há cota disponível. |
-| Playground retorna 401                         | Reautentique a extensão Foundry a partir da barra de atividades do VS Code.                    |
+| Sintoma                                      | Primeira tentativa                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| O Agent Inspector não consegue se conectar               | Confirme se a porta `8088` está livre e se a tarefa `Run Agent HTTP Server` está em execução.               |
+| O depurador não consegue se conectar                     | Verifique se a porta `5679` está livre; reinicie o VS Code se `debugpy` já estiver em uso.                           |
+| `azd up` falha com erro de autenticação               | Execute `az login` e `azd auth login`, e confirme se o locatário correto está selecionado.                              |
+| A implantação trava durante o envio para o ACR                 | Verifique se o Docker Desktop está em execução e se o usuário tem `AcrPush` permissão no registro.                              |
+| O modelo retorna 404 / deployment-not-found     | O nome da implantação do modelo em `agent.yaml` deve corresponder à implantação no projeto do Foundry.              |
+| O agente hospedado fica travado em `Provisioning`         | Verifique se a região do projeto [tem suporte para agentes hospedados](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) e se há cota disponível. |
+| O playground retorna 401                       | Autentique novamente a extensão do Foundry na barra de atividades do VS Code.                                     |
 
-Para orientações mais detalhadas, cada laboratório possui seu próprio documento `08-troubleshooting.md` - direcione os aprendizes para ele:
+Para obter orientações mais detalhadas, cada laboratório inclui seu próprio `08-troubleshooting.md` documento - indique-o aos participantes:
 
 - Lab 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
 - Lab 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
-## Personalizando esta sessão
+## Personalizar esta sessão
 
-Você está convidado a adaptar o workshop para seu público. Variações comuns:
+Fique à vontade para adaptar o workshop ao seu público. Algumas variações comuns:
 
-- **Públicos de backend:** dedique mais tempo ao `agent.yaml`, Docker e ACR; encurte a demonstração do playground.
-- **Públicos de cidadão-desenvolvedor:** permaneça na interface da extensão Foundry para scaffolding; reduza os passos pelo CLI.
-- **Sessão única de 60 minutos:** ofereça apenas a introdução, demonstração e o Lab 01.
-- **Formato só workshop (sem slides):** abra os dois READMEs dos laboratórios e use-os como roteiro principal.
+- **Público de back-end:** dedique mais tempo a `agent.yaml`, Docker e ACR; reduza a demonstração do playground.
+- **Público de desenvolvedores cidadãos:** permaneça na interface da extensão do Foundry para criar o scaffold; reduza as etapas da CLI.
+- **Sessão de 60 minutos em trilha única:** faça apenas a introdução, a demonstração e o Lab 01.
+- **Exclusivo para workshops (sem slides) formato:** abra os dois READMEs dos laboratórios e use-os como roteiro principal.
 
-Se você expandir os laboratórios, por favor contribua com as alterações via PR para que outros instrutores possam se beneficiar.
+Se você ampliar os laboratórios, contribua com as alterações de volta por meio de um PR para que outros instrutores também se beneficiem.
 
 ---
 
 ## Recursos adicionais
 
-- [Documentação Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
+- [Documentação do Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
 - [Visão geral dos agentes hospedados](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Introdução rápida: implante seu primeiro agente hospedado (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [Implantar um agente hospedado (como fazer)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
+- [Início rápido: implante seu primeiro agente hospedado (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Implantar um agente hospedado (guia prático)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
 - [Microsoft Foundry Toolkit para VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## Contatos
 
-Se você tiver dúvidas sobre como ministrar esta sessão, por favor abra uma issue no [repositório do workshop](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) e marque o mantenedor.
+Se tiver dúvidas sobre como ministrar esta sessão, abra uma issue no [repositório do workshop](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) e marque o mantenedor.
 
-| Função              | Nome           | GitHub                                                  |
+| Função                | Nome           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|
-| Mantenedor / contato | Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+| Mantenedor / contato| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

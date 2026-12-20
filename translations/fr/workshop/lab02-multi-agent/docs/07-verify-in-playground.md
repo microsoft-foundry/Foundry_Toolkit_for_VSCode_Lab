@@ -1,60 +1,60 @@
-# Module 7 - Vérification dans le Playground
+# Module 7 - Vérifier dans le Playground
 
 ⏱️ ~10 min
 
-Dans ce module, vous testez votre workflow multi-agent déployé dans VS Code et le portail Foundry, en confirmant que l'agent se comporte de la même manière qu'en test local.
+Dans ce module, vous testez votre workflow multi-agent déployé dans VS Code et le portail Foundry, et vous confirmez que l’agent se comporte comme lors des tests locaux.
 
 ---
 
 ## Pourquoi tester à nouveau après le déploiement ?
 
-L'environnement hébergé diffère du local à plusieurs égards importants :
+L’environnement hébergé diffère de l’environnement local sur quelques points importants :
 
 | | Local | Hébergé |
 |--|-------|--------|
-| **Identité** | Votre connexion personnelle (`DefaultAzureCredential`) | Identité Entra dédiée par agent (auto-provisionnée au moment du déploiement) |
-| **Point de terminaison** | `http://localhost:8088/responses` | URL gérée par le service Foundry Agent |
-| **Réseau** | Votre machine → Azure OpenAI + MCP | Backbone Azure (latence plus faible) |
+| **Identité** | Votre connexion personnelle (`DefaultAzureCredential`) | Identité Entra dédiée par agent (provisionnée automatiquement lors du déploiement) |
+| **Point de terminaison** | `http://localhost:8088/responses` | URL gérée par Foundry Agent Service |
+| **Réseau** | Votre machine → Azure OpenAI + MCP | Réseau fédérateur Azure (latence réduite) |
 
-Une variable d'environnement mal configurée, un problème RBAC ou un appel sortant MCP bloqué se manifesteraient d'abord ici.
+Une variable d’environnement mal configurée, un problème RBAC ou un appel sortant MCP bloqué apparaîtrait ici en premier.
 
 ---
 
-## Option A : Tester dans le Playground VS Code (recommandé en premier)
+## Option A : tester dans le Playground de VS Code (recommandé en premier)
 
-### Étape 1 : Accédez à votre agent hébergé
+### Étape 1 : accéder à votre agent hébergé
 
-1. Cliquez sur l'icône **Foundry Toolkit** dans la barre d'activités.
-2. Développez votre projet → **Hosted Agents (Preview)** → trouvez votre agent.
+1. Cliquez sur l’icône **Foundry Toolkit** dans la barre d’activité.
+2. Sous **Mes ressources**, cliquez sur **Agents** sous votre projet, sélectionnez l’onglet **Agent hébergé** puis cliquez sur votre agent.
 
-![Barre latérale Foundry Toolkit affichant Hosted Agents (aperçu) avec resume-job-fit-evaluator et ses versions déployées](../../../../../translated_images/fr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Playground de l’agent hébergé ouvert sur l’onglet Details, avec Deployment Details indiquant que l’agent est Running](../../../../../translated_images/fr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Étape 2 : Sélectionnez une version
+### Étape 2 : vérifier l’état
 
-1. Cliquez sur l'agent pour développer ses versions.
-2. Cliquez sur `v1` → vérifiez que le statut est **actif** (la barre latérale peut afficher "Running" ou "Started" - les deux indiquent le même état prêt).
+1. Le **Playground de l’agent hébergé** s’ouvre sur l’onglet **Details** .
+2. Vérifiez que **Deployment Details** → **Status** est **actif** (VS Code peut afficher « Running » ou « Started » : les deux indiquent que l’agent est prêt).
 
-### Étape 3 : Ouvrez le Playground
+### Étape 3 : ouvrir le Playground
 
-1. Cliquez sur **Playground** (ou clic droit sur la version → **Open in Playground**).
-2. Une fenêtre de chat s'ouvre dans un onglet VS Code.
+1. Cliquez sur l’onglet **Playground** .
+2. Une fenêtre de discussion s’ouvre dans un onglet de VS Code.
 
-### Étape 4 : Exécutez vos tests de fumée
+### Étape 4 : exécuter vos tests de vérification
 
-Utilisez les mêmes 3 tests du [Module 5](05-test-locally.md). Tapez chaque message dans la boîte de saisie du Playground et appuyez sur **Envoyer** (ou **Entrée**).
+Exécutez les trois tests de vérification ci-dessous. Le test 1 réutilise l’invite de [Module 5](05-test-locally.md). Saisissez chaque message dans la zone de saisie du Playground et appuyez sur **Envoyer** (ou sur **Entrée**).
 
-#### Test 1 - Résumé complet + JD (flux standard)
+#### Test 1 - CV complet + description de poste (flux standard)
 
-Collez l'invite du résumé complet + JD du Module 5, Test 1 (Jane Doe + Senior Cloud Engineer chez Contoso Ltd).
+Collez l’invite complète CV + description de poste du test 1 du Module 5 (Jane Doe + ingénieure cloud senior chez Contoso Ltd).
 
-**Attendu :**
-- Score d'adéquation avec calcul détaillé (échelle de 100 points)
+**Attendu:**
+- Score de correspondance avec le détail du calcul (échelle de 100 points)
 - Section Compétences correspondantes
 - Section Compétences manquantes
-- **Une carte d'écart par compétence manquante** avec des URL Microsoft Learn
-- Feuille de route d'apprentissage avec chronologie
+- **Une fiche d’écart par compétence manquante** avec des URL Microsoft Learn
+- Parcours d’apprentissage avec calendrier
 
-#### Test 2 - Test rapide court (entrée minimale)
+#### Test 2 - Test rapide et court (entrée minimale)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**Attendu :**
-- Score d'adéquation plus faible (< 40)
-- Évaluation honnête avec parcours d'apprentissage étagé
-- Plusieurs cartes d'écart (AWS, Kubernetes, Terraform, CI/CD, écart d'expérience)
+**Attendu:**
+- Score de correspondance plus faible (< 40)
+- Évaluation honnête avec parcours d’apprentissage progressif
+- Plusieurs fiches d’écart (AWS, Kubernetes, Terraform, CI/CD, écart d’expérience)
 
-#### Test 3 - Candidat à haute adéquation
+#### Test 3 - Candidat avec une forte correspondance
 
 ```
 RESUME:
@@ -79,77 +79,77 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**Attendu :**
-- Score d'adéquation élevé (≥ 80)
-- Focalisation sur la préparation à l'entretien et le polissage
-- Peu ou pas de cartes d'écart
-- Chronologie courte axée sur la préparation
+**Attendu:**
+- Score de correspondance élevé (≥ 80)
+- Mettre l’accent sur la préparation à l’entretien et le perfectionnement
+- Peu ou pas de fiches d’écart
+- Calendrier court axé sur la préparation
 
-### Étape 5 : Comparez avec les résultats locaux
+### Étape 5 : comparer avec les résultats locaux
 
-Ouvrez vos notes ou l'onglet de navigateur du Module 5 où vous avez sauvegardé les réponses locales. Pour chaque test :
+Ouvrez vos notes ou l’onglet de navigateur du Module 5 où vous avez enregistré les réponses locales. Pour chaque test :
 
-- La réponse a-t-elle la **même structure** (score d'adéquation, cartes d'écart, feuille de route) ?
-- Suit-elle la **même grille de notation** (détail sur 100 points) ?
-- Les **URL Microsoft Learn** sont-elles toujours présentes dans les cartes d'écart ?
-- Y a-t-il **une carte d'écart par compétence manquante** (non tronquée) ?
+- La réponse présente-t-elle la **même structure** (score de correspondance, fiches d’écart, parcours)?
+- Respecte-t-elle le **même barème d’évaluation** (détail sur 100 points)?
+- Les **URL Microsoft Learn** sont-elles toujours présentes dans les fiches d’écart ?
+- Y a-t-il **une fiche d’écart par compétence manquante** (sans troncature)?
 
-> **Des différences mineures de formulation sont normales** - le modèle est non déterministe. Concentrez-vous sur la structure, la cohérence de la notation et l'utilisation de l'outil MCP.
+> **De légères différences de formulation sont normales** - le modèle n’est pas déterministe. Concentrez-vous sur la structure, la cohérence de la notation et l’utilisation des outils MCP.
 
 ---
 
-## Option B : Tester dans le portail Foundry
+## Option B : tester dans le portail Foundry
 
-Le [portail Foundry](https://ai.azure.com) propose un playground web utile pour le partage avec des coéquipiers ou parties prenantes.
+Le [portail Foundry](https://ai.azure.com) propose un Playground web pratique pour le partage avec des collègues ou des parties prenantes.
 
-### Étape 1 : Ouvrir le portail Foundry
+### Étape 1 : ouvrir le portail Foundry
 
-1. Ouvrez votre navigateur et rendez-vous sur [https://ai.azure.com](https://ai.azure.com).
-2. Connectez-vous avec le même compte Azure que vous avez utilisé tout au long de l'atelier.
+1. Ouvrez votre navigateur et accédez à [https://ai.azure.com](https://ai.azure.com).
+2. Connectez-vous avec le même compte Azure que celui utilisé tout au long de l’atelier.
 
-### Étape 2 : Accédez à votre projet
+### Étape 2 : accéder à votre projet
 
-1. Sur la page d'accueil, repérez **Projets récents** dans la barre latérale gauche.
+1. Sur la page d’accueil, repérez **Projets récents** dans la barre latérale gauche.
 2. Cliquez sur le nom de votre projet (par exemple, `workshop-agents`).
 3. Si vous ne le voyez pas, cliquez sur **Tous les projets** et recherchez-le.
 
-### Étape 3 : Trouver votre agent déployé
+### Étape 3 : trouver votre agent déployé
 
-1. Dans la navigation gauche du projet, cliquez sur **Build** → **Agents** (ou cherchez la section **Agents**).
-2. Vous devriez voir une liste d'agents. Trouvez votre agent déployé (par exemple, `resume-job-fit-evaluator`).
-3. Cliquez sur le nom de l'agent pour ouvrir sa page de détails.
+1. Dans le volet de navigation gauche du projet, cliquez sur **Créer** → **Agents** (ou repérez la section **Agents** dans la navigation).
+2. Une liste d’agents devrait s’afficher. Trouvez votre agent déployé (par exemple, `PersonalCareerCopilot`).
+3. Cliquez sur le nom de l’agent pour ouvrir sa page de détails.
 
-### Étape 4 : Ouvrir le Playground
+### Étape 4 : ouvrir le Playground
 
-1. Sur la page de détails de l'agent, regardez la barre d'outils en haut.
-2. Cliquez sur **Ouvrir dans le playground** (ou **Essayer dans le playground**).
-3. Une interface de chat s'ouvre.
+1. La page de l’agent s’ouvre sur l’onglet **Playground** . Si un autre onglet est sélectionné, cliquez sur **Playground**.
+2. Vérifiez que le sélecteur de **version** en haut à droite affiche la version que vous venez de déployer.
+3. Une interface de discussion s’ouvre.
 
-### Étape 5 : Exécuter les mêmes tests de fumée
+### Étape 5 : exécuter les mêmes tests de vérification
 
-Répétez les 3 tests du Playground VS Code ci-dessus. Comparez chaque réponse avec les résultats locaux (Module 5) et les résultats du Playground VS Code (option A ci-dessus).
+Répétez les trois tests de la section Playground de VS Code ci-dessus. Comparez chaque réponse avec les résultats locaux du (Module 5) et les résultats du Playground de VS Code (de l’option A ci-dessus).
 
 ---
 
-## Vérification spécifique multi-agent
+## Vérifications spécifiques au multi-agent
 
-Au-delà de la simple exactitude, vérifiez ces comportements spécifiques multi-agent :
+Au-delà de la vérification du bon fonctionnement de base, vérifiez les comportements propres au multi-agent suivants :
 
 ### Exécution des outils MCP
 
-| Vérifier | Comment vérifier | Condition de réussite |
+| Vérification | Méthode de vérification | Critère de réussite |
 |-------|---------------|----------------|
-| Appels MCP réussis | Les cartes d'écart contiennent des URL `learn.microsoft.com` | URL réelles, pas des messages de secours |
-| Appels MCP multiples | Chaque écart de priorité élevée/moyenne a des ressources | Pas seulement la première carte d'écart |
-| Repli MCP fonctionne | Si les URL manquent, vérifier la présence d'un texte de secours | L'agent produit toujours des cartes d'écart (avec ou sans URL) |
+| Les appels MCP réussissent | Les fiches d’écart contiennent des `learn.microsoft.com` URL | De vraies URL, pas des messages de secours |
+| Plusieurs appels MCP | Chaque écart de priorité élevée ou/moyenne dispose de ressources | Pas uniquement la première fiche d’écart |
+| Le mécanisme de secours MCP fonctionne | Si des URL sont absentes, vérifiez la présence d’un texte de secours | L’agent produit toujours des fiches d’écart (avec ou sans URL) |
 
 ### Coordination des agents
 
-| Vérifier | Comment vérifier | Condition de réussite |
+| Vérification | Méthode de vérification | Critère de réussite |
 |-------|---------------|----------------|
-| Les 4 agents ont fonctionné | La sortie contient le score d'adéquation ET les cartes d'écart | Le score vient de MatchingAgent, les cartes de GapAnalyzer |
-| Exécution séquentielle | Le temps de réponse est raisonnable (< 2 min) | Si > 3 min, vérifier les erreurs dans le journal du terminal |
-| Intégrité du flux de données | Les cartes d'écart référencent des compétences du rapport de correspondance | Pas de compétences hallucinées absentes de la JD |
+| Les 4 agents se sont exécutés | La sortie contient le score de correspondance ET les fiches d’écart | Le score provient de MatchingAgent, les fiches de GapAnalyzer |
+| Exécution séquentielle | Le temps de réponse est raisonnable (< 2 min) | Si > 3 min, recherchez des erreurs dans le journal du terminal |
+| Intégrité du flux de données | Les fiches d’écart font référence aux compétences du rapport de correspondance | Aucune compétence inventée qui ne figure pas dans la description de poste |
 
 ---
 
@@ -157,47 +157,47 @@ Au-delà de la simple exactitude, vérifiez ces comportements spécifiques multi
 
 Utilisez cette grille pour évaluer le comportement hébergé de votre workflow multi-agent :
 
-| # | Critère | Condition de réussite | Validé ? |
+| # | Critères | Critère de réussite | Réussi ? |
 |---|----------|---------------|-------|
-| 1 | **Correction fonctionnelle** | L'agent répond au résumé + JD avec score d'adéquation et analyse des écarts | |
-| 2 | **Cohérence de notation** | Le score d'adéquation utilise une échelle 100 points avec détails | |
-| 3 | **Complétude des cartes d'écart** | Une carte par compétence manquante (non tronquée ni combinée) | |
-| 4 | **Intégration outil MCP** | Les cartes d'écart incluent des URL Microsoft Learn réelles | |
-| 5 | **Cohérence structurelle** | La structure de sortie correspond entre exécutions locale et hébergée | |
-| 6 | **Temps de réponse** | L'agent hébergé répond en moins de 2 minutes pour l'évaluation complète | |
-| 7 | **Absence d'erreurs** | Pas d'erreurs HTTP 500, dépassements de délai ou réponses vides | |
+| 1 | **Exactitude fonctionnelle** | L’agent répond à partir du CV et de la description de poste en fournissant un score de correspondance et une analyse des écarts | |
+| 2 | **Cohérence de la notation** | Le score de correspondance utilise une échelle de 100 points avec le détail du calcul | |
+| 3 | **Exhaustivité des fiches d’écart** | Une fiche par compétence manquante (sans troncature ni regroupement) | |
+| 4 | **Intégration des outils MCP** | Les fiches d’écart comprennent de vraies URL Microsoft Learn | |
+| 5 | **Cohérence structurelle** | La structure de sortie est identique entre les exécutions locales et hébergées | |
+| 6 | **Temps de réponse** | L’agent hébergé répond en moins de 2 minutes pour une évaluation complète | |
+| 7 | **Aucune erreur** | Aucune erreur HTTP 500, expiration de délai ou réponse vide | |
 
-> Une "validation" signifie que les 7 critères sont remplis pour les 3 tests de fumée dans au moins un playground (VS Code ou Portail).
+> La validation est réussie si les 7 critères sont respectés pour les 3 tests de vérification dans au moins un Playground (VS Code ou portail).
 
 ---
 
-## Dépannage des problèmes de playground
+## Résolution des problèmes du Playground
 
-| Symptôme | Cause probable | Correction |
+| Symptôme | Cause probable | Solution |
 |---------|-------------|-----|
-| Le playground ne charge pas | Conteneur pas en état `active` | Retournez au [Module 6](06-deploy-to-foundry.md), vérifiez l'état de déploiement. Patientez si `creating` |
-| L'agent renvoie une réponse vide | Nom de déploiement du modèle incorrect | Vérifiez dans `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` correspond au modèle déployé |
-| L'agent renvoie un message d'erreur | Permission [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) manquante | Assignez **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anciennement Azure AI User) au niveau projet |
-| Pas d'URL Microsoft Learn dans les cartes d'écart | MCP sortant bloqué ou serveur MCP indisponible | Vérifiez si le conteneur peut atteindre `learn.microsoft.com`. Voir [Module 8](08-troubleshooting.md) |
-| Une seule carte d'écart (tronquée) | Instructions GapAnalyzer manquent le bloc "CRITICAL" | Consultez le [Module 3, Étape 2.4](03-configure-agents.md) |
-| Score d'adéquation très différent du local | Modèle ou instructions déployés différents | Comparez les variables d'env dans `agent.yaml` avec le `.env` local. Redéployez si nécessaire |
-| "Agent introuvable" dans le portail | Déploiement encore en propagation ou échoué | Attendez 2 minutes, actualisez. Si toujours absent, redéployez depuis [Module 6](06-deploy-to-foundry.md) |
+| Le Playground ne se charge pas | Le conteneur n’est pas à l’état `active` requis | Retournez au [Module 6](06-deploy-to-foundry.md), vérifiez l’état du déploiement. Patientez si `creating` |
+| L’agent renvoie une réponse vide | Le nom du déploiement du modèle ne correspond pas | Vérifiez que `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` correspond à votre modèle déployé |
+| L’agent renvoie un message d’erreur | [Autorisation](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) RBAC manquante | Attribuez le rôle **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anciennement Azure AI User) à l’échelle du projet |
+| Aucune URL Microsoft Learn dans les fiches d’écart | Appel sortant MCP bloqué ou serveur MCP indisponible | Vérifiez si le conteneur peut accéder à `learn.microsoft.com`. Voir [Module 8](08-troubleshooting.md) |
+| Une seule fiche d’écart (tronquée) | Bloc « CRITICAL » manquant dans les instructions de GapAnalyzer | Consultez [Module 3, étape 2.4](03-configure-agents.md) |
+| Le score de correspondance est très différent du résultat local | Modèle ou instructions déployés différents | Comparez les `agent.yaml` variables d’environnement avec celles de l’environnement local `.env`. Redéployez si nécessaire |
+| « Agent introuvable » dans le portail | Déploiement encore en cours de propagation ou ayant échoué | Patientez 2 minutes, puis actualisez. S’il manque toujours, redéployez depuis le [Module 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Point de contrôle
 
-- [ ] Agent testé dans le Playground VS Code - les 3 tests de fumée réussis
-- [ ] Agent testé dans le Playground [Foundry Portal](https://ai.azure.com) - les 3 tests de fumée réussis
-- [ ] Réponses structurellement cohérentes avec les tests locaux (score d'adéquation, cartes d'écart, feuille de route)
-- [ ] URL Microsoft Learn présentes dans les cartes d'écart (outil MCP fonctionnant en environnement hébergé)
-- [ ] Une carte d'écart par compétence manquante (pas de troncature)
-- [ ] Pas d'erreurs ni de dépassements de délai lors des tests
-- [ ] Grille de validation complétée (les 7 critères validés)
+- [ ] Agent testé dans le Playground de VS Code : les 3 tests de vérification ont réussi
+- [ ] Agent testé dans le [portail Foundry](https://ai.azure.com) Playground : les 3 tests de vérification ont réussi
+- [ ] Les réponses sont structurellement cohérentes avec les tests locaux (score de correspondance, fiches d’écart, parcours)
+- [ ] Les URL Microsoft Learn sont présentes dans les fiches d’écart (L’outil MCP fonctionne dans l’environnement hébergé)
+- [ ] Une fiche d’écart par compétence manquante (sans troncature)
+- [ ] Aucune erreur ni expiration de délai pendant les tests
+- [ ] Grille de validation remplie (les 7 critères sont satisfaits)
 
 ---
 
-**Précédent :** [06 - Deploy to Foundry](06-deploy-to-foundry.md) · **Suivant :** [08 - Dépannage →](08-troubleshooting.md)
+**Précédent:** [06 - Déployer sur Foundry](06-deploy-to-foundry.md) · **Suivant:** [08 - Résolution des problèmes →](08-troubleshooting.md)
 
 ---
 

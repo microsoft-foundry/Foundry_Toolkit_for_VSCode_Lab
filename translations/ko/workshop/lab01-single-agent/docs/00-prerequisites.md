@@ -1,73 +1,73 @@
 # 모듈 0 - 소개
 
-⏱️ 약 10분
+⏱️ ~10분
 
 > [!WARNING]
-> **미리보기 및 제한사항:** [호스티드 에이전트](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)는 현재 **공개 미리보기** 단계에 있으며, 프로덕션 워크로드에는 권장되지 않습니다. 다음 사항에 유의하세요:
-> - **지원되는 지역이 제한적입니다** - 리소스 생성 전에 [지역 가용성](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)을 확인하세요. 지원되지 않는 지역을 선택하면 배포가 실패합니다.
-> - `azure-ai-agentserver-agentframework` 패키지는 프리릴리스로, 버전 간에 API가 변경될 수 있습니다.
-> - 확장 한도: 호스티드 에이전트는 0~5개의 복제본을 지원합니다(제로 확장 포함).
-> - 이 워크숍에 소개된 일부 기능은 서비스가 GA로 전환되면서 변경될 수 있습니다.
+> **미리 보기 및 제한 사항:** [호스팅 에이전트](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) 현재 **공개 미리 보기** 상태이며 프로덕션 워크로드에는 권장하지 않습니다. 다음 사항에 유의하세요:
+> - **지원 지역이 제한되어 있습니다** 확인하세요 [지역 제공 여부](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) 리소스를 만들기 전에 확인하세요. 지원되지 않는 지역을 선택하면 배포가 실패합니다.
+> - 해당 `agent-framework-foundry-hosting` 패키지는 사전 릴리스 버전이며 API는 버전 간에 변경될 수 있습니다.
+> - 규모 제한: 호스팅 에이전트는 복제본을 0~5개 지원합니다 (0개로 축소하는 경우 포함).
+> - 이 워크숍에 소개된 일부 기능은 서비스가 정식 출시를 향해 나아가는 동안 변경될 수 있습니다.
 
-## 여러분이 만들 것
+## 만들 내용
 
-이 워크숍에서는 **"임원이 이해하기 쉽게 설명하는"** 에이전트를 만듭니다 - 복잡한 기술 업데이트를 평이한 영어 임원 요약으로 재작성하는 호스티드 AI 에이전트입니다.
+이 워크숍에서는 **"임원에게 설명하듯 쉽게"** 에이전트를 만들게 됩니다. 이 호스팅 AI 에이전트는 복잡한 기술 업데이트를 평이한 영어로 된 임원용 요약으로 다시 작성합니다.
 
 ```mermaid
 flowchart LR
-    A["🧑‍💻 당신은 기술 업데이트를\n보냅니다"] --> B["🤖 경영진 요약\n에이전트"]
-    B --> C["📝 쉬운 영어로 된\n경영진 요약"]
+    A["🧑‍💻 You send a\ntechnical update"] --> B["🤖 Executive Summary\nAgent"]
+    B --> C["📝 Plain-English\nexecutive summary"]
 ```
 
-**에이전트가 사용하는 것:**
-- **Microsoft Agent Framework** - 에이전트 로직 및 구조용
-- **Foundry Toolkit for VS Code** - 구조화, 로컬 테스트, 배포용
-- **AI 모델** (예: `gpt-4.1-mini/gpt-5-mini`) - 요약 생성용
+**이 에이전트는 다음을 사용합니다:**
+- **Microsoft Agent Framework** - 에이전트 로직 및 구조 구현
+- **VS Code용 Foundry Toolkit** - 스캐폴딩, 로컬 테스트 및 배포
+- **AI 모델** (예: `gpt-4.1-mini/gpt-5-mini`) - 요약 생성
 
-이 랩을 마치면 Agent Inspector를 통해 로컬에서 테스트할 수 있는 작동하는 에이전트가 완성되며, 필요시 클라우드에 배포할 수 있습니다.
+이 실습을 마치면 Agent Inspector를 통해 로컬에서 테스트할 수 있는 에이전트가 완성됩니다. 원한다면 클라우드에 배포할 수도 있습니다.
 
 ---
 
-## 호스티드 에이전트란?
+## 호스팅 에이전트란?
 
-<strong>호스티드 에이전트</strong>는 Microsoft Foundry에서 관리되는 서비스로 실행되는 AI 에이전트입니다. 자체 인프라를 관리하는 대신, 에이전트 코드를 컨테이너에 패키징하고 Foundry가 확장, 호스팅 및 표준 HTTP 엔드포인트를 통해 노출하는 것을 처리합니다.
+호스팅 에이전트는 **호스팅 에이전트** Microsoft Foundry에서 관리형 서비스로 실행되는 AI 에이전트입니다. 직접 인프라를 관리하는 대신 에이전트 코드를 컨테이너로 패키징하면 Foundry가 표준 HTTP 엔드포인트를 통해 확장, 호스팅 및 노출을 처리합니다.
 
 | 개념 | 의미 |
 |---------|--------------|
-| <strong>에이전트</strong> | 사용자 메시지를 받아 AI 모델을 호출하고 구조화된 응답을 반환하는 Python 코드 |
-| <strong>호스티드</strong> | Foundry가 컨테이너를 대신 실행 - VM, Kubernetes, 인프라 관리 불필요 |
-| **응답 프로토콜** | 모든 클라이언트가 호출할 수 있는 표준 HTTP API (`POST /responses`) |
-| **Agent Inspector** | 배포 전 에이전트와 채팅할 수 있는 로컬 테스트 UI (Foundry Toolkit 내장) |
+| <strong>에이전트</strong> | 사용자 메시지를 받고 AI 모델을 호출한 뒤 구조화된 응답을 반환하는 Python 코드 |
+| <strong>호스팅</strong> | Foundry가 컨테이너를 실행하므로 VM, Kubernetes 또는 관리해야 할 인프라가 필요하지 않습니다 |
+| **응답 프로토콜** | 표준 HTTP API (`POST /responses`) 모든 클라이언트가 에이전트와 상호 작용하기 위해 호출할 수 있습니다 |
+| **Agent Inspector** | 로컬 테스트 UI (Foundry Toolkit에 기본 제공) 배포하기 전에 에이전트와 대화할 수 있습니다 |
 
-이 워크숍에서 여러분은 0부터 완전히 호스티드된 에이전트를 만들거나, 로컬 테스트 단계에서 멈출 수 있습니다.
+이 워크숍에서는 처음부터 완전히 호스팅된 에이전트까지 만들어 봅니다. 원한다면 로컬 테스트까지만 진행해도 됩니다.
 
 ---
 
-## 경로 선택
+## 진행 경로 선택
 
-> ⚠️ **계속하기 전에 경로를 하나 선택하세요.** 선택에 따라 설치할 도구와 적용되는 모듈이 결정됩니다. 나중에 구독을 얻으면 경로 B에서 A로 변경할 수 있습니다.
+> ⚠️ **계속하기 전에 경로 하나를 선택하세요.** 선택한 경로에 따라 설치할 도구와 적용할 모듈이 달라집니다. 구독을 받게 되면 나중에 경로 B에서 경로 A로 전환할 수 있습니다.
 
 <details open>
 <summary><strong>🅰️ 경로 A - Azure 클라우드 (Azure 구독 필요)</strong></summary>
 
 | | 세부 정보 |
 |---|---|
-| **누구를 위한 것인가?** | 활성 Azure 구독이 있고 Foundry 리소스를 만들 수 있는 사용자 |
+| **대상?** | 활성 Azure 구독이 있고 Foundry 리소스를 만들 수 있는 사용자 |
 | <strong>모델</strong> | Foundry를 통한 Azure OpenAI (예: `gpt-4.1-mini/gpt-5-mini`) |
 | **포함 모듈** | 모든 모듈 (00–07) |
-| **클라우드 배포?** | ✅ 예 - 완전한 엔드-투-엔드 배포 |
+| **클라우드에 배포?** | ✅ 예 - 처음부터 끝까지 전체 배포 |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ 경로 B - 로컬 / 무료 계층 (Azure 구독 불필요)</strong></summary>
+<summary><strong>🅱️ 경로 B - 로컬 / 무료 티어 (Azure 구독 불필요)</strong></summary>
 
 | | 세부 정보 |
 |---|---|
-| **누구를 위한 것인가?** | Azure 접근이 없는 MVP, 학생 또는 누구나 |
-| <strong>모델</strong> | **Foundry Local** (무료, 사용자의 머신에서 실행) |
-| **포함 모듈** | 모듈 00–04 (배포 및 클라우드 검증 제외) |
-| **클라우드 배포?** | ❌ 아니요 - Agent Inspector로 로컬 테스트만 가능 |
+| **대상?** | MVP, 학생 또는 Azure에 액세스할 수 없는 모든 사용자 |
+| <strong>모델</strong> | **Foundry Local** (무료이며 컴퓨터에서 실행됩니다) |
+| **포함 모듈** | 모듈 00~04 (배포 및 클라우드 확인 건너뛰기) |
+| **클라우드에 배포?** | ❌ 아니요 - Agent Inspector를 통한 로컬 테스트만 가능 |
 
 </details>
 
@@ -75,24 +75,24 @@ flowchart LR
 
 ## 모든 경로: 필수 도구
 
-아래 도구들을 각각 설치하세요. 설치 후 작동하는지 확인 명령어를 실행해 검증하세요.
+아래 도구를 각각 설치하세요. 설치한 후 확인 명령을 실행하여 정상 작동하는지 확인하세요.
 
-| # | 도구 | 버전 | 설치 | 검증 (예상 출력) |
+| # | 도구 | 버전 | 설치 | 확인 (예상 출력) |
 |---|------|---------|---------|---------------------------|
-| 1 | **Visual Studio Code** | 최신 | [code.visualstudio.com](https://code.visualstudio.com/) | 오류 없이 실행됨 |
-| 2 | **Python** | 3.12 이상 | [python.org/downloads](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
-| 3 | **Foundry Toolkit for VS Code** | 최신 | 확장 ID: `ms-windows-ai-studio.windows-ai-studio` | 활동 표시줄에 Foundry 아이콘 |
-| 4 | **VS Code용 Python 확장** | 최신 | 확장 ID: `ms-python.python` | 확장 패널에 설치됨 |
+| 1 | **Visual Studio Code** | 최신 버전 | [code.visualstudio.com](https://code.visualstudio.com/) | 오류 없이 열림 |
+| 2 | **Python** | 3.12 이상| [python.org/다운로드](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
+| 3 | **VS Code용 Foundry Toolkit** | 최신 버전 | 확장 ID: `ms-windows-ai-studio.windows-ai-studio` | 활동 표시줄에 Foundry 아이콘 표시 |
+| 4 | **VS Code용 Python 확장** | 최신 버전 | 확장 ID: `ms-python.python` | 확장 패널에 설치됨 |
 
 > [!TIP]
-> **설치 팁:**
-> - **Python PATH (Windows):** Python 설치 첫 화면에서 항상 **"Add Python to PATH"** 옵션을 체크하세요. 이 옵션 없이는 터미널에서 `python` 명령어가 인식되지 않습니다.
-> - **여러 Python 버전:** Python 3.10과 3.12가 모두 설치된 경우, 가상 환경 생성시 `python3.12 -m venv .venv` 명령어를 사용하여 올바른 버전을 사용하게 하세요.
-> - **Docker WSL 2 (Windows):** Docker Desktop 설치 시 <strong>WSL 2 백엔드</strong>가 선택되어 있는지 확인하세요. Hyper-V 사용 시 Foundry 컨테이너 빌드가 느려지고 문제를 일으킬 수 있습니다.
-> - **Docker가 시작되지 않나요?** Docker Desktop을 실행한 후 30~60초 정도 기다리세요. `docker info` 명령어를 실행해 "Cannot connect to the Docker daemon" 메시지가 보이면 아직 초기화 중입니다.
-> - **VS Code 확장이 로드되지 않나요?** 확장 설치 후 `Ctrl+Shift+P` → `Developer: Reload Window`로 창을 새로 고치세요.
+> **설치 유용 팁:**
+> - **Python PATH (Windows):** 반드시 확인하세요 **"Add Python to PATH"** Python 설치 프로그램의 첫 화면에서 이 옵션을 선택하세요. 선택하지 않으면 `python` 터미널에서 인식되지 않습니다.
+> - **여러 Python 버전:** Python 3.10과 3.12가 모두 설치되어 있다면 다음을 사용하세요 `python3.12 -m venv .venv` 가상 환경에 올바른 버전이 사용되도록 합니다.
+> - **Docker WSL 2 (Windows):** Docker Desktop을 설치할 때 다음 항목이 선택되어 있는지 확인하세요 **WSL 2 백엔드** Hyper-V를 사용하는 Docker는 더 느리며 Foundry 컨테이너 빌드에서 문제를 일으킬 수 있습니다.
+> - **Docker가 시작되지 않는 경우?** Docker Desktop을 실행한 후 30~60초 기다리세요. 다음을 실행하세요 `docker info` - "Cannot connect to the Docker daemon"이 표시되면 Docker가 아직 초기화 중입니다.
+> - **VS Code 확장이 로드되지 않는 경우?** 확장을 설치한 후 창을 다시 로드하세요: `Ctrl+Shift+P` → `Developer: Reload Window`.
 
-> **Windows 사용자:** Python 설치 시 반드시 **"Add Python to PATH"** 옵션을 확인하세요.
+> **Windows 사용자:** 확인하세요 **"Add Python to PATH"** Python 설치 중에 이 옵션을 선택하세요.
 
 
 

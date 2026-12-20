@@ -1,204 +1,204 @@
-# Kaip pristatyti šią sesiją
+# Kaip vesti šį užsiėmimą
 
-Ačiū, kad pristatote šią sesiją!
+Ačiū, kad vedate šį užsiėmimą!
 
-Prieš pristatant dirbtuvę, prašome:
+Prieš vesdami seminarą:
 
-1. Perskaityti šį dokumentą ir visus įtrauktus išteklius iki galo.
-2. Peržiūrėti sesijos pristatymo įrašą ir dirbtuvės perėjimą nuo pradžios iki pabaigos.
-3. Viena ranka pereiti per abu praktinius laboratorinius darbus **bent vieną kartą** savo kompiuteryje prieš renginį.
-4. Patikrinti savo Microsoft Foundry projektą, modelių diegimus ir kvotas.
-5. Jei kas nors neaišku, kreiptis į atsakingą asmenį.
-
----
-
-## Byla santrauka
-
-| Ištekliai                    | Nuoroda                                                                         | Aprašymas                                                                                |
-|-----------------------------|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| Dirbtuvės skaidrių komplektas | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                  | Šios dirbtuvės pristatymo skaidrės su pranešėjo pastabomis ir įterptomis demo vaizdo įrašais|
-| Sesijos pristatymo įrašas    | _Bus pateikta atsakingojo asmens_                                              | Dirbtuvių įžanga ir skaidrių perėjimo įrašas                                            |
-| Dirbtuvių perėjimo įrašas    | _Bus pateikta atsakingojo asmens_                                              | Abu laboratoriniai darbai nuo pradžios iki pabaigos iš mokinio perspektyvos                 |
-| Dirbtuvių dokumentacija     | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Šaltinio repozitorija, laboratorijų README failai, žingsnis po žingsnio moduliai          |
-| Laboratorija 01 – vienas agentas | [Lab 01](../workshop/lab01-single-agent/README.md)                             | Praktinis darbas: sukurti, išbandyti ir diegti *Explain Like I'm an Executive* talpinamą agentą |
-| Laboratorija 02 – kelių agentų darbo eiga | [Lab 02](../workshop/lab02-multi-agent/README.md)                              | Praktinis darbas: sukurti 4-agentų *Resume to Job Fit Evaluator* darbo eigą              |
-| Demo 1: Executive Agent      | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                            | Laboratorijos 01 demo: iš techninio žargono išversti į vykdomąją santrauką               |
-| Demo 2: Resume to Job Fit Evaluator | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)  | Laboratorijos 02 demo: 4 agentų darbo eiga, kuri vertina CV atitikimą darbui ir generuoja rekomendacijas |
-
-> **Pastaba treneriams:** Skaidrių komplektas ir vaizdo įrašų nuorodos bus pridėtos, kai įrašai bus paskelbti. Iki tol kreipkitės į atsakingą asmenį (žr. [Kontaktai](#kontaktai)) dėl naujausių medžiagų.
+1. Perskaitykite visą šį dokumentą ir visą jame pateiktą medžiagą.
+2. Peržiūrėkite užsiėmimo vedimo įrašą ir visą seminaro eigą paaiškinantį vaizdo įrašą.
+3. Savarankiškai atlikite abu praktinius darbus nuo pradžios iki pabaigos **bent kartą** prieš renginį.
+4. Patikrinkite savo Microsoft Foundry projektą, modelių diegimus ir kvotas.
+5. Jei kas nors neaišku, susisiekite su prižiūrėtoju.
 
 ---
 
-## Pradėkime
+## Failų suvestinė
 
-Šios dirbtuvės moko kūrėjus, kaip sukurti, išbandyti ir diegti DI agentus į **Microsoft Foundry Agent Service** kaip **talpinamus agentus** visiškai iš VS Code, naudojant **Microsoft Foundry Toolkit** plėtinį.
+| Išteklius                      | Nuoroda                                                                             | Aprašymas                                                                                |
+|-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| Seminaro skaidrės           | [Seminaro skaidrės](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Šio seminaro skaidrės su pranešėjo pastabomis ir įterptais demonstracinių versijų vaizdo įrašais        |
+| Užsiėmimo vedimo įrašas    | _Pateiks prižiūrėtojas_                                               | Įvadinio seminaro ir skaidrių peržiūros įrašas                                              |
+| Viso seminaro įrašas | _Pateiks prižiūrėtojas_                                               | Abiejų praktinių darbų įrašas iš dalyvio perspektyvos                              |
+| Seminaro dokumentacija        | [Saugykla](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Pirminio kodo saugykla, praktinių darbų README failai ir nuoseklūs moduliai                                       |
+| Praktinis darbas 01 – vienas agentas         | [Praktinis darbas 01](../workshop/lab01-single-agent/README.md)                               | Praktinis darbas: sukurkite, išbandykite ir įdiekite *Paaiškink taip, lyg kalbėtum su vadovu* priglobtą agentą     |
+| Praktinis darbas 02 – kelių agentų darbo eiga | [Praktinis darbas 02](../workshop/lab02-multi-agent/README.md)                                | Praktinis darbas: sukurkite 4 agentų *CV atitikties darbo vietai vertinimo* darbo eigą                     |
+| 1 demonstracija: vadovų agentas             | [Praktinio darbo 01 agentas](../../../workshop/lab01-single-agent/agent)                                              | Praktinio darbo 01 demonstracija: techninį žargoną paverskite vadovams skirta santrauka                          |
+| 2 demonstracija: CV atitikties darbo vietai vertinimo priemonė | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Praktinio darbo 02 demonstracija: 4 agentų darbo eiga, vertinanti CV atitiktį darbui ir teikianti rekomendacijas     |
 
-Dirbtuvės suskirstytos į kelias dalis, įskaitant skaidres, **2 tiesioginius demo** ir **2 praktinius laboratorinius darbus**.
+> **Pastaba vedėjams:** Skaidrių ir vaizdo įrašų nuorodos bus pridėtos, kai įrašai bus paskelbti. Iki tol parašykite prižiūrėtojui (žr. [Kontaktai](#contacts)) naujausios medžiagos.
 
-### Laiko planas
+---
 
-#### Pilnas pristatymas (apie 2 valandas)
+## Pradžia
 
-| Laikas          | Aprašymas                                                     |
-|----------------|--------------------------------------------------------------|
-| 0:00 - 10:00   | Įvadas: talpinami agentai, Foundry Agent Service ir įrankių rinkinys |
-| 10:00 - 20:00  | Demo: Executive Agent nuo pradžios iki galo                   |
-| 20:00 - 60:00  | Laboratorija 01 - vienas agentas (sukurti, išbandyti lokaliai, diegti, žaidimų aikštelė) |
-| 60:00 - 110:00 | Laboratorija 02 - kelių agentų darbo eiga (Resume to Job Fit Evaluator) |
-| 110:00 - 120:00| Apibendrinimas, klausimai ir atsakymai, tolesnio mokymosi ištekliai |
+Šiame seminare kūrėjai mokomi kurti, išbandyti ir diegti DI agentus naudojant **Microsoft Foundry Agent Service** kaip **priglobtus agentus** vien iš VS Code, naudojant **Microsoft Foundry Toolkit** plėtinį.
 
-#### Trumpas pristatymas (apie 75 minutes)
+Seminarą sudaro keli skyriai, įskaitant skaidres, **2 tiesiogines demonstracijas**, ir **2 praktinius darbus**.
 
-| Laikas          | Aprašymas                                            |
-|-----------------|-----------------------------------------------------|
-| 0:00 - 10:00    | Įvadas ir apžvalga                                 |
-| 10:00 - 20:00   | Demo: Executive Agent                              |
-| 20:00 - 70:00   | Tik laboratorija 01 (referuoti dalyviams Laboratoriją 02 kaip savarankišką) |
-| 70:00 - 75:00   | Apibendrinimas ir klausimai                       |
+### Trukmė
 
-### Paruošimas
+#### Visa programa (apie 2 val.)
 
-| Ištekliai                     | Nuoroda                                                                              | Aprašymas                                         |
-|------------------------------|---------------------------------------------------------------------------------------|--------------------------------------------------|
-| Dirbtuvių dokumentacija      | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)    | Dirbtuvių dokumentacija ir šaltiniai             |
-| Laboratorijos 01 instrukcijos | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                        | Praktinis darbas: vienas talpinamas agentas       |
-| Laboratorijos 02 instrukcijos | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                          | Praktinis darbas: kelių agentų darbo eiga         |
-| Reikalavimų sąrašas           | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)        | Reikalingos priemonės, paskyros ir Azure prieiga  |
-| Talpinamų agentų greitas pradėjimas (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Oficialus greitos pradžios vadovas talpinamų agentų diegimui naudojant `azd` |
-| Talpinamų agentų regionų prieinamumas  | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Palaikomi regionai talpinamiems agentams (peržiūra) |
+| Laikas            | Aprašymas                                                          |
+|-----------------|----------------------------------------------------------------------|
+| 0:00 - 10:00    | Įžanga: priglobti agentai, Foundry Agent Service ir įrankių rinkinys         |
+| 10:00 - 20:00   | Demonstracija: vadovų agentas nuo pradžios iki pabaigos                                     |
+| 20:00 - 60:00   | Praktinis darbas 01 – vienas agentas (sukūrimas, vietinis testavimas, diegimas ir žaidimų aikštelė)     |
+| 60:00 - 110:00  | Praktinis darbas 02 – kelių agentų darbo eiga (CV atitikties darbo vietai vertinimo priemonė)         |
+| 110:00 - 120:00 | Apibendrinimas, klausimai ir atsakymai bei tolesnio mokymosi ištekliai                       |
 
-### Trenerio reikalavimai
+#### Trumpa programa (apie 75 min.)
 
-Prieš pristatymą įsitikinkite, kad turite:
+| Laikas          | Aprašymas                                                  |
+|---------------|--------------------------------------------------------------|
+| 0:00 - 10:00  | Įžanga ir apžvalga                                           |
+| 10:00 - 20:00 | Demonstracija: vadovų agentas                                        |
+| 20:00 - 70:00 | Tik praktinis darbas 01 (nurodykite dalyviams savarankiškai atlikti praktinį darbą 02)        |
+| 70:00 - 75:00 | Apibendrinimas ir klausimai bei atsakymai                                              |
 
-- **Azure prenumeratą** su teisėmis kurti išteklius (Savininkas arba Dalyvis išteklių grupėje).
-- Prieigą prie **Microsoft Foundry projekto** regione, kuris palaiko talpinamus agentus ([žr. regionų prieinamumą](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)).
-- Kvotą **gpt-4.1** (arba **gpt-4.1-mini**) savo Foundry projekte.
-- Įdiegti šias priemones:
+### Pasiruošimas
+
+| Išteklius                       | Nuoroda                                                                                          | Aprašymas                                       |
+|--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Seminaro dokumentacija         | [Saugykla](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Seminaro dokumentacija ir pirminis kodas                 |
+| Praktinio darbo 01 instrukcijos            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Praktinis darbas: vienas priglobtas agentas                 |
+| Praktinio darbo 02 instrukcijos            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Praktinis darbas: kelių agentų darbo eiga                |
+| Būtinųjų sąlygų kontrolinis sąrašas        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Reikalingi įrankiai, paskyros ir Azure prieiga        |
+| Trumpas priglobtų agentų pradžios vadovas (azd) | [Sužinoti](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Oficialus trumpas vadovas, kaip įdiegti priglobtą agentą naudojant `azd` |
+| Priglobtų agentų pasiekiamumas regionuose | [Sužinoti](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Palaikomi priglobtų agentų regionai (peržiūra)     |
+
+### Reikalavimai vedėjui
+
+Prieš vesdami užsiėmimą įsitikinkite, kad turite:
+
+- Azure **prenumeratą** ir teises kurti išteklius (Išteklių grupės savininko arba bendraautorio teises).
+- Prieigą prie **Microsoft Foundry projekto** regione, [kuriame palaikomi priglobti agentai](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Kvotą modeliui **gpt-4.1** (arba **gpt-4.1-mini**) savo Foundry projekte.
+- Įdiegtus šiuos įrankius:
   - [Visual Studio Code](https://code.visualstudio.com/)
   - [Microsoft Foundry Toolkit plėtinį](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/) (neprivaloma)
-  - Python 3.10 arba naujesnę versiją
+  - [Docker Desktop](https://www.docker.com/) (Pasirinktinai)
+  - Python 3.12 arba naujesnę versiją
 
-Prieš pristatymą bent vieną kartą paleiskite [Talpinamų agentų greitą pradžią su `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd), kad turėtumėte patikrintą Foundry projektą, modelio diegimą ir Azure Container registro nuorodą, jei mokiniui prireiktų pagalbos.
+Bent kartą paleiskite [trumpą priglobtų agentų pradžios vadovą su `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) prieš užsiėmimą, kad turėtumėte patikrintą Foundry projektą, modelio diegimą ir Azure Container Registry, kuriuos galėtumėte nurodyti, jei dalyviui kiltų sunkumų.
 
 ---
 
-## Skaidrių apžvalga
+## Skaidrių peržiūra
 
-Skaidrių komplektas seka tą pačią eigą kaip laboratoriniai darbai. Siūlomi kalbėjimo punktai kiekvienai daliai:
+Skaidrių eiga atitinka praktinių darbų eigą. Siūlomos kalbėjimo gairės kiekvienam skyriui:
 
-| Dalies pavadinimas         | Pagrindinė žinutė                                                                                           |
-|----------------------------|-------------------------------------------------------------------------------------------------------------|
-| Pavadinimas ir darbotvarkė | Pristatykite dirbtuves kaip *VS Code į Foundry*, be vartotojo portalo perjungimo.                            |
-| Kodėl talpinami agentai?   | Valdomas vykdymas, ACR pagrindu diegimas, OpenAI suderinamas `/responses` API, ribojamas Foundry projektams.   |
-| Architektūros diagrama     | Pereikite per [README architektūrą](../README.md#architecture): karkasas, Inspector, ACR, Agentų paslauga.     |
-| Talpinamo agento sandara   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` – ką daro kiekvienas failas.                         |
-| Tiesioginis demonstravimas: Executive Agent  | Pereikite į VS Code ir paleiskite [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) demo nuo pradžios iki galo (žr. [Demo 1](#demo-1-executive-agent)). |
-| Tiesioginis demonstravimas: Resume to Job Fit Evaluator | Pereikite į VS Code ir paleiskite [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) 4-agentų demo (žr. [Demo 2](#demo-2-resume-to-job-fit-evaluator)). |
-| Laboratorija 01 santrauka | Pateikite mokiniams. Nukreipkite į [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
-| Kelių agentų modeliai      | Nuoseklus, lygiagretus, perdavimo modelis – peržiūrėkite prieš pradedant Laboratoriją 02.                    |
-| Laboratorija 02 santrauka | Pateikite mokiniams. Nukreipkite į [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
-| Apibendrinimas ir ištekliai | Tolesnio mokymosi nuorodos iš skilties [Papildomi ištekliai](#papildomi-ištekliai).                          |
+| Skyrius                     | Pagrindinė mintis                                                                                                  |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------|
+| Pavadinimas ir darbotvarkė            | Pristatykite seminarą kaip kelią nuo *VS Code iki Foundry* neperjungiant portalo.                                |
+| Kodėl priglobti agentai?          | Valdoma vykdymo aplinka, diegimas per ACR, su OpenAI suderinama `/responses` API, apribota Foundry projektais.        |
+| Architektūros diagrama        | Aptarkite [README architektūros](../README.md#architecture): karkasą, Inspector, ACR ir Agent Service.   |
+| Priglobto agento sandara   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` – ką daro kiekvienas failas.                              |
+| Tiesioginė demonstracija: vadovų agentas  | Pereikite į VS Code ir paleiskite [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) demonstraciją nuo pradžios iki pabaigos (žr. [1 demonstraciją](#demo-1-executive-agent)). |
+| Tiesioginė demonstracija: CV atitikties darbo vietai vertinimo priemonė | Pereikite į VS Code ir paleiskite [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) 4 agentų demonstraciją (žr. [2 demonstraciją](#demo-2-resume-to-job-fit-evaluator)). |
+| Praktinio darbo 01 apžvalga                | Perduokite darbą dalyviams. Nurodykite [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| kelių agentų šablonus        | Nuoseklus vykdymas, lygiagretus vykdymas ir perdavimas – trumpa apžvalga prieš pradedant praktinį darbą 02.                                           |
+| Praktinio darbo 02 apžvalga                | Perduokite darbą dalyviams. Nurodykite [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Apibendrinimas ir ištekliai       | Tolesnio mokymosi nuorodos iš skyriaus [Papildomi ištekliai](#additional-resources) .                      |
 
 ---
 
 ## Demonstracijos
 
-Pristatymo metu yra įtrauktos dvi tiesioginės demonstracijos. Skirkite kiekvienai po 10 minučių.
+Programoje numatytos dvi tiesioginės demonstracijos. Kiekvienai skirkite po 10 minučių.
 
-| Demo                     | Laboratorija | Failai                                                                       | Ką demonstruoti                                    |
-|--------------------------|--------------|-----------------------------------------------------------------------------|----------------------------------------------------|
-| Executive Agent          | Laboratorija 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Vienas talpinamas agentas; versti techninį žargoną į vykdomąją santrauką |
-| Resume to Job Fit Evaluator | Laboratorija 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4-agentų orkestracija; vertina CV-darbo atitikimą ir generuoja rekomendaciją|
+| Demonstracija | Praktinis darbas | Failai | Ką parodyti |
+|------|-----|-------|--------------|
+| Vadovų agentas | Praktinis darbas 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Vienas priglobtas agentas; techninio žargono vertimas į vadovams skirtą santrauką |
+| CV atitikties darbo vietai vertinimo priemonė | Praktinis darbas 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4 agentų orkestravimas; CV atitikties darbui įvertinimas ir rekomendacijos pateikimas |
 
-### Demo 1: Executive Agent
+### 1 demonstracija: vadovų agentas
 
-Atskiras agentas [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Naudokite kaip 10 minučių demo prieš Laboratoriją 01.
+Atskiras agentas, esantis [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Naudokite tai kaip 10 minučių demonstraciją prieš praktinį darbą 01.
 
-1. Atidarykite [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) ir peržiūrėkite agento aprašymą (sistemos prievardis, modelis, karkasas).
-2. Paspauskite `F5`, kad paleistumėte **Agentų Inspector** lokaliai.
-3. Įklijuokite pavyzdinį prievardį iš [README](../README.md#see-it-in-action) ir parodykite vykdomosios santraukos atsakymą.
-4. Parodykite [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) ir [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile), paaiškindami diegimo artefaktus.
-5. Demonstruokite diegimo eigą (Docker build, ACR push, talpinamo agento kūrimas) nepalaukdami pabaigos.
+1. Atidarykite [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) ir aptarkite agento apibrėžtį (sistemos raginimą, modelį ir karkasą).
+2. Paspauskite `F5` ir paleiskite **Agent Inspector** vietoje.
+3. Įklijuokite pavyzdinį raginimą iš [README](../README.md#see-it-in-action) ir parodykite vadovams skirtą atsakymo santrauką.
+4. Parodykite [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) ir [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) bei paaiškinkite diegimo artefaktus.
+5. Pademonstruokite diegimo eigą (Docker atvaizdo kūrimą, ACR įkėlimą ir priglobto agento sukūrimą) nelaukdami, kol procesas bus baigtas.
 
-### Demo 2: Resume to Job Fit Evaluator
+### 2 demonstracija: CV atitikties darbo vietai vertinimo priemonė
 
-4 agentų darbo eiga [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Naudokite kaip 10 minučių demo prieš Laboratoriją 02.
+4 agentų darbo eiga, esanti [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Naudokite tai kaip 10 minučių demonstraciją prieš praktinį darbą 02.
 
-1. Atidarykite [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) ir parodykite, kaip keturi agentai jungiasi į nuoseklią orkestraciją.
-2. Paspauskite `F5`, kad paleistumėte **Agentų Inspector** kelių agentų darbo eigai.
-3. Inspector pokalbyje įklijuokite trumpą darbo aprašymą ir pavyzdinį CV.
-4. Pereikite per keturių agentų procesą: CV analizatorius, darbo reikalavimų išskinėtojas, tinkamumo vertintojas ir rekomendacijų rašytojas.
-5. Pabrėžkite, kaip kiekvieno sub-agento išvestis tampa kito agento kontekstu, akcentuodami perdavimo modelį.
-6. Parodykite [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ir palyginkite su vieno agente aprašymu Debo 1.
-
----
-
-## Pristatymo patarimai
-
-- **Nustatykite lūkesčius iš anksto.** Talpinami agentai yra peržiūros režime – iškart nurodykite regionų apribojimus ir kvotas, kad dalyviai nebūtų nustebinti per laboratorinį darbą.
-- **Pirmiausia paleiskite reikalavimų tikrinimo užduotį.** Abu laboratoriniai darbai turi `Validate prerequisites` VS Code užduotį – prašykite dalyvių ją paleisti prieš rašant bet kokį kodą.
-- **Išlaikykite Agentų Inspector matomą.** Dauguma „aha“ momentų įvyksta tuomet, kai mokiniai mato, kaip vietinis `/responses` ryšys sušvinta.
-- **Turėkite atsarginį projektą.** Jei mokinio Foundry projektas pasieks kvotų ribą, suteikite paruoštą projektą diegimo žingsniui, kad neužstrigtų visa grupė.
-- **Sujunkite dalyvius poromis.** Laboratorija 02 (kelių agentų) yra žymiai lengvesnė, kai mokiniai gali aptarti orkestraciją su partneriu.
-- **Naudokite dokumentacijos modulius kaip patikros taškus.** Kiekvienos laboratorijos `docs/` aplankas suskirstytas į 8 numeruotus modulius – naudokite juos kaip natūralias pertraukėles.
-- **Iš anksto parsisiųskite bazinį Docker vaizdą** bendroms laboratorinėms mašinoms, kad išvengtumėte registro dažnio apribojimų.
+1. Atidarykite [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) ir parodykite, kaip keturi agentai sujungiami į nuoseklų orkestravimą.
+2. Paspauskite `F5` ir paleiskite **Agent Inspector** kelių agentų darbo eigai.
+3. Į Inspector pokalbį įklijuokite trumpą darbo aprašymą ir pavyzdinį CV.
+4. Aptarkite keturių agentų grandinę: CV analizatorių, darbo reikalavimų ištraukiklį, atitikties vertintuvą ir rekomendacijų rengėją.
+5. Atkreipkite dėmesį, kaip kiekvieno poagento rezultatas tampa kito agento kontekstu, ir pabrėžkite perdavimo šabloną.
+6. Parodykite [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ir palyginkite su vieno agento atitikmeniu iš 1 demonstracijos.
 
 ---
 
-## Problemos sprendimas pristatymo metu
+## Užsiėmimo vedimo patarimai
 
-| Simptomas                                    | Pirmas veiksmas, kurį reikia pabandyti                                                               |
-|----------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Agentų Inspector negali prisijungti          | Patikrinkite, ar laisvas prievadas `8088` ir ar veikia užduotis `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server`. |
-| Debugeris nepavyksta prijungti                | Patikrinkite, ar laisvas prievadas `5679`; jei `debugpy` jau išnaudotas, paleiskite VS Code iš naujo.  |
-| `azd up` nepavyksta dėl autentifikacijos klaidos | Paleiskite `az login` ir `azd auth login`, įsitikinkite, kad pasirinktas teisingas nuomininkas.         |
-| Diegimas stringa ACR skelbimo metu             | Patikrinkite, ar veikia Docker Desktop ir ar naudotojas turi `AcrPush` teisę registre.                 |
-| Modelis grąžina 404 / diegimas nerastas        | Modelio diegimo pavadinimas faile `agent.yaml` turi atitikti diegimą Foundry projekte.                 |
-| Talpinamas agentas įstringa `Provisioning` stadijoje         | Patikrinkite, ar projekto regionas [palaiko talpinamus agentus](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) ir ar yra prieinamas kvotas. |
-| Žaidimų aikštelė grąžina 401                       | Iš naujo autentifikuokite Foundry plėtinį iš VS Code veiklos juostos.                                     |
-
-Dėl išsamesnių nurodymų kiekvienas laboratorijos darbas turi savo `08-troubleshooting.md` dokumentą – nukreipkite mokinius ten:
-
-- Laboratorija 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
-- Laboratorija 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
+- **Iš anksto nustatykite lūkesčius.** Priglobti agentai yra peržiūros versijos – iš anksto paminėkite regionų apribojimus ir kvotas, kad dalyviai nesusidurtų su netikėtumais praktinio darbo metu.
+- **Pirmiausia paleiskite būtinųjų sąlygų užduotį.** Abiejuose praktiniuose darbuose pateikiama `Validate prerequisites` VS Code užduotis – paprašykite dalyvių ją paleisti prieš rašant kodą.
+- **Palikite Agent Inspector matomą.** Dauguma „aha“ akimirkų nutinka, kai dalyviai pamato vietinį `/responses` užklausos ir atsakymo ciklą.
+- **Turėkite atsarginį projektą.** Jei dalyvio Foundry projektas pasiekia kvotos ribą, diegimo etapui bendrinkite iš anksto parengtą projektą, kad visos grupės darbas nesustotų.
+- **Suskirstykite dalyvius poromis.** Praktinį darbą 02 (su keliais agentais) atlikti gerokai lengviau, kai dalyviai gali su partneriu aptarti orkestravimą.
+- **Naudokite dokumentacijos modulius kaip kontrolinius taškus.** Kiekvieno praktinio darbo `docs/` aplankas suskirstytas į numeruotus modulius – naudokite juos kaip natūralius sustojimo taškus.
+- **Iš anksto atsisiųskite pagrindinį Docker atvaizdą** bendro naudojimo laboratorijos kompiuteriuose, kad išvengtumėte registro greičio apribojimų.
 
 ---
 
-## Šios sesijos suaspinimas
+## Problemų sprendimas užsiėmimo metu
 
-Kviečiame pritaikyti dirbtuves savo auditorijai. Dažnos variacijos:
+| Požymis                                      | Pirmiausia pabandykite                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Agent Inspector nepavyksta prijungti               | Patikrinkite, ar prievadas `8088` laisvas ir ar veikia `Run Agent HTTP Server` užduotis.               |
+| Derintuvo nepavyksta prijungti                     | Patikrinkite, ar prievadas `5679` laisvas; jei `debugpy` jau naudojamas, paleiskite VS Code iš naujo.                           |
+| `azd up` nepavyksta dėl autentifikavimo klaidos               | Paleiskite `az login` ir `azd auth login`, įsitikinkite, kad pasirinktas tinkamas nuomotojas.                              |
+| Diegimas užstringa įkeliant į ACR                 | Patikrinkite, ar veikia Docker Desktop ir ar naudotojas turi `AcrPush` teises registre.                              |
+| Modelis pateikia 404 klaidą / deployment-not-found     | Modelio diegimo pavadinimas faile `agent.yaml` turi sutapti su diegimu Foundry projekte.              |
+| Priglobtas agentas užstringa ties `Provisioning`         | Patikrinkite, ar projekto regione [palaikomi priglobti agentai](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) ir ar yra kvota. |
+| Žaidimų aikštelė pateikia 401 klaidą                       | Iš naujo autentifikuokite Foundry plėtinį VS Code veiksmų juostoje.                                     |
 
-- **Backend auditorijos:** skirkite daugiau laiko `agent.yaml`, Docker ir ACR; sutrumpinkite žaidimų aikštelės demonstraciją.
-- **Piliečių kūrėjų auditorijos:** likite Foundry plėtinio sąsajoje skafoldingui; sumažinkite CLI veiksmų skaičių.
-- **Vienos sesijos 60 minučių laikas:** pateikite tik įvadas, demonstruokite ir laboratoriją 01.
-- **Tik dirbtuvės (be skaidrių) formatas:** atidarykite abiejų laboratorijų READMEs ir naudokite juos kaip pagrindinį scenarijų.
+Išsamesnių nurodymų ieškokite kiekvieno praktinio darbo `08-troubleshooting.md` dokumentacijoje – nukreipkite dalyvius į ją:
 
-Jei praplėsite laboratorijas, prašome pateikti pakeitimus per PR, kad kiti treniruotojai galėtų pasinaudoti.
+- Praktinis darbas 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
+- Praktinis darbas 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
+
+---
+
+## Šio užsiėmimo pritaikymas
+
+Galite pritaikyti seminarą savo auditorijai. Dažniausi variantai:
+
+- **Techninės auditorijos:** skirkite daugiau laiko `agent.yaml`, Docker ir ACR; sutrumpinkite žaidimų aikštelės demonstraciją.
+- **Auditorijos, kuriose daug neprofesionalių kūrėjų:** naudokite Foundry plėtinio vartotojo sąsają karkasui kurti; sumažinkite CLI veiksmų skaičių.
+- **60 minučių trukmės užsiėmimas:** veskite tik įžangą, demonstraciją ir praktinį darbą 01.
+- **Tik praktiniams užsiėmimams skirtas (be skaidrių) formatas:** atidarykite abiejų laboratorinių darbų README failus ir naudokite juos kaip pagrindinį scenarijų.
+
+Jei papildysite laboratorinius darbus, pateikite pakeitimus per PR, kad jais galėtų pasinaudoti ir kiti mokymų vedėjai.
 
 ---
 
 ## Papildomi ištekliai
 
 - [Microsoft Foundry dokumentacija](https://learn.microsoft.com/azure/ai-foundry/)
-- [Talpinamų agentų apžvalga](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Greitasis pradžios vadovas: įdiekite pirmą talpinamą agentą (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [Kaip įdiegti talpinamą agentą (instrukcijos)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
-- [Microsoft Foundry įrankių rinkinys VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [Priglobtų agentų apžvalga](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Trumpasis vadovas: pirmojo priglobto agento diegimas (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Priglobto agento diegimas (instrukcija)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## Kontaktai
 
-Jei turite klausimų apie šios sesijos vedimą, prašome atidaryti problemą [dirbtuvių saugykloje](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) ir pažymėti atsakingą asmenį.
+Jei turite klausimų apie šio užsiėmimo vedimą, sukurkite problemą [dirbtuvių saugykloje](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) ir pažymėkite prižiūrėtoją.
 
-| Vaidmuo                | Vardas           | GitHub                                                  |
+| Pareigos                | Vardas           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|
-| Atsakingas/ kontaktas| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+| Prižiūrėtojas / kontaktinis asmuo| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

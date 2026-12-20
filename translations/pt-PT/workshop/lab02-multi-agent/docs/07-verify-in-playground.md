@@ -2,59 +2,59 @@
 
 ⏱️ ~10 min
 
-Neste módulo, testa o seu fluxo de trabalho multi-agente implementado no VS Code e no Portal Foundry, confirmando que o agente se comporta da mesma forma que nos testes locais.
+Neste módulo, testa o teu fluxo de trabalho multiagente implementado no VS Code e no Foundry Portal, confirmando que o agente se comporta da mesma forma que nos testes locais.
 
 ---
 
-## Porque testar de novo após a implementação?
+## Porquê testar novamente depois da implementação?
 
-O ambiente hospedado difere do local em alguns aspetos importantes:
+O ambiente alojado difere do ambiente local em alguns aspetos importantes:
 
-| | Local | Hospedado |
+| | Local | Alojado |
 |--|-------|--------|
-| **Identidade** | O seu login pessoal (`DefaultAzureCredential`) | Identidade Entra dedicada por agente (auto-provisionada na altura da implementação) |
-| **Endpoint** | `http://localhost:8088/responses` | URL gerida pelo Serviço Foundry Agent |
-| **Rede** | A sua máquina → Azure OpenAI + MCP | Backbone Azure (latência inferior) |
+| **Identidade** | A tua conta pessoal (`DefaultAzureCredential`) | Identidade Entra dedicada por agente (aprovisionada automaticamente no momento da implementação) |
+| **Ponto final** | `http://localhost:8088/responses` | URL gerido pelo Foundry Agent Service |
+| **Rede** | O teu computador → Azure OpenAI + MCP | Rede principal do Azure (latência inferior) |
 
-Uma variável de ambiente mal configurada, problema de RBAC, ou chamada MCP bloqueada surgirá aqui primeiro.
+Uma variável de ambiente mal configurada, um problema de RBAC ou uma chamada de saída MCP bloqueada seriam detetados aqui primeiro.
 
 ---
 
-## Opção A: Testar no VS Code Playground (recomendado primeiro)
+## Opção A: testar no Playground do VS Code (recomendado como primeiro passo)
 
-### Passo 1: Navegue até ao seu agente hospedado
+### Passo 1: aceder ao agente alojado
 
-1. Clique no ícone **Foundry Toolkit** na Barra de Atividades.
-2. Expanda o seu projeto → **Hosted Agents (Preview)** → encontre o seu agente.
+1. Clica no ícone do **Foundry Toolkit** na Barra de Atividades.
+2. Em **Os meus recursos**, clica em **Agentes** no teu projeto e seleciona o separador **Agente alojado** e, em seguida, clica no teu agente.
 
-![Foundry Toolkit sidebar mostrando Hosted Agents (Preview) com resume-job-fit-evaluator e as suas versões implementadas](../../../../../translated_images/pt-PT/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Playground do agente alojado aberto no separador Details, com Deployment Details a mostrar o estado do agente como Running](../../../../../translated_images/pt-PT/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Passo 2: Selecionar uma versão
+### Passo 2: verificar o estado
 
-1. Clique no agente para expandir as suas versões.
-2. Clique em `v1` → verifique se o estado é **ativo** (a barra lateral pode mostrar "Running" ou "Started" - ambos indicam o mesmo estado pronto).
+1. O **Playground do agente alojado** abre no separador **Details** .
+2. Confirma que **Deployment Details** → **Status** está **ativo** (O VS Code pode apresentar "Running" ou "Started" - ambos indicam que está pronto).
 
-### Passo 3: Abrir o Playground
+### Passo 3: abrir o Playground
 
-1. Clique em **Playground** (ou clique com o botão direito na versão → **Open in Playground**).
-2. Abre uma janela de chat numa aba do VS Code.
+1. Clica no separador **Playground** .
+2. Abre-se uma janela de chat num separador do VS Code.
 
-### Passo 4: Execute os seus testes rápidos (smoke tests)
+### Passo 4: executar os testes rápidos
 
-Use os mesmos 3 testes do [Módulo 5](05-test-locally.md). Escreva cada mensagem na caixa de entrada do Playground e pressione **Send** (ou **Enter**).
+Executa os três testes rápidos abaixo - o Teste 1 reutiliza o pedido do [Módulo 5](05-test-locally.md). Escreve cada mensagem na caixa de entrada do Playground e prime **Enviar** (ou **Enter**).
 
-#### Teste 1 - Currículo completo + JD (fluxo standard)
+#### Teste 1 - CV completo + JD (fluxo padrão)
 
-Cole o prompt completo de currículo + JD do Módulo 5, Teste 1 (Jane Doe + Senior Cloud Engineer na Contoso Ltd).
+Cola o pedido de CV completo + JD do Módulo 5, Teste 1 (Jane Doe + Engenheiro Sénior de Cloud na Contoso Ltd).
 
 **Esperado:**
 - Pontuação de adequação com cálculo detalhado (escala de 100 pontos)
-- Secção de Competências Correspondidas
-- Secção de Competências em Falta
-- **Um cartão de lacuna por competência em falta** com URLs da Microsoft Learn
+- Secção Competências correspondentes
+- Secção Competências em falta
+- **Um cartão de lacuna por cada competência em falta** com URLs do Microsoft Learn
 - Roteiro de aprendizagem com cronograma
 
-#### Teste 2 - Teste rápido curto (entrada mínima)
+#### Teste 2 - teste rápido curto (entrada mínima)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -64,10 +64,10 @@ JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years 
 
 **Esperado:**
 - Pontuação de adequação inferior (< 40)
-- Avaliação honesta com caminho de aprendizagem faseado
+- Avaliação honesta com percurso de aprendizagem faseado
 - Vários cartões de lacunas (AWS, Kubernetes, Terraform, CI/CD, lacuna de experiência)
 
-#### Teste 3 - Candidato de alta adequação
+#### Teste 3 - candidato com elevada adequação
 
 ```
 RESUME:
@@ -80,124 +80,124 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 ```
 
 **Esperado:**
-- Pontuação alta de adequação (≥ 80)
-- Foco na prontidão para entrevista e refinamento
-- Poucos ou nenhuns cartões de lacuna
-- Cronograma curto focado na preparação
+- Pontuação de adequação elevada (≥ 80)
+- Foco na preparação para a entrevista e no aperfeiçoamento
+- Poucos ou nenhuns cartões de lacunas
+- Cronograma curto, centrado na preparação
 
-### Passo 5: Compare com os resultados locais
+### Passo 5: comparar com os resultados locais
 
-Abra as suas notas ou a aba do navegador do Módulo 5 onde guardou as respostas locais. Para cada teste:
+Abre as tuas notas ou o separador do browser do Módulo 5 onde guardaste as respostas locais. Para cada teste:
 
 - A resposta tem a **mesma estrutura** (pontuação de adequação, cartões de lacunas, roteiro)?
-- Segue a **mesma rubrica de pontuação** (desagregação em 100 pontos)?
-- As **URLs da Microsoft Learn** ainda estão presentes nos cartões de lacunas?
-- Há **um cartão de lacuna por competência em falta** (não truncado)?
+- Segue a **mesma grelha de avaliação** (discriminação dos 100 pontos)?
+- Os **URLs do Microsoft Learn** continuam presentes nos cartões de lacunas?
+- Existe **um cartão de lacuna por cada competência em falta** (sem truncagem)?
 
-> **Diferenças menores na redação são normais** - o modelo não é determinístico. Concentre-se na estrutura, consistência da pontuação e uso das ferramentas MCP.
-
----
-
-## Opção B: Testar no Portal Foundry
-
-O [Portal Foundry](https://ai.azure.com) fornece um playground baseado na web útil para partilhar com colegas de equipa ou stakeholders.
-
-### Passo 1: Abra o Portal Foundry
-
-1. Abra o seu navegador e navegue para [https://ai.azure.com](https://ai.azure.com).
-2. Inicie sessão com a mesma conta Azure que tem usado durante o workshop.
-
-### Passo 2: Navegue até ao seu projeto
-
-1. Na página inicial, procure **Projetos recentes** na barra lateral esquerda.
-2. Clique no nome do seu projeto (ex., `workshop-agents`).
-3. Se não o vir, clique em **Todos os projetos** e pesquise.
-
-### Passo 3: Encontre o seu agente implementado
-
-1. Na navegação esquerda do projeto, clique em **Build** → **Agents** (ou procure a secção **Agents**).
-2. Deve ver uma lista de agentes. Encontre o seu agente implementado (ex., `resume-job-fit-evaluator`).
-3. Clique no nome do agente para abrir a página de detalhes.
-
-### Passo 4: Abrir o Playground
-
-1. Na página de detalhes do agente, olhe para a barra de ferramentas superior.
-2. Clique em **Open in playground** (ou **Try in playground**).
-3. Abre uma interface de chat.
-
-### Passo 5: Execute os mesmos testes rápidos
-
-Repita os 3 testes da secção Playground do VS Code acima. Compare cada resposta com os resultados locais (Módulo 5) e os do Playground VS Code (Opção A acima).
+> **É normal haver pequenas diferenças de formulação** - o modelo não é determinístico. Concentra-te na estrutura, na consistência da avaliação e na utilização das ferramentas MCP.
 
 ---
 
-## Verificação específica multi-agente
+## Opção B: testar no Foundry Portal
 
-Para além da correção básica, verifique estes comportamentos específicos multi-agente:
+O [Foundry Portal](https://ai.azure.com) disponibiliza um Playground baseado na Web, útil para partilhar com colegas ou partes interessadas.
 
-### Execução da ferramenta MCP
+### Passo 1: abrir o Foundry Portal
 
-| Verificar | Como verificar | Condição de aprovação |
+1. Abre o browser e navega para [https://ai.azure.com](https://ai.azure.com).
+2. Inicia sessão com a mesma conta do Azure que tens utilizado ao longo do workshop.
+
+### Passo 2: aceder ao projeto
+
+1. Na página inicial, procura **Projetos recentes** na barra lateral esquerda.
+2. Clica no nome do teu projeto (por exemplo, `workshop-agents`).
+3. Se não o encontrares, clica em **Todos os projetos** e procura-o.
+
+### Passo 3: localizar o agente implementado
+
+1. Na navegação à esquerda do projeto, clica em **Criar** → **Agentes** (ou procura a secção **Agentes** secção).
+2. Deverás ver uma lista de agentes. Localiza o agente que implementaste (por exemplo, `PersonalCareerCopilot`).
+3. Clica no nome do agente para abrir a respetiva página de detalhes.
+
+### Passo 4: abrir o Playground
+
+1. A página do agente abre no separador **Playground** . Se estiver selecionado outro separador, clica em **Playground**.
+2. Confirma que o seletor de **Versão** no canto superior direito apresenta a versão que acabaste de implementar.
+3. Abre-se uma interface de chat.
+
+### Passo 5: executar os mesmos testes rápidos
+
+Repete os 3 testes da secção Playground do VS Code acima. Compara cada resposta com os resultados locais (Módulo 5) e os resultados do Playground do VS Code (Opção A acima).
+
+---
+
+## Verificações específicas para vários agentes
+
+Para além da correção básica, verifica estes comportamentos específicos de vários agentes:
+
+### Execução de ferramentas MCP
+
+| Verificação | Como verificar | Condição de aprovação |
 |-------|---------------|----------------|
-| Chamadas MCP bem-sucedidas | Cartões de lacuna contêm URLs `learn.microsoft.com` | URLs reais, não mensagens de fallback |
-| Múltiplas chamadas MCP | Cada lacuna de Alta/Média prioridade tem recursos | Não apenas o primeiro cartão de lacuna |
-| Fallback MCP funciona | Se faltarem URLs, verifique texto de fallback | Agente ainda produz cartões de lacunas (com ou sem URLs) |
+| As chamadas MCP são bem-sucedidas | Os cartões de lacunas contêm `learn.microsoft.com` URLs | URLs reais, não mensagens alternativas |
+| Várias chamadas MCP | Cada lacuna de prioridade Alta/ou Média tem recursos | Não apenas o primeiro cartão de lacuna |
+| A alternativa MCP funciona | Se faltarem URLs, verifica se existe texto alternativo | O agente continua a gerar cartões de lacunas (com ou sem URLs) |
 
 ### Coordenação dos agentes
 
-| Verificar | Como verificar | Condição de aprovação |
+| Verificação | Como verificar | Condição de aprovação |
 |-------|---------------|----------------|
-| Todos os 4 agentes correram | Saída contém pontuação de adequação E cartões de lacunas | Pontuação do MatchingAgent, cartões do GapAnalyzer |
-| Execução sequencial | Tempo de resposta razoável (< 2 min) | Se > 3 min, verifique erros no log do terminal |
-| Integridade do fluxo de dados | Cartões de lacunas referenciam competências do relatório de matching | Nenhuma competência alucinada que não esteja no JD |
+| Os 4 agentes foram executados | O resultado contém a pontuação de adequação E os cartões de lacunas | A pontuação provém do MatchingAgent e os cartões do GapAnalyzer |
+| Execução sequencial | O tempo de resposta é razoável (< 2 min) | Se demorar > 3 min, procura erros no registo do terminal |
+| Integridade do fluxo de dados | Os cartões de lacunas referem competências do relatório de correspondência | Não há competências inventadas que não constem da JD |
 
 ---
 
-## Rubrica de validação
+## Grelha de validação
 
-Use esta rubrica para avaliar o comportamento hospedado do seu fluxo multi-agente:
+Utiliza esta grelha para avaliar o comportamento do teu fluxo de trabalho multiagente no ambiente alojado:
 
-| # | Critério | Condição de aprovação | Aprovado? |
+| # | Critérios | Condição de aprovação | Aprovado? |
 |---|----------|---------------|-------|
-| 1 | **Correção funcional** | Agente responde a currículo + JD com pontuação e análise de lacunas | |
-| 2 | **Consistência de pontuação** | Pontuação usa escala de 100 pontos com cálculo detalhado | |
-| 3 | **Completude dos cartões de lacunas** | Um cartão por competência em falta (não truncado nem combinado) | |
-| 4 | **Integração da ferramenta MCP** | Cartões de lacunas incluem URLs reais da Microsoft Learn | |
-| 5 | **Consistência estrutural** | Estrutura da saída corresponde entre execuções local e hospedada | |
-| 6 | **Tempo de resposta** | Agente hospedado responde dentro de 2 minutos para avaliação completa | |
-| 7 | **Sem erros** | Sem erros HTTP 500, timeouts ou respostas vazias | |
+| 1 | **Correção funcional** | O agente responde ao CV + JD com uma pontuação de adequação e uma análise de lacunas | |
+| 2 | **Consistência da avaliação** | A pontuação de adequação utiliza uma escala de 100 pontos com cálculo detalhado | |
+| 3 | **Integridade dos cartões de lacunas** | Um cartão por cada competência em falta (sem truncagem nem combinação) | |
+| 4 | **Integração de ferramentas MCP** | Os cartões de lacunas incluem URLs reais do Microsoft Learn | |
+| 5 | **Consistência estrutural** | A estrutura do resultado é igual nas execuções locais e alojadas | |
+| 6 | **Tempo de resposta** | O agente alojado responde no prazo de 2 minutos para uma avaliação completa | |
+| 7 | **Sem erros** | Sem erros HTTP 500, tempos limite ou respostas vazias | |
 
-> Um "pass" significa que todos os 7 critérios são cumpridos para os 3 testes rápidos em pelo menos um playground (VS Code ou Portal).
+> Considera-se que houve aprovação quando todos os 7 critérios são cumpridos nos 3 testes rápidos, em pelo menos um Playground (do VS Code ou do Portal).
 
 ---
 
-## Resolução de problemas de playground
+## Resolução de problemas do Playground
 
-| Sintoma | Causa provável | Correção |
+| Sintoma | Causa provável | Solução |
 |---------|-------------|-----|
-| Playground não carrega | Contentor não está no estado `active` | Volte ao [Módulo 6](06-deploy-to-foundry.md), verifique o estado da implementação. Aguarde se estiver `creating` |
-| Agente retorna resposta vazia | Nome da implementação do modelo incorreto | Verifique `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` corresponde ao seu modelo implementado |
-| Agente retorna mensagem de erro | Permissão [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) em falta | Atribua **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anteriormente Azure AI User) ao âmbito do projeto |
-| Sem URLs da Microsoft Learn nos cartões de lacuna | MCP bloqueado ou servidor MCP indisponível | Verifique se o contentor consegue aceder a `learn.microsoft.com`. Veja [Módulo 8](08-troubleshooting.md) |
-| Apenas 1 cartão de lacuna (truncado) | Instruções do GapAnalyzer sem bloco "CRITICAL" | Reveja [Módulo 3, Passo 2.4](03-configure-agents.md) |
-| Pontuação de adequação muito diferente do local | Modelo ou instruções diferentes implementados | Compare variáveis de ambiente `agent.yaml` com `.env` local. Reimplemente se necessário |
-| "Agente não encontrado" no Portal | Implementação ainda a propagar ou falhou | Aguarde 2 minutos, atualize. Se continuar em falta, reimplemente pelo [Módulo 6](06-deploy-to-foundry.md) |
+| O Playground não carrega | O contentor não está no estado `active` state | Regressa ao [Módulo 6](06-deploy-to-foundry.md), verifica o estado da implementação. Aguarda se `creating` |
+| O agente devolve uma resposta vazia | O nome da implementação do modelo não corresponde | Verifica se `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` corresponde ao modelo implementado |
+| O agente devolve uma mensagem de erro | [Falta a permissão de](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) RBAC | Atribui a função **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anteriormente Azure AI User) ao âmbito do projeto |
+| Não há URLs do Microsoft Learn nos cartões de lacunas | As chamadas de saída MCP estão bloqueadas ou o servidor MCP está indisponível | Verifica se o contentor consegue aceder a `learn.microsoft.com`. Consulta [Módulo 8](08-troubleshooting.md) |
+| Apenas 1 cartão de lacuna (truncado) | Falta nas instruções do GapAnalyzer o bloco "CRITICAL" | Consulta [Módulo 3, Passo 2.4](03-configure-agents.md) |
+| A pontuação de adequação difere muito da local | Foi implementado um modelo ou conjunto de instruções diferente | Compara as `agent.yaml` variáveis de ambiente com as locais `.env`. Volta a implementar, se necessário |
+| "Agent not found" no Portal | A implementação ainda está a ser propagada ou falhou | Aguarda 2 minutos e atualiza a página. Se continuar a não aparecer, volta a implementar a partir do [Módulo 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Ponto de verificação
 
-- [ ] Testado agente no VS Code Playground - todos os 3 testes rápidos passaram
-- [ ] Testado agente no Playground do [Portal Foundry](https://ai.azure.com) - todos os 3 testes rápidos passaram
-- [ ] Respostas com consistência estrutural face aos testes locais (pontuação, cartões, roteiro)
-- [ ] URLs da Microsoft Learn presentes nos cartões de lacunas (ferramenta MCP a funcionar no ambiente hospedado)
-- [ ] Um cartão de lacuna por competência em falta (sem truncação)
-- [ ] Sem erros ou timeouts durante os testes
-- [ ] Rubrica de validação completa (todos os 7 critérios aprovados)
+- [ ] Agente testado no Playground do VS Code - os 3 testes rápidos foram aprovados
+- [ ] Agente testado no [Foundry Portal](https://ai.azure.com) Playground - os 3 testes rápidos foram aprovados
+- [ ] As respostas são estruturalmente consistentes com os testes locais (pontuação de adequação, cartões de lacunas, roteiro)
+- [ ] Os cartões de lacunas incluem URLs do Microsoft Learn (A ferramenta MCP funciona no ambiente alojado)
+- [ ] Um cartão de lacuna por cada competência em falta (sem truncagem)
+- [ ] Sem erros ou tempos limite durante os testes
+- [ ] Grelha de validação concluída (os 7 critérios foram aprovados)
 
 ---
 
-**Anterior:** [06 - Deploy to Foundry](06-deploy-to-foundry.md) · **Seguinte:** [08 - Troubleshooting →](08-troubleshooting.md)
+**Anterior:** [06 - Implementar no Foundry](06-deploy-to-foundry.md) · **Seguinte:** [08 - Resolução de problemas →](08-troubleshooting.md)
 
 ---
 

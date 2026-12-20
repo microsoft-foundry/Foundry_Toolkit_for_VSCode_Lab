@@ -1,183 +1,183 @@
-# Jak prezentovat tuto sekci
+# Jak vést tuto lekci
 
-Děkujeme, že prezentujete tuto sekci!
+Děkujeme, že vedete tuto lekci!
 
-Před prezentací workshopu prosím:
+Před vedením workshopu prosím:
 
-1. Přečtěte si celý tento dokument a všechny přiložené zdroje.
-2. Podívejte se na záznam prezentace a průchod workshopem od začátku do konce.
-3. Projděte si oba hands-on laby od začátku do konce sami na svém počítači **alespoň jednou** před akcí.
-4. Ověřte svůj Microsoft Foundry projekt, nasazení modelů a kvóty.
-5. V případě nejasností kontaktujte správce.
+1. Přečtěte si celý tento dokument i všechny zahrnuté materiály.
+2. Zhlédněte záznam vedení lekce a kompletní průchod workshopem.
+3. Projděte si oba praktické laby od začátku do konce na vlastním počítači **alespoň jednou** před akcí.
+4. Ověřte svůj projekt Microsoft Foundry, nasazení modelů a kvóty.
+5. Pokud vám něco není jasné, obraťte se na správce.
 
 ---
 
-## Shrnutí souborů
+## Přehled souborů
 
-| Zdroj                          | Odkaz                                                                             | Popis                                                                                      |
+| Materiál                      | Odkaz                                                                             | Popis                                                                                |
 |-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Prezentace workshopu           | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Prezentační snímky pro tento workshop s poznámkami prezentujícího a vloženými demo videi  |
-| Záznam prezentace              | _Bude poskytnut správcem_                                                        | Záznam úvodu workshopu a průchodu snímky                                                   |
-| End-to-end záznam workshopu   | _Bude poskytnut správcem_                                                        | Celý záznam obou labů z pohledu účastníka                                                 |
-| Dokumentace workshopu          | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Zdrojové úložiště, lab README, moduly krok za krokem                                       |
-| Lab 01 - jeden agent           | [Lab 01](../workshop/lab01-single-agent/README.md)                               | Hands-on lab: vytvoření, testování a nasazení *Explain Like I'm an Executive* hostovaného agenta |
-| Lab 02 - workflow více agentů  | [Lab 02](../workshop/lab02-multi-agent/README.md)                                | Hands-on lab: vytvoření workflow *Resume to Job Fit Evaluator* se 4 agenty                 |
-| Demo 1: Výkonný Agent          | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                              | Demo Lab 01: převod technického žargonu do výkonného souhrnu                               |
-| Demo 2: Resume to Job Fit Evaluator | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)     | Demo Lab 02: workflow se 4 agenty, který hodnotí shodu životopisu s pozicí a generuje doporučení |
+| Sada snímků workshopu           | [Sada snímků workshopu](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Prezentační snímky pro tento workshop s poznámkami pro přednášejícího a vloženými ukázkovými videi        |
+| Záznam vedení lekce    | _Dodá správce_                                               | Záznam úvodu workshopu a průchodu snímky                                              |
+| Záznam kompletního průchodu workshopem | _Dodá správce_                                               | Záznam obou labů od začátku do konce z pohledu účastníka                              |
+| Dokumentace workshopu        | [Repozitář](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Zdrojový repozitář, soubory README labů a moduly s postupem krok za krokem                                       |
+| Lab 01 – jeden agent         | [Lab 01](../workshop/lab01-single-agent/README.md)                               | Praktický lab: vytvoření, testování a nasazení hostovaného agenta *Vysvětli mi to jako vedoucímu pracovníkovi* hostovaného agenta     |
+| Lab 02 – pracovní postup s více agenty | [Lab 02](../workshop/lab02-multi-agent/README.md)                                | Praktický lab: vytvoření pracovního postupu se 4 agenty *Vyhodnocovač shody životopisu s pracovní pozicí* pracovního postupu                     |
+| Ukázka 1: Výkonný agent             | [agent Lab01](../../../workshop/lab01-single-agent/agent)                                              | Ukázka labu 01: převod technického žargonu na shrnutí pro vedení                          |
+| Ukázka 2: Vyhodnocovač shody životopisu s pracovní pozicí | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Ukázka labu 02: pracovní postup se 4 agenty, který vyhodnotí shodu životopisu s pracovní pozicí a vytvoří doporučení     |
 
-> **Poznámka pro školitele:** Prezentace a video odkazy budou přidány jakmile budou záznamy zveřejněny. Do té doby kontaktujte správce (viz [Kontakty](#kontakty)) pro nejnovější materiály.
+> **Poznámka pro školitele:** Odkazy na sadu snímků a videa budou doplněny po zveřejnění záznamů. Do té doby kontaktujte správce (viz [Kontakty](#contacts)) a získáte nejnovější materiály.
 
 ---
 
 ## Začínáme
 
-Tento workshop učí vývojáře, jak vytvářet, testovat a nasazovat AI agenty do **Microsoft Foundry Agent Service** jako **hostované agenty** zcela z prostředí VS Code pomocí rozšíření **Microsoft Foundry Toolkit**.
+Tento workshop naučí vývojáře vytvářet, testovat a nasazovat agenty AI do služby **Microsoft Foundry Agent Service** jako **hostované agenty** výhradně z VS Code pomocí rozšíření **Microsoft Foundry Toolkit** .
 
-Workshop je rozdělen na několik částí, včetně snímků, **2 živých dem** a **2 praktických labů**.
+Workshop je rozdělen do několika částí, včetně snímků, **2 živých ukázek**, a **2 praktických labů**.
 
-### Časový harmonogram
+### Časový rozvrh
 
-#### Kompletní prezentace (přibližně 2 hodiny)
+#### Plná verze (přibližně 2 hodiny)
 
-| Čas            | Popis                                                               |
-|-----------------|---------------------------------------------------------------------|
-| 0:00 - 10:00    | Úvod: hostovaní agenti, Foundry Agent Service a toolkit             |
-| 10:00 - 20:00   | Demo: Výkonný Agent od začátku do konce                            |
-| 20:00 - 60:00   | Lab 01 - jeden agent (vytvoření, lokální test, nasazení, playground)|
-| 60:00 - 110:00  | Lab 02 - workflow více agentů (Resume to Job Fit Evaluator)        |
-| 110:00 - 120:00 | Shrnutí, otázky a odpovědi, zdroje pro pokračující učení           |
+| Čas            | Popis                                                          |
+|-----------------|----------------------------------------------------------------------|
+| 0:00 - 10:00    | Úvod: hostovaní agenti, Foundry Agent Service a sada nástrojů         |
+| 10:00 - 20:00   | Ukázka: kompletní průchod Výkonným agentem                                     |
+| 20:00 - 60:00   | Lab 01 – jeden agent (vytvoření, místní testování, nasazení, playground)     |
+| 60:00 - 110:00  | Lab 02 – pracovní postup s více agenty (Vyhodnocovač shody životopisu s pracovní pozicí)         |
+| 110:00 - 120:00 | Závěr, otázky a odpovědi a materiály pro další studium                       |
 
-#### Zkrácená prezentace (přibližně 75 minut)
+#### Krátká verze (přibližně 75 minut)
 
-| Čas          | Popis                                                      |
-|---------------|------------------------------------------------------------|
-| 0:00 - 10:00  | Úvod a přehled                                            |
-| 10:00 - 20:00 | Demo: Výkonný Agent                                       |
-| 20:00 - 70:00 | Pouze Lab 01 (odkáže účastníky na Lab 02 jako samostudium)|
-| 70:00 - 75:00 | Shrnutí a otázky a odpovědi                               |
+| Čas          | Popis                                                  |
+|---------------|--------------------------------------------------------------|
+| 0:00 - 10:00  | Úvod a přehled                                           |
+| 10:00 - 20:00 | Ukázka: Výkonný agent                                        |
+| 20:00 - 70:00 | Pouze Lab 01 (odkažte účastníky na Lab 02 jako na samostatné studium)        |
+| 70:00 - 75:00 | Závěr a otázky a odpovědi                                              |
 
 ### Příprava
 
-| Zdroj                         | Odkaz                                                                                        | Popis                                       |
-|-------------------------------|----------------------------------------------------------------------------------------------|----------------------------------------------|
-| Dokumentace workshopu          | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)           | Dokumentace workshopu a zdroje               |
-| Instrukce pro Lab 01           | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                              | Hands-on lab: jeden hostovaný agent           |
-| Instrukce pro Lab 02           | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                | Hands-on lab: workflow více agentů            |
-| Kontrolní seznam předpokladů   | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)              | Nástroje, účty a přístup k Azure požadovány  |
-| Rychlý start hostovaných agentů (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Oficiální rychlý start nasazení hostovaného agenta pomocí `azd` |
-| Dostupnost hostovaných agentů podle regionu | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Podporované regiony pro hostované agenty (preview) |
+| Materiál                       | Odkaz                                                                                          | Popis                                       |
+|--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Dokumentace workshopu         | [Repozitář](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Dokumentace workshopu a zdrojový kód                 |
+| Pokyny k labu 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Praktický lab: jeden hostovaný agent                 |
+| Pokyny k labu 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Praktický lab: pracovní postup s více agenty                |
+| Kontrolní seznam předpokladů        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Požadované nástroje, účty a přístup k Azure        |
+| Rychlý začátek s hostovanými agenty (azd) | [Přečíst](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Oficiální rychlý začátek nasazení hostovaného agenta pomocí `azd` |
+| Dostupnost hostovaných agentů v jednotlivých oblastech | [Přečíst](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Podporované oblasti pro hostované agenty (verze Preview)     |
 
-### Požadavky na školitele
+### Předpoklady pro školitele
 
-Před prezentací si ověřte, že máte:
+Před vedením lekce se ujistěte, že máte:
 
-- **Azure předplatné** s oprávněním vytvářet prostředky (vlastník nebo přispěvatel na skupinu prostředků).
-- Přístup k **Microsoft Foundry projektu** v [regionu, který podporuje hostované agenty](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-- Kvótu pro **gpt-4.1** (nebo **gpt-4.1-mini**) ve vašem Foundry projektu.
-- Následující nainstalované nástroje:
+- Předplatné **Azure** s oprávněním vytvářet prostředky (roli Vlastník nebo Přispěvatel ve skupině prostředků).
+- Přístup k projektu **Microsoft Foundry** v [oblasti, která podporuje hostované agenty](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Kvótu pro **gpt-4.1** (nebo **gpt-4.1-mini**) ve svém projektu Foundry.
+- Nainstalované následující nástroje:
   - [Visual Studio Code](https://code.visualstudio.com/)
-  - [Rozšíření Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+  - [rozšíření Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/) (volitelné)
-  - Python 3.10 nebo novější
+  - [Docker Desktop](https://www.docker.com/) (Volitelné)
+  - Python 3.12 nebo novější
 
-Proveďte [Rychlý start hostovaných agentů s `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) alespoň jednou před prezentací, abyste měli ověřený funkční Foundry projekt, nasazení modelu a Azure Container Registry jako referenci, pokud by se někdo zasekl.
+Spusťte [rychlý začátek s hostovanými agenty `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) alespoň jednou před vedením lekce, abyste měli ověřený projekt Foundry, nasazení modelu a Azure Container Registry, na které se můžete odvolat, pokud se některý účastník zasekne.
 
 ---
 
-## Průchod prezentací
+## Průchod snímky
 
-Prezentace kopíruje tok labů. Doporučené body k projednání pro každou sekci:
+Sada snímků kopíruje stejný postup jako laby. Doporučené body k výkladu pro jednotlivé části:
 
-| Sekce                       | Klíčové sdělení                                                                                              |
+| Část                     | Hlavní sdělení                                                                                                  |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------|
-| Titul a agenda              | Nastavte workshop jako *VS Code do Foundry* bez nutnosti přepínání portálu.                                 |
-| Proč hostovaní agenti?      | Spravované běhové prostředí, nasazení přes ACR, rozhraní kompatibilní s OpenAI `/responses` API, omezeno na Foundry projekty. |
-| Architektonický diagram    | Projděte [architekturu v README](../README.md#architecture): scaffold, Inspector, ACR, Agent Service.          |
-| Anatomie hostovaného agenta | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - co dělá každý soubor.                               |
-| Živé demo: Výkonný Agent    | Přepněte do VS Code a spusťte demo [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) od začátku do konce (viz [Demo 1](#demo-1-výkonný-agent)). |
-| Živé demo: Resume to Job Fit Evaluator | Přepněte do VS Code a spusťte 4-agent demo [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) (viz [Demo 2](#demo-2-resume-to-job-fit-evaluator)). |
-| Shrnutí Lab 01             | Předejte účastníkům. Odkaz na [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
-| Vzory více agentů          | Sekvenční vs paralelní vs předání - náhled před začátkem Lab 02.                                            |
-| Shrnutí Lab 02             | Předejte účastníkům. Odkaz na [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
-| Shrnutí a zdroje           | Odkazy pro pokračující učení z sekce [Další zdroje](#další-zdroje).                                 |
+| Název a program            | Představte workshop jako cestu *z VS Code do Foundry* bez nutnosti přepínat na portál.                                |
+| Proč hostovaní agenti?          | Spravované prostředí běhu, nasazení založené na ACR, kompatibilní s OpenAI `/responses` API s rozsahem omezeným na projekty Foundry.        |
+| Diagram architektury        | Projděte [architekturu v souboru README](../README.md#architecture): kostru projektu, Inspector, ACR a Agent Service.   |
+| Anatomie hostovaného agenta   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` – k čemu slouží jednotlivé soubory.                              |
+| Živá ukázka: Výkonný agent  | Přepněte do VS Code a spusťte [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) ukázku od začátku do konce (viz [Ukázka 1](#demo-1-executive-agent)). |
+| Živá ukázka: Vyhodnocovač shody životopisu s pracovní pozicí | Přepněte do VS Code a spusťte [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ukázku se 4 agenty (viz [Ukázka 2](#demo-2-resume-to-job-fit-evaluator)). |
+| Zadání labu 01                | Předejte práci účastníkům. Ukažte na [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| Vzory pro více agentů        | Sekvenční vs. souběžné vs. předání – náhled před začátkem labu 02.                                           |
+| Zadání labu 02                | Předejte práci účastníkům. Ukažte na [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Závěr a materiály       | Odkazy k dalšímu studiu v části [Další materiály](#additional-resources) .                      |
 
 ---
 
-## Dema
+## Ukázky
 
-V rámci prezentace jsou zahrnuta dvě živá dema. Vyhraďte si na každé 10 minut.
+Součástí lekce jsou dvě živé ukázky. Každé vyhraďte 10 minut.
 
-| Demo | Lab | Soubory | Co ukázat |
-|------|-----|--------|------------|
-| Výkonný Agent | Lab 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Jeden hostovaný agent; převod technického žargonu do výkonného souhrnu |
-| Resume to Job Fit Evaluator | Lab 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orchestrace se 4 agenty; hodnocení shody životopisu s pozicí a generování doporučení |
+| Ukázka | Lab | Soubory | Co předvést |
+|------|-----|-------|--------------|
+| Výkonný agent | Lab 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Jeden hostovaný agent; převod technického žargonu na shrnutí pro vedení |
+| Vyhodnocovač shody životopisu s pracovní pozicí | Lab 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orchestrace se 4 agenty; vyhodnocení shody životopisu s pracovní pozicí a vytvoření doporučení |
 
-### Demo 1: Výkonný Agent
+### Ukázka 1: Výkonný agent
 
-Samostatný agent v [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Použijte toto demo na 10 minut před Lab 01.
+Samostatný agent v [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Použijte ji jako 10minutovou ukázku před labem 01.
 
-1. Otevřete [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) a projděte definici agenta (systémový prompt, model, framework).
-2. Stiskněte `F5` pro spuštění **Agent Inspector** lokálně.
-3. Vložte ukázkový prompt z [README](../README.md#see-it-in-action) a ukažte odpověď s výkonným shrnutím.
-4. Ukažte [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) a [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) k vysvětlení artefaktů nasazení.
-5. Demonstrujte průběh nasazení (Docker build, ACR push, vytvoření hostovaného agenta) bez čekání na dokončení.
+1. Otevřete [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) a projděte definici agenta (systémovou výzvu, model, framework).
+2. Stisknutím `F5` spusťte **Agent Inspector** místně.
+3. Vložte ukázkovou výzvu ze souboru [README](../README.md#see-it-in-action) a předveďte odpověď se shrnutím pro vedení.
+4. Ukažte [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) a [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) pro vysvětlení artefaktů nasazení.
+5. Předveďte postup nasazení (sestavení Dockeru, nahrání do ACR, vytvoření hostovaného agenta) bez čekání na dokončení.
 
-### Demo 2: Resume to Job Fit Evaluator
+### Ukázka 2: Vyhodnocovač shody životopisu s pracovní pozicí
 
-Workflow se 4 agenty v [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Použijte toto demo na 10 minut před Lab 02.
+Pracovní postup se 4 agenty v [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Použijte jej jako 10minutovou ukázku před labem 02.
 
 1. Otevřete [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) a ukažte, jak jsou čtyři agenti propojeni v sekvenční orchestraci.
-2. Stiskněte `F5` pro spuštění **Agent Inspector** pro workflow více agentů.
-3. Vložte krátký popis práce a ukázkový životopis do chatu Inspectoru.
-4. Projděte výstupní pipeline čtyř agentů: parser životopisu, extraktor požadavků na pozici, skórovač shody a autor doporučení.
-5. Poukažte, jak výstup každého sub-agenta slouží jako kontext pro následující agenta, zvýrazněte vzor předání.
-6. Ukažte [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) pro srovnání s ekvivalentem jednoho agenta z Demo 1.
+2. Stisknutím `F5` spusťte **Agent Inspector** pro pracovní postup s více agenty.
+3. Vložte do chatu Inspectoru krátký popis pracovní pozice a ukázkový životopis.
+4. Projděte postup čtyř agentů: analyzátor životopisu, extraktor požadavků pracovního místa, vyhodnocovač shody a autor doporučení.
+5. Ukažte, jak se výstup každého dílčího agenta stává kontextem pro následujícího agenta, a zdůrazněte vzor předávání.
+6. Ukažte [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) pro srovnání s ekvivalentem s jedním agentem z ukázky 1.
 
 ---
 
-## Tipy pro prezentaci
+## Tipy pro vedení lekce
 
-- **Nastavte očekávání hned na začátku.** Hostovaní agenti jsou v preview - upozorněte na regionální omezení a kvóty ihned, aby účastníci nebyli překvapeni uprostřed labu.
-- **Nejdříve spusťte úlohu ověření předpokladů.** Oba laby obsahují VS Code úlohu `Validate prerequisites` - nechte účastníky spustit ji dříve, než začnou psát kód.
-- **Mějte Agent Inspector viditelný.** Nejvíce „aha“ okamžiků nastává, když účastníci vidí lokální `/responses` obousměrnou komunikaci.
-- **Mějte záložní projekt.** Pokud se účastníkův Foundry projekt dostane do kvóty, sdílejte předem připravený projekt pro krok nasazení, aby nedošlo k zablokování místnosti.
-- **Párujte účastníky.** Lab 02 (více agentů) je výrazně snazší, pokud si účastníci mohou orchestraci probrat s partnerem.
-- **Používejte moduly dokumentace jako kontrolní body.** Každý lab obsahuje složku `docs/` rozdělenou do 8 očíslovaných modulů - použijte je jako přirozené body pro zastavení.
-- **Předem stáhněte základní Docker obraz** na sdílených lab strojích, aby nedocházelo k omezením kvóty registry.
+- **Stanovte očekávání hned na začátku.** Hostovaní agenti jsou ve verzi Preview – hned na začátku upozorněte na omezení oblastí a kvóty, aby účastníky během labu nic nepřekvapilo.
+- **Nejprve spusťte úlohu pro ověření předpokladů.** Oba laby obsahují úlohu `Validate prerequisites` pro VS Code – nechte účastníky ji spustit před napsáním jakéhokoli kódu.
+- **Nechte Agent Inspector viditelný.** K většině momentů „aha“ dochází, když účastníci uvidí, jak se místní `/responses` obousměrná komunikace rozběhne.
+- **Připravte záložní projekt.** Pokud účastník narazí na limit kvóty svého projektu Foundry, poskytněte mu předem připravený projekt pro krok nasazení, místo abyste zdržovali celou skupinu.
+- **Vytvářejte dvojice účastníků.** Lab 02 (s více agenty) se zvládá výrazně snáz, když účastníci mohou o orchestraci diskutovat ve dvojici.
+- **Používejte moduly dokumentace jako kontrolní body.** Složka `docs/` každého labu je rozdělena do očíslovaných modulů – využijte je jako přirozené body pro přestávku.
+- **Předem stáhněte základní obraz Dockeru** na sdílené počítače pro lab, abyste předešli limitům četnosti přístupů do registru.
 
 ---
 
-## Řešení problémů během prezentace
+## Řešení potíží během lekce
 
-| Symptomy                                    | První krok, co vyzkoušet                                                                           |
-|---------------------------------------------|----------------------------------------------------------------------------------------------------|
-| Agent Inspector se nemůže připojit          | Ověřte, že port `8088` je volný a že je spuštěna úloha `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server`. |
-| Ladící nástroj se nepřipojí                   | Zkontrolujte, že port `5679` je volný; restartujte VS Code, pokud je `debugpy` již zabraný.           |
-| `azd up` selže s chybou ověření              | Proveďte `az login` a `azd auth login`, ujistěte se, že je vybrán správný tenant.                   |
-| Nasazení visí při push na ACR                 | Ověřte, že Docker Desktop běží a uživatel má práva `AcrPush` na registry.                           |
-| Model vrací 404 / nasazení nenalezeno        | Název nasazení modelu v `agent.yaml` musí odpovídat nasazení ve Foundry projektu.                   |
-| Hostovaný agent uvízl v `Provisioning`       | Ověřte, že region projektu [podporuje hostované agenty](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) a že je k dispozici kvóta. |
-| Playground vrací 401                       | Znovu se autentizujte ve Foundry rozšíření z aktivity VS Code.                                     |
+| Příznak                                      | První krok k vyzkoušení                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Agent Inspector se nemůže připojit               | Ověřte, zda je port `8088` volný a zda běží úloha `Run Agent HTTP Server` .               |
+| Ladicí program se nepodaří připojit                     | Zkontrolujte, zda je port `5679` volný; pokud `debugpy` je již obsazený, restartujte VS Code.                           |
+| `azd up` selže s chybou ověřování               | Spusťte `az login` a `azd auth login`, ujistěte se, že je vybraný správný tenant.                              |
+| Nasazení se zasekne při nahrávání do ACR                 | Zkontrolujte, že Docker Desktop běží a uživatel má `AcrPush` oprávnění k registru.                              |
+| Model vrací chybu 404 / deployment-not-found     | Název nasazení modelu v `agent.yaml` se musí shodovat s nasazením v projektu Foundry.              |
+| Hostovaný agent se zasekl v `Provisioning`         | Ověřte, že oblast projektu [podporuje hostované agenty](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) a že je k dispozici kvóta. |
+| Playground vrací chybu 401                       | Znovu se ověřte v rozšíření Foundry na panelu aktivit VS Code.                                     |
 
-Pro hlubší návod má každý lab svůj vlastní dokument `08-troubleshooting.md` - odkážte studenty tam:
+Podrobnější pokyny najdete v samostatném `08-troubleshooting.md` dokumentu každého labu – odkažte na něj účastníky:
 
 - Lab 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
 - Lab 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
-## Přizpůsobení této lekce
+## Úprava této lekce
 
-Máte možnost workshop přizpůsobit svému publiku. Běžné varianty:
+Workshop můžete přizpůsobit svému publiku. Mezi běžné úpravy patří:
 
-- **Publikum zaměřené na backend:** věnujte více času `agent.yaml`, Dockeru a ACR; zkraťte demo playgroundu.
-- **Občanský vývojářské publikum:** zůstaňte v UI Foundry rozšíření pro scaffolding; omezte kroky v CLI.
-- **Jednotná 60minutová relace:** předveďte úvod, demo a pouze Lab 01.
-- **Formát pouze workshop (bez slidů):** otevřete oba lab README a použijte je jako hlavní scénář.
+- **Publikum zaměřené na backend:** věnujte více času tématům `agent.yaml`, Dockeru a ACR; zkraťte ukázku v playgroundu.
+- **Publikum tvořené občanskými vývojáři:** zůstaňte v uživatelském rozhraní rozšíření Foundry pro vytvoření kostry projektu; omezte kroky CLI.
+- **60minutový blok s jednou částí:** uveďte pouze úvod, ukázku a Lab 01.
+- **Pouze workshopový (bez prezentací) formát:** otevřete oba soubory README k laboratořím a používejte je jako hlavní scénář.
 
-Pokud rozšíříte laby, prosím přispějte změny zpět přes PR, aby měli prospěch i další lektoři.
+Pokud budete laboratoře rozšiřovat, přispějte prosím změnami zpět prostřednictvím PR, aby z nich měli užitek i ostatní školitelé.
 
 ---
 
@@ -185,20 +185,20 @@ Pokud rozšíříte laby, prosím přispějte změny zpět přes PR, aby měli p
 
 - [Dokumentace Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
 - [Přehled hostovaných agentů](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Rychlý start: nasazení prvního hostovaného agenta (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Rychlý start: nasaďte svého prvního hostovaného agenta (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
 - [Nasazení hostovaného agenta (návod)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
-- [Microsoft Foundry Toolkit pro VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## Kontakty
 
-Máte-li otázky ohledně vedení této lekce, otevřete issue v [repozitáři workshopu](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) a označte správce.
+Pokud máte otázky ohledně vedení této lekce, otevřete prosím issue v [repozitáři workshopu](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) a označte správce.
 
 | Role                | Jméno           | GitHub                                                  |
-|---------------------|-----------------|---------------------------------------------------------|
-| Správce / kontakt   | Shivam Goyal    | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+|---------------------|----------------|---------------------------------------------------------|
+| Správce / kontakt| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

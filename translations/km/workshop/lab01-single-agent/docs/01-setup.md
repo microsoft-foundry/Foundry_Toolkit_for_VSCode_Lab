@@ -1,206 +1,206 @@
-# ការដំឡើង៖ ផ្នែកបន្ថែម គម្រោង និងគំរូ
+# ការដំឡើង៖ ផ្នែកបន្ថែម គម្រោង និងម៉ូដែល
 
-⏱️ ~15 នាទី
+⏱️ ~១៥ នាទី
 
-នៅក្នុងមոդ្យុលនេះ អ្នកត្រូវដំឡើងនិងផ្ទៀងផ្ទាត់ផ្នែកបន្ថែម Foundry Toolkit បង្កើត (ឬភ្ជាប់ទៅ) គម្រោង Foundry ហើយដាក់បង្ហោះគំរូដែលភ្នាក់ងារបស់អ្នកនឹងប្រើ។
+ក្នុងម៉ូឌុលនេះ អ្នកនឹងដំឡើង និងផ្ទៀងផ្ទាត់ផ្នែកបន្ថែម Foundry Toolkit បង្កើត (ឬភ្ជាប់ទៅ) គម្រោង Foundry ហើយដាក់ឱ្យប្រើប្រាស់ម៉ូដែលដែលភ្នាក់ងាររបស់អ្នកនឹងប្រើ។
 
 ## ជំហានទី ១៖ ដំឡើង Foundry Toolkit
 
-**Foundry Toolkit សម្រាប់ VS Code** គឺជាផ្នែកបន្ថែមសំខាន់សម្រាប់ព្រឹត្តិប័ត្រនេះ។ វាប្រគល់មុខងារបង្កើតគម្រោង ដាក់បង្ហោះគំរូ បង្កើតភ្នាក់ងារ ពិនិត្យតាមក្នុងមូលដ្ឋាន (Agent Inspector) និងដាក់បង្ហោះទៅពពក - ទាំងអស់នេះពី VS Code។
+**Foundry Toolkit សម្រាប់ VS Code** គឺជាផ្នែកបន្ថែមចម្បងសម្រាប់សិក្ខាសាលានេះ។ វាផ្ដល់នូវការបង្កើតគម្រោង ការដាក់ឱ្យប្រើប្រាស់ម៉ូដែល ការបង្កើតគ្រោងភ្នាក់ងារ ការសាកល្បងក្នុងមូលដ្ឋាន (Agent Inspector)និងការដាក់ឱ្យប្រើប្រាស់លើ cloud ទាំងអស់ពី VS Code។
 
-1. បើក VS Code រួចចុច `Ctrl+Shift+X` ដើម្បីបើកផ្ទាំង **Extensions**។
-2. ស្វែងរក **Foundry Toolkit**។
-3. ដំឡើង **Foundry Toolkit សម្រាប់ VS Code** (អ្នកផ្សព្វផ្សាយ: Microsoft, អត្តសញ្ញាណៈ: `ms-windows-ai-studio.windows-ai-studio`)។
-4. បន្ទាប់ពីដំឡើងរួច នៅក្នុង Activity Bar (ផ្នែកមើលកែងឆ្វេង) នឹងមានរូបតំណាង **Foundry Toolkit** បង្ហាញ។
+1. បើក VS Code បន្ទាប់មកចុច `Ctrl+Shift+X` ដើម្បីបើកផ្ទាំង **ផ្នែកបន្ថែម** ។
+2. ស្វែងរក **Foundry Toolkit**.
+3. ដំឡើង **Foundry Toolkit សម្រាប់ VS Code** (អ្នកបោះពុម្ពផ្សាយ៖ Microsoft, លេខសម្គាល់៖ `ms-windows-ai-studio.windows-ai-studio`).
+4. បន្ទាប់ពីដំឡើងរួច រូបតំណាង **Foundry Toolkit** នឹងបង្ហាញនៅក្នុងរបារសកម្មភាព (របារចំហៀងខាងឆ្វេង).
 
-> *កំណត់សម្គាល់ៈ Activity Bar អាចបង្ហាញ "AI TOOLKIT" នៅក្នុងជំនាន់ផ្នែកបន្ថែមចាស់ៗ។ មុខងារត្រូវគ្នា។*
+> *ចំណាំ៖ របារសកម្មភាពអាចបង្ហាញ «AI TOOLKIT» នៅក្នុងកំណែចាស់ៗនៃផ្នែកបន្ថែម។ មុខងារគឺដូចគ្នាបេះបិទ.*
 
-![រូបតំណាង Foundry Toolkit ក្នុង Activity Bar របស់ VS Code មានផ្នែកបង្ហាញ MY RESOURCES, DEVELOPER TOOLS, និង Hosted Agents](../../../../../translated_images/km/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![រូបតំណាង Foundry Toolkit ត្រូវបានជ្រើសរើសនៅក្នុងរបារសកម្មភាព VS Code ហើយរបារចំហៀងបង្ហាញ My Resources (គម្រោងដែលមាន Models, Agents, Tools, Knowledge និង Evaluations) និង Developer Tools](../../../../../translated_images/km/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## ជំហានទី ២៖ កំណត់តាមការចូលប្រើរបស់អ្នក
+## ជំហានទី ២៖ រៀបចំតាមសិទ្ធិចូលប្រើរបស់អ្នក
 
-> **ជ្រើសរើសផ្លូវរបស់អ្នក៖** ពង្រីកផ្នែកខាងក្រោមដែលសមរម្យនឹងការកំណត់របស់អ្នក។ អ្នកត្រូវបញ្ចប់ត្រឹមតែ **មួយ** ផ្លូវ។
+> **ជ្រើសរើសផ្លូវរបស់អ្នក:** ពង្រីកផ្នែកខាងក្រោមដែលត្រូវនឹងការរៀបចំរបស់អ្នក។ អ្នកត្រូវបំពេញតែ **មួយ** ផ្លូវប៉ុណ្ណោះ។
 
 <details>
-<summary><strong>🅰️ ផ្លូវ A - ពពក Azure (តម្រូវឱ្យមានជាវ Azure)</strong></summary>
+<summary><strong>🅰️ ផ្លូវ A - Azure cloud (ត្រូវការការជាវ Azure)</strong></summary>
 
 ### Azure CLI
 
-1. ដំឡើងពី [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli)។
-2. ផ្ទៀងផ្ទាត់៖ `az --version` (រំពឹងបាន 2.80.0+).
+1. ដំឡើងពី [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. ផ្ទៀងផ្ទាត់៖ `az --version` (រំពឹងថា 2.80.0+).
 3. ចូលគណនី៖ `az login`
 
-### ជម្រើសការផ្ទៀងផ្ទាត់
+### ជម្រើសផ្ទៀងផ្ទាត់អត្តសញ្ញាណ
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) ប្រើ [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) ដែលព្យាយាមវិធីបញ្ជាក់ជាច្រើនតាមលំដាប់។ ជ្រើសវិធីណាមួយដែលសមស្របនឹងបរិស្ថានរបស់អ្នក៖
+នេះ [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) ប្រើ [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) ដែលសាកល្បងវិធីផ្ទៀងផ្ទាត់អត្តសញ្ញាណជាច្រើនតាមលំដាប់។ ជ្រើសរើសវិធីដែលសមនឹងបរិស្ថានរបស់អ្នក៖
 
-#### ជម្រើស ១៖ VS Code គណនី (ផ្តល់ជូនសម្រាប់វគ្គបណ្ដុះបណ្ដាល)
-1. ចុចរូបតំណាង **Accounts** (រូបមនុស្ស) នៅខាងក្រោមឆ្វេងនៃ VS Code។
-2. ជ្រើស **Sign in to use Microsoft Foundry** (ឬ **Sign in with Azure**)។
-3. វេបប្រោសើនឹងបើក - ចូលគណនី Azure ដែលមានសិទ្ធិប្រើជាវ។
-4. ត្រឡប់ទៅវិញ VS Code។ អ្នកគួរតែឃើញឈ្មោះគណនីរបស់អ្នកនៅខាងក្រោមឆ្វេង។
+#### ជម្រើសទី ១៖ គណនី VS Code (ណែនាំសម្រាប់សិក្ខាសាលា)
+1. ចុចរូបតំណាង **គណនី** ដែលមានរូប (មនុស្ស) នៅជ្រុងខាងឆ្វេងខាងក្រោមនៃ VS Code។
+2. ជ្រើសរើស **ចូលគណនីដើម្បីប្រើ Microsoft Foundry** (ឬ **ចូលគណនីដោយប្រើ Azure**).
+3. កម្មវិធីរុករកនឹងបើកឡើង — ចូលគណនី Azure ដែលមានសិទ្ធិចូលប្រើការជាវរបស់អ្នក។
+4. ត្រឡប់ទៅ VS Code។ អ្នកគួរតែឃើញឈ្មោះគណនីរបស់អ្នកនៅជ្រុងខាងឆ្វេងខាងក្រោម។
 
-#### ជម្រើស ២៖ Azure CLI
+#### ជម្រើសទី ២៖ Azure CLI
 ```bash
 az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### ជម្រើស ៣៖ Service Principal (សហគ្រាស/CI)
-សម្រាប់បរិស្ថានដ្ឋានតឹងរឹង ឬ CI/CD pipelines សូមកំណត់អថេរបរិស្ថានទាំងនេះនៅក្នុងឯកសារ `.env` របស់អ្នក៖
+#### ជម្រើសទី ៣៖ Service Principal (សហគ្រាស/CI)
+សម្រាប់បរិស្ថានដែលមានការរឹតបន្តឹង ឬ CI/កំណត់អថេរបរិស្ថានទាំងនេះក្នុង `.env` ឯកសារ៖
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **របៀប `DefaultAzureCredential` ធ្វើការៈ** វាព្យាយាមអថេរបរិស្ថានជាលើក្រោយ បន្ទាប់មក managed identity បន្ទាប់មកការចូល VS Code បន្ទាប់មក Azure CLI ហើយប្រើយ៉ាងណាដែលជោគជ័យជាមុន។ មើល [ឯកសារខ្សែជើងស្រឡាយគណនេយ្យ](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview)។
+> **របៀប `DefaultAzureCredential` ដំណើរការ:** វាសាកល្បងអថេរបរិស្ថានជាមុន បន្ទាប់មក managed identity បន្ទាប់មកការចូលគណនី VS Code ហើយចុងក្រោយ Azure CLI — ហើយប្រើវិធីណាដែលជោគជ័យមុនគេ។ សូមមើល [ឯកសារអំពី credential chain](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-1. ដំឡើង៖ `winget install microsoft.azd` (លើ Windows) ឬមើល [ឯកសារដំឡើង](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)។
+1. ដំឡើង៖ `winget install microsoft.azd` (Windows) ឬមើល [ឯកសារណែនាំដំឡើង](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
 2. ផ្ទៀងផ្ទាត់៖ `azd version`
-3. ចូល៖ `azd auth login`
+3. ចូលគណនី៖ `azd auth login`
 
-### Docker Desktop (ជម្រើសបន្ថែម)
+### Docker Desktop (ជាជម្រើស)
 
-Docker ត្រូវការតែបើអ្នកចង់បង្កើត containers ក្នុងម៉ាស៊ីន។ ផ្នែកបន្ថែម Foundry ដំណើរការបង្កើតដោយស្វ័យប្រវត្តិនៅពេលដាក់បង្ហោះ។
+Docker ត្រូវការតែក្នុងករណីដែលអ្នកចង់បង្កើត container ក្នុងមូលដ្ឋានប៉ុណ្ណោះ។ ផ្នែកបន្ថែម Foundry នឹងគ្រប់គ្រងការបង្កើតដោយស្វ័យប្រវត្តិពេលដាក់ឱ្យប្រើប្រាស់។
 
-1. ដំឡើងពី [docs.docker.com/get-docker](https://docs.docker.com/get-docker/)។
+1. ដំឡើងពី [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
 2. ផ្ទៀងផ្ទាត់៖ `docker info`
 
-### ជាវ Azure និង RBAC
+### ការជាវ Azure និង RBAC
 
-1. ចូលនៅ [portal.azure.com](https://portal.azure.com)។
-2. ទៅកាន់ **Subscriptions** ហើយបញ្ជាក់ទំនងថ wenigstens មួយ គឺ **សកម្ម**។
-3. កត់សម្គាល់ **លេខសម្គាល់ជាវ** បន្ទាប់មកអ្នកនឹងត្រូវការ នៅមodu 01។
+1. ចូលគណនីនៅ [portal.azure.com](https://portal.azure.com).
+2. រុករកទៅ **ការជាវ** ហើយបញ្ជាក់ថាយ៉ាងហោចណាស់មានមួយដែល **សកម្ម**.
+3. កត់ចំណាំ **លេខសម្គាល់ការជាវ** របស់អ្នក — អ្នកនឹងត្រូវការវានៅក្នុងម៉ូឌុល 01។
 
-![ផ្ទាំង Subscriptions នៅ Azure Portal បង្ហាញជាវសកម្មមួយ មានលេខសម្គាល់ជាវ](../../../../../translated_images/km/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![ផ្ទាំង Subscriptions ក្នុង Azure Portal បង្ហាញការជាវសកម្មមួយ រួមជាមួយលេខសម្គាល់ការជាវ](../../../../../translated_images/km/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### តារាងសេចក្តីហេតុ RBAC
+#### តារាងសេណារីយ៉ូ RBAC
 
-ការដាក់បង្ហោះ [Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) ត្រូវបានទាមទារសិទ្ធិ **data action** ដែលតួនាទី Azure `Owner` និង `Contributor` ទូទៅមិនមានរួមបញ្ចូលទេ។ ប្រើតារាងខាងក្រោមដើម្បីកំណត់តួនាទីដែលអ្នកត្រូវការ៖
+[ភ្នាក់ងារដែលបង្ហោះ](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) តម្រូវឱ្យមានការដាក់ឱ្យប្រើប្រាស់ **សកម្មភាពទិន្នន័យ** សិទ្ធិដែលតួនាទី Azure ស្តង់ដារ `Owner` និង `Contributor` មាន **មិន** រួមបញ្ចូលទេ។ ប្រើតារាងខាងក្រោមដើម្បីកំណត់តួនាទីដែលអ្នកត្រូវការ៖
 
-| សេចក្តីហេតុ | តួនាទីដែលត្រូវការ | កន្លែងកំណត់តួនាទី |
+| សេណារីយ៉ូ | តួនាទីដែលត្រូវការ | កន្លែងកំណត់តួនាទី |
 |----------|---------------|----------------------|
-| បង្កើតគម្រោង Foundry ថ្មី | **Azure AI Owner** លើធនធាន Foundry | ធនធាន Foundry នៅមួយកន្លែងក្នុង Azure Portal |
-| ដាក់បង្ហោះទៅគម្រោងមានរួច (ធនធានថ្មី) | **Azure AI Owner** + **Contributor** លើជាវ | ជាវ + ធនធាន Foundry |
-| ដាក់បង្ហោះទៅគម្រោងកំណត់រួច | **Reader** លើគណនី + **Azure AI User** លើគម្រោង | គណនី + គម្រោង នៅក្នុង Azure Portal |
-| សម្រាប់ធ្វើតេស្តក្នុងមូលដ្ឋានតែប៉ុណ្ណោះ (គ្មានការដាក់បង្ហោះ) | **Azure AI User** លើគម្រោង | គម្រោងនៅក្នុង Azure Portal |
+| បង្កើតគម្រោង Foundry ថ្មី | **Azure AI Owner** លើធនធាន Foundry | ធនធាន Foundry ក្នុង Azure Portal |
+| ដាក់ឱ្យប្រើប្រាស់លើគម្រោងដែលមានស្រាប់ (ធនធានថ្មី) | **Azure AI Owner** + **Contributor** លើការជាវ | ការជាវ + ធនធាន Foundry |
+| ដាក់ឱ្យប្រើប្រាស់លើគម្រោងដែលបានកំណត់រចនាសម្ព័ន្ធពេញលេញ | **Reader** លើគណនី + **Azure AI User** លើគម្រោង | គណនី + គម្រោងក្នុង Azure Portal |
+| សម្រាប់ការសាកល្បងក្នុងមូលដ្ឋានប៉ុណ្ណោះ (មិនដាក់ឱ្យប្រើប្រាស់) | **Azure AI User** លើគម្រោង | គម្រោងក្នុង Azure Portal |
 
-> **ចំណុចសំខាន់ៈ** តួនាទី Azure `Owner` និង `Contributor` មានសិទ្ធិគ្រប់គ្រងប៉ុណ្ណោះ (ប្រតិបត្ដការពី ARM)។ អ្នកត្រូវការ [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (ឬខ្ពស់ជាងនេះ) សម្រាប់ *សកម្មភាពទិន្នន័យ* ដូចជា `agents/write` ដែលចាំបាច់សម្រាប់បង្កើតនិងដាក់បង្ហោះភ្នាក់ងារ។
+> **ចំណុចសំខាន់:** តួនាទី Azure `Owner` និង `Contributor` គ្របដណ្តប់តែ *ការគ្រប់គ្រង* សិទ្ធិ (ប្រតិបត្តិការ ARM)ប៉ុណ្ណោះ។ អ្នកត្រូវការ [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (ឬខ្ពស់ជាងនេះ) សម្រាប់ *សកម្មភាពទិន្នន័យ* ដូចជា `agents/write` ដែលត្រូវការដើម្បីបង្កើត និងដាក់ឱ្យប្រើប្រាស់ភ្នាក់ងារ។
 
-## ភ្ជាប់ ឬ បង្កើតគម្រោង Foundry
+## ភ្ជាប់ ឬបង្កើតគម្រោង Foundry
 
-![ការបញ្ជាទៅ Foundry Toolkit នៅក្នុង VS Code Command Palette](../../../../../translated_images/km/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![ពាក្យបញ្ជា Foundry Toolkit ក្នុង Command Palette របស់ VS Code](../../../../../translated_images/km/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
 1. ចុច `Ctrl+Shift+P` → វាយ **Foundry Toolkit: Create Project** → ជ្រើសរើសវា។
-2. ជ្រើស **ជាវ Azure** របស់អ្នកពីបញ្ជីចុះក្រោម។
-3. ជ្រើស ឬ បង្កើត **ក្រុមធនធាន** (ឧ. `rg-hosted-agents-workshop`)។
-4. ជ្រើស **តំបន់** ដែលគាំទ្រភ្នាក់ងារផ្ដល់បំរើ: `East US`, `West US 2`, ឬ `Sweden Central`។ មើល [region availability](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)។
-5. បញ្ចូលឈ្មោះគម្រោង (ឧ. `workshop-agents`)។
-6. រង់ចាំ 2-5 នាទីសម្រាប់ការផ្ដល់សេវា។ មានការជូនដំណឹងភាពជោគជ័យបង្ហាញនៅក្នុង VS Code។
-7. ពេលពេញលេញ គម្រោងរបស់អ្នកបង្ហាញនៅក្នុងផ្នែកបន្ថែម **Foundry Toolkit** ខាងក្រោម **MY RESOURCES**។
+2. ជ្រើសរើស **ការជាវ Azure** របស់អ្នកពីបញ្ជីទម្លាក់ចុះ។
+3. ជ្រើសរើស ឬបង្កើត **ក្រុមធនធាន** (ឧ.‌ `rg-hosted-agents-workshop`).
+4. ជ្រើសរើស **តំបន់** ដែលគាំទ្រភ្នាក់ងារដែលបង្ហោះ៖ `East US`, `West US 2`, ឬ `Sweden Central`. សូមមើល [ភាពអាចប្រើបានតាមតំបន់](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+5. បញ្ចូលឈ្មោះគម្រោង (ឧ.‌ `workshop-agents`).
+6. រង់ចាំ ២–៥ នាទីសម្រាប់ការរៀបចំធនធាន។ ការជូនដំណឹងអំពីវឌ្ឍនភាពនឹងបង្ហាញនៅក្នុង VS Code។
+7. ពេលរួចរាល់ គម្រោងរបស់អ្នកនឹងបង្ហាញនៅក្នុង **Foundry Toolkit** របារចំហៀង ក្រោម **My Resources**.
 
-![ផ្នែកបន្ថែម Foundry Toolkit បង្ហាញគម្រោងថ្មីបង្កើតនៅក្រោម MY RESOURCES ជាមួយផ្នែក Models និង Agents](../../../../../translated_images/km/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![របារចំហៀង Foundry Toolkit បង្ហាញគម្រោងក្រោម My Resources ជាមួយថ្នាំង Models និង Agents](../../../../../translated_images/km/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## ដាក់បង្ហោះគំរូ និងផ្ដល់តួនាទី RBAC
+## ដាក់ឱ្យប្រើប្រាស់ម៉ូដែល និងកំណត់ RBAC
 
-ភ្នាក់ងារផ្ដល់សេវារបស់អ្នកត្រូវការគំរូ AI ដើម្បីបង្កើតចម្លើយ។
+ភ្នាក់ងារដែលបង្ហោះរបស់អ្នកត្រូវការម៉ូដែល AI ដើម្បីបង្កើតចម្លើយ។
 
-#### ម៉ាទ្រីកជ្រើសរើសគំរូ
-បុគ្គលិកអ្នកប្រើ អាចជ្រើសពីកម្រិតគំរូផ្សេងៗគ្នា៖
+#### តារាងជ្រើសរើសម៉ូដែល
+អាស្រ័យលើតម្រូវការរបស់អ្នក អ្នកអាចជ្រើសរើសពីកម្រិតម៉ូដែលផ្សេងៗ៖
 
-| គំរូ | សមស្របសម្រាប់ | ថ្លៃ | កំណត់ចំណាំ |
+| ម៉ូដែល | ស័ក្តិសមបំផុតសម្រាប់ | ថ្លៃ | ចំណាំ |
 |-------|----------|------|-------|
-| `gpt-4.1` | ចម្លើយគុណភាពខ្ពស់ និងមានពិចារណា | ខ្ពស់ | លទ្ធផលល្អបំផុត ផ្ដល់អនុសាសន៍សម្រាប់ការធ្វើតេស្តចុងក្រោយ |
-| `gpt-4.1-mini/gpt-5-mini` | ល្បឿនលឿនថ្លៃតិច | តិចជាង | ល្អសម្រាប់ការអភិវឌ្ឍន៍វគ្គបណ្ដុះបណ្ដាល និងធ្វើតេស្តលឿន |
-| `gpt-4.1-nano` | មុខងារឆ្នៃប្រឌិត | តិចបំផុត | មានតម្លៃចំណាយសមរម្យបំផុត ក៏ប៉ុន្តែចម្លើយសាមញ្ញជាង |
+| `gpt-4.1` | ចម្លើយដែលមានគុណភាពខ្ពស់ និងល្អិតល្អន់ | ខ្ពស់ជាង | លទ្ធផលល្អបំផុត ណែនាំសម្រាប់ការសាកល្បងចុងក្រោយ |
+| `gpt-4.1-mini/gpt-5-mini` | ធ្វើការសាកល្បងឡើងវិញបានលឿន និងចំណាយតិច | ទាបជាង | ល្អសម្រាប់ការអភិវឌ្ឍក្នុងសិក្ខាសាលា និងការសាកល្បងរហ័ស |
+| `gpt-4.1-nano` | កិច្ចការស្រាលៗ | ទាបបំផុត | សន្សំសំចៃបំផុត ប៉ុន្តែចម្លើយសាមញ្ញជាង |
 
-1. ចុច `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (ឬចុច **Model Catalog** នៅផ្នែកបង្ហាញក្រោម DEVELOPER TOOLS → Discover)។
-2. ស្វែងរក **gpt-4.1** ក្នុងសារពត៌មានកាតាឡុក។
-3. រក **OpenAI GPT-4.1-mini** (ឬ `gpt-5-mini` សម្រាប់គុណភាពល្អជាង) ហើយចុច **Deploy**។
+1. ចុច `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (ឬចុច **Model Catalog** ក្នុងរបារចំហៀង ក្រោម **Developer Tools** → **Discover**).
+2. ស្វែងរក **gpt-4.1** ក្នុងកាតាឡុក។
+3. ស្វែងរក **OpenAI GPT-4.1-mini** (ឬ `gpt-5-mini` សម្រាប់គុណភាពកាន់តែប្រសើរ) ហើយចុច **ដាក់ឱ្យប្រើប្រាស់**.
 
-![Model Catalog បង្ហាញគំរូ gpt-4.1 ដែលអាចដាក់បង្ហោះទៅ Microsoft Foundry](../../../../../translated_images/km/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Model Catalog បង្ហាញម៉ូដែល gpt-4.1 ដែលអាចដាក់ឱ្យប្រើប្រាស់ក្នុង Microsoft Foundry](../../../../../translated_images/km/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
-4. នៅក្នុងការកំណត់ការដាក់បង្ហោះ៖
-   - **ឈ្មោះការដាក់បង្ហោះ៖** ទុកឈ្មោះលំនាំដើម ឬបញ្ចូលឈ្មោះផ្ទាល់ខ្លួន។ **ចងចាំឈ្មោះនេះ។**
-   - **គោលដៅ៖** ជ្រើស **Deploy to Foundry Toolkit** → ជ្រើសគម្រោងរបស់អ្នក។
-5. ចុច **Deploy** រួចរង់ចាំ 1-3 នាទី។
+4. ក្នុងការកំណត់រចនាសម្ព័ន្ធការដាក់ឱ្យប្រើប្រាស់៖
+   - **ឈ្មោះការដាក់ឱ្យប្រើប្រាស់:** ទុកឈ្មោះលំនាំដើម ឬបញ្ចូលឈ្មោះផ្ទាល់ខ្លួន។ **ចងចាំឈ្មោះនេះ.**
+   - **គោលដៅ:** ជ្រើសរើស **ដាក់ឱ្យប្រើប្រាស់ទៅ Foundry Toolkit** → ជ្រើសរើសគម្រោងរបស់អ្នក។
+5. ចុច **ដាក់ឱ្យប្រើប្រាស់** ហើយរង់ចាំ ១–៣ នាទី។
 
-> **អនុសាសន៍៖** ប្រើ `gpt-4.1-mini/gpt-5-mini` សម្រាប់វគ្គបណ្ដុះបណ្ដាល - ល្បឿនលឿន តម្លៃសមរម្យ និងផ្ដល់លទ្ធផលល្អ។
+> **អនុសាសន៍:** ប្រើ `gpt-4.1-mini/gpt-5-mini` សម្រាប់សិក្ខាសាលា — លឿន មានតម្លៃសមរម្យ និងផ្ដល់លទ្ធផលល្អ។
 
-### កត់ចំណាំគម្លាំង
+### កត់ចំណាំតម្លៃរបស់អ្នក
 
-បន្ទាប់ពីដាក់បង្ហោះ សូមកត់សម្គាល់តម្លៃទាំងពីរ (អ្នកនឹងត្រូវប្រើនៅ Module 03):
+ក្រោយពេលដាក់ឱ្យប្រើប្រាស់ សូមកត់ចំណាំតម្លៃទាំងពីរនេះ (អ្នកនឹងត្រូវការវានៅក្នុងម៉ូឌុល 03):
 
-| តម្លៃ | ត្រូវរកឃើញនៅទីណា |
+| តម្លៃ | កន្លែងស្វែងរក |
 |-------|-----------------|
-| **ចំណុចចុងក្រោយគម្រោង** | ចុចគម្រោងរបស់អ្នកនៅផ្នែកបង្ហាញ → ដំណើរការបង្ហាញ URL (ឧ. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **ឈ្មោះការដាក់បង្ហោះគំរូ** | ពង្រីកគម្រោង → **Models** → ឈ្មោះនៅជិតគំរូដែលបានដាក់បង្ហោះ (ឧ. `gpt-4.1-mini/gpt-5-mini`) |
+| **ចំណុចបញ្ចប់គម្រោង** | ចុចគម្រោងរបស់អ្នកក្នុងរបារចំហៀង → ទិដ្ឋភាពលម្អិតបង្ហាញ URL (ឧ.‌ `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **ឈ្មោះការដាក់ឱ្យប្រើប្រាស់ម៉ូដែល** | ពង្រីកគម្រោង → **Models** → ឈ្មោះនៅក្បែរម៉ូដែលដែលអ្នកបានដាក់ឱ្យប្រើប្រាស់ (ឧ.‌ `gpt-4.1-mini/gpt-5-mini`) |
 
-### ផ្ដល់តួនាទី RBAC
+### កំណត់តួនាទី RBAC
 
-> ⚠️ **នេះជាជំហានដែលភ្លេចញឹកញាប់បំផុត។** បើគ្មានតួនាទីត្រឹមត្រូវ ការដាក់បង្ហោះក្នុង Module 05 នឹងបរាជ័យ។
+> ⚠️ **នេះជាជំហានដែលគេភ្លេចញឹកញាប់បំផុត.** បើគ្មានតួនាទីត្រឹមត្រូវទេ ការដាក់ឱ្យប្រើប្រាស់ក្នុងម៉ូឌុល 05 នឹងបរាជ័យ។
 
-#### តួនាទីណាដែលខ្ញុំត្រូវការ?
-ទៅតាមសេចក្តីហេតុរបស់អ្នក អ្នកត្រូវការប្រភេទតួនាទីដូចខាងក្រោម៖
+#### តើខ្ញុំត្រូវការតួនាទីអ្វី?
+អាស្រ័យលើសេណារីយ៉ូរបស់អ្នក អ្នកត្រូវការការរួមបញ្ចូលតួនាទីដូចខាងក្រោម៖
 
-| សេចក្តីហេតុ | តួនាទីដែលត្រូវការ | កន្លែងកំណត់តួនាទី |
+| សេណារីយ៉ូ | តួនាទីដែលត្រូវការ | កន្លែងកំណត់តួនាទី |
 |----------|---------------|----------------------|
-| បង្កើតគម្រោង Foundry ថ្មី | **Azure AI Owner** លើធនធាន Foundry | ធនធាន Foundry នៅក្នុង Azure Portal |
-| ដាក់បង្ហោះទៅគម្រោងមានរួច (ធនធានថ្មី) | **Azure AI Owner** + **Contributor** លើជាវ | ជាវ + ធនធាន Foundry |
-| ដាក់បង្ហោះទៅគម្រោងកំណត់រួច | **Reader** លើគណនី + **Azure AI User** លើគម្រោង | គណនី + គម្រោង នៅក្នុង Azure Portal |
+| បង្កើតគម្រោង Foundry ថ្មី | **Azure AI Owner** លើធនធាន Foundry | ធនធាន Foundry ក្នុង Azure Portal |
+| ដាក់ឱ្យប្រើប្រាស់លើគម្រោងដែលមានស្រាប់ (ធនធានថ្មី) | **Azure AI Owner** + **Contributor** លើការជាវ | ការជាវ + ធនធាន Foundry |
+| ដាក់ឱ្យប្រើប្រាស់លើគម្រោងដែលបានកំណត់រចនាសម្ព័ន្ធពេញលេញ | **Reader** លើគណនី + **Azure AI User** លើគម្រោង | គណនី + គម្រោងក្នុង Azure Portal |
 
-**ចំណុចសំខាន់ៈ** តួនាទី Azure `Owner` និង `Contributor` មានសិទ្ធិក្នុងការគ្រប់គ្រងប៉ុណ្ណោះ។ អ្នកត្រូវ **Azure AI User** (ឬខ្ពស់ជាងនេះ) សម្រាប់សកម្មភាពទិន្នន័យដូចជា `agents/write` ដែលចាំបាច់សម្រាប់បង្កើតនិងដាក់បង្ហោះភ្នាក់ងារ។
+**ចំណុចសំខាន់:** តួនាទី Azure `Owner` និង `Contributor` គ្របដណ្តប់តែ *ការគ្រប់គ្រង* សិទ្ធិប៉ុណ្ណោះ។ អ្នកត្រូវការ **Azure AI User** (ឬខ្ពស់ជាងនេះ) សម្រាប់ *សកម្មភាពទិន្នន័យ* ដូចជា `agents/write` ដែលត្រូវការដើម្បីបង្កើត និងដាក់ឱ្យប្រើប្រាស់ភ្នាក់ងារ។
 
-1. បើក [portal.azure.com](https://portal.azure.com)។
-2. ស្វែងរកឈ្មោះ **គម្រោង Foundry** របស់អ្នក → ចុចលទ្ធផលដែលមានប្រភេទ **"Foundry Toolkit project"** (មិនមែនគណនីមេទេ)។
-3. ចុច **Access control (IAM)** នៅផ្នែកជំហានឆ្វេង។
-4. ចុច **+ Add** → **Add role assignment**។
-5. **ផ្ទាំង Role:** ស្វែងរក **Azure AI User** ជ្រើសវា ចុច **Next**។
-6. **ផ្ទាំង Members:** ជ្រើស **User, group, or service principal** → ចុច **+ Select members** → ស្វែងរកនិងជ្រើសអ្នក → ចុច **Select**។
-7. ចុច **Review + assign** → ចុច **Review + assign** ម្តងទៀត។
-8. **រង់ចាំ 1-2 នាទី** សម្រាប់ការផ្សាយពាណិជ្ជកម្ម។
+1. បើក [portal.azure.com](https://portal.azure.com).
+2. ស្វែងរក **ឈ្មោះគម្រោង Foundry របស់អ្នក** → ចុចលទ្ធផលដែលមានប្រភេទជា **"គម្រោង Foundry Toolkit"** (មិនមែនគណនីមេនោះទេ).
+3. ចុច **ការគ្រប់គ្រងការចូលប្រើ (IAM)** ក្នុងម៉ឺនុយរុករកខាងឆ្វេង។
+4. ចុច **+ បន្ថែម** → **បន្ថែមការផ្ដល់តួនាទី**.
+5. **ផ្ទាំង Role:** ស្វែងរក **Azure AI User**, ជ្រើសរើសវា បន្ទាប់មកចុច **Next**.
+6. **ផ្ទាំង Members:** ជ្រើសរើស **អ្នកប្រើ ក្រុម ឬ service principal** → ចុច **+ ជ្រើសរើសសមាជិក** → ស្វែងរក និងជ្រើសរើសខ្លួនអ្នក → ចុច **ជ្រើសរើស**.
+7. ចុច **ពិនិត្យ + ផ្ដល់តួនាទី** → **ពិនិត្យ + ផ្ដល់តួនាទី** ម្ដងទៀត។
+8. **រង់ចាំ ១–២ នាទី** ដើម្បីឱ្យការផ្លាស់ប្ដូរមានប្រសិទ្ធភាព។
 
-> **ហេតុអ្វីបានជាតួនាទីនេះ?** តួនាទី Azure `Owner`/`Contributor` ប៉ុណ្ណោះផ្តល់សិទ្ធិគ្រប់គ្រង។ តួនាទី **Azure AI User** ផ្តល់សិទ្ធិ `agents/write` សម្រាប់សកម្មភាពទិន្នន័យដែលចាំបាច់សម្រាប់បង្កើតនិងដាក់បង្ហោះភ្នាក់ងារ។ មើល [ឯកសារ Foundry RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles)។
+> **ហេតុអ្វីត្រូវការតួនាទីនេះ?** តួនាទី Azure `Owner`/`Contributor` ផ្ដល់តែសិទ្ធិគ្រប់គ្រងប៉ុណ្ណោះ។ តួនាទី **Azure AI User** ផ្ដល់សិទ្ធិ `agents/write` សកម្មភាពទិន្នន័យដែលត្រូវការដើម្បីបង្កើត និងដាក់ឱ្យប្រើប្រាស់ភ្នាក់ងារ។ សូមមើល [ឯកសារ Foundry RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![ផ្ទាំង Access Control IAM នៅ Azure Portal បង្ហាញការផ្ដល់តួនាទី Azure AI User](../../../../../translated_images/km/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![ទំព័រ Access Control IAM ក្នុង Azure Portal បង្ហាញការផ្ដល់តួនាទី Azure AI User](../../../../../translated_images/km/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ ផ្លូវ B - មូលដ្ឋានក្នុងស្រុក / ជាន់ឥតគិតថ្លៃ (មិនទាមទារជាវ Azure)</strong></summary>
+<summary><strong>🅱️ ផ្លូវ B - ក្នុងមូលដ្ឋាន / កម្រិតឥតគិតថ្លៃ (មិនត្រូវការការជាវ Azure ទេ)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local អនុញ្ញាតឱ្យអ្នកដំណើរការគំរូ AI លើម៉ាស៊ីនរបស់អ្នកដោយដាច់ពីគណនីពពក។ អ្នកអាចចូលប្រើគំរូ Foundry Local ដោយប្រើ Foundry Toolkit តាមរយៈសារពត៌មានកាតាឡុកដូចខាងក្រោម៖
+Foundry Local អនុញ្ញាតឱ្យអ្នកដំណើរការម៉ូដែល AI នៅលើម៉ាស៊ីនផ្ទាល់ខ្លួន — មិនត្រូវការគណនី cloud ទេ។ អ្នកអាចចូលប្រើម៉ូដែល Foundry Local ដោយប្រើ Foundry Toolkit តាមរយៈកាតាឡុកម៉ូដែល ដូចខាងក្រោម៖
 
-1. ទៅកាន់ផ្នែកបន្ថែម Foundry Toolkit។
-2. នៅក្នុងការ_Navigation_ របស់ Foundry Toolkit ទៅកាន់ **Developer Tools** > ហើយជ្រើស **Model Catalog**។
-3. នៅផ្ទាំងថ្មីជ្រើស **local** ពីរបារទីភ្នាក់ងារ។
-4. រុករកចុះក្រោម **Phi 4 Mini,** ហើយចុចប៊ូតុង **បន្ថែម** មានបង្ហាញផ្ទាំងបញ្ចេញថាគំរូកំពុងត្រូវបានទាញយក។
-5. បន្ទាប់ពីគំរូត្រូវបានទាញយក អ្នកអាចបន្តដំណើរការជំហានបន្ទាប់បាន។
+1. ចូលទៅកាន់ផ្នែកបន្ថែម Foundry Toolkit។
+2. ក្នុងការរុករក Foundry Toolkit សូមចូលទៅកាន់ **Developer Tools** > ហើយជ្រើសរើស **Model Catalog**
+3. នៅក្នុងបង្អួចថ្មី ជ្រើសរើស **local** ពីរបាររុករក។ 
+4. រំកិលចុះក្រោមទៅកាន់ **Phi 4 Mini,** ហើយចុច **ប៊ូតុងបន្ថែម** បង្អួចលេចឡើងនឹងបង្ហាញថាម៉ូដែលកំពុងទាញយក។
+5. នៅពេលទាញយកម៉ូដែលរួច អ្នកអាចបន្តទៅជំហានបន្ទាប់។
 
 </details>
 
-### ✅ ពិនិត្យចំណុចត្រួតពិនិត្យ
+### ✅ ចំណុចត្រួតពិនិត្យ
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" បង្ហាញបញ្ជាលក្ខណៈដែលអាចប្រើបាន
-- [ ] ផ្នែកបន្ថែម Foundry Toolkit ត្រូវបានដំឡើង និងផ្នែកបង្ហាញផ្ទៃមុខបង្ហាញដោយគ្មានកំហុស
+- [ ] `Ctrl+Shift+P` → «Foundry Toolkit» បង្ហាញពាក្យបញ្ជាដែលអាចប្រើបាន
+- [ ] បានដំឡើងផ្នែកបន្ថែម Foundry Toolkit ហើយរបារចំហៀងបើកដោយគ្មានកំហុស
 - [ ] VS Code បើក និងដំណើរការបានត្រឹមត្រូវ
-- [ ] `python --version` បង្ហាញ 3.10+
-- [ ] រូបតំណាង Foundry Toolkit មើលឃើញនៅក្នុង VS Code Activity Bar
-- [ ] **ផ្លូវ A:** `az login` បានជោគជ័យ ជាវគឺសកម្ម
+- [ ] `python --version` បង្ហាញ 3.12+
+- [ ] រូបតំណាង Foundry Toolkit អាចមើលឃើញនៅក្នុងរបារសកម្មភាព VS Code
+- [ ] **ផ្លូវ A:** `az login` ដំណើរការជោគជ័យ ហើយការជាវមានស្ថានភាពសកម្ម
 - [ ] **ផ្លូវ B:** Foundry Local កំពុងដំណើរការ (`foundry local status`)
-- [ ] **ផ្លូវ A:** គម្រោង Foundry មើលឃើញនៅផ្នែកបង្ហាញ បានដាក់បង្ហោះគំរូ និងតួនាទី Azure AI User ត្រូវបានផ្ដល់
-- [ ] **ផ្លូវ B:** Foundry Local កំពុងដំណើរការជាមួយគំរូមួយ
-- [ ] អ្នកបានកត់សម្គាល់ **ចំណុចចុងក្រោយ** និង **ឈ្មោះការដាក់បង្ហោះគំរូ**
+- [ ] **ផ្លូវ A:** គម្រោង Foundry មើលឃើញក្នុងរបារចំហៀង ម៉ូដែលបានដាក់ឱ្យប្រើប្រាស់ ហើយបានផ្ដល់តួនាទី Azure AI User
+- [ ] **ផ្លូវ B:** Foundry Local កំពុងដំណើរការជាមួយម៉ូដែលមួយ
+- [ ] អ្នកបានកត់ចំណាំ **ចំណុចបញ្ចប់** និង **ឈ្មោះការដាក់ឱ្យប្រើប្រាស់ម៉ូដែល**
 
 
 
-**មុន៖** [00 - បច្ឆេទដើម](00-prerequisites.md) · **បន្ទាប់៖** [02 - បង្កើតភ្នាក់ងារផ្ដល់សេវ →](02-create-hosted-agent.md)
+**មុន:** [00 - តម្រូវការជាមុន](00-prerequisites.md) · **បន្ទាប់:** [02 - បង្កើតភ្នាក់ងារដែលបង្ហោះ →](02-create-hosted-agent.md)
 
 ---
 

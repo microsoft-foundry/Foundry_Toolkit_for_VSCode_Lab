@@ -1,63 +1,64 @@
-# 模組 5 - 本地測試
+# 第 5 模組－本機測試
 
-⏱️ 約 15 分鐘
+⏱️ ~15 分鐘
 
-在本模組中，您將在本地執行多代理工作流程，使用代理檢查器進行測試，並驗證所有四個代理與 MCP 工具運作正常，然後再進行部署。
+在本模組中，你會在本機執行多代理程式工作流程，使用 Agent Inspector 進行測試，並在部署前確認四個代理程式及 MCP 工具均正常運作。
 
 ---
 
-## 步驟 1：啟動代理服務器
+## 步驟 1：啟動代理程式伺服器
 
-### 選項 A：使用 VS Code 任務（推薦）
+### 選項 A：使用 VS Code 工作 (建議)
 
-1. 打開 `workshop/lab02-multi-agent/PersonalCareerCopilot/` 作為您的 VS Code 資料夾。
-2. 按 `Ctrl+Shift+P` → 輸入 **Tasks: Run Task** → 選擇 **Run Agent HTTP Server**。
-3. 任務將啟動附加 debugpy 的伺服器，debugpy 埠口為 `5679`，代理埠口為 `8088`。
-4. 等待輸出顯示：
+1. 開啟 `workshop/lab02-multi-agent/PersonalCareerCopilot/` 作為你的 VS Code 資料夾。
+2. 按 `Ctrl+Shift+P` → 輸入 **Tasks: Run Task** → 選擇 **Run Agent HTTP Server**.
+3. 此工作會啟動伺服器，並在連接埠 `5679` 上透過 debugpy 進行偵錯，而代理程式則在連接埠 `8088`.
+4. 上執行。 (等候輸出顯示啟動訊息，然後是伺服器本身的就緒訊息):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### 選項 B：使用 F5（除錯模式）
+### 選項 B：使用 F5 (偵錯模式)
 
-1. 按 `F5` → 選擇 **Debug Local Agent HTTP Server**。
-2. 伺服器啟動並可完全支援斷點，非常適合檢查 MCP 回應或代理輸出。
-
----
-
-## 步驟 2：打開代理檢查器
-
-1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Open Agent Inspector**。
-2. 代理檢查器會以 VS Code 面板形式開啟，並連接至 `http://localhost:8088`。
-3. 您應該會看到代理介面準備好接收訊息。
-
-![代理檢查器開啟並準備就緒 - Playground 顯示歡迎提示](../../../../../translated_images/zh-MO/04-debug-console-matching-input.ed5c06395e25aec0.webp)
-
-> **如果代理檢查器無法開啟：** 請確定伺服器已完全啟動（您看到「Server running」日誌）。如果埠口 5679 被佔用，請參考 [模組 8 - 疑難排解](08-troubleshooting.md)。
+1. 按 `F5` → 選擇 **Debug Local Agent HTTP Server**.
+2. 伺服器會以完整的中斷點支援啟動，方便檢查 MCP 回應或代理程式輸出。
 
 ---
 
-## 步驟 2b：（可選）打開工作流程視覺化工具
+## 步驟 2：開啟 Agent Inspector
 
-Foundry Toolkit 包含即時的 <strong>工作流程視覺化工具</strong>，展示代理在圖表執行過程中的互動。這對多代理調試非常有用。
+1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Open Agent Inspector**.
+2. Agent Inspector 會以 VS Code 面板開啟，並連線至 `http://localhost:8088`.
+3. 你應會看到代理程式介面已就緒，可以接收訊息。
 
-1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Open Visualizer for Hosted Agents**。
-2. 會開啟新的 VS Code 分頁，顯示即時執行圖。
-3. 當您在代理檢查器中發送訊息時，視覺化工具會自動更新 - 綠色節點表示已完成的代理，動畫邊緣展示數據流動。
+![Agent Inspector 已開啟並就緒－Playground 顯示歡迎提示](../../../../../translated_images/zh-MO/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **埠口衝突：** 若視覺化埠口已被使用，可前往 VS Code 設定 → <strong>擴展功能</strong> → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port** 進行更改。
+> **如果 Agent Inspector 沒有開啟:** 請確保伺服器已完全啟動 (（你會看到 `Running on http://0.0.0.0:8088` 記錄)）。如果連接埠 5679 正在使用中，請參閱 [第 8 模組－疑難排解](08-troubleshooting.md).
 
 ---
 
-## 步驟 3：執行基礎測試
+## 步驟 2b： (選用) 開啟工作流程視覺化工具
 
-按順序執行以下三個測試。每個測試逐步涵蓋更多工作流程內容。
+Foundry Toolkit 包含即時的 <strong>工作流程視覺化工具</strong> 可顯示圖表執行時代理程式之間的互動情況。這對多代理程式偵錯尤其有用。
 
-### 測試 1：基本履歷 + 工作描述
+1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Open Visualizer for Hosted Agents**.
+2. 新的 VS Code 索引標籤會開啟，並顯示即時執行圖表。
+3. 當你在 Agent Inspector 傳送訊息時，視覺化工具會自動更新；綠色節點表示代理程式已完成，而動畫邊線則顯示資料在它們之間流動。
 
-將以下內容貼到代理檢查器：
+> **連接埠衝突:** 如果視覺化工具的連接埠已被使用，請在 VS Code 設定中更改： **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+
+---
+
+## 步驟 3：執行冒煙測試
+
+請依序執行以下兩項測試。每項測試都會逐步涵蓋更多工作流程。
+
+### 測試 1：基本履歷＋職位描述
+
+將以下內容貼到 Agent Inspector：
 
 ```
 Resume:
@@ -75,33 +76,33 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**預期輸出結構：**
+**預期輸出結構:**
 
-回應應依序包含所有四個代理的輸出：
+回應應依序包含全部四個代理程式的輸出：
 
-1. <strong>履歷分析器輸出</strong> - 兩個標籤分區：`[PARSED RESUME]`（候選人檔案含群組技能）及 `[JOB DESCRIPTION PASS-THROUGH]`（逐字原文的工作描述，供 JD 代理使用）
-2. **JD 代理輸出** - 具結構化的需求，分離必要技能與優先技能
-3. <strong>匹配代理輸出</strong> - 適配分數（0-100）與細目分析、匹配技能、缺失技能、差距
-4. <strong>差距分析器輸出</strong> - 每項缺失技能對應的獨立差距卡片，帶有 Microsoft Learn 網址
+1. **Resume Parser 輸出** －兩個標示清楚的部分： `[PARSED RESUME]` (包含分類技能的求職者檔案) 以及 `[JOB DESCRIPTION PASS-THROUGH]` (供 JD Agent 使用的 JD 原文)
+2. **JD Agent 輸出** －結構化要求，並區分必要技能與優先技能
+3. **Matching Agent 輸出** －適配度分數 (0-100) 包括細項分析、符合的技能、欠缺的技能及差距
+4. **Gap Analyzer 輸出** －每項欠缺技能各有一張差距卡片，並附上 Microsoft Learn 網址
 
-![代理檢查器顯示包含適配分數、差距卡與 Microsoft Learn 連結的完整回應](../../../../../translated_images/zh-MO/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector 顯示完整回應，包含適配度分數、差距卡片及 Microsoft Learn 網址](../../../../../translated_images/zh-MO/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![代理檢查器回應面板顯示帶有 Microsoft Learn 連結的學習資源](../../../../../translated_images/zh-MO/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Agent Inspector 回應面板顯示學習資源及 Microsoft Learn 連結](../../../../../translated_images/zh-MO/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
 ### 測試 1 的驗證項目
 
-| 驗證項目 | 預期結果 | 通過？ |
+| 檢查項目 | 預期結果 | 是否通過？ |
 |-------|----------|-------|
-| 回應包含適配分數 | 0-100 間的數字及細項分析 | |
-| 顯示匹配技能 | Python、CI/CD（部分匹配）等 | |
-| 顯示缺失技能 | Azure、Kubernetes、Terraform 等 | |
-| 每項缺失技能都有差距卡 | 每項技能一張卡片 | |
-| 含 Microsoft Learn 網址 | 真實的 `learn.microsoft.com` 連結 | |
-| 回應無錯誤訊息 | 結構乾淨完整的輸出 | |
+| 回應包含適配度分數 | 0 至 100 之間的數值，並附有細項分析 | |
+| 列出符合的技能 | Python、CI/CD (部分符合)等。 | |
+| 列出欠缺的技能 | Azure、Kubernetes、Terraform 等 | |
+| 每項欠缺技能均有差距卡片 | 每項技能一張卡片 | |
+| 包含 Microsoft Learn 網址 | 有效的 `learn.microsoft.com` 連結 | |
+| 回應中沒有錯誤訊息 | 清晰的結構化輸出 | |
 
-### 測試 2：邊界案例 - 高適配候選人
+### 測試 2：邊界情況－高度匹配的求職者
 
-貼上一份與工作描述高度匹配的履歷，以驗證差距分析器處理高適配情況：
+貼上一份與 JD 高度匹配的履歷，確認 GapAnalyzer 能處理高度匹配的情況：
 
 ```
 Resume:
@@ -120,40 +121,40 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**預期行為：**
-- 適配分數應為 **80+**（大多數技能匹配）
-- 差距卡應著重於潤飾及面試準備，而非基礎學習
-- 差距分析器指令顯示：「如果適配分數 >= 80，著重潤飾/面試準備」
+**預期行為:**
+- 適配度分數應為 **80+** (大部分技能均符合)
+- 差距卡片應着重於提升/面試準備度，而非基礎學習
+- GapAnalyzer 的指示寫道：「如果適配度 >= 80，請着重提升/面試準備度」
 
 ---
 
-## 步驟 4：使用您的資料測試（可選）
+## 步驟 4：使用自己的資料進行測試 (選用)
 
-嘗試將您自己的履歷與真實工作描述貼入，以協助驗證：
+試着貼上自己的履歷及一份真實的職位描述。這有助於確認：
 
-- 代理能處理不同履歷格式（年代式、功能式、混合）
-- JD 代理能處理不同 JD 風格（項目符號、段落、結構化）
-- MCP 工具回傳與實際技能相關的資源
-- 差距卡符合您的個人背景
+- 代理程式能處理不同的履歷格式 (按時間順序、功能式、混合式)
+- JD Agent 能處理不同風格的 JD (項目符號、段落、結構化格式)
+- MCP 工具會針對真實技能傳回相關資源
+- 差距卡片會根據你的個人背景量身訂製
 
-> **隱私 - 路徑 A（Foundry 雲端）：** 履歷和工作描述文字會送到您的 Azure OpenAI 部署進行推理，不會被工作坊基礎架構記錄或儲存。如有需要，請使用替代姓名（例如「Jane Doe」）。
+> **私隱－路徑 A (Foundry 雲端):** 履歷及 JD 文字會傳送至你的 Azure OpenAI 部署以進行推理。工作坊基礎架構不會記錄或儲存這些資料。你可以使用佔位姓名 (例如「Jane Doe」) 如有需要。
 >
-> **隱私 - 路徑 B（Foundry 本地）：** 所有四個代理的推理皆在您的裝置上完成。您的履歷和工作描述文字<strong>絕不離開您的機器</strong>。唯一的外部請求是 MCP 工具向 `https://learn.microsoft.com/api/mcp` 取得資源，該查詢只包含技能名稱，不含個人資料。
+> **私隱－路徑 B (Foundry Local):** 四個代理程式的推理均完全在你的裝置上執行。你的履歷及職位描述文字 <strong>絕不會離開你的裝置</strong>. 唯一的對外連線是 MCP 工具從 `https://learn.microsoft.com/api/mcp`擷取資源；該查詢只包含技能名稱，不會包含你的個人資料。
 
 ---
 
 ### 檢查點
 
-- [ ] 伺服器成功啟動於埠口 `8088`（日誌顯示「Server running」）
-- [ ] 代理檢查器已開啟並連接至代理
-- [ ] 測試 1：完整回應，包括適配分數、匹配及缺失技能、差距卡及 Microsoft Learn 連結
-- [ ] 測試 2：高適配候選人得分 80+，建議以潤飾為主
-- [ ] 所有差距卡齊全（每項缺失技能一張，無截斷）
-- [ ] 伺服器終端無錯誤或堆疊追蹤
+- [ ] 伺服器已在連接埠上成功啟動： `8088` (記錄顯示 `Running on http://0.0.0.0:8088`)
+- [ ] Agent Inspector 已開啟並連線至代理程式
+- [ ] 測試 1：完整回應，包含適配度分數、符合的/欠缺技能、差距卡片及 Microsoft Learn 網址
+- [ ] 測試 2：高度匹配的求職者獲得 80 分以上，並收到着重提升的建議
+- [ ] 所有差距卡片均已顯示 (每項欠缺技能一張，沒有遭截斷)
+- [ ] 伺服器終端機中沒有錯誤或堆疊追蹤
 
 ---
 
-**上一章節：** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **下一章節：** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
+**上一頁:** [04－協調模式](04-orchestration-patterns.md) · **下一頁:** [06－部署至 Foundry →](06-deploy-to-foundry.md)
 
 ---
 

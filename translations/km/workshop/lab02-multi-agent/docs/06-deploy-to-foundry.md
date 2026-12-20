@@ -1,50 +1,50 @@
-# មូឌុល ៦ - បង្ហោះទៅសេវាកម្ម Foundry Agent
+# ម៉ូឌុល 6 - ដាក់ពង្រាយទៅ Foundry Agent Service
 
-⏱️ ~១០ នាទី
+⏱️ ~ប្រហែល ១០ នាទី
 
-នៅក្នុងមូឌុលនេះ អ្នកនឹងបង្ហោះវីវរប្រតិបត្តិការប្រភេទ multi-agent ដែលបានសាកល្បងក្នុងកន្លែងរបស់អ្នកទៅ [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) ជា **Hosted Agent**។ ដំណើរការបង្ហោះនេះបង្កើតរូបភាព container Docker មួយ ក្រោយមកបញ្ចូនវាទៅ [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) ហើយបង្កើតជាការបង្ហោះ hosted agent នៅក្នុង [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent)។
+ក្នុងម៉ូឌុលនេះ អ្នកដាក់ពង្រាយលំហូរការងារពហុភ្នាក់ងារដែលបានសាកល្បងក្នុងម៉ាស៊ីនមូលដ្ឋានរបស់អ្នកទៅកាន់ [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) ក្នុងទម្រង់ជា **Hosted Agent**. ដំណើរការដាក់ពង្រាយបង្កើតរូបភាពកុងតឺន័រ Docker រួចផ្ញើវាទៅកាន់ [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)ហើយបង្កើតកំណែ hosted agent មួយនៅក្នុង [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **ភាពខុសគ្នាសំខាន់ពី Lab 01:** ដំណើរការបង្ហោះដូចគ្នា។ Foundry ចាត់ទុកវីវរប្រតិបត្ត multi-agent របស់អ្នកជាអ្នកភ្នាក់ងារតែមួយដែលបានបង្ហោះ - ភាពស្មុគស្មាញស្ថិតនៅខាងក្នុង container ប៉ុន្តែផ្ទៃបង្ហោះគឺដូចគ្នា ជា endpoint `/responses`។
+> **ភាពខុសគ្នាសំខាន់ពី Lab 01:** ដំណើរការដាក់ពង្រាយគឺដូចគ្នាបេះបិទ។ Foundry ចាត់ទុកលំហូរការងារពហុភ្នាក់ងាររបស់អ្នកជាភ្នាក់ងារ hosted តែមួយ - ភាពស្មុគស្មាញស្ថិតនៅក្នុងកុងតឺន័រ ប៉ុន្តែផ្ទៃដាក់ពង្រាយគឺដូចគ្នា `/responses` ចំណុចបញ្ចប់។
 
-### បំពានការបង្ហោះ
+### បំពង់ដាក់ពង្រាយ
 
 ```mermaid
 flowchart LR
-    A[VS Code: ដាក់បញ្ចូលភ្នាក់ងារបង្ហោះ] --> B[បង្កើត Docker & ផ្ញើទៅ ACR]
-    B --> C[Foundry Agent Service: បង្កើតកំណែភ្នាក់ងារបង្ហោះ]
-    C --> D[កុងតឺន័រភ្នាក់ងារបង្ហោះចាប់ផ្តើមនៅក្នុង Foundry]
-    D --> E[WorkflowBuilder រត់ភ្នាក់ងារ ៤ ចំនួនតាមលំដាប់ក្នុងកុងតឺន័រ]
-    E --> F[ភ្នាក់ងារឆ្លើយតបទៅនឹងសំណើ /responses]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## ការត្រួតពិនិត្យមុនការបង្ហោះ
+## ពិនិត្យតម្រូវការជាមុន
 
-មុននឹងបង្ហោះ សូមផ្ទៀងផ្ទាត់ធាតុទាំងអស់ខាងក្រោម៖
+មុននឹងដាក់ពង្រាយ សូមផ្ទៀងផ្ទាត់គ្រប់ចំណុចខាងក្រោម៖
 
-1. **អ្នកភ្នាក់ងារបញ្ចប់ការប្រឡងមូលដ្ឋានក្នុងតំបន់៖**
-   - អ្នកបានបញ្ចប់តេស្តទាំង 3 នៅ [Module 5](05-test-locally.md) ហើយវីវរប្រតិបត្តិការបានបញ្ចេញលទ្ធផលពេញលេញ មាន gap cards និង URLs របស់ Microsoft Learn។
+1. **ភ្នាក់ងារឆ្លងកាត់ការធ្វើតេស្ត smoke នៅមូលដ្ឋាន:**
+   - អ្នកបានបញ្ចប់ការធ្វើតេស្ត smoke ទាំងពីរនៅក្នុង [Module 5](05-test-locally.md) ហើយលំហូរការងារបង្កើតលទ្ធផលពេញលេញដែលមានកាតចន្លោះខ្វះខាត និង URL របស់ Microsoft Learn។
 
-2. **អ្នកមានតួនាទី [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (សម្រាប់បង្ហោះ អ្នកត្រូវការតួនាទីលើសយ៉ាងហោចណាស់ជា **Foundry Project Manager** នៅកម្រិតគម្រោង)៖
+2. **អ្នកមានតួនាទី [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) អ្នកប្រើប្រាស់** (ដើម្បីដាក់ពង្រាយ អ្នកត្រូវការយ៉ាងហោចណាស់តួនាទី **Foundry Project Manager** ក្នុងវិសាលភាពគម្រោង):
 
-   > **កត់សម្គាល់៖** តួនាទី RBAC នៅ Foundry ប្រែឈ្មោះថ្មីម្តងទៀត - **Foundry User**, **Foundry Owner**, និង **Foundry Project Manager** បានត្រូវបានហៅពីមុនថា Azure AI User, Azure AI Owner, និង Azure AI Project Manager។ អត្តសញ្ញាណតួនាទី និងសិទ្ធិមិនបានផ្លាស់ប្តូរ។
+   > **ចំណាំ:** ថ្មីៗនេះ តួនាទី RBAC របស់ Foundry ត្រូវបានប្តូរឈ្មោះ - **Foundry User**, **Foundry Owner**, និង **Foundry Project Manager** ពីមុនមានឈ្មោះថា Azure AI User, Azure AI Owner និង Azure AI Project Manager។ លេខសម្គាល់តួនាទី និងសិទ្ធិមិនបានផ្លាស់ប្តូរទេ។
 
-   - ផ្ទៀងផ្ទាត់នៅ [Azure Portal](https://portal.azure.com) → ធនធានគម្រោង Foundry របស់អ្នក → **Access control (IAM)** → **Role assignments** → បញ្ជាក់ថា **Foundry User** (ឬលើស) មានក្នុងគណនីរបស់អ្នក។
+   - ផ្ទៀងផ្ទាត់នៅក្នុង [Azure Portal](https://portal.azure.com) → គម្រោង Foundry របស់អ្នក **គម្រោង** ធនធាន → **ការគ្រប់គ្រងការចូលប្រើ (IAM)** → **ការផ្ដល់តួនាទី** → បញ្ជាក់ថា **Foundry User** (ឬខ្ពស់ជាងនេះ) ត្រូវបានរាយបញ្ជីសម្រាប់គណនីរបស់អ្នក។
 
-3. **អ្នកបានចូលទៅក្នុង Azure នៅក្នុង VS Code៖**
-   - ពិនិត្យរូបតំណាងគណនីនៅជ្រុងក្រោម-ឆ្វេងនៃ VS Code។ ឈ្មោះគណនីរបស់អ្នកគួរតែបង្ហាញ។
+3. **អ្នកបានចូល Azure ក្នុង VS Code:**
+   - ពិនិត្យរូបតំណាងគណនីនៅជ្រុងខាងក្រោមឆ្វេងនៃ VS Code។ ឈ្មោះគណនីរបស់អ្នកគួរតែបង្ហាញនៅទីនោះ។
 
-4. **`agent.yaml` មានតម្លៃត្រឹមត្រូវ៖**
+4. **`agent.yaml` មានតម្លៃត្រឹមត្រូវ:**
    - បើក `PersonalCareerCopilot/agent.yaml` ហើយផ្ទៀងផ្ទាត់៖
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` មិនត្រូវបានបង្ហាញនៅទីនេះទេ - Foundry បញ្ចូលវានៅពេលដំណើរការ។ តែម្តង `AZURE_AI_MODEL_DEPLOYMENT_NAME` ត្រូវបានកំណត់តែប៉ុណ្ណោះ។
+   - `FOUNDRY_PROJECT_ENDPOINT` គឺ **មិន** ត្រូវបានរាយបញ្ជីនៅទីនេះទេ - Foundry បញ្ចូលវានៅពេលដំណើរការ។ មានតែ `AZURE_AI_MODEL_DEPLOYMENT_NAME` ប៉ុណ្ណោះដែលត្រូវប្រកាស។
 
-5. **`requirements.txt` មានកំណែត្រឹមត្រូវ៖**
+5. **`requirements.txt` មានកំណែត្រឹមត្រូវ:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ flowchart LR
 
 ---
 
-## ជំហាន ១៖ ចាប់ផ្តើមការបង្ហោះ
+## ជំហានទី 1៖ ចាប់ផ្ដើមការដាក់ពង្រាយ
 
-### ជម្រើស A: បង្ហោះពី Agent Inspector (ផ្តល់អនុសាសន៍)
+### ជម្រើស A៖ ដាក់ពង្រាយពី Agent Inspector (ណែនាំ)
 
-ប្រសិនបើអ្នកភ្នាក់ងាររត់តាម F5 ជាមួយ Agent Inspector បើក៖
+ប្រសិនបើភ្នាក់ងារកំពុងដំណើរការតាមរយៈ F5 ហើយ Agent Inspector បើក៖
 
-1. មើលនៅ **មុខងារម្ខាងស្តាំលើគោល** នៃផ្ទាំង Agent Inspector។
-2. ចុចប៊ូតុង **Deploy** (រូបតំណាងពពកមានព្រួញកំពូល ↑)។
-3. វីចារណករបង្ហោះបើកឡើង។
+1. មើលនៅ **ជ្រុងខាងស្ដាំខាងលើ** នៃផ្ទាំង Agent Inspector។
+2. ចុចប៊ូតុង **ដាក់ពង្រាយ** ប៊ូតុង (រូបតំណាងពពកដែលមានព្រួញឡើងលើ ↑).
+3. អ្នកជំនួយការដាក់ពង្រាយនឹងបើក។
 
-![Agent Inspector top-right corner showing the Deploy button (cloud icon)](../../../../../translated_images/km/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![ជ្រុងខាងស្ដាំខាងលើរបស់ Agent Inspector ដែលបង្ហាញប៊ូតុង Deploy (រូបតំណាងពពក)](../../../../../translated_images/km/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### ជម្រើស B: បង្ហោះពី Command Palette
+### ជម្រើស B៖ ដាក់ពង្រាយពី Command Palette
 
-1. ចុច `Ctrl+Shift+P` ដើម្បីបើក **Command Palette**។
-2. វាយថា: **Foundry Toolkit: Deploy Hosted Agent** ហើយជ្រើសវា។
-3. វីចារណករបង្ហោះបើកឡើង។
+1. ចុច `Ctrl+Shift+P` ដើម្បីបើក **Command Palette**.
+2. វាយ៖ **Foundry Toolkit: Deploy Hosted Agent** ហើយជ្រើសរើសវា។
+3. អ្នកជំនួយការដាក់ពង្រាយនឹងបើក។
 
 ---
 
-## ជំហាន ២៖ កំណត់ការបង្ហោះ
+## ជំហានទី 2៖ កំណត់រចនាសម្ព័ន្ធការដាក់ពង្រាយ
 
-### ២.១ ជ្រើសគម្រោងគោលដៅ
+### 2.1 ជ្រើសរើសគម្រោងគោលដៅ
 
-1. បង្ហាញ dropdown របស់គម្រោង Foundry របស់អ្នក។
-2. ជ្រើសគម្រោងដែលអ្នកបានប្រើក្នុងសិក្ខាសាលា (ឧ. `workshop-agents`)។
+1. បញ្ជីទម្លាក់ចុះនឹងបង្ហាញគម្រោង Foundry របស់អ្នក។
+2. ជ្រើសរើសគម្រោងដែលអ្នកបានប្រើពេញមួយសិក្ខាសាលា (ឧទាហរណ៍ `workshop-agents`).
 
-### ២.២ ជ្រើសឯកសារ container agent
+### 2.2 ជ្រើសរើសឯកសារភ្នាក់ងារកុងតឺន័រ
 
-1. អ្នកត្រូវបានស្នើឱ្យជ្រើសចំណុចចូល agent។
-2. ទៅទី `workshop/lab02-multi-agent/PersonalCareerCopilot/` ហើយជ្រើស **`main.py`**។
+1. អ្នកនឹងត្រូវបានស្នើឱ្យជ្រើសរើសចំណុចចាប់ផ្ដើមរបស់ភ្នាក់ងារ។
+2. រុករកទៅកាន់ `workshop/lab02-multi-agent/PersonalCareerCopilot/` ហើយជ្រើសរើស **`main.py`**.
 
-### ២.៣ កំណត់ធនធាន
+### 2.3 កំណត់រចនាសម្ព័ន្ធធនធាន
 
-| ការកំណត់ | តម្លៃណែនាំ | កំណត់សម្គាល់ |
+| ការកំណត់ | តម្លៃដែលណែនាំ | កំណត់ចំណាំ |
 |---------|------------------|-------|
-| **វិធីសាស្រ្តបង្ហោះ** | **Container** (ផ្តល់អនុសាសន៍) ឬ **Code** | Container សាងសង់រូបភាព Docker; Code ផ្ទុកកូដជា ZIP (នៅក្នុងការមើលជាមុន) |
-| **របារ Container Registry** | **ACR ធម្មតា** | Foundry បង្កើត និងគ្រប់គ្រងសម្រាប់អ្នក |
-| **CPU** | `0.25` | តម្លៃធម្មតា។ workflow multi-agent មិនត្រូវការពហុCPU ព្រោះការហៅម៉ូដែលជាអ្នកបន្ទាន់ I/O |
-| **Memory** | `0.5Gi` | តម្លៃធម្មតា។ បន្ថែមទៅជា `1Gi` ប្រសិនបើអ្នកបន្ថែមឧបករណ៍ដំណើរការទិន្នន័យធំទូលាយ |
+| **វិធីសាស្ត្រដាក់ពង្រាយ** | **កុងតឺន័រ** (ណែនាំ) ឬ **កូដ** | Container បង្កើតរូបភាព Docker; Code ផ្ទុកឡើងកូដប្រភពជាឯកសារ ZIP (មើលជាមុន) |
+| **Container Registry** | **ACR លំនាំដើម** | Foundry បង្កើត និងគ្រប់គ្រងមួយឱ្យអ្នក |
+| **CPU** | `0.5` | លំនាំដើម។ លំហូរការងារពហុភ្នាក់ងារមិនត្រូវការសមត្ថភាព CPU បន្ថែមទេ ព្រោះការហៅម៉ូដែលមានលក្ខណៈ I/O-bound |
+| **អង្គចងចាំ** | `1.0Gi` | លំនាំដើម។ បង្កើនប្រសិនបើអ្នកបន្ថែមឧបករណ៍ដំណើរការទិន្នន័យធំៗ |
 
 ---
 
-## ជំហាន ៣៖ បញ្ជាក់ហើយបង្ហោះ
+## ជំហានទី 3៖ បញ្ជាក់ និងដាក់ពង្រាយ
 
-1. វីចារណករបង្ហោះបង្ហាញសង្ខេបនៃការបង្ហោះ។
-2. ពិនិត្យហើយចុច **Confirm and Deploy**។
-3. មើលកំណត់ត្រាក្នុង VS Code។
+1. អ្នកជំនួយការបង្ហាញសេចក្ដីសង្ខេបនៃការដាក់ពង្រាយ។
+2. ពិនិត្យឡើងវិញ ហើយចុច **បញ្ជាក់ និងដាក់ពង្រាយ**.
+3. តាមដានវឌ្ឍនភាពក្នុង VS Code។
 
-### អ្វីកើតឡើងក្នុងពេលបង្ហោះ
+### អ្វីកើតឡើងក្នុងអំឡុងពេលដាក់ពង្រាយ
 
-មើលផ្ទាំង **Output** ក្នុង VS Code (ជ្រើសប្រអប់ "Microsoft Foundry")៖
+មើលផ្ទាំង **លទ្ធផល** របស់ VS Code (ជ្រើសរើសបញ្ជីទម្លាក់ចុះ "Microsoft Foundry"):
 
-1. **ការសាងសង់ Docker** - បង្កើត container ពី `Dockerfile` របស់អ្នក
+1. **បង្កើត Docker** - បង្កើតកុងតឺន័រពី `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ flowchart LR
    Successfully built abc123def456
    ```
 
-2. **ការបញ្ចូន Docker** - បញ្ចូនរូបភាពទៅ ACR (ចំនួន 1-3 នាទីនៅការបង្ហោះដំបូង)។
+2. **ផ្ញើ Docker** - ផ្ញើរូបភាពទៅ ACR (១-៣ នាទីនៅពេលដាក់ពង្រាយលើកដំបូង).
 
-3. **ការចុះបញ្ជី Agent** - Foundry បង្កើត hosted agent ជាមួយ metadata `agent.yaml`។ ប ឈ្មោះអ្នកភ្នាក់ងារគឺ `resume-job-fit-evaluator`។
+3. **ចុះបញ្ជីភ្នាក់ងារ** - Foundry បង្កើតភ្នាក់ងារ hosted ដោយប្រើ `agent.yaml` ទិន្នន័យមេតា។ ឈ្មោះភ្នាក់ងារគឺ `PersonalCareerCopilot`.
 
-4. **ចាប់ផ្តើម container** - container ចាប់ផ្តើមនៅក្នុងបរិស្ថានគ្រប់គ្រងរបស់ Foundry ជាមួយអត្តសញ្ញាណដែលគ្រប់គ្រងដោយប្រព័ន្ធ។
+4. **ចាប់ផ្ដើមកុងតឺន័រ** - កុងតឺន័រចាប់ផ្ដើមក្នុងហេដ្ឋារចនាសម្ព័ន្ធដែលគ្រប់គ្រងដោយ Foundry ជាមួយអត្តសញ្ញាណដែលគ្រប់គ្រងដោយប្រព័ន្ធ។
 
-> **ការបង្ហោះដំបូងយឺតជាងម្ដងទៀត** (Docker បញ្ចូនរាល់ស្រទាប់)។ ការបង្ហោះបន្ទាប់ប្រើស្រទាប់ដែលបានចាំបាច់ហើយលឿនជាង។
+> **ការដាក់ពង្រាយលើកដំបូងយឺតជាង** (Docker ផ្ញើស្រទាប់ទាំងអស់)។ ការដាក់ពង្រាយបន្ទាប់នឹងប្រើស្រទាប់ដែលបានរក្សាទុកក្នុងឃ្លាំងសម្ងាត់ឡើងវិញ ដូច្នេះវាលឿនជាង។
 
-### កំណត់សម្គាល់ជាក់លាក់សម្រាប់ multi-agent
+### កំណត់ចំណាំជាក់លាក់សម្រាប់ពហុភ្នាក់ងារ
 
-- **អ្នកភ្នាក់ងារជាចំនួនបួនស្ថិតនៅក្នុង container តែមួយ**។ Foundry មើលឃើញ hosted agent តែមួយ។ ក្រាហ្វិក WorkflowBuilder ប្រតិបត្តិការខាងក្នុង។
-- **ការហៅ MCP ផ្លូវចេញ**។ container ត្រូវការការចូលបណ្ដាញអ៊ីនធឺណិតទៅ `https://learn.microsoft.com/api/mcp`។ បរិស្ថានគ្រប់គ្រងរបស់ Foundry ផ្តល់នេះដោយលំនាំដើម។
-- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity)**។ Foundry បង្កើត **អត្តសញ្ញាណ Entra ផ្តល់ជូនជាឯករាជ្យសម្រាប់អ្នកភ្នាក់ងារតែមួយ** នៅពេលបង្ហោះ។ នៅក្នុងបរិស្ថាន hosted, `DefaultAzureCredential` ដោះស្រាយទៅអត្តសញ្ញាណ.agent នេះដោយស្វ័យប្រវត្តិ - មិនចាំបាច់តំឡើងរចនាសម្ព័ន្ធ managed identity ដោយដៃទេ។
+- **ភ្នាក់ងារទាំងបួនស្ថិតនៅក្នុងកុងតឺន័រតែមួយ.** Foundry មើលឃើញភ្នាក់ងារ hosted តែមួយ។ ក្រាហ្វ WorkflowBuilder ដំណើរការនៅខាងក្នុង។
+- **ការហៅ MCP ចេញទៅខាងក្រៅ.** កុងតឺន័រត្រូវការការចូលប្រើអ៊ីនធឺណិតដើម្បីភ្ជាប់ទៅកាន់ `https://learn.microsoft.com/api/mcp`។ ហេដ្ឋារចនាសម្ព័ន្ធដែលគ្រប់គ្រងដោយ Foundry ផ្ដល់សមត្ថភាពនេះតាមលំនាំដើម។
+- **[អត្តសញ្ញាណដែលគ្រប់គ្រងដោយ](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry បង្កើតដោយស្វ័យប្រវត្តិនូវ **អត្តសញ្ញាណ Entra ជាក់លាក់សម្រាប់ភ្នាក់ងារនីមួយៗ** សម្រាប់ Hosted agent នីមួយៗនៅពេលដាក់ពង្រាយ។ ក្នុងបរិស្ថាន hosted, `DefaultAzureCredential` នឹងដោះស្រាយទៅកាន់អត្តសញ្ញាណភ្នាក់ងារនេះដោយស្វ័យប្រវត្តិ - មិនចាំបាច់កំណត់រចនាសម្ព័ន្ធអត្តសញ្ញាណដែលគ្រប់គ្រងដោយដៃទេ។
 
 ---
 
-## ជំហាន ៤៖ ពិនិត្យស្ថានភាពការបង្ហោះ
+## ជំហានទី 4៖ ផ្ទៀងផ្ទាត់ស្ថានភាពដាក់ពង្រាយ
 
-1. បើកខាងក្បែរបង្អួច **Microsoft Foundry** (ចុចរូបតំណាង Foundry នៅក្នុង Activity Bar)។
-2. ពង្រីក **Hosted Agents (Preview)** ក្នុងគម្រោងរបស់អ្នក។
-3. ស្វែងរក **resume-job-fit-evaluator** (ឬឈ្មោះអ្នកភ្នាក់ងាររបស់អ្នក)។
-4. ចុចឈ្មោះអ្នកភ្នាក់ងារ → ពង្រីកកំណែ (ឧ. `v1`)។
-5. ចុចកំណែ → ពិនិត្យ **Container Details** → **Status**:
+1. បើក **Foundry Toolkit** របារចំហៀង (ចុចរូបតំណាង Foundry Toolkit នៅក្នុង Activity Bar).
+2. នៅក្រោមគម្រោងរបស់អ្នកក្នុង **ធនធានរបស់ខ្ញុំ**, ចុច **ភ្នាក់ងារ**, បន្ទាប់មកជ្រើសរើសផ្ទាំង **Hosted Agent** ។
+3. ចុច **PersonalCareerCopilot** (ឬឈ្មោះភ្នាក់ងាររបស់អ្នក).
+4. ប្រអប់សាកល្បង Hosted agent **នឹងបើកនៅលើផ្ទាំង** ព័ត៌មានលម្អិត **ផ្ទាំង** ។ ពិនិត្យ **ព័ត៌មានលម្អិតអំពីការដាក់ពង្រាយ** → **ស្ថានភាព**:
 
-![Foundry sidebar showing Hosted Agents expanded with agent version and status](../../../../../translated_images/km/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![ប្រអប់សាកល្បង Hosted agent បើកនៅលើផ្ទាំង Details ដោយមាន Deployment Details បង្ហាញស្ថានភាពភ្នាក់ងារថា Running](../../../../../translated_images/km/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | ស្ថានភាព | អត្ថន័យ |
 |--------|---------|
-| **active** | អ្នកភ្នាក់ងាររត់ហើយ និងរួចរាល់សម្រាប់ទទួលសំណើ |
-| **creating** | container កំពុងចាប់ផ្តើម (រង់ចាំ ៣០–៦០ វិនាទី) |
-| **failed** | container ចាប់ផ្តើមមិនបាន (ពិនិត្យកំណត់ត្រា - មើលខាងក្រោម) |
+| **សកម្ម** | ភ្នាក់ងារកំពុងដំណើរការ និងរួចរាល់ទទួលសំណើ |
+| **កំពុងបង្កើត** | កុងតឺន័រកំពុងចាប់ផ្ដើម (រង់ចាំ 30–60 វិនាទី) |
+| **បរាជ័យ** | កុងតឺន័រចាប់ផ្ដើមមិនបាន (ពិនិត្យកំណត់ហេតុ - មើលខាងក្រោម) |
 
-> **កត់សម្គាល់**៖ ផ្នែក sidebar របស់ VS Code អាចបង្ហាញស្លាកដូចជា “Running” ឬ “Started” ខណៈដែលស្ថានភាព API ចាំបាច់ប្រើ `active`/`creating`។ ការបង្ហាញទាំងពីរប្រាប់អំពីស្ថានភាពដូចគ្នា។
+> **ចំណាំ:** ផ្ទាំង **ព័ត៌មានលម្អិត** អាចបង្ហាញស្លាកដូចជា "Running" ឬ "Started" ខណៈដែលស្ថានភាព API ខាងក្រោមប្រើ `active`/`creating`។ ស្ថានភាពដែលបង្ហាញទាំងពីរនេះមានន័យដូចគ្នា។
 
-> **ការចាប់ផ្តើម multi-agent យឺតជាង** single-agent ព្រោះ container បង្កើតអ្នកភ្នាក់ងារជាមួយ៤ អាចគណនាក្នុងការចាប់ផ្តើម។ `creating` រយៈពេលដល់ ២ នាទី គឺធម្មតា។
+> **ការចាប់ផ្ដើមពហុភ្នាក់ងារត្រូវការពេលយូរជាង** ភ្នាក់ងារតែមួយ ព្រោះកុងតឺន័របង្កើតធាតុភ្នាក់ងារចំនួន 4 នៅពេលចាប់ផ្ដើម។ `creating` ការរង់ចាំរហូតដល់ 2 នាទីគឺធម្មតា។
 
 ---
 
-## កំហុសបង្ហោះទូទៅ និងដំណោះស្រាយ
+## កំហុសដាក់ពង្រាយទូទៅ និងដំណោះស្រាយ
 
-### កំហុស ១៖ អនុញ្ញាតបដិសេធ - `agents/write`
+### កំហុស 1៖ គ្មានសិទ្ធិ - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**ដំណោះស្រាយ៖** កំណត់តួនាទី **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (ពីមុនគឺ **Azure AI User**) នៅកម្រិត **គម្រោង**។ សូមមើល [Module 8 - Troubleshooting](08-troubleshooting.md) សម្រាប់ជំហានវិធីធ្វើ។
+**ដំណោះស្រាយ:** ផ្ដល់តួនាទី **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** អ្នកប្រើប្រាស់ (ពីមុន **Azure AI User**) នៅកម្រិត **គម្រោង** ។ មើល [Module 8 - ដោះស្រាយបញ្ហា](08-troubleshooting.md) សម្រាប់ការណែនាំជាជំហានៗ។
 
-### កំហុស ២៖ Docker មិនដំណើរការ
+### កំហុស 2៖ Docker មិនដំណើរការ
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**ដំណោះស្រាយ៖**
-1. ចាប់ផ្តើម Docker Desktop។
-2. រង់ចាំ "Docker Desktop is running"។
+**ដំណោះស្រាយ:**
+1. ចាប់ផ្ដើម Docker Desktop។
+2. រង់ចាំរហូតដល់មានសារ "Docker Desktop is running"។
 3. ផ្ទៀងផ្ទាត់៖ `docker info`
-4. **Windows:** ប្រាកដថា WSL 2 backend បានបើកនៅក្នុងការកំណត់ Docker Desktop។
-5. ព្យាយាមម្ដងទៀត។
+4. **Windows:** ត្រូវប្រាកដថា backend WSL 2 ត្រូវបានបើកនៅក្នុងការកំណត់ Docker Desktop។
+5. សាកល្បងម្ដងទៀត។
 
-### កំហុស ៣៖ pip install បរាជ័យនៅពេលសាងសង់ Docker
+### កំហុស 3៖ pip install បរាជ័យក្នុងអំឡុងពេលបង្កើត Docker
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**ដំណោះស្រាយ៖** ផ្ទៀងផ្ទាត់ `requirements.txt` អោយត្រូវគ្នា៖
+**ដំណោះស្រាយ:** ផ្ទៀងផ្ទាត់ថា `requirements.txt` ត្រូវគ្នា៖
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-ប្រសិនបើសាងសង់នៅតែបរាជ័យ បណ្ដាញ Docker របស់អ្នកអាចហាមឃាត់ PyPI។ ពិនិត្យ `docker info` សម្រាប់ការកំណត់ proxy។
+ប្រសិនបើការបង្កើតនៅតែបរាជ័យ បណ្ដាញ Docker របស់អ្នកអាចកំពុងរារាំង PyPI។ ពិនិត្យ `docker info` ការកំណត់ប្រូកស៊ី។
 
-### កំហុស ៤៖ ឧបករណ៍ MCP បរាជ័យនៅក្នុង hosted agent
+### កំហុស 4៖ ឧបករណ៍ MCP បរាជ័យក្នុង hosted agent
 
-ប្រសិនបើ Gap Analyzer បញ្ចប់ការផលិត URL Microsoft Learn បន្ទាប់ពីបង្ហោះ៖
+ប្រសិនបើ Gap Analyzer ឈប់បង្កើត URL របស់ Microsoft Learn បន្ទាប់ពីដាក់ពង្រាយ៖
 
-**ហេតុបណ្តាល៖** គោលនយោបាយបណ្ដាញអាចហាមឃាត់ HTTPS ផ្លូវចេញពី container។
+**មូលហេតុដើម:** គោលការណ៍បណ្ដាញអាចរារាំង HTTPS ចេញពីកុងតឺន័រ។
 
-**ដំណោះស្រាយ៖**
-1. នេះជារឿងធម្មតាប៉ុន្មានហើយរបៀបកំណត់លំនាំដើមរបស់ Foundry។
-2. ប្រសិនបើវាកើតឡើង វាយតម្លៃមើលថាតើបណ្ដាញអ៊ីនធឺណិតភ្ជាប់គម្រោង Foundry មាន NSG បិទ HTTPS ផ្លូវចេញ។
-3. ឧបករណ៍ MCP មាន URL ផ្តល់ជំនួយក្នុងករណីខ្ទង់ ដូច្នេះអ្នកភ្នាក់ងារត្រូវបង្ហាញលទ្ធផល (គ្មានតំណរផ្ទាល់)។
-
----
-
-### ចំណុចពិនិត្យ
-
-- [ ] ពាក្យបញ្ជាបង្ហោះបញ្ចប់ដោយគ្មានកំហុសនៅក្នុង VS Code
-- [ ] អ្នកភ្នាក់ងារបង្ហាញនៅក្រោម **Hosted Agents (Preview)** ក្នុង sidebar Foundry
-- [ ] ឈ្មោះអ្នកភ្នាក់ងារ គឺ `resume-job-fit-evaluator` (ឬឈ្មោះដែលអ្នកបានជ្រើសរើស)
-- [ ] ស្ថានភាព container បង្ហាញជា **Started** ឬ **Running**
-- [ ] (ប្រសិនបើមានកំហុស) អ្នកបានកំណត់កំហុសនេះ ហើយអនុវត្តដំណោះស្រាយ ហើយបង្ហោះម្ដងទៀតដោយជោគជ័យ
+**ដំណោះស្រាយ:**
+1. ជាទូទៅ វាមិនមែនជាបញ្ហាជាមួយការកំណត់លំនាំដើមរបស់ Foundry ទេ។
+2. ប្រសិនបើកើតឡើង សូមពិនិត្យថាបណ្ដាញនិម្មិតរបស់គម្រោង Foundry មាន NSG ដែលរារាំង HTTPS ចេញឬអត់។
+3. ឧបករណ៍ MCP មាន URL ជំនួសដែលបានបង្កប់មកជាមួយ ដូច្នេះភ្នាក់ងារនឹងនៅតែបង្កើតលទ្ធផលបាន (ដោយគ្មាន URL ផ្ទាល់).
 
 ---
 
-**មុននេះ:** [05 - Test Locally](05-test-locally.md) · **បន្ទាប់:** [07 - Verify in Playground →](07-verify-in-playground.md)
+### ចំណុចត្រួតពិនិត្យ
+
+- [ ] ពាក្យបញ្ជាដាក់ពង្រាយបានបញ្ចប់ដោយគ្មានកំហុសក្នុង VS Code
+- [ ] ភ្នាក់ងារបង្ហាញនៅលើផ្ទាំង **Hosted Agent** នៅពេលអ្នកចុច **Agents** នៅក្រោមគម្រោងរបស់អ្នកក្នុងរបារចំហៀង Foundry Toolkit
+- [ ] ឈ្មោះភ្នាក់ងារគឺ `PersonalCareerCopilot` (ឬឈ្មោះដែលអ្នកបានជ្រើសរើស)
+- [ ] ស្ថានភាពកុងតឺន័របង្ហាញថា **បានចាប់ផ្ដើម** ឬ **កំពុងដំណើរការ**
+- [ ] (ប្រសិនបើមានកំហុស) អ្នកបានរកឃើញកំហុស អនុវត្តដំណោះស្រាយ ហើយដាក់ពង្រាយឡើងវិញដោយជោគជ័យ
+
+---
+
+**មុន:** [05 - សាកល្បងនៅមូលដ្ឋាន](05-test-locally.md) · **បន្ទាប់:** [07 - ផ្ទៀងផ្ទាត់ក្នុង Playground →](07-verify-in-playground.md)
 
 ---
 

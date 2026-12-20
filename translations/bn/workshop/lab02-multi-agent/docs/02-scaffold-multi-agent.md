@@ -1,71 +1,71 @@
-# মডিউল ২ - মাল্টি-এজেন্ট প্রকল্পের স্ক্যাফোল্ড তৈরি
+# মডিউল ২ - মাল্টি-এজেন্ট প্রজেক্টের কাঠামো তৈরি করুন
 
 ⏱️ ~৫ মিনিট
 
-এই মডিউলে, আপনি [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ব্যবহার করে **একটি মাল্টি-এজেন্ট প্রকল্পের স্ক্যাফোল্ড তৈরি করবেন**। উইজার্ড `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`, এবং VS Code ডিবাগ কনফিগারেশন তৈরি করে — যাতে আপনি মডিউল ৩-এ ৪-এজেন্টের ওয়ার্কফ্লো সংযুক্ত করার দিকে মনোযোগ দিতে পারেন।
+এই মডিউলে আপনি ব্যবহার করবেন [VS Code-এর জন্য Foundry Toolkit](https://aka.ms/foundrytk) দিয়ে **একটি মাল্টি-এজেন্ট প্রজেক্টের কাঠামো তৈরি করতে**. উইজার্ডটি তৈরি করে `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`এবং VS Code ডিবাগ কনফিগারেশন—যাতে আপনি মডিউল ৩-এ ৪-এজেন্টের কর্মপ্রবাহ সংযুক্ত করার দিকে মনোযোগ দিতে পারেন।
 
-> **মূল ধারণা:** স্ক্যাফোল্ডটি একটি কাজ করা স্টাব যা একটি এজেন্ট সহ। আপনি মডিউল ৩-এ `WorkflowBuilder` গ্রাফ দিয়ে প্লেসহোল্ডার লজিক প্রতিস্থাপন করবেন। আপনি বয়লারপ্লেট শূন্য থেকে লিখবেন না।
+> **মূল ধারণা:** কাঠামোটিতে একটি এজেন্টসহ কার্যকর প্রাথমিক কোড রয়েছে। আপনি প্লেসহোল্ডার লজিকের বদলে `WorkflowBuilder` মডিউল ৩-এর গ্রাফ বসাবেন। একেবারে শুরু থেকে বয়লারপ্লেট লিখতে হবে না।
 
-> **রেফারেন্স বাস্তবায়ন:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) একটি সম্পূর্ণ কাজ করা উদাহরণ। আপনি কাজের সাথে তুলনা করার জন্য এটি ব্যবহার করতে পারেন।
+> **রেফারেন্স বাস্তবায়ন:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) একটি সম্পূর্ণ কার্যকর উদাহরণ। কাজ করার সময় নিজের কাজের সঙ্গে মিলিয়ে দেখতে এটি ব্যবহার করুন।
 
-### স্ক্যাফোল্ড উইজার্ড ফ্লো
+### কাঠামো তৈরির উইজার্ডের ধাপ
 
 ```mermaid
 flowchart LR
-    A[Command Palette: নতুন হোস্টেড এজেন্ট তৈরি করুন] --> B[ভাষা: পাইথন]
-    B --> C[API Type: প্রতিক্রিয়া API]
-    C --> D[Template: ওয়ার্কফ্লোগুলি]
-    D --> E[মডেল নির্বাচন করুন]
-    E --> F[ওয়ার্কস্পেস ফোল্ডার এবং এজেন্টের নাম]
-    F --> G[তৈরি প্রজেক্ট]
+    A[Command Palette: Create New Hosted Agent] --> B[Language: Python]
+    B --> C[API Type: Response API]
+    C --> D[Template: Workflows]
+    D --> E[Select Model]
+    E --> F[Workspace Folder and Agent Name]
+    F --> G[Generated Project]
 ```
 
 ---
 
 ## ধাপ ১: Create Hosted Agent উইজার্ড খুলুন
 
-১. `Ctrl+Shift+P` চাপুন **Command Palette** খুলতে।
-২. টাইপ করুন: **Foundry Toolkit: Create a New Hosted Agent** এবং নির্বাচন করুন।
-৩. উইজার্ড **Agent Details** ট্যাবে খুলবে।
+1. চাপুন `Ctrl+Shift+P` খুলতে **কমান্ড প্যালেট**.
+2. টাইপ করুন: **Foundry Toolkit: Create new Hosted Agent** এটি নির্বাচন করুন।
+3. উইজার্ডটি খুলবে **Agent Details** ট্যাবে।
 
-> **বিকল্প:** Activity Bar-এ থেকে **Foundry Toolkit** আইকনে ক্লিক করুন → **Hosted Agents** এর পাশের **+** আইকনে ক্লিক করুন → **Create New Hosted Agent** নির্বাচন করুন।
-
----
-
-## ধাপ ২: সেটিংস নির্বাচন করুন
-
-![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/bn/02-scaffold-wizard-details.af4798708b4a87f4.webp)
-
-১. বামদিকের নেভিগেশন/অপশন সেকশনে নিচের গুলো নির্বাচন করুন:
-
-| মেনু | নির্বাচন | নোট |
-|--------|-----------|-------|
-| **ভাষা** | Python | C# (.NET) ও সমর্থিত |
-| **ফ্রেমওয়ার্ক** | Agent Framework | `Agent`, `AgentExecutor`, `WorkflowBuilder` প্রদান করে |
-| **API টাইপ** | Response API | `POST /responses` - প্ল্যাটফর্ম-পরিচালিত ইতিহাস, স্ট্রিমিং সাপোর্ট |
-| **টেমপ্লেট** | **Workflows** | একাধিক এজেন্টের মাধ্যমে অনুরোধ প্রক্রিয়া করে |
-
-২. নির্বাচন করার পর, **Next** ক্লিক করুন
-
-![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/bn/02-scaffold-wizard-create.ae0c285c309698ba.webp)
-
-৩. পরবর্তী উইন্ডোতে নিচের গুলো নির্বাচন করুন:
-
-| মেনু | নির্বাচন | নোট |
-|--------|-----------|-------|
-| **ওয়ার্কস্পেস ফোল্ডার** | লক্ষ্য ফোল্ডারে ব্রাউজ করুন | যেমন, এই রিপোজিটরির `workshop/lab02-multi-agent/` |
-| **এজেন্ট নাম** | `PersonalCareerCopilot` | এটি প্রকল্প ডিরেক্টরির নাম হবে |
-| **মডেল ডিপ্লয়মেন্ট** | আপনার ডিপ্লয় করা মডেল নির্বাচন করুন | যেমন, Lab 01 থেকে `gpt-4.1-mini` |
-
-৪. প্রজেক্ট স্ক্যাফোল্ড করতে **Create** ক্লিক করুন। VS Code ফাইলগুলি তৈরি করে এবং ফোল্ডারটি খুলবে।
-
-> **টিপ:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) মাল্টি-এজেন্ট ডেভেলপমেন্টের জন্য দ্রুততা এবং মানের মধ্যে সুষমতা প্রদান করে।
+> **বিকল্প:** ক্লিক করুন **Foundry Toolkit** Activity Bar-এ থাকা আইকনে → পাশের আইকনে ক্লিক করুন **+** এর **Hosted Agents** → **Create New Hosted Agent**.
 
 ---
 
-## ধাপ ৩: নির্মিত প্রকল্প পরিদর্শন করুন
+## ধাপ ২: সেটিংস বেছে নিন
 
-স্ক্যাফোল্ড শেষ হওয়ার পরে, নিশ্চিত করুন Explorer (`Ctrl+Shift+E`) তে নিম্নলিখিত ফাইলগুলি দেখতে পাচ্ছেন:
+![নমুনা থেকে Create Hosted Agent — Workflows টেমপ্লেট নির্বাচিতসহ Agent Details ট্যাব](../../../../../translated_images/bn/02-scaffold-wizard-details.af4798708b4a87f4.webp)
+
+1. বামদিকের নেভিগেশন/অপশন বিভাগে নিচেরগুলো নির্বাচন করুন:
+
+| মেনু | নির্বাচন | নোট |
+|--------|-----------|-------|
+| **ভাষা** | Python | C# (.NET) এটিও সমর্থিত |
+| **ফ্রেমওয়ার্ক** | Agent Framework | সরবরাহ করে `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **API-এর ধরন** | Response API | `POST /responses` — প্ল্যাটফর্ম-পরিচালিত ইতিহাস, স্ট্রিমিং সমর্থন |
+| **টেমপ্লেট** | **Workflows** | একাধিক এজেন্টের মাধ্যমে ধারাবাহিকভাবে অনুরোধ প্রক্রিয়া করে |
+
+2. নির্বাচন করার পর ক্লিক করুন **পরবর্তী**
+
+![নমুনা থেকে Create Hosted Agent — Create ট্যাবে ফোল্ডারের নাম হিসেবে PersonalCareerCopilot দেখানো হয়েছে](../../../../../translated_images/bn/02-scaffold-wizard-create.ae0c285c309698ba.webp)
+
+3. পরের উইন্ডোতে নিচেরগুলো নির্বাচন করুন:
+
+| মেনু | নির্বাচন | নোট |
+|--------|-----------|-------|
+| **ওয়ার্কস্পেস ফোল্ডার** | লক্ষ্য ফোল্ডারে ব্রাউজ করুন | যেমন, `workshop/lab02-multi-agent/` এই রিপোজিটরিতে |
+| **এজেন্টের নাম** | `PersonalCareerCopilot` | এটি প্রজেক্ট ডিরেক্টরির নাম হবে |
+| **মডেল ডিপ্লয়মেন্ট** | আপনার ডিপ্লয় করা মডেল নির্বাচন করুন | যেমন, `gpt-4.1-mini` Lab 01 থেকে |
+
+4. ক্লিক করুন **তৈরি করুন** প্রজেক্টের কাঠামো তৈরি করতে। VS Code ফাইলগুলো তৈরি করে ফোল্ডারটি খুলবে।
+
+> **পরামর্শ:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) মাল্টি-এজেন্ট ডেভেলপমেন্টে গতি ও মানের মধ্যে ভালো ভারসাম্য রাখে।
+
+---
+
+## ধাপ ৩: তৈরি করা প্রজেক্ট পরিদর্শন করুন
+
+কাঠামো তৈরি সম্পন্ন হলে, Explorer-এ এই ফাইলগুলো দেখা যাচ্ছে কি না যাচাই করুন (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,33 +81,33 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-> **গুরুত্বপূর্ণ:** `.vscode/launch.json` এবং `tasks.json` সঠিকভাবে F5 ডিবাগিং করার জন্য এই স্ক্যাফোল্ড করা ফোল্ডারটি সরাসরি VS Code-এ খুলুন।
+> **গুরুত্বপূর্ণ:** এই কাঠামো তৈরি করা ফোল্ডারটি সরাসরি VS Code-এ খুলুন, যাতে `.vscode/launch.json` এবং `tasks.json` F5 ডিবাগিংয়ের ক্ষেত্রে সঠিকভাবে প্রয়োগ হয়।
 
-### মূল ফাইলগুলোর ব্যাখ্যা
+### গুরুত্বপূর্ণ ফাইলগুলোর ব্যাখ্যা
 
 | ফাইল | উদ্দেশ্য |
 |------|---------|
-| `agent.yaml` | `kind: hosted` ঘোষণা করে, env vars ম্যাপ করে, `/responses` প্রোটোকল নির্ধারণ করে |
-| `main.py` | স্টাব: একটি `FoundryChatClient` → `Agent` → `ResponsesHostServer`। আপনি মডিউল ৩-এ এটি প্রতিস্থাপন করে ৪ এজেন্ট + `WorkflowBuilder` যুক্ত করবেন |
-| `Dockerfile` | `python:3.12-slim`, `requirements.txt` ইনস্টল করে, পোর্ট ৮০৮৮ এক্সপোজ করে, `python main.py` চালায় |
+| `agent.yaml` | ঘোষণা করে `kind: hosted`, env vars ম্যাপ করে, এবং নির্ধারণ করে `/responses` প্রোটোকল |
+| `main.py` | স্টাব: একটি `FoundryChatClient` → `Agent` → `ResponsesHostServer`. মডিউল ৩-এ এটিকে ৪টি এজেন্ট + দিয়ে প্রতিস্থাপন করবেন `WorkflowBuilder` মডিউল ৩-এ |
+| `Dockerfile` | `python:3.12-slim`, ইনস্টল করে `requirements.txt`, 8088 পোর্ট উন্মুক্ত করে, চালায় `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
-> **রেফারেন্স:** সম্পূর্ণ তৈরি করা কনটেন্টের জন্য দেখুন [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) এবং [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt)।
+> **রেফারেন্স:** দেখুন [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) এবং [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) তৈরি করা সম্পূর্ণ কনটেন্টের জন্য।
 
 ---
 
-### ✅ চেকপয়েন্ট
+### ✅ অগ্রগতি যাচাই
 
-- [ ] স্ক্যাফোল্ড উইজার্ড সম্পন্ন হয়েছে - এক নতুন প্রজেক্ট ফোল্ডার Explorer-এ দৃশ্যমান
+- [ ] কাঠামো তৈরির উইজার্ড সম্পন্ন হয়েছে—নতুন প্রজেক্ট ফোল্ডার Explorer-এ দেখা যাচ্ছে
 - [ ] প্রত্যাশিত সব ফাইল উপস্থিত: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
 - [ ] `agent.yaml` দেখায় `kind: hosted` এবং `protocol: responses`
-- [ ] `main.py` এ `Agent`, `FoundryChatClient`, `ResponsesHostServer` ইমপোর্ট করা হয়েছে
-- [ ] স্ক্যাফোল্ড করা ফোল্ডারটি VS Code ওয়ার্কস্পেস রুট হিসেবে খোলা আছে
-- [ ] আপনি বুঝতে পারছেন `main.py` একটি স্টাব - মডিউল ৩-এ `WorkflowBuilder` যুক্ত করা হবে
+- [ ] `main.py` ইমপোর্ট করে `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] কাঠামো তৈরি করা ফোল্ডারটি VS Code ওয়ার্কস্পেসের রুট হিসেবে খোলা আছে
+- [ ] আপনি বুঝতে পেরেছেন `main.py` একটি স্টাব— `WorkflowBuilder` মডিউল ৩-এ যোগ করা হবে
 
 ---
 
-**পূর্ববর্তী:** [০১ - মাল্টি-এজেন্ট আর্কিটেকচার বোঝা](01-understand-multi-agent.md) · **পরবর্তী:** [০৩ - এজেন্ট ও পরিবেশ কনফিগার করুন →](03-configure-agents.md)
+**আগেরটি:** [০১ - মাল্টি-এজেন্ট আর্কিটেকচার বুঝুন](01-understand-multi-agent.md) · **পরবর্তী:** [০৩ - এজেন্ট ও পরিবেশ কনফিগার করুন →](03-configure-agents.md)
 
 ---
 
