@@ -1,14 +1,14 @@
-# মডিউল ৩ - নির্দেশাবলী কনফিগার করুন, পরিবেশ এবং নির্ভরতা ইনস্টল করুন
+# মডিউল ৩ - নির্দেশাবলি কনফিগার করুন, পরিবেশ সেট আপ করুন ও নির্ভরতা ইনস্টল করুন
 
 ⏱️ ~১৫ মিনিট
 
-এই মডিউলে, আপনি প্রস্তুতকৃত স্টাবকে **আপনার** মাল্টি-এজেন্ট কর্মপ্রবাহে রূপান্তর করেন - পরিবেশ ভেরিয়েবল সেট করে, এজেন্ট নির্দেশাবলী লিখে, MCP টুল যোগ করে, কর্মপ্রবাহ গ্রাফের তারবিল্ডিং করে, এবং নির্ভরতাসমূহ ইনস্টল করে।
+এই মডিউলে, আপনি scaffold করা stub-টিকে রূপান্তর করবেন **আপনার** বহু-এজেন্ট কর্মপ্রবাহে—পরিবেশ ভেরিয়েবল সেট করে, এজেন্ট নির্দেশাবলি লিখে, MCP টুল যোগ করে, কর্মপ্রবাহের গ্রাফ সংযুক্ত করে এবং নির্ভরতা ইনস্টল করে।
 
-> **তথ্যসূত্র:** সম্পূর্ণ কাজকারী কোডটি [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) এ রয়েছে। এটি আপনার নিজের কর্মপ্রবাহ গ্রাফ এবং প্রম্পট ব্লক গড়ার সময় একটি রেফারেন্স হিসেবে ব্যবহার করুন।
+> **রেফারেন্স:** সম্পূর্ণ কার্যকর কোডটি রয়েছে [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)। নিজের কর্মপ্রবাহের গ্রাফ ও prompt blocks তৈরি করার সময় এটিকে রেফারেন্স হিসেবে ব্যবহার করুন।
 
 ---
 
-## চারটি এজেন্ট কীভাবে একসাথে কাজ করে
+## চারটি এজেন্ট কীভাবে একসঙ্গে কাজ করে
 
 ```mermaid
 sequenceDiagram
@@ -20,77 +20,77 @@ sequenceDiagram
     participant GA as GapAnalyzer
 
     User->>Server: POST /responses
-    Server->>RP: ইনপুট ফরওয়ার্ড করুন
-    RP-->>JD: পার্স করা জীবনবৃত্তান্ত এবং JD রিলে
-    JD-->>MA: JD এর প্রয়োজনীয়তা এবং জীবনবৃত্তান্ত রিলে
-    MA-->>GA: ফিট রিপোর্ট এবং ফাঁকসমূহ
+    Server->>RP: Forward input
+    RP-->>JD: Parsed resume and JD relay
+    JD-->>MA: JD requirements and resume relay
+    MA-->>GA: Fit report and gaps
     GA->>GA: search_microsoft_learn_for_plan()
-    GA-->>Server: শেখার রোডম্যাপ
-    Server-->>User: ফিট স্কোর + রোডম্যাপ
+    GA-->>Server: Learning roadmap
+    Server-->>User: Fit score + roadmap
 ```
 
 ---
 
 ## ধাপ ১: পরিবেশ ভেরিয়েবল কনফিগার করুন
 
-১. আপনার প্রকল্পের রুটে থাকা **`.env`** ফাইলটি (যা স্ক্যাফোল্ড উইজার্ড দ্বারা তৈরি) খুলুন।
-২. প্লেসহোল্ডারগুলোর পরিবর্তে আপনার ল্যাব ০১ থেকে আসল মানগুলো বসান।
+1. খুলুন **`.env`** আপনার প্রজেক্টের root-এ থাকা ফাইলটি (যা scaffold wizard তৈরি করেছে).
+2. Lab 01 থেকে পাওয়া আসল মান দিয়ে placeholder-গুলো প্রতিস্থাপন করুন।
 
 <details open>
-<summary><strong>🅰️ পাথ A - ফাউন্ড্রি সাবস্ক্রিপশন</strong></summary>
+<summary><strong>🅰️ পথ A - Foundry সাবস্ক্রিপশন</strong></summary>
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-> **মানগুলো কোথায় পাবেন:** দেখুন [Lab 01, মডিউল 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac)।
+> **মানগুলো কোথায় পাবেন:** দেখুন [Lab 01, Module 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac).
 
 </details>
 
 <details open>
-<summary><strong>🅱️ পাথ B - ফাউন্ড্রি লোকাল</strong></summary>
+<summary><strong>🅱️ পথ B - Foundry Local</strong></summary>
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-> সব ইনফারেন্স আপনার মেশিনে চলে – কোনো ডেটা আপনার ডিভাইস ছেড়ে যায় না। নির্দিষ্ট মডেল্যালিয়াস নিশ্চিত করতে `foundry model list` চালান। মাত্র MCP টুল `https://learn.microsoft.com/api/mcp` তে আউটবাউন্ড রিকোয়েস্ট যায়।
+> সমস্ত inference আপনার মেশিনেই চলে—কোনো ডেটা আপনার ডিভাইসের বাইরে যায় না। চালান `foundry model list` সঠিক model alias নিশ্চিত করতে। বাইরে যাওয়া একমাত্র অনুরোধটি হলো MCP tool-এ করা কল `https://learn.microsoft.com/api/mcp`.
 
-> **মানগুলো কোথায় পাবেন:** দেখুন [Lab 01, মডিউল 1 - লোকাল পাথ](../../lab01-single-agent/docs/01-setup.md#step-2-set-up-based-on-your-access)।
+> **মানগুলো কোথায় পাবেন:** দেখুন [Lab 01, Module 1 - স্থানীয় পথ](../../lab01-single-agent/docs/01-setup.md#step-2-set-up-based-on-your-access).
 
 </details>
 
-> **নিরাপত্তা:** `.env` কখনোই ভার্সন কন্ট্রোল এ কমিট করবেন না। এটি ইতোমধ্যে `.gitignore` ফাইলে থাকা উচিত।
+> **নিরাপত্তা:** কখনোই commit করবেন না `.env` version control-এ। এটি ইতিমধ্যেই থাকার কথা `.gitignore`.
 
 ---
 
-## ধাপ ২: এজেন্ট নির্দেশাবলী লিখুন
+## ধাপ ২: এজেন্ট নির্দেশাবলি লিখুন
 
-নির্দেশাবলী প্রতিটি এজেন্টের ভূমিকা, আউটপুট ফরম্যাট, এবং নিয়ম নির্ধারণ করে। `main.py` খুলুন এবং চারটি নির্দেশাবলী কনস্ট্যান্ট নির্ধারণ করুন (বা প্রতিস্থাপন করুন) - সম্পূর্ণ স্ট্রিঙগুলি [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) এ রয়েছে।
+নির্দেশাবলিতে প্রতিটি এজেন্টের ভূমিকা, আউটপুট ফরম্যাট ও নিয়ম নির্ধারণ করা হয়। খুলুন `main.py` এবং সংজ্ঞায়িত করুন (অথবা প্রতিস্থাপন করুন) চারটি নির্দেশনা ধ্রুবক—সম্পূর্ণ string-গুলো রয়েছে [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### ২.১ `RESUME_PARSER_INSTRUCTIONS`
-রেজুমেকে একটি কাঠামোবদ্ধ প্রার্থী প্রোফাইলে বিশ্লেষণ করে **এবং** জব ডিসক্রিপশন সরাসরি `[JOB DESCRIPTION PASS-THROUGH]` এ অনুলিপি করে। উভয় লেবেলকৃত সেকশন অবশ্যই আউটপুটে থাকতে হবে।
+### 2.1 `RESUME_PARSER_INSTRUCTIONS`
+রিজিউমকে একটি কাঠামোবদ্ধ প্রার্থী প্রোফাইলে পার্স করে **এবং** কাজের বিবরণটি হুবহু কপি করে `[JOB DESCRIPTION PASS-THROUGH]`। আউটপুটে উভয় লেবেলযুক্ত বিভাগ অবশ্যই থাকতে হবে।
 
-> **কেন পাস-থ্রু?** `context_mode="last_agent"` থাকায় ResumeParser একমাত্র এজেন্ট যে আসল ব্যবহারকারীর মেসেজ দেখে। যদি এটি JD এগিয়ে না পাঠায়, তবে পরবর্তী এজেন্টরা JD দেখতে পায় না।
+> **পাস-থ্রু কেন?** এর ক্ষেত্রে `context_mode="last_agent"`ResumeParser হলো **একমাত্র** এজেন্ট, যে মূল ব্যবহারকারী বার্তাটি দেখতে পায়। এটি যদি JD-টি পরবর্তী ধাপে পাঠানোর জন্য কপি না করে, তাহলে পরবর্তী এজেন্টরা কখনোই সেটি দেখতে পাবে না।
 
-### ২.২ `JOB_DESCRIPTION_INSTRUCTIONS`
-ResumeParser আউটপুট থেকে `[PARSED RESUME]` এবং `[JOB DESCRIPTION PASS-THROUGH]` পড়ে। `[JD REQUIREMENTS]` (কাঠামোবদ্ধ প্রয়োজনীয়তা) এবং `[PARSED RESUME PASS-THROUGH]` (সদৃশ রেজুমে MatchingAgent এর জন্য) আউটপুট করে।
+### 2.2 `JOB_DESCRIPTION_INSTRUCTIONS`
+পড়ে `[PARSED RESUME]` এবং `[JOB DESCRIPTION PASS-THROUGH]` ResumeParser-এর আউটপুট থেকে। আউটপুট দেয় `[JD REQUIREMENTS]` (কাঠামোবদ্ধ চাহিদা) এবং `[PARSED RESUME PASS-THROUGH]` (MatchingAgent-এর জন্য হুবহু কপি করা রিজিউম).
 
-### ২.৩ `MATCHING_AGENT_INSTRUCTIONS`
-`[JD REQUIREMENTS]` এবং `[PARSED RESUME PASS-THROUGH]` পড়ে। ০-১০০ স্কেলে ফিট রিপোর্ট তৈরি করে, ব্রেকডাউন গণিত, মিলানো দক্ষতা, অভাবিত দক্ষতা, এবং অভিজ্ঞতা সামঞ্জস্য সহ।
+### 2.3 `MATCHING_AGENT_INSTRUCTIONS`
+পড়ে `[JD REQUIREMENTS]` এবং `[PARSED RESUME PASS-THROUGH]`। স্কোরসহ উপযুক্ততার প্রতিবেদন তৈরি করে (0–100) যাতে থাকে হিসাবের বিশ্লেষণ, মিলে যাওয়া দক্ষতা, অনুপস্থিত দক্ষতা এবং অভিজ্ঞতার সামঞ্জস্য।
 
-### ২.৪ `GAP_ANALYZER_INSTRUCTIONS`
-ফিট রিপোর্ট পড়ে। **প্রতিটি** অনুপস্থিত দক্ষতার জন্য `search_microsoft_learn_for_plan` কল করে Microsoft Learn রিসোর্স সংগ্রহ করে। প্রতিটি দক্ষতার জন্য একটি বিস্তারিত গ্যাপ কার্ড এবং সপ্তাহের ভিত্তিতে শেখার রোডম্যাপ তৈরি করে।
+### 2.4 `GAP_ANALYZER_INSTRUCTIONS`
+উপযুক্ততার প্রতিবেদন পড়ে। **প্রতিটি** অনুপস্থিত দক্ষতার জন্য, কল করে `search_microsoft_learn_for_plan` Microsoft Learn-এর রিসোর্স সংগ্রহ করতে। প্রতিটি দক্ষতার জন্য একটি বিস্তারিত gap card এবং সপ্তাহভিত্তিক শেখার রোডম্যাপ তৈরি করে।
 
 ---
 
 ## ধাপ ৩: MCP টুল যোগ করুন
 
-GapAnalyzer [Microsoft Learn MCP সার্ভার](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol) কে কল করে প্রতিটি দক্ষতা গ্যাপের জন্য বাস্তব শেখার রিসোর্স আনে। পূর্ণ `search_microsoft_learn_for_plan` ফাংশন [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) এ আছে।
+GapAnalyzer কল করে [Microsoft Learn MCP server-কে](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol) প্রতিটি দক্ষতার ঘাটতির জন্য বাস্তব শেখার রিসোর্স সংগ্রহ করতে। সম্পূর্ণ `search_microsoft_learn_for_plan` ফাংশনটি রয়েছে [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-এজেন্ট তৈরি করার সময় GapAnalyzer এ টুলটি নিবন্ধন করুন:
+এজেন্ট তৈরি করার সময় GapAnalyzer-এ টুলটি নিবন্ধন করুন:
 
 ```python
 gap_analyzer = Agent(
@@ -101,13 +101,13 @@ gap_analyzer = Agent(
 )
 ```
 
-> সম্পূর্ণ `WorkflowBuilder` গ্রাফের জন্য [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) দেখুন, যেখানে `FoundryChatClient`, `AgentExecutor`, এবং সব `add_edge()` কল রয়েছে।
+> দেখুন [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) সম্পূর্ণ `WorkflowBuilder` গ্রাফটি, যেখানে রয়েছে `FoundryChatClient`, `AgentExecutor`এবং সব `add_edge()` কল।
 
 ---
 
-## ধাপ ৪: ভার্চুয়াল পরিবেশ তৈরি ও নির্ভরতাসমূহ ইনস্টল করুন
+## ধাপ ৪: ভার্চুয়াল পরিবেশ তৈরি ও নির্ভরতা ইনস্টল করুন
 
-> ⚠️ **এই ধাপটি মিস করবেন না।** নির্ভরতাসমূহ ইনস্টল না করলে, F5 ডিবাগিং ব্যর্থ হবে।
+> ⚠️ **এই ধাপটি এড়িয়ে যাবেন না.** নির্ভরতা ইনস্টল না থাকলে, F5 দিয়ে debugging ব্যর্থ হবে।
 
 ### ৪.১ ভার্চুয়াল পরিবেশ তৈরি করুন
 
@@ -117,15 +117,15 @@ python -m venv .venv
 
 ### ৪.২ এটি সক্রিয় করুন
 
-| OS | কমান্ড |
+| অপারেটিং সিস্টেম | কমান্ড |
 |----|---------|
 | **Windows (PowerShell)** | `.\.venv\Scripts\Activate.ps1` |
 | **Windows (CMD)** | `.venv\Scripts\activate.bat` |
 | **macOS / Linux** | `source .venv/bin/activate` |
 
-আপনার টার্মিনাল প্রম্পটে `(.venv)` দেখতে পাবেন।
+আপনার টার্মিনাল prompt-এ `(.venv)` দেখতে পাবেন।
 
-### ৪.৩ নির্ভরতাসমূহ ইনস্টল করুন
+### ৪.৩ নির্ভরতা ইনস্টল করুন
 
 ```powershell
 pip install -r requirements.txt
@@ -137,50 +137,50 @@ pip install -r requirements.txt
 pip list | Select-String "agent-framework|mcp|debugpy"
 ```
 
-প্রত্যাশিত: `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, এবং `debugpy` তালিকাভুক্ত থাকা উচিত।
+প্রত্যাশিত: `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, এবং `debugpy` তালিকাভুক্ত থাকবে।
 
 ---
 
 ## ধাপ ৫: প্রমাণীকরণ যাচাই করুন
 
 <details open>
-<summary><strong>🅰️ পাথ A - Azure শংসাপত্র</strong></summary>
+<summary><strong>🅰️ পথ A - Azure credential</strong></summary>
 
 ```powershell
 az account show --query "{name:name, id:id}" --output table
 ```
 
-যদি ব্যর্থ হয়, তাহলে চালান [`az login`](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively)।
+এটি ব্যর্থ হলে, চালান [`az login`](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively).
 
-চারটি এজেন্টেই একটি `FoundryChatClient` এবং একটি `DefaultAzureCredential` শেয়ার করা হয়। একটির জন্য প্রমাণীকরণ কাজ করলে সবার জন্য কাজ করবে।
+চারটি এজেন্টই একই `FoundryChatClient` এবং একটি `DefaultAzureCredential`ব্যবহার করে। একটির জন্য প্রমাণীকরণ কাজ করলে, সবগুলোর জন্যই কাজ করে।
 
 </details>
 
 <details open>
-<summary><strong>🅱️ পাথ B - ফাউন্ড্রি লোকাল</strong></summary>
+<summary><strong>🅱️ পথ B - Foundry Local</strong></summary>
 
-লোকাল টেস্টিং-এর জন্য কোনো প্রমাণীকরণ প্রয়োজন নেই।
+স্থানীয় পরীক্ষার জন্য প্রমাণীকরণের প্রয়োজন নেই।
 
 </details>
 
 ---
 
-### ✅ চেকপয়েন্ট
+### ✅ যাচাই-ধাপ
 
-> **মডিউল ০৪ এ এগোনোর আগে:** **(1)** `(.venv)` আপনার প্রম্পটে দৃশ্যমান থাকতে হবে এবং **(2)** `pip install -r requirements.txt` সফলভাবে সম্পন্ন হতে হবে।
+> অগ্রসর হবেন **না** মডিউল ০৪-এ, যতক্ষণ না: **(1)** `(.venv)` আপনার prompt-এ দেখা যাচ্ছে এবং **(2)** `pip install -r requirements.txt` সফলভাবে সম্পন্ন হয়েছে।
 
-- [ ] `.env`-এ সঠিক এন্ডপয়েন্ট এবং মডেল ডিপ্লয়মেন্ট নাম আছে (প্লেসহোল্ডার নয়)
-- [ ] `main.py`-তে চার এজেন্ট নির্দেশাবলী কনস্ট্যান্ট নির্ধারণ করা হয়েছে (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [ ] `search_microsoft_learn_for_plan` MCP টুল সংজ্ঞায়িত এবং GapAnalyzer-এ নিবন্ধন করা হয়েছে
-- [ ] `main()`-এ `FoundryChatClient` + ৪ `Agent` + ৪ `AgentExecutor` অবজেক্ট তৈরি হয়েছে
-- [ ] `WorkflowBuilder` সঠিক ক্রমবদ্ধ গ্রাফ তৈরি করে সব ৩টি `add_edge()` কল সহ
-- [ ] ভার্চুয়াল পরিবেশ তৈরি এবং সক্রিয় করা হয়েছে (`(.venv)` প্রম্পটে দৃশ্যমান)
-- [ ] `pip install -r requirements.txt` ত্রুটিমুক্ত সম্পন্ন হয়েছে
-- [ ] **পাথ A:** `az account show` সফল বা VS Code Accounts আইকনে সাইন-ইন অ্যাকাউন্ট দেখাচ্ছে
+- [ ] `.env` বৈধ endpoint এবং model deployment name আছে (placeholder নয়)
+- [ ] এখানে চারটি এজেন্টের নির্দেশনা ধ্রুবকই সংজ্ঞায়িত করা হয়েছে `main.py` (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
+- [ ] `search_microsoft_learn_for_plan` MCP tool সংজ্ঞায়িত এবং GapAnalyzer-এ নিবন্ধিত
+- [ ] `FoundryChatClient` + 4 `Agent` + 4 `AgentExecutor` অবজেক্ট তৈরি করা হয়েছে `main()`
+- [ ] `WorkflowBuilder` সব ৩টি নিয়ে সঠিক ক্রমিক গ্রাফ তৈরি করে `add_edge()` কল
+- [ ] ভার্চুয়াল পরিবেশ তৈরি ও সক্রিয় করা হয়েছে (`(.venv)` prompt-এ দেখা যাচ্ছে)
+- [ ] `pip install -r requirements.txt` কোনো ত্রুটি ছাড়াই সম্পন্ন হয়েছে
+- [ ] **পথ A:** `az account show` সফল হয়, অথবা VS Code Accounts আইকনে সাইন-ইন করা অ্যাকাউন্ট দেখা যায়
 
 ---
 
-**পূর্ববর্তী:** [০২ - মাল্টি-এজেন্ট প্রকল্প তৈরি](02-scaffold-multi-agent.md) · **পরবর্তী:** [০৪ - অর্কেস্ট্রেশন প্যাটার্ন →](04-orchestration-patterns.md)
+**পূর্ববর্তী:** [০২ - বহু-এজেন্ট প্রজেক্টের কাঠামো তৈরি করুন](02-scaffold-multi-agent.md) · **পরবর্তী:** [০৪ - অর্কেস্ট্রেশন প্যাটার্ন →](04-orchestration-patterns.md)
 
 ---
 

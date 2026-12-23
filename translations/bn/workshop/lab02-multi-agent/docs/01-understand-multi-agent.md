@@ -1,45 +1,45 @@
-# মডিউল ১ - আর্কিটেকচার বোঝা
+# মডিউল ১ - আর্কিটেকচার বুঝুন
 
 ⏱️ ~৫ মিনিট
 
-যেকোনো কোড লেখার আগে, আপনি যা তৈরি করছেন এবং এটি কীভাবে কাজ করে তার একটি দ্রুত ওভারভিউ নিচে দেওয়া হল।
+কোনো কোড লেখার আগে, আপনি কী তৈরি করছেন এবং এটি কীভাবে কাজ করে তার একটি সংক্ষিপ্ত ধারণা দেওয়া হলো।
 
 ---
 
 ## আপনি যা তৈরি করছেন
 
-আপনি একটি **রিজিউমে** এবং একটি **চাকরির বিবরণ** পেস্ট করবেন। ওয়ার্কফ্লো রিটার্ন করবে:
+আপনি একটি **জীবনবৃত্তান্ত** এবং একটি **চাকরির বিবরণ**. পেস্ট করবেন। ওয়ার্কফ্লো যা ফেরত দেয়:
 
-- একটি ফিট স্কোর (০–১০০ ভেঙে দেখা সহ)
-- স্কিল এবং সার্টিফিকেশন গ্যাপের একটি তালিকা
-- প্রতিটি গ্যাপের জন্য Microsoft Learn লিঙ্ক সহ একটি পার্সোনালাইজড লার্নিং রোডম্যাপ
+- মিলের স্কোর (বিশ্লেষণসহ ০–১০০)
+- দক্ষতা ও সার্টিফিকেশনের ঘাটতির তালিকা
+- প্রতিটি ঘাটতির জন্য Microsoft Learn-এর লিংকসহ ব্যক্তিগতকৃত শেখার রোডম্যাপ
 
 ---
 
-## চারজন এজেন্ট
+## চারটি এজেন্ট
 
-একক এজেন্ট সব কিছু একবারে পার্স, স্কোর এবং প্ল্যান করার চেষ্টা করলে সাধারণত দ্রুত সম্পন্ন করে এবং অগভীর আউটপুট তৈরি হয়। কাজটি চারটি বিশেষায়িত এজেন্টে ভাগ করলে ফলাফল আরও ভালো হয়:
+সব কাজ একসঙ্গে বিশ্লেষণ, স্কোর এবং পরিকল্পনা করার চেষ্টা করা একক এজেন্ট সাধারণত তাড়াহুড়ো করে এবং উপর উপর ফলাফল দেয়। কাজটি চারটি বিশেষায়িত এজেন্টে ভাগ করলে ভালো ফল পাওয়া যায়:
 
-| এজেন্ট | এটি কী করে |
+| এজেন্ট | এর কাজ |
 |-------|-------------|
-| **ResumeParser** | রিজিউমে পার্স করে; JD (চাকরির বিবরণ) শব্দশঃ `[JOB DESCRIPTION PASS-THROUGH]` এ কপি করে ডাউনস্ট্রিম এজেন্টদের জন্য |
-| **JobDescriptionAgent** | পাস-থ্রু থেকে JD অনিবিধির শর্তাবলী বের করে; `[PARSED RESUME]` কে `[PARSED RESUME PASS-THROUGH]` হিসেবে সামনে প্রেরণ করে |
-| **MatchingAgent** | উভয় লেবেলযুক্ত সেকশন তুলনা করে; ০-১০০ ফিট স্কোর এবং গ্যাপ তালিকা তৈরি করে |
-| **GapAnalyzer** | লার্নিং রোডম্যাপ তৈরি করে; প্রতিটি গ্যাপের জন্য Microsoft Learn অনুসন্ধান করে |
+| **ResumeParser** | জীবনবৃত্তান্ত বিশ্লেষণ করে; JD হুবহু কপি করে `[JOB DESCRIPTION PASS-THROUGH]` পরবর্তী এজেন্টদের জন্য |
+| **JobDescriptionAgent** | পাস-থ্রু থেকে JD-এর শর্তাবলি বের করে; সেগুলো `[PARSED RESUME]` পরবর্তী ধাপে পাঠায় এভাবে `[PARSED RESUME PASS-THROUGH]` |
+| **MatchingAgent** | উভয় লেবেলযুক্ত অংশের তুলনা করে; ০–১০০ মিলের স্কোর ও ঘাটতির তালিকা তৈরি করে |
+| **GapAnalyzer** | শেখার রোডম্যাপ তৈরি করে; প্রতিটি ঘাটতির জন্য Microsoft Learn-এ অনুসন্ধান করে |
 
 ---
 
 ## অর্কেস্ট্রেশন গ্রাফ
 
-ওয়ার্কফ্লো একটি **ক্রমিক পাইপলাইন** - প্রতিটি এজেন্ট তার আউটপুট পরবর্তী এজেন্টকে পাঠায়:
+ওয়ার্কফ্লোটি একটি **ধারাবাহিক পাইপলাইন** - প্রতিটি এজেন্ট তার আউটপুট পরেরটিকে দেয়:
 
 ```mermaid
 flowchart LR
-    A["ব্যবহারকারীর ইনপুট"] --> B["রিজিউম পার্সার"]
-    B -- "পার্স করা রিজিউম + JD রিলে" --> C["জব ডেসক্রিপশন এজেন্ট"]
-    C -- "JD প্রয়োজনীয়তা + রিজিউম রিলে" --> D["মেলানো এজেন্ট"]
-    D -- "ফিট রিপোর্ট + গ্যাপস" --> E["গ্যাপ বিশ্লেষক + MCP"]
-    E --> F["চূড়ান্ত আউটপুট"]
+    A["User Input"] --> B["Resume Parser"]
+    B -- "parsed resume + JD relay" --> C["Job Description Agent"]
+    C -- "JD requirements + resume relay" --> D["Matching Agent"]
+    D -- "fit report + gaps" --> E["Gap Analyzer + MCP"]
+    E --> F["Final Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -49,42 +49,42 @@ flowchart LR
     style F fill:#4A90D9,color:#fff
 ```
 
-১. **ResumeParser** ইউজারের ইনপুট নেয়, রিজিউমে পার্স করে, এবং JD `[JOB DESCRIPTION PASS-THROUGH]` এ কপি করে।
-২. **JD Agent** কাঠামোগত শর্তাবলী বের করে এবং `[PARSED RESUME PASS-THROUGH]` সামনে পাঠায়।
-৩. **MatchingAgent** উভয় সেকশন তুলনা করে ফিট স্কোর এবং গ্যাপ তালিকা তৈরি করে।
-৪. **GapAnalyzer** রোডম্যাপ তৈরি করে এবং প্রতিটি গ্যাপের জন্য Microsoft Learn MCP টুল কল করে।
+1. **ResumeParser** ব্যবহারকারীর ইনপুট পায়, জীবনবৃত্তান্ত বিশ্লেষণ করে এবং JD কপি করে `[JOB DESCRIPTION PASS-THROUGH]`.
+2. **JD Agent** গঠনবদ্ধ শর্তাবলি বের করে এবং সেগুলো `[PARSED RESUME PASS-THROUGH]` পরবর্তী ধাপে পাঠায়।
+3. **MatchingAgent** উভয় অংশের তুলনা করে এবং মিলের স্কোর ও ঘাটতির তালিকা তৈরি করে।
+4. **GapAnalyzer** রোডম্যাপ তৈরি করে এবং প্রতিটি ঘাটতির জন্য Microsoft Learn MCP টুল চালায়।
 
 ---
 
-## এটি কোডের সাথে কীভাবে ম্যাপ হয়
+## কোডে এর রূপ
 
-`main.py` তে, আপনি `WorkflowBuilder` এর মাধ্যমে এই গ্রাফ বর্ণনা করেন:
+নিম্নলিখিত `main.py`-এ, আপনি এই গ্রাফটি বর্ণনা করেন `WorkflowBuilder`:
 
 ```python
 workflow_agent = (
     WorkflowBuilder(
-        start_executor=resume_executor,       # ব্যবহারকারীর ইনপুট গ্রহণের জন্য প্রথম এজেন্ট
-        output_executors=[gap_executor],      # শেষ এজেন্ট - এর আউটপুট হলো প্রতিক্রিয়া
+        start_executor=resume_executor,       # first agent to receive user input
+        output_executors=[gap_executor],      # last agent - its output is the response
     )
-    .add_edge(resume_executor, jd_executor)       # ResumeParser → JD এজেন্ট
-    .add_edge(jd_executor, matching_executor)     # JD এজেন্ট → MatchingAgent
+    .add_edge(resume_executor, jd_executor)       # ResumeParser → JD Agent
+    .add_edge(jd_executor, matching_executor)     # JD Agent → MatchingAgent
     .add_edge(matching_executor, gap_executor)    # MatchingAgent → GapAnalyzer
     .build()
     .as_agent()
 )
 ```
 
-প্রতিটি `Agent` একটি `AgentExecutor` এ মোড়ানো থাকে। `add_edge()` কলগুলি একটি কঠোর ক্রমানুসারে পাইপলাইন নির্ধারণ করে - প্রতিটি এজেন্ট শুধুমাত্র তার সরাসরি পূর্ববর্তী এজেন্টের আউটপুট পায়।
+প্রতিটি `Agent` একটি `AgentExecutor`দিয়ে মোড়ানো হয়। `add_edge()` কলগুলো একটি কঠোরভাবে ধারাবাহিক পাইপলাইন নির্ধারণ করে - প্রতিটি এজেন্ট তার ঠিক আগের এজেন্টের আউটপুটই পায়।
 
-> `context_mode="last_agent"` অর্থ প্রতিটি executor শুধুমাত্র তার সরাসরি পূর্বএজেন্টের আউটপুট দেখে। ResumeParser এবং JD Agent লেবেলযুক্ত সেকশনগুলির মাধ্যমে ডেটা সামনে রিলে করে যাতে প্রতিটি ডাউনস্ট্রিম এজেন্টের ঠিক যেটা দরকার তা থাকে।
+> `context_mode="last_agent"` এর অর্থ, প্রতিটি এক্সিকিউটর শুধু তার ঠিক আগের এজেন্টের আউটপুটই দেখে। ResumeParser এবং JD Agent লেবেলযুক্ত অংশে ডেটা সামনে পাঠায়, যাতে পরবর্তী প্রতিটি এজেন্টের প্রয়োজনীয় তথ্য ঠিকঠাক থাকে।
 
 ---
 
 ## MCP টুল
 
-GapAnalyzer এর একটি টুল আছে: `search_microsoft_learn_for_plan`। এটি `https://learn.microsoft.com/api/mcp` এর সাথে সংযুক্ত এবং প্রতিটি স্কিল গ্যাপের জন্য আসল Microsoft Learn লিঙ্ক রিটার্ন করে।
+GapAnalyzer-এর একটি টুল আছে: `search_microsoft_learn_for_plan`। এটি সংযুক্ত হয় `https://learn.microsoft.com/api/mcp` এবং প্রতিটি দক্ষতার ঘাটতির জন্য Microsoft Learn-এর আসল লিংক ফেরত দেয়।
 
-যখন টুল চলে তখন আপনি এই লগগুলি দেখবেন - সব প্রত্যাশিত:
+টুলটি চলার সময় এই লগগুলো দেখবেন - সবই প্রত্যাশিত:
 
 ```
 GET  https://learn.microsoft.com/api/mcp → 405   ← connection probe, normal
@@ -92,11 +92,11 @@ POST https://learn.microsoft.com/api/mcp → 200   ← actual tool call
 DELETE https://learn.microsoft.com/api/mcp → 405 ← cleanup probe, normal
 ```
 
-কেবলমাত্র `POST` এরর রিটার্ন করলে উদ্বিগ্ন হোন।
+শুধু তখনই চিন্তা করুন, যদি `POST` ত্রুটি ফেরত দেয়।
 
 ---
 
-**পূর্ববর্তী:** [00 - প্রাথমিক শর্তাবলী](00-prerequisites.md) · **পরবর্তী:** [02 - প্রকল্প স্ক্যাফোল্ডিং →](02-scaffold-multi-agent.md)
+**পূর্ববর্তী:** [০০ - পূর্বশর্ত](00-prerequisites.md) · **পরবর্তী:** [০২ - প্রজেক্টের কাঠামো তৈরি করুন →](02-scaffold-multi-agent.md)
 
 ---
 
