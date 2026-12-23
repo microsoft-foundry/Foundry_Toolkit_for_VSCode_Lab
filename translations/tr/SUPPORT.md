@@ -18,8 +18,6 @@ sorunları arayın. Yeni sorunlar için, hata raporunuzu veya
 
 Bu projeyi kullanma hakkında yardım ve sorular için, lütfen **DEPO YÖNETİCİSİ: BURAYA REPO SAHİPLERİ VEYA TOPLULUKLA NASIL İLETİŞİME GEÇECEĞİNİZE DAİR TALİMATLARI EKLEYİN. YARDIM İÇİN NEREDE DESTEK VERECEKSİNİZ? ÖRNEĞİN STACK OVERFLOW ETİKETİ YA DA BAŞKA BİR KANAL.**.
 
-
-
 ## Microsoft Destek Politikası  
 
 Bu **PROJE veya ÜRÜN** için destek yukarıda listelenen kaynaklarla sınırlıdır.
