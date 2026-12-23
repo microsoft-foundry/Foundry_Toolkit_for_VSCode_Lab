@@ -1,14 +1,14 @@
-# Модул 2 - Създаване на скелет за мулти-агент проект
+# Модул 2 - Създаване на основа за мултиагентен проект
 
 ⏱️ ~5 мин
 
-В този модул използвате [Foundry Toolkit for VS Code](https://aka.ms/foundrytk), за да **създадете скелет на мулти-агент проект**. Асистентът генерира `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env` и конфигурация за дебъгване във VS Code - за да можете да се съсредоточите върху свързването на работния процес с 4 агента в Модул 3.
+В този модул използвате [Foundry Toolkit за VS Code](https://aka.ms/foundrytk), за да **създадете основа за мултиагентен проект**. Съветникът генерира `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env` и конфигурация за дебъгване във VS Code - така че можете да се съсредоточите върху свързването на работния процес с 4 агента в Модул 3.
 
-> **Ключова концепция:** Скелетът е работещ заглушител с един агент. Вие заменяте плейсхолдърната логика с графа `WorkflowBuilder` в Модул 3. Не пишете базовия код от нулата.
+> **Ключова концепция:** Основата е работещ скелет с един агент. Вие заменяте примерната логика с `WorkflowBuilder` графа в Модул 3. Не пишете шаблона от нулата.
 
-> **Пример за референция:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) е пълен работещ пример. Използвайте го, за да сравнявате своята работа в процеса.
+> **Примерна имплементация:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) е пълен работещ пример. Използвайте го, за да сравнявате своята работа по пътя.
 
-### Поток на асистента за създаване на скелет
+### Поток на съветника за основата
 
 ```mermaid
 flowchart LR
@@ -22,50 +22,50 @@ flowchart LR
 
 ---
 
-## Стъпка 1: Отворете асистента за създаване на Hosted Agent
+## Стъпка 1: Отворете съветника Create Hosted Agent
 
 1. Натиснете `Ctrl+Shift+P`, за да отворите **Command Palette**.
-2. Въведете: **Foundry Toolkit: Create a New Hosted Agent** и го изберете.
-3. Асистентът се отваря на таба **Agent Details**.
+2. Въведете: **Foundry Toolkit: Create new Hosted Agent** и го изберете.
+3. Съветникът се отваря на раздела **Agent Details**.
 
-> **Алтернатива:** Кликнете върху иконата на **Foundry Toolkit** в Activity Bar → кликнете върху иконата **+** до **Hosted Agents** → **Create New Hosted Agent**.
+> **Алтернатива:** Кликнете върху иконата **Foundry Toolkit** в лентата с дейности → кликнете върху иконата **+** до **Hosted Agents** → **Create New Hosted Agent**.
 
 ---
 
-## Стъпка 2: Избор на настройки
+## Стъпка 2: Изберете настройки
 
 ![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/bg/02-scaffold-wizard-details.af4798708b4a87f4.webp)
 
-1. В навигационната/опционална секция от лявата страна изберете следното:
+1. В лявата навигационна/опционална секция изберете следното:
 
-| Меню | Избор | Бележки |
+| Меню | Избор | Забележки |
 |--------|-----------|-------|
 | **Език** | Python | Поддържа се и C# (.NET) |
-| **Фреймуърк** | Agent Framework | Осигурява `Agent`, `AgentExecutor`, `WorkflowBuilder` |
-| **Тип API** | Response API | `POST /responses` - история, управлявана от платформата, поддръжка на стрийминг |
-| **Шаблон** | **Workflows** | Обработва заявки през няколко агента последователно |
+| **Фреймуърк** | Agent Framework | Предоставя `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **Тип API** | Response API | `POST /responses` - платформа управлява историята, поддръжка на стрийминг |
+| **Шаблон** | **Workflows** | Обработва заявки чрез последователност от няколко агента |
 
-2. След избора, кликнете **Next**
+2. След като изберете, кликнете **Next**
 
 ![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/bg/02-scaffold-wizard-create.ae0c285c309698ba.webp)
 
 3. В следващия прозорец изберете следното:
 
-| Меню | Избор | Бележки |
+| Меню | Избор | Забележки |
 |--------|-----------|-------|
-| **Работна папка** | Навигирайте до целевата папка | напр. `workshop/lab02-multi-agent/` в това хранилище |
-| **Име на агента** | `PersonalCareerCopilot` | Това става името на директорията на проекта |
-| **Деплоймент на модел** | Изберете вашия деплойнат модел | напр. `gpt-4.1-mini` от Лаборатория 01 |
+| **Работно папка** | Прегледайте до целевата папка | напр. `workshop/lab02-multi-agent/` в това репо |
+| **Име на агента** | `PersonalCareerCopilot` | Това става име на директорията на проекта |
+| **Деплоймент на модел** | Изберете вашия деплойнат модел | напр. `gpt-4.1-mini` от Лаб 01 |
 
-4. Натиснете **Create**, за да създадете скелета на проекта. VS Code генерира файловете и отваря папката.
+4. Кликнете **Create**, за да създадете основата на проекта. VS Code генерира файловете и отваря папката.
 
-> **Съвет:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) балансира добре скоростта и качеството за мулти-агент разработка.
+> **Съвет:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) балансира добре скорост и качество за мултиагентна разработка.
 
 ---
 
 ## Стъпка 3: Прегледайте генерирания проект
 
-След като скелетирането приключи, проверете дали виждате тези файлове в Explorer (`Ctrl+Shift+E`):
+След като създаването завърши, проверете, че виждате тези файлове в Explorer (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,14 +81,14 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-> **Важно:** Отворете директно тази скелетирана папка във VS Code, за да може `.vscode/launch.json` и `tasks.json` да работят правилно при дебъгване с F5.
+> **Важно:** Отворете тази създадена папка директно във VS Code, така че `.vscode/launch.json` и `tasks.json` да се приложат правилно при дебъгване с F5.
 
-### Обяснение на ключовите файлове
+### Обяснение на ключови файлове
 
 | Файл | Цел |
 |------|---------|
-| `agent.yaml` | Декларира `kind: hosted`, свързва env променливи, дефинира `/responses` протокола |
-| `main.py` | Заглушител: един `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Заменяте с 4 агента + `WorkflowBuilder` в Модул 3 |
+| `agent.yaml` | Декларира `kind: hosted`, картографира env променливи, дефинира протокола `/responses` |
+| `main.py` | Скелет: един `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Заменяте го с 4 агента + `WorkflowBuilder` в Модул 3 |
 | `Dockerfile` | `python:3.12-slim`, инсталира `requirements.txt`, отваря порт 8088, стартира `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
@@ -98,16 +98,16 @@ flowchart LR
 
 ### ✅ Контролен списък
 
-- [ ] Скелет асистентът е завършен - новата папка на проекта е видима в Explorer
+- [ ] Съветникът за основа завършен - новата папка на проекта се вижда в Explorer
 - [ ] Всички очаквани файлове присъстват: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
 - [ ] `agent.yaml` показва `kind: hosted` и `protocol: responses`
 - [ ] `main.py` импортира `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] Скелетирана папка е отворена като корена на работното пространство във VS Code
-- [ ] Разбирате, че `main.py` е заглушител - `WorkflowBuilder` се добавя в Модул 3
+- [ ] Създадената папка е отворена като корен на работното пространство във VS Code
+- [ ] Разбирате, че `main.py` е скелет - `WorkflowBuilder` се добавя в Модул 3
 
 ---
 
-**Предишен:** [01 - Разберете мулти-агентната архитектура](01-understand-multi-agent.md) · **Следващ:** [03 - Конфигуриране на агенти и среда →](03-configure-agents.md)
+**Предишен:** [01 - Разберете мултиагентна архитектура](01-understand-multi-agent.md) · **Следващ:** [03 - Конфигуриране на агенти и среда →](03-configure-agents.md)
 
 ---
 

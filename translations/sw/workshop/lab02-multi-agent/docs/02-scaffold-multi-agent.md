@@ -1,71 +1,71 @@
 # Moduli 2 - Tengeneza Mradi wa Wakala Wengi
 
-⏱️ ~5 dakika
+⏱️ ~5 min
 
-Katika moduli hii, unatumia [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ili **kutengeneza mradi wa wakala wengi**. Msaidizi huunda `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`, na usanidi wa ugunduzi wa VS Code - ili uweze kuzingatia kuunganisha mtiririko wa wakala 4 katika Moduli 3.
+Katika moduli hii, unatumia [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ku **tengeneza mradi wa wakala wengi**. Msaidizi hutengeneza `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`, na usanidi wa kutatua matatizo wa VS Code - ili uweze kuzingatia kuunganisha mtiririko wa kazi wa wakala 4 katika Moduli 3.
 
-> **Dhana kuu:** Scaffold ni mfano wa kazi wenye wakala mmoja. Unabadilisha mantiki ya sehemu ya nafasi na mchoro wa `WorkflowBuilder` katika Moduli 3. Haufanyi maandishi ya awali kutoka mwanzo.
+> **Dhana kuu:** Ngozi ni kipande cha kazi chenye wakala mmoja. Unabadili mantiki ya kielekezi na grafu ya `WorkflowBuilder` katika Moduli 3. Haufanyi maandishi ya msingi kutoka mwanzo.
 
-> **Mfano wa rejea:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ni mfano kamili unaofanya kazi. Utumie kulinganisha kazi yako unavyosonga mbele.
+> **Utekelezaji wa rejea:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ni mfano kamili wa kazi. Tumia kulinganisha kazi yako unapoendelea.
 
-### Mtiririko wa msaidizi wa Scaffold
+### Mtiririko wa msaidizi wa ngozi
 
 ```mermaid
 flowchart LR
-    A[Command Palette: Unda Wakala Mpya Aliyetangazwa] --> B[Lugha: Python]
-    B --> C[API Type: API ya Jibu]
-    C --> D[Template: Mipango ya Kazi]
-    D --> E[Chagua Mfano]
-    E --> F[Folda ya Eneo la Kazi na Jina la Wakala]
-    F --> G[Mradi Uliozalishwa]
+    A[Command Palette: Create New Hosted Agent] --> B[Language: Python]
+    B --> C[API Type: Response API]
+    C --> D[Template: Workflows]
+    D --> E[Select Model]
+    E --> F[Workspace Folder and Agent Name]
+    F --> G[Generated Project]
 ```
 
 ---
 
-## Hatua 1: Fungua msaidizi wa Unda Wakala Aliyekaribishwa
+## Hatua 1: Fungua msaidizi wa Tengeneza Wakala Anayehudumiwa
 
-1. Bonyeza `Ctrl+Shift+P` kufungua **Command Palette**.
-2. Andika: **Foundry Toolkit: Create a New Hosted Agent** na uchague.
+1. Bonyeza `Ctrl+Shift+P` kufungua **Komandi Palette**.
+2. Andika: **Foundry Toolkit: Create new Hosted Agent** na ichague.
 3. Msaidizi hufunguka kwenye kichupo cha **Agent Details**.
 
-> **Njia mbadala:** Bonyeza ikoni ya **Foundry Toolkit** kwenye Bar ya Shughuli → bonyeza ikoni ya **+** kando ya **Hosted Agents** → **Create New Hosted Agent**.
+> **Mbadala:** Bonyeza ikoni ya **Foundry Toolkit** katika Ukanda wa Shughuli → bonyeza ikoni ya **+** upande wa **Hosted Agents** → **Create New Hosted Agent**.
 
 ---
 
-## Hatua 2: Chagua vipimo
+## Hatua 2: Chagua mipangilio
 
-![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/sw/02-scaffold-wizard-details.af4798708b4a87f4.webp)
+![Tengeneza Wakala Anayehudumiwa kutoka Sampuli - kichupo cha Maelezo ya Wakala chenye kiolezo cha Mtiririko wa Kazi kimechaguliwa](../../../../../translated_images/sw/02-scaffold-wizard-details.af4798708b4a87f4.webp)
 
-1. Katika sehemu ya urambazaji/vipengele vya kushoto chagua yafuatayo:
+1. Katika sehemu ya urambazaji/ chaguzi upande wa kushoto chagua yafuatayo:
 
-| Menyu | Chaguo | Maelezo |
+| Menyu | Uchaguzi | Maelezo |
 |--------|-----------|-------|
-| **Lugha** | Python | Pia inaungwa mkono C# (.NET) |
-| **Mfumo** | Agent Framework | Hutoa `Agent`, `AgentExecutor`, `WorkflowBuilder` |
-| **Aina ya API** | Response API | `POST /responses` - historia inasimamiwa na jukwaa, ina usaidizi wa uenezaji |
-| **Kiolezo** | **Workflows** | Husindika maombi kupitia mawakala mbalimbali mfululizo |
+| **Lugha** | Python | C# (.NET) pia inasaidiwa |
+| **Mfumo** | Agent Framework | Hutolewa `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **Aina ya API** | Response API | `POST /responses` - historia inayosimamiwa na jukwaa, msaada wa utiririshaji |
+| **Kiolezo** | **Mtiririko wa Kazi** | Huita maombi kupitia mawakala wengi mfululizo |
 
-2. Ukimaliza kuchagua, bonyeza **Next**
+2. Baada ya kuchagua, bonyeza **Next**
 
-![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/sw/02-scaffold-wizard-create.ae0c285c309698ba.webp)
+![Tengeneza Wakala Anayehudumiwa kutoka Sampuli - kichupo cha Tengeneza kinachoonyesha PersonalCareerCopilot kama jina la folda](../../../../../translated_images/sw/02-scaffold-wizard-create.ae0c285c309698ba.webp)
 
-3. Kwenye dirisha linalofuata, chagua yafuatayo:
+3. Katika dirisha lifuatalo, chagua yafuatayo:
 
-| Menyu | Chaguo | Maelezo |
+| Menyu | Uchaguzi | Maelezo |
 |--------|-----------|-------|
-| **Folda ya Kazi** | Kagua folda lengwa | mfano, `workshop/lab02-multi-agent/` katika repo hii |
-| **Jina la Wakala** | `PersonalCareerCopilot` | Hii inakuwa jina la saraka la mradi |
-| **Uwekaji Mfano** | Chagua mfano wako uliowekwa | mfano, `gpt-4.1-mini` kutoka Lab 01 |
+| **Folda ya Kazi** | Vinjari hadi folda lengwa | mfano, `workshop/lab02-multi-agent/` katika hifadhi hii |
+| **Jina la Wakala** | `PersonalCareerCopilot` | Hii hutumika kama jina la saraka ya mradi |
+| **Utekelezaji wa Modeli** | Chagua modeli ulioitekeleza | mfano, `gpt-4.1-mini` kutoka Lab 01 |
 
-4. Bonyeza **Create** kuunda mradi. VS Code hutoa faili na kufungua folda.
+4. Bonyeza **Create** kuunda mradi. VS Code hutengeneza mafaili na kufungua folda.
 
-> **Tip:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) huoanisha kwa kiasi kinachofaa kasi na ubora kwa maendeleo ya wakala wengi.
+> **Kipendekezo:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) huleta uwiano mzuri kati ya kasi na ubora kwa maendeleo ya wakala wengi.
 
 ---
 
-## Hatua 3: Kagua mradi ulioundwa
+## Hatua 3: Kagua mradi ulioanzishwa
 
-Baada ya scaffold kumalizika, hakikisha unaona faili hizi katika Mchunguzi (`Ctrl+Shift+E`):
+Baada ya kukamilika kuundwa, hakikisha unaona mafaili haya katika Explorer (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,33 +81,33 @@ Baada ya scaffold kumalizika, hakikisha unaona faili hizi katika Mchunguzi (`Ctr
 └── requirements.txt    ← Python dependencies
 ```
 
-> **Muhimu:** Fungua folda hii ya scaffold moja kwa moja katika VS Code ili `.vscode/launch.json` na `tasks.json` zitumike ipasavyo kwa ugunduzi wa F5.
+> **Muhimu:** Fungua folda hii ya ngozi moja kwa moja katika VS Code ili `.vscode/launch.json` na `tasks.json` ziwe halali kwa kutatua matatizo kwa F5.
 
-### Faili kuu zilizobainishwa
+### Mafaili muhimu yaliyoelezewa
 
 | Faili | Kusudi |
 |------|---------|
-| `agent.yaml` | Inatangaza `kind: hosted`, inaonyesha env vars, inaeleza itifaki ya `/responses` |
-| `main.py` | Mfano: `FoundryChatClient` mmoja → `Agent` → `ResponsesHostServer`. Unabadilisha hii na mawakala 4 + `WorkflowBuilder` katika Moduli 3 |
-| `Dockerfile` | `python:3.12-slim`, unasakinisha `requirements.txt`, unaonyesha bandari 8088, unaendesha `python main.py` |
+| `agent.yaml` | HUTANGAZA `kind: hosted`, huunganisha mabadiliko ya mazingira, hufafanua itifaki ya `/responses` |
+| `main.py` | Stub: wakala mmoja wa `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Unabadilisha huu kuwa mawakala 4 + `WorkflowBuilder` katika Moduli 3 |
+| `Dockerfile` | `python:3.12-slim`, huweka `requirements.txt`, huonesha lango 8088, huendesha `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
 > **Rejea:** Tazama [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) na [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) kwa maudhui kamili yaliyotengenezwa.
 
 ---
 
-### ✅ Kituo cha Kukagua
+### ✅ Kituo cha Kuchunguza
 
-- [ ] Msaidizi wa scaffold umekamilika - folda mpya ya mradi inaonekana katika Mchunguzi
-- [ ] Faili zote unazotarajia zipo: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
+- [ ] Msaidizi wa ngozi umekamilika - saraka mpya ya mradi inaonekana kwenye Explorer
+- [ ] Mafaili yote yanayotarajiwa yapo: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
 - [ ] `agent.yaml` inaonyesha `kind: hosted` na `protocol: responses`
 - [ ] `main.py` inaleta `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] Folda ya scaffold imefunguliwa kama mizizi ya eneo la kazi la VS Code
-- [ ] Unaelewa `main.py` ni mfuko - `WorkflowBuilder` itaongezwa katika Moduli 3
+- [ ] Folda ya ngozi imefunguliwa kama mzizi wa workspace wa VS Code
+- [ ] Unaelewa `main.py` ni stub - `WorkflowBuilder` itaongezwa katika Moduli 3
 
 ---
 
-**Iliyotangulia:** [01 - Elewa Miundo ya Wakala Wengi](01-understand-multi-agent.md) · **Inayofuata:** [03 - Sanidi Mawakala & Mazingira →](03-configure-agents.md)
+**Iliyotangulia:** [01 - Elewa Miundo ya Wakala Wengi](01-understand-multi-agent.md) · **Inayofuata:** [03 - Sanidi Mawaidha & Mazingira →](03-configure-agents.md)
 
 ---
 

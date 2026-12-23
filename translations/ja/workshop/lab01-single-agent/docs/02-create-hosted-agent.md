@@ -1,26 +1,27 @@
-# モジュール 2 - 新しいホストエージェントを作成する
+# モジュール 2 - 新しいホスト型エージェントを作成する
 
 ⏱️ 約5分
 
-このモジュールでは、Foundry Toolkit を使用して<strong>ホストエージェントプロジェクトのスキャフォールドを作成</strong>します。スキャフォールドは完全なプロジェクト構成（`agent.yaml`、`main.py`、`Dockerfile`、`requirements.txt`、および VS Code のデバッグ構成）を生成するため、エージェントの動作カスタマイズに集中できます。
+このモジュールでは、Foundry Toolkitを使って <strong>ホスト型エージェントのプロジェクトを雛形生成します</strong>. 雛形を生成すると、プロジェクト構造全体が作成されます — `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`、およびVS Codeのデバッグ構成も生成されるため、エージェントの動作のカスタマイズに集中できます。
 
-> **重要なポイント:** このラボの `agent/` フォルダーは Foundry Toolkit が生成する例です。これらのファイルを最初から書く必要はありません。
+> **重要な概念:** このラボの `agent/` フォルダーは、Foundry Toolkitが生成する内容の例です。これらのファイルを一から作成する必要はありません。
 
-### スキャフォールドウィザードの流れ
+### 雛形生成ウィザードの手順
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["モデルを選択"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["生成されたプロジェクト"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## ステップ1: Create Hosted Agent ウィザードを開く
+## 手順1：Create Hosted Agentウィザードを開く
 
-1. `Ctrl+Shift+P` を押して<strong>コマンドパレット</strong>を開きます。
-2. 「**Foundry Toolkit: Create new Hosted Agent**」と入力して選択します。
+1. 次のキーを押して `Ctrl+Shift+P` で「 **コマンド パレット**.
+2. 次のように入力します： **Foundry Toolkit: Create new Hosted Agent** を選択します。
 
-> **代替案: Foundry ポータルから作成**
-> ブラウザを使いたい場合は、[https://ai.azure.com](https://ai.azure.com) でプロジェクトを作成できます。プロジェクトがプロビジョニングされたら、VS Code に戻り、**Foundry Toolkit** サイドバーから接続してください。
+> **別の方法：Foundry Portalから作成**
+> ブラウザーを使いたい場合は、 [https://ai.azure.com](https://ai.azure.com)からプロジェクトを作成できます。プロジェクトのプロビジョニングが完了したら、VS Codeに戻り、 **Foundry Toolkit** サイドバーを使って接続します。
 
-> **代替案:** Foundry Toolkit サイドバーの **Hosted Agents (Preview)** 横の **+** アイコンをクリックします。
+> **別の方法:** Foundry Toolkitサイドバーで、プロジェクトの下にある <strong>エージェント</strong> にカーソルを合わせ、 **+** アイコンをクリックして、 <strong>テンプレートを使ってコードで作成</strong>.
 
-## ステップ2: 設定を選択する
+## 手順2：設定を選択する
 
-![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/ja/02-hosted-agents-sample.0aabd1638936c591.webp)
+![サンプルからホスト型エージェントを作成 - 言語、フレームワーク、プロトコル、テンプレートの各フィルターが表示されたAgent Detailsタブ](../../../../../translated_images/ja/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. 左のナビゲーション／オプションセクションで次のものを選択します:
+1. 左側のナビゲーションにある/オプションセクションで、次の項目を選択します：
 
-| メニュー | 選択 | 備考 |
+| メニュー | 選択内容 | 備考 |
 |--------|-----------|-------|
-| **Language** | Python | C# もサポート |
-| **Framework** | Agent Framework | Agent Framework SDK を使ったシンプルな開始点 |
-| **API type** | Response API | `POST /responses` - プラットフォーム管理の履歴付き会話型 |
-| **Template** | Basic | Agent Framework SDK を使ったシンプルな開始点 |
+| <strong>言語</strong> | Python | C# もサポートされています |
+| <strong>フレームワーク</strong> | Agent Framework | Agent Framework SDKを使ったシンプルな開始点 |
+| **APIの種類** | Response API | `POST /responses` - 会話型で、履歴はプラットフォームによって管理されます |
+| <strong>テンプレート</strong> | Basic | Agent Framework SDKを使ったシンプルな開始点 |
 
-2. 選択したら **Next** をクリックします
+2. 選択したら、 <strong>次へ</strong>
 
-![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/ja/02-create-hosted-agents.9f10b6a566df3053.webp)
+![ホスト型エージェントを作成 - Workspace Folder、Folder Name、Environment Setupの各オプションが表示されたCreateタブ](../../../../../translated_images/ja/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-3. 次のウィンドウで次のものを選択します:
+3. 次のウィンドウで、以下を選択します：
 
-| メニュー | 選択 | 備考 |
+| メニュー | 選択内容 | 備考 |
 |--------|-----------|-------|
-| **Workspace folder** | 対象フォルダーを選択 | 例: `/workspace/Foundry_Toolkit_for_VSCode_Lab/` またはこのリポジトリのサブフォルダー |
-| **Agent name** | 名前を入力 | 例: `executive-summary-agent` |
-| **Environment Setup** | 今はスキップ |  |
+| <strong>ワークスペースフォルダー</strong> | 保存先のフォルダーを選択 | 例： `/workspace/Foundry_Toolkit_for_VSCode_Lab/` またはこのリポジトリ内のサブフォルダー |
+| <strong>エージェント名</strong> | 名前を入力 | 例： `executive-summary-agent` |
+| <strong>環境のセットアップ</strong> | 今はセットアップをスキップ |  |
 
-**create** をクリックしてエージェントを作成します。ホストエージェント名の新しいフォルダーが作成されます。
+クリックして <strong>作成</strong> すると、エージェント名の新しいフォルダーが作成されます。
 
-## ステップ3: 生成されたプロジェクトを確認する
+## 手順3：生成されたプロジェクトを確認する
 
-スキャフォールドが完了したら、エクスプローラー（`Ctrl+Shift+E`）で以下のファイルを確認します:
+雛形の生成が完了したら、エクスプローラーに次のファイルが表示されていることを確認します (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -86,29 +87,29 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-### 主要ファイルの説明
+### 主なファイルの説明
 
-| ファイル | 目的 |
+| ファイル | 用途 |
 |------|---------|
-| `agent.yaml` | エージェントを `kind: hosted` として宣言し、環境変数をマッピングし、`/responses` プロトコルを定義 |
-| `main.py` | `FoundryChatClient` を作成し → 指示付きの `Agent` でラップし → ポート8088で `ResponsesHostServer` を通じて提供 |
-| `Dockerfile` | `python:3.12-slim` を使用、依存関係をインストールし、ポート8088を公開し、`main.py` を実行 |
-| `requirements.txt` | `agent-framework-foundry`、`agent-framework-foundry-hosting`、`mcp`、`debugpy` |
+| `agent.yaml` | エージェントを `kind: hosted`として宣言し、環境変数をマッピングして、 `/responses` プロトコルを定義します |
+| `main.py` | を作成し、 `FoundryChatClient` でラップして、 `Agent` の指示を設定し、 `ResponsesHostServer` を介してポート8088で提供します |
+| `Dockerfile` | を使用し、 `python:3.12-slim`依存関係をインストールし、ポート8088を公開して、 `main.py` |
+| `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **重要:** スキャフォールドされたエージェントフォルダー（`agent/` フォルダー自体）を VS Code で直接開いてください。そうすることで `.vscode/launch.json` と `tasks.json` が正しく動作し、F5 デバッグが可能になります。
+> **重要:** 雛形生成されたエージェントのフォルダーをVS Codeで直接開いてください (その `agent/` フォルダー自体を) こうすることで、 `.vscode/launch.json` と `tasks.json` がF5デバッグで正しく動作します。
 
 ---
 
 ### ✅ チェックポイント
 
-- [ ] 期待されるすべてのファイルが作成されたスキャフォールドプロジェクト
-- [ ] `agent.yaml` に `kind: hosted` と `protocol: responses` が表示されている
-- [ ] `main.py` に `Agent`、`FoundryChatClient`、`ResponsesHostServer` がインポートされている
-- [ ] エージェントフォルダーがワークスペースルートとして VS Code で開かれている
+- [ ] 必要なファイルがすべて揃ったプロジェクトを雛形生成した
+- [ ] `agent.yaml` には `kind: hosted` が表示され、 `protocol: responses`
+- [ ] `main.py` をインポートしている `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] エージェントフォルダーがワークスペースのルートとしてVS Codeで開かれている
 
 ---
 
-**前へ:** [01 - セットアップ](01-setup.md) · **次へ:** [03 - 設定とコーディング →](03-configure-and-code.md)
+**前へ:** [01 - セットアップ](01-setup.md) · **次へ:** [03 - 構成とコード →](03-configure-and-code.md)
 
 ---
 

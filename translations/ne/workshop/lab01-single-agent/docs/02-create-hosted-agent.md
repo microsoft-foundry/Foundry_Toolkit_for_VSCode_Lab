@@ -2,25 +2,26 @@
 
 ⏱️ ~५ मिनेट
 
-यस मोड्युलमा, तपाईं Foundry Toolkit प्रयोग गरेर **होस्ट गरिएको एजेन्ट परियोजना स्क्याफोल्ड गर्नुहुन्छ**। स्क्याफोल्डले पूरै परियोजना संरचना - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, र VS Code डिबग कन्फिगरेसन - उत्पादन गर्छ ताकि तपाईं एजेन्टको व्यवहार अनुकूलनमा केन्द्रित हुन सक्नुहोस्।
+यस मोड्युलमा, तपाईं Foundry Toolkit प्रयोग गरेर **होस्ट गरिएको एजेन्ट परियोजनाको आधार संरचना तयार गर्नुहुन्छ**. आधार संरचनाले परियोजनाको सम्पूर्ण संरचना उत्पन्न गर्छ - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, र VS Code डिबग कन्फिगरेसन पनि - ताकि तपाईं एजेन्टको व्यवहार अनुकूलित गर्नमा ध्यान दिन सक्नुहोस्।
 
-> **मुख्य अवधारणा:** यस लेबमा `agent/` फोल्डर Foundry Toolkit ले जे उत्पादन गर्छ त्यसको उदाहरण हो। तपाईंले यी फाइलहरू स्क्र्याचबाट लेख्नु पर्दैन।
+> **मुख्य अवधारणा:** यो `agent/` प्रयोगशालामा रहेको फोल्डर Foundry Toolkit ले के उत्पन्न गर्छ भन्ने उदाहरण हो। यी फाइलहरू तपाईंले सुरुदेखि आफैँ लेख्नुहुन्न।
 
-### स्क्याफोल्ड विजार्ड प्रवाह
+### आधार संरचना तयार गर्ने विजार्डको प्रक्रिया
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["मोडेल चयन गर्नुहोस्"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["उत्पन्न परियोजना"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## कदम १: Create Hosted Agent विजार्ड खोल्नुहोस्
+## चरण १: Create Hosted Agent विजार्ड खोल्नुहोस्
 
-१. `Ctrl+Shift+P` थिचेर **कमाण्ड प्यालेट** खोल्नुहोस्।
-२. टाइप गर्नुहोस्: **Foundry Toolkit: Create new Hosted Agent** र चयन गर्नुहोस्।
+1. थिच्नुहोस् `Ctrl+Shift+P` खोल्न **Command Palette**.
+2. टाइप गर्नुहोस्: **Foundry Toolkit: Create new Hosted Agent** र यसलाई छान्नुहोस्।
 
-> **वैकल्पिक: Foundry पोर्टल मार्फत सिर्जना गर्नुहोस्**
-> यदि तपाईं ब्राउजर प्रयोग गर्न चाहनुहुन्छ भने, तपाईं आफ्नो परियोजना [https://ai.azure.com](https://ai.azure.com) मा सिर्जना गर्न सक्नुहुन्छ। परियोजना प्राविधिक भएपछि, VS Code मा फर्केर **Foundry Toolkit** साइडबार प्रयोग गरी यसमा जडान गर्नुहोस्।
+> **वैकल्पिक: Foundry Portal मार्फत सिर्जना गर्नुहोस्**
+> यदि तपाईं ब्राउजर प्रयोग गर्न रुचाउनुहुन्छ भने, तपाईं आफ्नो परियोजना यहाँ सिर्जना गर्न सक्नुहुन्छ [https://ai.azure.com](https://ai.azure.com)। परियोजनाको व्यवस्था भएपछि, VS Code मा फर्कनुहोस् र यसमा जडान हुन **Foundry Toolkit** साइडबार प्रयोग गर्नुहोस्।
 
-> **वैकल्पिक:** Foundry Toolkit साइडबारमा **Hosted Agents (Preview)** नजिकको **+** आइकन क्लिक गर्नुहोस्।
+> **वैकल्पिक:** Foundry Toolkit साइडबारमा, आफ्नो परियोजनाअन्तर्गत रहेको **Agents** माथि माउस लैजानुहोस्, **+** आइकनमा क्लिक गर्नुहोस्, त्यसपछि **Create in Code With Template छान्नुहोस्**.
 
-## कदम २: सेटिङहरू चयन गर्नुहोस्
+## चरण २: सेटिङहरू छान्नुहोस्
 
-![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/ne/02-hosted-agents-sample.0aabd1638936c591.webp)
+![Create Hosted Agent बाट सिर्जना गर्नुहोस् - Language, Framework, Protocol, र Template फिल्टरहरू देखाइएको Agent Details ट्याब](../../../../../translated_images/ne/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-१. बाँयातर्फको नेभिगेशन/विकल्प सेक्सनमा तलका विकल्पहरू चयन गर्नुहोस्:
+1. बायाँतर्फको नेभिगेसनको/विकल्प खण्डमा निम्न कुराहरू छान्नुहोस्:
 
-| मेनु | चयन | नोटहरू |
+| मेनु | छनोट | टिप्पणीहरू |
 |--------|-----------|-------|
-| **भाषा** | Python | C# पनि समर्थित |
-| **फ्रेमवर्क** | Agent Framework | Agent Framework SDK प्रयोग गरेर सजिलो सुरुवात बिन्दु |
-| **एपीआई प्रकार** | Response API | `POST /responses` - प्लेटफर्म-प्रबन्धित इतिहाससहित कुराकानीमूलक |
-| **टेम्प्लेट** | Basic | Agent Framework SDK प्रयोग गरेर साधारण सुरुवात बिन्दु |
+| **भाषा** | Python | C# पनि समर्थित छ |
+| **फ्रेमवर्क** | Agent Framework | Agent Framework SDK प्रयोग गरेर सुरु गर्ने सरल विकल्प |
+| **API प्रकार** | Response API | `POST /responses` - संवादात्मक, प्लेटफर्मले व्यवस्थापन गर्ने इतिहाससहित |
+| **टेम्प्लेट** | Basic | Agent Framework SDK प्रयोग गरेर सुरु गर्ने सरल विकल्प |
 
-२. चयन गरेपछि, **Next** क्लिक गर्नुहोस्
+2. छानिसकेपछि, क्लिक गर्नुहोस् **Next**
 
-![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/ne/02-create-hosted-agents.9f10b6a566df3053.webp)
+![Create Hosted Agent - Workspace Folder, Folder Name, र Environment Setup विकल्पहरू देखाइएको Create ट्याब](../../../../../translated_images/ne/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-३. अर्को विन्डोमा, तलको चयन गर्नुहोस्:
+3. अर्को विन्डोमा, निम्न कुराहरू छान्नुहोस्:
 
-| मेनु | चयन | नोटहरू |
+| मेनु | छनोट | टिप्पणीहरू |
 |--------|-----------|-------|
-| **वर्कस्पेस फोल्डर** | लक्ष्य फोल्डर चयन गर्नुहोस् | जस्तै `/workspace/Foundry_Toolkit_for_VSCode_Lab/` वा यस रिपोमा कुनै उपफोल्डर |
-| **एजेन्ट नाम** | नाम प्रविष्ट गर्नुहोस् | जस्तै `executive-summary-agent` |
-| **पर्यावरण सेटअप** | अहिले सेटअप नगर्नुहोस् |  |
+| **वर्कस्पेस फोल्डर** | लक्ष्य फोल्डर छान्नुहोस् | जस्तै, `/workspace/Foundry_Toolkit_for_VSCode_Lab/` वा यो रिपोजिटरीको कुनै उपफोल्डर |
+| **एजेन्टको नाम** | एउटा नाम प्रविष्ट गर्नुहोस् | जस्तै, `executive-summary-agent` |
+| **Environment Setup** | अहिलेलाई सेटअप छोड्नुहोस् |  |
 
-बनाउने क्लिक गरेर हाम्रो एजेन्ट सिर्जना गर्नुहोस्। एजेन्ट नामसँग नयाँ फोल्डर सिर्जना हुनेछ।
+क्लिक गर्नुहोस् **create** हाम्रो एजेन्ट सिर्जना गर्न। होस्ट गरिएको एजेन्टको नामसहित एउटा नयाँ फोल्डर बनाइनेछ।
 
-## कदम ३: उत्पादित परियोजना निरीक्षण गर्नुहोस्
+## चरण ३: उत्पन्न गरिएको परियोजना जाँच गर्नुहोस्
 
-स्क्याफोल्डिंग पूरा भएपछि, Explorer (`Ctrl+Shift+E`) मा यी फाइलहरू देखिने सुनिश्चित गर्नुहोस्:
+आधार संरचना तयार भएपछि, Explorer मा यी फाइलहरू देखिएका छन् भनी जाँच गर्नुहोस् (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -86,29 +87,29 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-### प्रमुख फाइलहरू व्याख्या
+### मुख्य फाइलहरूको व्याख्या
 
-| फाइल | लक्ष्य |
+| फाइल | उद्देश्य |
 |------|---------|
-| `agent.yaml` | एजेन्टलाई `kind: hosted` को रूपमा घोषणा गर्छ, वातावरण भेरिएबलहरू नक्शा गर्छ, `/responses` प्रोटोकल परिभाषित गर्छ |
-| `main.py` | `FoundryChatClient` सिर्जना गर्छ → यसलाई `Agent` मा निर्देशनसहित र्याप गर्छ → `ResponsesHostServer` मार्फत पोर्ट ८०८८ मा सेवा दिन्छ |
-| `Dockerfile` | `python:3.12-slim` प्रयोग गर्छ, निर्भरता स्थापना गर्छ, पोर्ट ८०८८ खुला गर्छ, `main.py` चलाउँछ |
+| `agent.yaml` | एजेन्टलाई `kind: hosted`का रूपमा घोषणा गर्छ, वातावरणीय चरहरू म्याप गर्छ, र `/responses` प्रोटोकल परिभाषित गर्छ |
+| `main.py` | एउटा `FoundryChatClient` सिर्जना गर्छ → त्यसलाई एउटा `Agent` मा बेर्छ, निर्देशनहरू थप्छ → र `ResponsesHostServer` मार्फत पोर्ट 8088 मा सेवा दिन्छ |
+| `Dockerfile` | प्रयोग गर्छ `python:3.12-slim`, निर्भरताहरू स्थापना गर्छ, पोर्ट 8088 खुला गर्छ, र चलाउँछ `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **महत्त्वपूर्ण:** स्क्याफोल्ड गरिएको एजेन्ट फोल्डरलाई सिधै VS Code मा (अर्थात् `agent/` फोल्डर आफैँ) खोल्नुहोस् ताकि `.vscode/launch.json` र `tasks.json` F5 डिबगिङका लागि सहि काम गरोस्।
+> **महत्त्वपूर्ण:** आधार संरचना तयार गरिएको एजेन्टको फोल्डर VS Code मा सिधै खोल्नुहोस् (त्यो `agent/` फोल्डर नै) ताकि `.vscode/launch.json` र `tasks.json` F5 डिबगिङका लागि ठीकसँग काम गरून्।
 
 ---
 
-### ✅ जाँच बिन्दु
+### ✅ जाँचबिन्दु
 
-- [ ] सबै अपेक्षित फाइलहरूसँग स्क्याफोल्ड गरिएको परियोजना सिर्जना भएको छ
-- [ ] `agent.yaml` मा `kind: hosted` र `protocol: responses` देखिन्छ
-- [ ] `main.py` मा `Agent`, `FoundryChatClient`, `ResponsesHostServer` आयात गरिएको छ
-- [ ] एजेन्ट फोल्डर VS Code मा वर्कस्पेस रुटको रूपमा खुला छ
+- [ ] अपेक्षित सबै फाइलसहितको परियोजनाको आधार संरचना तयार भयो
+- [ ] `agent.yaml` देखाउँछ `kind: hosted` र `protocol: responses`
+- [ ] `main.py` आयात गर्छ `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] एजेन्टको फोल्डर VS Code मा वर्कस्पेसको मूल फोल्डरका रूपमा खुला छ
 
 ---
 
-**अघिल्लो:** [01 - सेटअप](01-setup.md) · **अर्को:** [03 - कन्फिगर र कोड गर्नुहोस् →](03-configure-and-code.md)
+**अघिल्लो:** [०१ - सेटअप](01-setup.md) · **अर्को:** [०३ - कन्फिगर र कोड गर्नुहोस् →](03-configure-and-code.md)
 
 ---
 

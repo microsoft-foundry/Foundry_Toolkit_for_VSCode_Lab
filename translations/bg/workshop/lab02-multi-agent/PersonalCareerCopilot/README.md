@@ -1,6 +1,6 @@
-# PersonalCareerCopilot - Оценител на съвместимост между автобиография и работа
+# PersonalCareerCopilot - Резюме → Оценител на съвместимост с работа
 
-Работен процес с множество агенти, който оценява доколко автобиографията съответства на описанието на работата и след това създава персонализирана учебна пътека за запълване на пропуските.
+Многоагентско приложение, фокусирано върху работния процес, което оценява колко добре резюме съответства на описание на работна позиция и след това генерира персонализирана учебна пътна карта за запълване на пропуските.
 
 ---
 
@@ -8,29 +8,29 @@
 
 | Агент | Роля | Инструменти |
 |-------|------|-------|
-| **ResumeParser** | Извлича структурирани умения, опит, сертификати от текст на автобиография | - |
-| **JobDescriptionAgent** | Извлича изисквани/предпочитани умения, опит, сертификати от JD | - |
-| **MatchingAgent** | Сравнява профила със изискванията → оценка за съвместимост (0-100) + съвпадащи/липсващи умения | - |
-| **GapAnalyzer** | Създава персонализирана учебна пътека с ресурси от Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | Извлича структурирани умения, опит, сертификати от текста на резюмето | - |
+| **JobDescriptionAgent** | Извлича изисквани/предпочитани умения, опит, сертификати от описание на работа | - |
+| **MatchingAgent** | Сравнява профила с изискванията → оценка на съвместимостта (0-100) + съвпаднали/липсващи умения | - |
+| **GapAnalyzer** | Изгражда персонализирана учебна пътна карта с ресурси от Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
 
 ## Работен процес
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: Резюме + Описание на работата"] --> ResumeParser
-    ResumeParser -- "анализирано резюме + предаване на ОР" --> JobDescriptionAgent
-    JobDescriptionAgent -- "изисквания на ОР + предаване на резюме" --> MatchingAgent
-    MatchingAgent -- "доклад за съвместимост + пропуски" --> GapAnalyzerMCP["Анализатор на пропуски +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nОценка на съвместимост + Пътна карта"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
 ## Бърз старт
 
-### 1. Настройване на средата
+### 1. Настройка на средата
 
-Тази папка е референтната реализация за скелета на лаборатория 02 базиран на работен процес. Файлът `main.py` използва съществуващите блокове с подканващи текстове плюс `WorkflowBuilder` за свързване на четирите агенти заедно.
+Тази папка е референтната реализация на базирания на работен процес шаблон за лаборатория 02. Нея `main.py` използва съществуващите блокове с подсказки плюс `WorkflowBuilder`, за да свърже четирите агенти заедно.
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
@@ -40,9 +40,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Конфигуриране на креденшъли
+### 2. Конфигуриране на удостоверения
 
-Създайте файл `.env` в тази папка:
+Създайте `.env` файл в тази папка:
 
 ```powershell
 copy .env .env.bak 2>$null; echo $null > .env
@@ -57,8 +57,8 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 
 | Стойност | Къде да я намерите |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Sidebar в Foundry Toolkit → десен бутон върху вашия проект → **Copy Project Endpoint** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Sidebar в Foundry → разгънете проекта → **Models + endpoints** → име на deployment |
+| `FOUNDRY_PROJECT_ENDPOINT` | Лента с инструменти Foundry → десен бутон върху проекта ви → **Копиране на EndPoint на проекта** |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Лента с инструменти Foundry → разгънете проекта → **Модели + крайни точки** → име на внедряване |
 
 ### 3. Стартирайте локално
 
@@ -66,15 +66,15 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-Или използвайте задачата на VS Code: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**.
+Или използвайте задачата във VS Code: `Ctrl+Shift+P` → **Задачи: Стартирай задача** → **Стартирай HTTP сървър на агент**.
 
-За дебъгване с F5 използвайте **Debug Local Agent HTTP Server**.
+За дебъгване с F5, използвайте **Дебъг локален HTTP сървър на агент**.
 
 ### 4. Тествайте с Agent Inspector
 
-Отворете Agent Inspector: `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
+Отворете Agent Inspector: `Ctrl+Shift+P` → **Foundry Toolkit: Отвори Agent Inspector**.
 
-Поставете този тестов подканващ текст:
+Поставете този тестов подсказ:
 
 ```
 Resume:
@@ -92,11 +92,11 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Очаквано:** Оценка за съвместимост (0-100), съвпадащи/липсващи умения и персонализирана учебна пътека с URL адреси от Microsoft Learn.
+**Очаквано:** оценка за съвместимост (0-100), съвпаднали/липсващи умения и персонализирана учебна пътна карта с URL адреси от Microsoft Learn.
 
-### 5. Деплойване във Foundry
+### 5. Внедряване във Foundry
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → изберете проекта си → потвърдете.
+`Ctrl+Shift+P` → **Foundry Toolkit: Внедри хостван агент** → изберете вашия проект → потвърдете.
 
 ---
 
@@ -116,27 +116,27 @@ PersonalCareerCopilot/
 ### `agent.yaml`
 
 Дефинира хоствания агент за Foundry Agent Service:
-- `kind: hosted` - работи като управляван контейнер
-- `protocols` - протокол `responses` с `version: 1.0.0`, експонирайки HTTP endpoint `/responses`
-- `environment_variables` - тук се декларира `AZURE_AI_MODEL_DEPLOYMENT_NAME`; `FOUNDRY_PROJECT_ENDPOINT` се вгражда автоматично при деплойване
+- `kind: hosted` - стартира се като управляван контейнер
+- `protocols` - `responses` протокол с `version: 2.0.0`, експонирайки HTTP крайна точка `/responses`
+- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` е деклариран тук; `FOUNDRY_PROJECT_ENDPOINT` се инжектира автоматично при внедряване
 
 ### `main.py`
 
 Съдържа:
-- **Инструкции за агентите** - четири константи `*_INSTRUCTIONS`, една за всеки агент
+- **Инструкции за агента** - четири `*_INSTRUCTIONS` константи, по една за всеки агент
 - **Инструмент MCP** - `search_microsoft_learn_for_plan()` извиква `https://learn.microsoft.com/api/mcp` чрез Streamable HTTP
-- **Създаване на агенти** - четири инстанции `Agent()` + `AgentExecutor()` споделящи един `FoundryChatClient`
-- **Граф на работния процес** - `WorkflowBuilder` свързва агентите като последователна линия: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
-- **Стартиране на сървър** - `ResponsesHostServer` работи на порт 8088
+- **Създаване на агент** - четири инстанции `Agent()` + `AgentExecutor()` споделящи един `FoundryChatClient`
+- **Граф на работния процес** - `WorkflowBuilder` свързва агентите в последователна линия: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **Стартиране на сървъра** - `ResponsesHostServer` стартира на порт 8088
 
 ### `requirements.txt`
 
 | Пакет | Цел |
 |---------|----------|
-| `agent-framework-foundry` | Основна среда за изпълнение: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + интеграция с Foundry хостинг |
-| `mcp<2,>=1.24.0` | MCP клиент за GapAnalyzer (`streamable_http_client`) |
-| `debugpy` | Отстраняване на грешки в Python (F5 във VS Code) |
+| `agent-framework-foundry` | Ядрен runtime: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
+| `agent-framework-foundry-hosting` | `ResponsesHostServer` + интеграция за хостинг в Foundry |
+| `mcp<2,>=1.24.0` | Клиент MCP за GapAnalyzer (`streamable_http_client`) |
+| `debugpy` | Python дебъгване (F5 във VS Code) |
 
 ---
 
@@ -144,17 +144,17 @@ PersonalCareerCopilot/
 
 | Проблем | Решение |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` или `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Създайте `.env` с настроени и `FOUNDRY_PROJECT_ENDPOINT`, и `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` или `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Създайте `.env` с включени както `FOUNDRY_PROJECT_ENDPOINT`, така и `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
 | `ModuleNotFoundError: No module named 'agent_framework'` | Активирайте venv и стартирайте `pip install -r requirements.txt` |
-| Липсват URL адреси от Microsoft Learn в изхода | Проверете връзката с интернет към `https://learn.microsoft.com/api/mcp` |
-| Само 1 карта с пропуски (отрязан) | Уверете се, че `GAP_ANALYZER_INSTRUCTIONS` включва блока `CRITICAL:` |
-| Порт 8088 е зает | Затворете други сървъри: `netstat -ano \| findstr :8088` |
+| Няма Microsoft Learn URL адреси в изхода | Проверете интернет връзката към `https://learn.microsoft.com/api/mcp` |
+| Само 1 карта за пропуск (съкратена) | Проверете дали `GAP_ANALYZER_INSTRUCTIONS` включва блока `CRITICAL:` |
+| Порт 8088 вече се използва | Спрете други сървъри: `netstat -ano \| findstr :8088` |
 
-За подробна информация при отстраняване на проблеми вижте [Модул 8 - Отстраняване на проблеми](../docs/08-troubleshooting.md).
+За подробно отстраняване на проблеми вижте [Модул 8 - Отстраняване на проблеми](../docs/08-troubleshooting.md).
 
 ---
 
-**Пълен walkthrough:** [Lab 02 Docs](../docs/README.md) · **Обратно към:** [Lab 02 README](../README.md) · [Начало на workshop](../../../README.md)
+**Пълен урок:** [Документи Лаб 02](../docs/README.md) · **Обратно към:** [README Лаб 02](../README.md) · [Начална страница на Работилницата](../../../README.md)
 
 ---
 

@@ -1,204 +1,204 @@
-# วิธีการสอนเซสชันนี้
+# วิธีดำเนินเซสชันนี้
 
-ขอบคุณที่สอนเซสชันนี้!
+ขอบคุณที่ดำเนินเซสชันนี้!
 
-ก่อนที่จะสอนเวิร์กช็อป โปรด:
+ก่อนดำเนินเวิร์กช็อป โปรด:
 
-1. อ่านเอกสารนี้และทรัพยากรทั้งหมดที่รวมอยู่ให้ครบทั้งหมด
-2. ดูบันทึกการสอนเซสชันและการเดินทางดูเวิร์กช็อปตั้งแต่ต้นจบ
-3. ทำทั้งสองห้องปฏิบัติการแบบลงมือทำตั้งแต่ต้นจนจบบนเครื่องของคุณเอง **อย่างน้อยหนึ่งครั้ง** ก่อนงาน
-4. ตรวจสอบโปรเจกต์ Microsoft Foundry ของคุณ การปรับใช้โมเดล และโควต้า
-5. ติดต่อผู้ดูแลหากมีข้อสงสัยใด ๆ
+1. อ่านเอกสารนี้และแหล่งข้อมูลทั้งหมดที่รวมไว้ให้ครบถ้วน
+2. รับชมวิดีโอบันทึกการดำเนินเซสชันและวิดีโอแนะนำเวิร์กช็อปตั้งแต่ต้นจนจบ
+3. ทดลองทำแล็บภาคปฏิบัติทั้งสองรายการจนจบด้วยตนเองบนเครื่องของคุณ **อย่างน้อยหนึ่งครั้ง** ก่อนถึงวันจัดงาน
+4. ตรวจสอบความถูกต้องของโปรเจกต์ Microsoft Foundry, การปรับใช้โมเดล และโควตาของคุณ
+5. ติดต่อผู้ดูแลหากมีสิ่งใดไม่ชัดเจน
 
 ---
 
 ## สรุปไฟล์
 
-| ทรัพยากร                      | ลิงก์                                                                             | คำอธิบาย                                                                                |
+| แหล่งข้อมูล                      | ลิงก์                                                                             | คำอธิบาย                                                                                |
 |-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| สไลด์เวิร์กช็อป           | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | สไลด์นำเสนอสำหรับเวิร์กช็อปนี้พร้อมบันทึกผู้นำเสนอและวิดีโอสาธิตฝังอยู่                   |
-| บันทึกการสอนเซสชัน    | _จะจัดเตรียมโดยผู้ดูแล_                                               | การแนะนำเวิร์กช็อปและการเดินผ่านสไลด์บันทึก                                              |
-| บันทึกการสาธิตเวิร์กช็อปตั้งแต่ต้นจนจบ | _จะจัดเตรียมโดยผู้ดูแล_                                               | บันทึกตั้งแต่ต้นจนจบของทั้งสองห้องปฏิบัติการจากมุมมองของผู้เรียน                        |
-| เอกสารเวิร์กช็อป        | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | ที่เก็บแหล่งที่มา README ห้องปฏิบัติการ โมดูลขั้นตอนทีละขั้น                             |
-| ห้องปฏิบัติการ 01 - ตัวแทนเดียว         | [Lab 01](../workshop/lab01-single-agent/README.md)                               | ห้องปฏิบัติการแบบลงมือทำ: สร้าง ทดสอบ และปรับใช้เอเย่นต์ *Explain Like I'm an Executive*    |
-| ห้องปฏิบัติการ 02 - กระบวนงานหลายตัวแทน | [Lab 02](../workshop/lab02-multi-agent/README.md)                                | ห้องปฏิบัติการแบบลงมือทำ: สร้างกระบวนการทำงาน *Resume to Job Fit Evaluator* แบบ 4 ตัวแทน     |
-| สาธิต 1: Executive Agent             | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                                              | สาธิตห้อง 01: แปลศัพท์เทคนิคเป็นสรุปสำหรับผู้บริหาร                                        |
-| สาธิต 2: Resume to Job Fit Evaluator | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | สาธิตห้อง 02: กระบวนงาน 4 ตัวแทนที่ประเมินความเหมาะสมของเรซูเม่กับงานและสร้างคำแนะนำ     |
+| ชุดสไลด์เวิร์กช็อป           | [ชุดสไลด์เวิร์กช็อป](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | สไลด์นำเสนอสำหรับเวิร์กช็อปนี้ พร้อมบันทึกสำหรับผู้นำเสนอและวิดีโอสาธิตที่ฝังไว้        |
+| วิดีโอบันทึกการดำเนินเซสชัน    | _ผู้ดูแลจะเป็นผู้จัดเตรียม_                                               | วิดีโอบันทึกช่วงแนะนำเวิร์กช็อปและการอธิบายสไลด์                                              |
+| วิดีโอบันทึกเวิร์กช็อปตั้งแต่ต้นจนจบ | _ผู้ดูแลจะเป็นผู้จัดเตรียม_                                               | วิดีโอบันทึกแล็บทั้งสองรายการตั้งแต่ต้นจนจบ ในมุมมองของผู้เรียน                              |
+| เอกสารประกอบเวิร์กช็อป        | [ที่เก็บโค้ด](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | ที่เก็บซอร์สโค้ด, README ของแล็บ และโมดูลแบบทีละขั้นตอน                                       |
+| แล็บ 01 - เอเจนต์เดี่ยว         | [แล็บ 01](../workshop/lab01-single-agent/README.md)                               | แล็บภาคปฏิบัติ: สร้าง ทดสอบ และปรับใช้ *อธิบายให้ผู้บริหารเข้าใจ* เอเจนต์ที่โฮสต์     |
+| แล็บ 02 - เวิร์กโฟลว์หลายเอเจนต์ | [แล็บ 02](../workshop/lab02-multi-agent/README.md)                                | แล็บภาคปฏิบัติ: สร้าง *ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน* แบบเวิร์กโฟลว์                     |
+| สาธิต 1: Executive Agent             | [เอเจนต์ Lab01](../../../workshop/lab01-single-agent/agent)                                              | สาธิตแล็บ 01: แปลงศัพท์เทคนิคให้เป็นบทสรุปสำหรับผู้บริหาร                          |
+| สาธิต 2: ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | สาธิตแล็บ 02: เวิร์กโฟลว์ 4 เอเจนต์ที่ให้คะแนนความเหมาะสมระหว่างเรซูเม่กับงานและสร้างคำแนะนำ     |
 
-> **หมายเหตุสำหรับผู้ฝึกสอน:** จะมีการเพิ่มลิงก์สไลด์และวิดีโอเมื่อบันทึกเสร็จสมบูรณ์ จนกว่าจะถึงเวลานั้น ให้ติดต่อผู้ดูแล (ดูที่ [ติดต่อ](#ช่องทางติดต่อ)) เพื่อขอไฟล์ล่าสุด
+> **หมายเหตุสำหรับผู้ฝึกอบรม:** เราจะเพิ่มลิงก์ชุดสไลด์และวิดีโอเมื่อเผยแพร่การบันทึกแล้ว ระหว่างนี้ โปรดส่งข้อความถึงผู้ดูแล (ดู [รายชื่อผู้ติดต่อ](#contacts)) เพื่อรับไฟล์ล่าสุด
 
 ---
 
-## เริ่มต้น
+## เริ่มต้นใช้งาน
 
-เวิร์กช็อปนี้สอนนักพัฒนาวิธีสร้าง ทดสอบ และปรับใช้ตัวแทน AI ไปยัง **บริการ Microsoft Foundry Agent** ในฐานะ **Hosted Agents** โดยใช้ VS Code ทั้งหมด ผ่านส่วนขยาย **Microsoft Foundry Toolkit**
+เวิร์กช็อปนี้สอนนักพัฒนาให้สร้าง ทดสอบ และปรับใช้เอเจนต์ AI กับ **Microsoft Foundry Agent Service** ในรูปแบบ **Hosted Agents** ทั้งหมดจาก VS Code โดยใช้ส่วนขยาย **Microsoft Foundry Toolkit** ส่วนขยาย
 
-เวิร์กช็อปแบ่งเป็นหลายส่วนรวมทั้งสไลด์, **2 การสาธิตสด**, และ **2 ห้องปฏิบัติการแบบลงมือทำ**
+เวิร์กช็อปแบ่งออกเป็นหลายส่วน ซึ่งประกอบด้วยสไลด์ **การสาธิตสด 2 รายการ**, และ **แล็บภาคปฏิบัติ 2 รายการ**.
 
-### เวลา
+### การจัดสรรเวลา
 
-#### การสอนเต็มรูปแบบ (ประมาณ 2 ชั่วโมง)
+#### การดำเนินการเต็มรูปแบบ (ประมาณ 2 ชั่วโมง)
 
-| เวลา           | คำอธิบาย                                                          |
+| เวลา            | คำอธิบาย                                                          |
 |-----------------|----------------------------------------------------------------------|
-| 0:00 - 10:00    | บทนำ: Hosted Agents, Foundry Agent Service, และ toolkit             |
-| 10:00 - 20:00   | สาธิต: Executive Agent ตั้งแต่ต้นจนจบ                            |
-| 20:00 - 60:00   | ห้องปฏิบัติการ 01 - ตัวแทนเดียว (สร้าง ทดสอบในเครื่อง ปรับใช้ สนามทดลอง) |
-| 60:00 - 110:00  | ห้องปฏิบัติการ 02 - กระบวนงานหลายตัวแทน (Resume to Job Fit Evaluator) |
-| 110:00 - 120:00 | สรุป ถาม-ตอบ และแหล่งความรู้เพิ่มเติม                              |
+| 0:00 - 10:00    | บทนำ: hosted agents, Foundry Agent Service และ toolkit         |
+| 10:00 - 20:00   | สาธิต: Executive Agent ตั้งแต่ต้นจนจบ                                     |
+| 20:00 - 60:00   | แล็บ 01 - เอเจนต์เดี่ยว (สร้าง ทดสอบในเครื่อง ปรับใช้ และทดลองใน playground)     |
+| 60:00 - 110:00  | แล็บ 02 - เวิร์กโฟลว์หลายเอเจนต์ (ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน)         |
+| 110:00 - 120:00 | สรุป ตอบคำถาม และแหล่งข้อมูลเพื่อเรียนรู้ต่อ                       |
 
-#### การสอนแบบย่อ (ประมาณ 75 นาที)
+#### การดำเนินการแบบย่อ (ประมาณ 75 นาที)
 
-| เวลา          | คำอธิบาย                                                   |
+| เวลา          | คำอธิบาย                                                  |
 |---------------|--------------------------------------------------------------|
-| 0:00 - 10:00  | บทนำและภาพรวม                                             |
-| 10:00 - 20:00 | สาธิต: Executive Agent                                     |
-| 20:00 - 70:00 | เฉพาะห้องปฏิบัติการ 01 (แนะนำให้ผู้เข้าร่วมทำห้องปฏิบัติการ 02 เอง) |
-| 70:00 - 75:00 | สรุปและถาม-ตอบ                                            |
+| 0:00 - 10:00  | บทนำและภาพรวม                                           |
+| 10:00 - 20:00 | สาธิต: Executive Agent                                        |
+| 20:00 - 70:00 | เฉพาะแล็บ 01 (แนะนำให้ผู้เข้าร่วมทำแล็บ 02 ด้วยตนเองตามจังหวะที่สะดวก)        |
+| 70:00 - 75:00 | สรุปและตอบคำถาม                                              |
 
 ### การเตรียมตัว
 
-| ทรัพยากร                       | ลิงก์                                                                                          | คำอธิบาย                                       |
+| แหล่งข้อมูล                       | ลิงก์                                                                                          | คำอธิบาย                                       |
 |--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
-| เอกสารเวิร์กช็อป         | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | เอกสารและแหล่งที่มาของเวิร์กช็อป                 |
-| คู่มือห้องปฏิบัติการ 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | ห้องปฏิบัติการแบบเอเย่นต์เดียว                   |
-| คู่มือห้องปฏิบัติการ 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | ห้องปฏิบัติการแบบกระบวนงานหลายตัวแทน            |
-| รายการตรวจสอบข้อกำหนด        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | เครื่องมือ บัญชี และการเข้าถึง Azure ที่จำเป็น     |
-| เริ่มต้นอย่างรวดเร็วของ Hosted Agents (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | คำแนะนำอย่างเป็นทางการสำหรับการปรับใช้ hosted agent ด้วย `azd` |
-| ความพร้อมใช้งานของภูมิภาคสำหรับ Hosted Agents | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | ภูมิภาคที่รองรับ hosted agents (ตัวอย่าง)          |
+| เอกสารประกอบเวิร์กช็อป         | [ที่เก็บโค้ด](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | เอกสารประกอบเวิร์กช็อปและซอร์สโค้ด                 |
+| คำแนะนำแล็บ 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | แล็บภาคปฏิบัติ: เอเจนต์โฮสต์เดี่ยว                 |
+| คำแนะนำแล็บ 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | แล็บภาคปฏิบัติ: เวิร์กโฟลว์หลายเอเจนต์                |
+| รายการตรวจสอบข้อกำหนดเบื้องต้น        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | เครื่องมือ บัญชี และสิทธิ์เข้าถึง Azure ที่จำเป็น        |
+| คู่มือเริ่มต้นใช้งาน hosted agents (azd) | [เรียนรู้](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | คู่มือเริ่มต้นใช้งานอย่างเป็นทางการสำหรับการปรับใช้ hosted agent ด้วย `azd` |
+| ภูมิภาคที่รองรับ hosted agents | [เรียนรู้](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | ภูมิภาคที่รองรับ hosted agents (รุ่นตัวอย่าง)     |
 
-### ข้อกำหนดสำหรับผู้ฝึกสอน
+### ข้อกำหนดเบื้องต้นสำหรับผู้ฝึกอบรม
 
-ก่อนสอน ให้แน่ใจว่าคุณมี:
+ก่อนดำเนินการ โปรดตรวจสอบว่าคุณมี:
 
-- **บัญชีสมาชิก Azure** ที่มีสิทธิ์สร้างทรัพยากร (Owner หรือ Contributor ในกลุ่มทรัพยากร)
-- การเข้าถึง **โปรเจกต์ Microsoft Foundry** ใน [ภูมิภาคที่รองรับ hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)
-- โควต้า สำหรับ **gpt-4.1** (หรือ **gpt-4.1-mini**) ในโปรเจกต์ Foundry ของคุณ
-- เครื่องมือดังต่อไปนี้ที่ติดตั้งไว้:
+- การสมัครใช้งาน **Azure** ที่มีสิทธิ์สร้างทรัพยากร (บทบาท Owner หรือ Contributor ในกลุ่มทรัพยากร).
+- สิทธิ์เข้าถึง **โปรเจกต์ Microsoft Foundry** ใน [ภูมิภาคที่รองรับ hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- โควตาสำหรับ **gpt-4.1** (หรือ **gpt-4.1-mini**) ในโปรเจกต์ Foundry ของคุณ
+- เครื่องมือต่อไปนี้ที่ติดตั้งแล้ว:
   - [Visual Studio Code](https://code.visualstudio.com/)
   - [ส่วนขยาย Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/) (อ็อปชัน)
-  - Python 3.10 ขึ้นไป
+  - [Docker Desktop](https://www.docker.com/) (ไม่บังคับ)
+  - Python 3.12 หรือใหม่กว่า
 
-รัน [เริ่มต้นอย่างรวดเร็วของ Hosted agents ด้วย `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) อย่างน้อยหนึ่งครั้งก่อนสอน เพื่อให้มีโปรเจกต์ Foundry, การปรับใช้โมเดล และ Azure Container Registry ที่ทราบว่าทำงานได้ดี เผื่อผู้เรียนติดขัด
+เรียกใช้ [คู่มือเริ่มต้นใช้งาน hosted agents ด้วย `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) อย่างน้อยหนึ่งครั้งก่อนดำเนินการ เพื่อให้คุณมีโปรเจกต์ Foundry การปรับใช้โมเดล และ Azure Container Registry ที่ตรวจสอบแล้วว่าใช้งานได้ สำหรับใช้อ้างอิงหากผู้เรียนติดขัด
 
 ---
 
-## การเดินผ่านสไลด์
+## อธิบายสไลด์
 
-สไลด์เดินตามลำดับเดียวกับห้องปฏิบัติการ ข้อเสนอแนะประเด็นพูดสำหรับแต่ละส่วน:
+ชุดสไลด์ดำเนินไปตามลำดับเดียวกับแล็บ ประเด็นที่แนะนำให้พูดถึงในแต่ละส่วนมีดังนี้:
 
-| ส่วน                     | ข้อความสำคัญ                                                                                                  |
+| ส่วน                     | ใจความสำคัญ                                                                                                  |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------|
-| ชื่อเรื่องและวาระการประชุม            | กำหนดกรอบเวิร์กช็อปเป็น *VS Code ไป Foundry* โดยไม่ต้องสลับพอร์ทัล                                   |
-| ทำไมต้อง hosted agents?          | รันไทม์ที่จัดการ, ปรับใช้จาก ACR, API `/responses` ที่เข้ากันกับ OpenAI, กำหนดขอบเขตโปรเจกต์ Foundry       |
-| แผนผังสถาปัตยกรรม        | เดินผ่าน [README สถาปัตยกรรม](../README.md#architecture): โครงสร้าง, Inspector, ACR, Agent Service           |
-| โครงสร้างตัวแทนที่โฮสต์   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - ไฟล์แต่ละไฟล์ทำอะไร                             |
-| สาธิตสด: Executive Agent  | สลับไป VS Code และรันเดโม [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) ตั้งแต่ต้นจนจบ (ดู [สาธิต 1](#สาธิต-1-executive-agent)) |
-| สาธิตสด: Resume to Job Fit Evaluator | สลับไป VS Code และรันเดโม 4 ตัวแทน [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) (ดู [สาธิต 2](#สาธิต-2-resume-to-job-fit-evaluator)) |
-| สรุปห้องปฏิบัติการ 01                | ส่งต่อให้ผู้เรียน ดูที่ [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md) |
-| รูปแบบตัวแทนหลายตัว              | ต่อเนื่อง เทียบกับพร้อมกัน เทียบกับส่งต่อ - ดูตัวอย่างก่อนห้องปฏิบัติการ 02 เริ่ม                        |
-| สรุปห้องปฏิบัติการ 02                | ส่งต่อให้ผู้เรียน ดูที่ [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md) |
-| สรุปและแหล่งข้อมูลเพิ่มเติม       | ลิงก์เรียนต่อจากส่วน [แหล่งข้อมูลเพิ่มเติม](#แหล่งข้อมูลเพิ่มเติม)                                      |
+| ชื่อเรื่องและกำหนดการ            | วางกรอบให้เวิร์กช็อปเป็นการเปลี่ยนจาก *VS Code ไปยัง Foundry* โดยไม่ต้องสลับไปใช้พอร์ทัล                                |
+| เหตุใดจึงใช้ hosted agents?          | รันไทม์ที่มีการจัดการ การปรับใช้ผ่าน ACR และ API ที่เข้ากันได้กับ OpenAI `/responses` โดยจำกัดขอบเขตไว้ในโปรเจกต์ Foundry        |
+| แผนภาพสถาปัตยกรรม        | อธิบาย [สถาปัตยกรรมใน README](../README.md#architecture): scaffold, Inspector, ACR และ Agent Service   |
+| องค์ประกอบของ hosted agent   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - อธิบายหน้าที่ของแต่ละไฟล์                              |
+| สาธิตสด: Executive Agent  | สลับไปที่ VS Code แล้วเรียกใช้ [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) การสาธิตตั้งแต่ต้นจนจบ (ดู [สาธิต 1](#demo-1-executive-agent)). |
+| สาธิตสด: ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน | สลับไปที่ VS Code แล้วเรียกใช้ [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) การสาธิต 4 เอเจนต์ (ดู [สาธิต 2](#demo-2-resume-to-job-fit-evaluator)). |
+| แนะนำแล็บ 01                | ส่งต่อให้ผู้เรียน ชี้ไปที่ [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| รูปแบบหลายเอเจนต์        | แบบลำดับต่อเนื่อง เทียบกับแบบทำงานพร้อมกัน และการส่งต่องาน - เกริ่นก่อนเริ่มแล็บ 02                                           |
+| แนะนำแล็บ 02                | ส่งต่อให้ผู้เรียน ชี้ไปที่ [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| สรุปและแหล่งข้อมูล       | ลิงก์สำหรับเรียนรู้ต่อจากส่วน [แหล่งข้อมูลเพิ่มเติม](#additional-resources) ส่วน                      |
 
 ---
 
 ## การสาธิต
 
-การสาธิตสดสองรายการถูกรวมในการสอน ให้จัดเวลาให้แต่ละรายการ 10 นาที
+การดำเนินเซสชันมีการสาธิตสดสองรายการ จัดสรรเวลาให้แต่ละรายการ 10 นาที
 
-| สาธิต | ห้องปฏิบัติการ | ไฟล์ | สิ่งที่จะแสดง |
+| การสาธิต | แล็บ | ไฟล์ | สิ่งที่ควรแสดง |
 |------|-----|-------|--------------|
-| Executive Agent | ห้อง 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | ตัวแทนที่โฮสต์เดียว; แปลศัพท์เทคนิคเป็นสรุปสำหรับผู้บริหาร |
-| Resume to Job Fit Evaluator | ห้อง 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | การประสานงาน 4 ตัวแทน; ประเมินความเหมาะสมเรซูเม่กับงานและสร้างคำแนะนำ |
+| Executive Agent | แล็บ 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | เอเจนต์โฮสต์เดี่ยว; แปลงศัพท์เทคนิคให้เป็นบทสรุปสำหรับผู้บริหาร |
+| ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน | แล็บ 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | การประสานงาน 4 เอเจนต์; ให้คะแนนความเหมาะสมระหว่างเรซูเม่กับงานและสร้างคำแนะนำ |
 
 ### สาธิต 1: Executive Agent
 
-ตัวแทนอิสระใน [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) ใช้การนี้สาธิต 10 นาทีก่อนห้องปฏิบัติการ 01
+เอเจนต์แบบ standalone ใน [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). ใช้สาธิตนี้เป็นเวลา 10 นาทีก่อนเริ่มแล็บ 01
 
-1. เปิด [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) และเดินผ่านคำนิยามของตัวแทน (ระบบพรอมต์, โมเดล, เฟรมเวิร์ก)
-2. กด `F5` เพื่อเปิด **Agent Inspector** บนเครื่องของคุณ
-3. วางพรอมต์ตัวอย่างจาก [README](../README.md#see-it-in-action) และแสดงผลตอบกลับสรุปสำหรับผู้บริหาร
-4. แสดง [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) และ [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) เพื่ออธิบายสิ่งที่ใช้ในการปรับใช้
-5. สาธิตขั้นตอนการปรับใช้ (สั่ง Docker build, ดันไป ACR, สร้าง hosted agent) โดยไม่ต้องรอจนเสร็จสมบูรณ์
+1. เปิด [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) แล้วอธิบายคำจำกัดความของเอเจนต์ (พรอมต์ระบบ โมเดล เฟรมเวิร์ก).
+2. กด `F5` เพื่อเปิด **Agent Inspector** ในเครื่อง
+3. วางพรอมต์ตัวอย่างจาก [README](../README.md#see-it-in-action) แล้วแสดงคำตอบในรูปแบบบทสรุปสำหรับผู้บริหาร
+4. แสดง [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) และ [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) เพื่ออธิบายอาร์ติแฟกต์สำหรับการปรับใช้
+5. สาธิตขั้นตอนการปรับใช้ (สร้าง Docker, ส่งไปยัง ACR และสร้าง hosted agent) โดยไม่ต้องรอให้เสร็จ
 
-### สาธิต 2: Resume to Job Fit Evaluator
+### สาธิต 2: ตัวประเมินความเหมาะสมระหว่างเรซูเม่กับงาน
 
-กระบวนงาน 4 ตัวแทนใน [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ใช้การนี้สาธิต 10 นาทีก่อนห้องปฏิบัติการ 02
+เวิร์กโฟลว์ 4 เอเจนต์ใน [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). ใช้สาธิตนี้เป็นเวลา 10 นาทีก่อนเริ่มแล็บ 02
 
-1. เปิด [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) และแสดงการเชื่อมต่อของตัวแทนทั้งสี่ในการจัดลำดับดำเนินงาน
-2. กด `F5` เพื่อเปิด **Agent Inspector** สำหรับกระบวนงานหลายตัวแทน
-3. วางคำอธิบายงานสั้นและเรซูเม่ตัวอย่างในแชทของ Inspector
-4. เดินผ่านขั้นตอนทั้งสี่: ตัวแยกเรซูเม่, ตัวดึงข้อมูลความต้องการงาน, ตัวประเมินความเหมาะสม, และตัวเขียนคำแนะนำ
-5. ชี้ให้เห็นว่าผลลัพธ์ของแต่ละตัวแทนย่อยกลายเป็นบริบทสำหรับตัวแทนถัดไป โดยเน้นรูปแบบการส่งต่อ
-6. แสดง [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) เพื่อเปรียบเทียบกับตัวแทนนักเดียวจากสาธิต 1
-
----
-
-## เคล็ดลับการสอน
-
-- **ตั้งความคาดหวังแต่เนิ่น ๆ** Hosted agents ยังเป็นรุ่นพรีวิว - แจ้งข้อจำกัดภูมิภาคและโควต้าให้เข้าใจก่อน เพื่อไม่ให้ผู้เข้าร่วมงานตกใจระหว่างทำห้องปฏิบัติการ
-- **รันงานตรวจสอบข้อกำหนดก่อน** ทั้งสองห้องปฏิบัติการมาพร้อมกับงาน `Validate prerequisites` ใน VS Code - ให้ผู้เข้าร่วมรันก่อนเขียนโค้ดใด ๆ
-- **แสดง Agent Inspector ไว้เสมอ** ช่วงเวลาที่เข้าใจมากที่สุดคือเมื่อผู้เรียนเห็นแสงตอบกลับจาก `/responses` ในเครื่องของตนเอง
-- **เตรียมโปรเจกต์สำรอง** หากโปรเจกต์ Foundry ของผู้เรียนชนข้อจำกัดโควต้า แบ่งปันโปรเจกต์ที่เตรียมไว้ล่วงหน้าสำหรับขั้นตอนการปรับใช้แทนการบล็อกห้อง
-- **จับคู่ผู้เข้าร่วม** ห้องปฏิบัติการ 02 (หลายตัวแทน) ง่ายขึ้นมากเมื่อผู้เรียนได้พูดคุยและวางแผนการทำงานกับเพื่อนคู่หู
-- **ใช้โมดูลเอกสารเป็นจุดพัก** โฟลเดอร์ `docs/` ของแต่ละห้องปฏิบัติการแบ่งเป็น 8 โมดูลหมายเลข - ใช้เป็นช่วงพักตามธรรมชาติ
-- **ดึงภาพ Docker พื้นฐานล่วงหน้า** บนเครื่องที่ใช้ร่วมกันในห้องปฏิบัติการเพื่อหลีกเลี่ยงข้อจำกัดอัตราการเข้าถึงรีจิสทรี
+1. เปิด [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) แล้วแสดงวิธีเชื่อมต่อเอเจนต์ทั้งสี่เข้าด้วยกันในการประสานงานแบบลำดับต่อเนื่อง
+2. กด `F5` เพื่อเปิด **Agent Inspector** สำหรับเวิร์กโฟลว์หลายเอเจนต์
+3. วางคำอธิบายงานสั้น ๆ และเรซูเม่ตัวอย่างในแชตของ Inspector
+4. อธิบายไปตามกระบวนการของเอเจนต์ทั้งสี่ ได้แก่ ตัวแยกวิเคราะห์เรซูเม่ ตัวแยกข้อกำหนดของงาน ตัวให้คะแนนความเหมาะสม และตัวเขียนคำแนะนำ
+5. ชี้ให้เห็นว่าเอาต์พุตของเอเจนต์ย่อยแต่ละตัวกลายเป็นบริบทของเอเจนต์ตัวถัดไปอย่างไร เพื่อเน้นรูปแบบการส่งต่องาน
+6. แสดง [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) เพื่อเปรียบเทียบกับรูปแบบเอเจนต์เดี่ยวจากสาธิต 1
 
 ---
 
-## การแก้ไขปัญหาระหว่างสอน
+## เคล็ดลับในการดำเนินเซสชัน
 
-| อาการ                                     | สิ่งแรกที่ควรลอง                                                                                        |
+- **กำหนดความคาดหวังตั้งแต่เนิ่น ๆ.** hosted agents ยังเป็นรุ่นตัวอย่าง - แจ้งข้อจำกัดด้านภูมิภาคและโควตาล่วงหน้า เพื่อไม่ให้ผู้เข้าร่วมประหลาดใจระหว่างทำแล็บ
+- **เรียกใช้งานข้อกำหนดเบื้องต้นก่อน.** แล็บทั้งสองมี `Validate prerequisites` งาน VS Code - ให้ผู้เข้าร่วมเรียกใช้ก่อนเขียนโค้ดใด ๆ
+- **เปิด Agent Inspector ไว้ให้เห็น.** ช่วงที่ผู้เรียนร้องอ๋อส่วนใหญ่มักเกิดขึ้นเมื่อเห็นการทำงานแบบ `/responses` ไป-กลับในเครื่องปรากฏขึ้น
+- **เตรียมโปรเจกต์สำรองไว้.** หากโปรเจกต์ Foundry ของผู้เรียนชนข้อจำกัดด้านโควตา ให้แชร์โปรเจกต์ที่เตรียมไว้ล่วงหน้าสำหรับขั้นตอนการปรับใช้ แทนการให้ทั้งห้องต้องรอ
+- **จัดผู้เข้าร่วมทำงานเป็นคู่.** แล็บ 02 (แบบหลายเอเจนต์) จะทำได้ง่ายขึ้นอย่างเห็นได้ชัดเมื่อผู้เรียนพูดคุยเรื่องการประสานงานกับคู่ของตน
+- **ใช้โมดูลเอกสารเป็นจุดตรวจสอบ.** โฟลเดอร์ของแต่ละแล็บ `docs/` แบ่งเป็นโมดูลที่มีหมายเลขกำกับ - ใช้เป็นจุดพักตามธรรมชาติ
+- **ดึงอิมเมจ Docker พื้นฐานไว้ล่วงหน้า** ในเครื่องที่ใช้ทำแล็บร่วมกัน เพื่อหลีกเลี่ยงการจำกัดอัตราการเข้าถึงรีจิสทรี
+
+---
+
+## การแก้ไขปัญหาระหว่างดำเนินเซสชัน
+
+| อาการ                                      | สิ่งแรกที่ควรลอง                                                                                       |
 |----------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| Agent Inspector เชื่อมต่อไม่ได้               | ยืนยันว่าพอร์ต `8088` ว่าง และงาน `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server` กำลังทำงาน     |
-| ดีบักเกอร์แนบการดีบักไม่ติด                     | ตรวจสอบว่าพอร์ต `5679` ว่าง; รีสตาร์ท VS Code หาก `debugpy` ผูกพอร์ตแล้ว                             |
-| `azd up` ล้มเหลวด้วยข้อผิดพลาดการยืนยันตัวตน    | รัน `az login` และ `azd auth login` และตรวจสอบให้แน่ใจว่าเลือก tenant ถูกต้อง                        |
-| การปรับใช้ค้างที่การดันไป ACR                | ตรวจสอบว่า Docker Desktop กำลังทำงานและผู้ใช้มีสิทธิ์ `AcrPush` บนรีจิสทรี                           |
-| โมเดลตอบกลับ 404 / deployment-not-found     | ชื่อการปรับใช้โมเดลใน `agent.yaml` ต้องตรงกับชื่อการปรับใช้ในโปรเจกต์ Foundry                       |
-| ตัวแทนโฮสต์ติดอยู่ในสถานะ `Provisioning`         | ตรวจสอบว่าโซนโปรเจกต์ [รองรับตัวแทนโฮสต์](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) และมีโควต้าเหลือใช้งานหรือไม่ |
-| Playground ส่งกลับ 401                       | ลงชื่อเข้าใช้ส่วนขยาย Foundry ใหม่จากแถบกิจกรรม VS Code                                     |
+| Agent Inspector เชื่อมต่อไม่ได้               | ตรวจสอบว่าพอร์ต `8088` ว่างอยู่ และ `Run Agent HTTP Server` งานกำลังทำงาน               |
+| ดีบักเกอร์แนบการทำงานไม่สำเร็จ                     | ตรวจสอบว่าพอร์ต `5679` ว่างอยู่; เริ่ม VS Code ใหม่หาก `debugpy` ถูกใช้งานอยู่แล้ว                           |
+| `azd up` เกิดข้อผิดพลาดในการยืนยันตัวตน               | เรียกใช้ `az login` และ `azd auth login`, ตรวจสอบว่าเลือก tenant ที่ถูกต้องแล้ว                              |
+| การปรับใช้ค้างอยู่ที่ขั้นตอนส่งไปยัง ACR                 | ตรวจสอบว่า Docker Desktop กำลังทำงาน และผู้ใช้มีสิทธิ์ `AcrPush` ในรีจิสทรี                              |
+| โมเดลส่งกลับ 404 / deployment-not-found     | ชื่อการปรับใช้โมเดลใน `agent.yaml` ต้องตรงกับการปรับใช้ในโปรเจกต์ Foundry              |
+| hosted agent ค้างอยู่ในสถานะ `Provisioning`         | ตรวจสอบว่าภูมิภาคของโปรเจกต์ [รองรับ hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) และมีโควตาเหลืออยู่ |
+| Playground ส่งกลับ 401                       | ยืนยันตัวตนส่วนขยาย Foundry อีกครั้งจากแถบกิจกรรมของ VS Code                                     |
 
-สำหรับคำแนะนำเชิงลึกเพิ่มเติม ทุกห้องปฏิบัติการจะมาพร้อมเอกสาร `08-troubleshooting.md` ของตนเอง - ส่งลิงก์ไปยังผู้เรียน:
+หากต้องการคำแนะนำเพิ่มเติม แล็บแต่ละรายการมี `08-troubleshooting.md` เอกสารของตนเอง - ส่งลิงก์ให้ผู้เรียน:
 
-- ห้องปฏิบัติการ 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
-- ห้องปฏิบัติการ 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
+- แล็บ 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
+- แล็บ 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
-## การปรับแต่งเซสชันนี้
+## ปรับแต่งเซสชันนี้
 
-คุณสามารถปรับเวิร์กช็อปให้เหมาะกับกลุ่มเป้าหมายของคุณได้ ตัวอย่างรูปแบบยอดนิยม:
+คุณสามารถปรับเวิร์กช็อปให้เหมาะกับผู้เข้าร่วมได้ รูปแบบที่ปรับบ่อยมีดังนี้:
 
-- **กลุ่มผู้ชมแบ็คเอนด์:** ให้เวลาเพิ่มเติมกับ `agent.yaml`, Docker และ ACR; ลดเวลาการสาธิต playground ลง
-- **กลุ่มนักพัฒนาประชาชน:** อยู่ในส่วนขยาย Foundry UI เพื่อการสร้างสรรค์โครงสร้าง; ลดขั้นตอน CLI
-- **เซสชันเดี่ยว 60 นาที:** นำเสนอแนะนำ, สาธิต และเฉพาะห้องทดลอง 01 เท่านั้น
-- **รูปแบบเวิร์กช็อปอย่างเดียว (ไม่มีสไลด์):** เปิด README ของทั้งสองห้องทดลองและใช้เป็นสคริปต์หลัก
+- **กลุ่มผู้เข้าร่วมสาย Backend:** ใช้เวลากับ `agent.yaml`, Docker และ ACR ให้มากขึ้น; ลดเวลาสาธิต playground
+- **กลุ่มผู้เข้าร่วมสาย Citizen Developer:** ใช้ UI ของส่วนขยาย Foundry ในการสร้างโครงตั้งต้น; ลดขั้นตอน CLI
+- **ช่วงเวลา 60 นาทีในแทร็กเดียว:** ดำเนินเฉพาะบทนำ การสาธิต และแล็บ 01
+- **สำหรับเวิร์กช็อปเท่านั้น (ไม่มีสไลด์) รูปแบบ:** เปิดไฟล์ README ของแล็บทั้งสองไฟล์ แล้วใช้เป็นสคริปต์หลัก
 
-หากคุณขยายห้องปฏิบัติการ โปรดส่งการเปลี่ยนแปลงผ่าน PR เพื่อให้ผู้สอนคนอื่นได้รับประโยชน์
+หากคุณปรับปรุงแล็บ โปรดส่งการเปลี่ยนแปลงกลับมาผ่าน PR เพื่อให้ผู้ฝึกสอนคนอื่นได้รับประโยชน์ด้วย
 
 ---
 
 ## แหล่งข้อมูลเพิ่มเติม
 
-- [เอกสาร Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
-- [ภาพรวมตัวแทนโฮสต์](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [เริ่มต้นอย่างรวดเร็ว: ติดตั้งตัวแทนโฮสต์ตัวแรกของคุณ (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [วิธีการติดตั้งตัวแทนโฮสต์](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
-- [Microsoft Foundry Toolkit สำหรับ VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [เอกสารประกอบของ Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
+- [ภาพรวมของเอเจนต์ที่โฮสต์](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [เริ่มต้นอย่างรวดเร็ว: ปรับใช้เอเจนต์ที่โฮสต์ตัวแรกของคุณ (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [ปรับใช้เอเจนต์ที่โฮสต์ (วิธีใช้)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
-## ช่องทางติดต่อ
+## ผู้ติดต่อ
 
-หากคุณมีคำถามเกี่ยวกับการจัดการเซสชันนี้ กรุณาเปิดประเด็นใน [ที่เก็บเวิร์กช็อป](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) และติดแท็กผู้ดูแล
+หากมีคำถามเกี่ยวกับการจัดเซสชันนี้ โปรดเปิด issue ใน [ที่เก็บเวิร์กช็อป](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) และแท็กผู้ดูแล
 
 | บทบาท                | ชื่อ           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|
-| ผู้ดูแล / ติดต่อ   | Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+| ผู้ดูแล / ผู้ติดต่อ| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

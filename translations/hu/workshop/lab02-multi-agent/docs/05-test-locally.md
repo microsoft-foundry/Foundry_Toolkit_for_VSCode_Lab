@@ -2,62 +2,63 @@
 
 ⏱️ ~15 perc
 
-Ebben a modulban helyben futtatod a többügynökös munkafolyamatot, teszteled az Agent Inspectort, és ellenőrzöd, hogy mind a négy ügynök és az MCP eszköz helyesen működik-e a telepítés előtt.
+Ebben a modulban helyben futtatod a többügynökös munkafolyamatot, az Agent Inspectorral teszteled, és ellenőrzöd, hogy mind a négy ügynök, valamint az MCP eszköz helyesen működnek, mielőtt telepítenéd őket.
 
 ---
 
 ## 1. lépés: Indítsd el az ügynök szervert
 
-### A lehetőség: VS Code feladat használata (ajánlott)
+### A lehetőség: VS Code feladattal (ajánlott)
 
-1. Nyisd meg a `workshop/lab02-multi-agent/PersonalCareerCopilot/` mappát VS Code könyvtárként.
-2. Nyomd meg a `Ctrl+Shift+P` → írd be **Tasks: Run Task** → válaszd ki a **Run Agent HTTP Server**-t.
-3. A feladat elindítja a szervert a debugpy csatlakoztatásával a `5679` porton, és az ügynököt a `8088` porton.
-4. Várj, amíg a kimenet megjeleníti:
+1. Nyisd meg `workshop/lab02-multi-agent/PersonalCareerCopilot/`-t, mint VS Code mappádat.
+2. Nyomd meg `Ctrl+Shift+P` → gépeld be **Tasks: Run Task** → válaszd a **Run Agent HTTP Server**-t.
+3. A feladat elindítja a szervert, debugpy csatlakoztatva a `5679` porton, és az ügynök a `8088` porton.
+4. Várd meg, amíg a kimenet megjeleníti az indítási üzenetet, majd a szerver saját készenléti üzenetét (közben más napló sorok jelennek meg):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### B lehetőség: F5 használata (debug mód)
+### B lehetőség: F5 használata (hibakereső mód)
 
-1. Nyomd meg az `F5` gombot → válaszd a **Debug Local Agent HTTP Server**-t.
-2. A szerver teljes töréspont támogatással indul – hasznos az MCP válaszok vagy az ügynök kimenetek vizsgálatához.
+1. Nyomd meg `F5` → válaszd a **Debug Local Agent HTTP Server**-t.
+2. A szerver teljes töréspont támogatással indul – hasznos MCP válaszok vagy ügynök kimenetek vizsgálatához.
 
 ---
 
 ## 2. lépés: Nyisd meg az Agent Inspectort
 
-1. Nyomd meg a `Ctrl+Shift+P` → írd be **Foundry Toolkit: Open Agent Inspector**.
-2. Az Agent Inspector megnyílik egy VS Code panelként, amely a `http://localhost:8088`-hez csatlakozik.
-3. Látnod kell az ügynök felületet, készen az üzenetek fogadására.
+1. Nyomd meg `Ctrl+Shift+P` → gépeld be **Foundry Toolkit: Open Agent Inspector**.
+2. Az Agent Inspector megnyílik, VS Code panelként, csatlakozva `http://localhost:8088`-hoz.
+3. Látni fogod, hogy az ügynök felület készen áll az üzenetek fogadására.
 
-![Agent Inspector open and ready - Playground shows the welcome prompt](../../../../../translated_images/hu/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector megnyitva és készen áll – Playground a köszöntő üzenetet mutatja](../../../../../translated_images/hu/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Ha az Agent Inspector nem nyílik meg:** Győződj meg róla, hogy a szerver teljesen elindult (látod a "Server running" naplót). Ha a 5679-es port foglalt, lásd [8. modul – Hibakeresés](08-troubleshooting.md).
+> **Ha az Agent Inspector nem nyílik meg:** Győződj meg róla, hogy a szerver teljesen elindult (látod a `Running on http://0.0.0.0:8088` naplót). Ha a 5679-es port foglalt, lásd a [8. modul – Hibakeresés](08-troubleshooting.md) részt.
 
 ---
 
 ## 2b. lépés: (Opcionális) Nyisd meg a Workflow Visualizert
 
-A Foundry Toolkit tartalmaz egy valós idejű **Workflow Visualizer**-t, amely megmutatja, hogyan lépnek interakcióba az ügynökök a gráf végrehajtása közben. Ez különösen hasznos a többügynökös hibakereséshez.
+A Foundry Toolkit valós idejű **Workflow Visualizert** tartalmaz, amely megmutatja, hogyan lépnek kölcsönhatásba az ügynökök a gráf végrehajtása során. Ez különösen hasznos többügynökös hibakereséshez.
 
-1. Nyomd meg a `Ctrl+Shift+P` → írd be **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Egy új VS Code fül nyílik meg, amely a végrehajtás élő gráfját mutatja.
-3. Amint üzeneteket küldesz az Agent Inspectorban, a visualizer automatikusan frissül – a zöld csomópontok a befejezett ügynököket jelzik, az animált élek pedig az adatok áramlását mutatják közöttük.
+1. Nyomd meg `Ctrl+Shift+P` → gépeld be **Foundry Toolkit: Open Visualizer for Hosted Agents**.
+2. Egy új VS Code fül nyílik meg, amely a futó végrehajtási gráfot mutatja.
+3. Ahogy üzeneteket küldesz az Agent Inspectorban, a visualizer automatikusan frissül – a zöld csomópontok jelzik a befejezett ügynököket, az animált élek pedig a közötük adatfolyamokat.
 
-> **Portütközés:** Ha a visualizer port már foglalt, módosítsd a VS Code beállításaiban → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Portütközés:** Ha a visualizer port már foglalt, változtasd meg a VS Code Beállításokban → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
 
 ---
 
-## 3. lépés: Futtasd a smoke teszteket
+## 3. lépés: Fuss végig alapvető teszteket
 
-Futtasd le ezt a három tesztet sorrendben. Mindegyik egyre több részt vizsgál a munkafolyamatból.
+Futtasd le ezt a két tesztet sorrendben. Mindegyik egyre több munkafolyamat elemet teszt.
 
-### Teszt 1: Alap önéletrajz + álláshirdetés
+### 1. teszt: Alapvető önéletrajz + munkaköri leírás
 
-Illeszd be az alábbi szöveget az Agent Inspectorba:
+Illeszd be a következőt az Agent Inspectorba:
 
 ```
 Resume:
@@ -77,31 +78,31 @@ Certifications: Azure Solutions Architect Expert preferred.
 
 **Várt kimeneti struktúra:**
 
-A válasznak sorban kell tartalmaznia a négy ügynök kimenetét:
+A válasznak az összes négy ügynök kimenetét kell tartalmaznia sorban:
 
-1. **Önéletrajz elemző kimenete** – Két címkézett szekció: `[PARSED RESUME]` (jelölt profil csoportosított készségekkel) és `[JOB DESCRIPTION PASS-THROUGH]` (szó szerint vett álláshirdetés szöveg, ami a JD Agentnek szól)
-2. **JD Agent kimenete** – Strukturált követelmények elkülönített szükséges és előnyös készségekkel
-3. **Matching Agent kimenete** – Illeszkedési pontszám (0-100) bontással, egyező készségek, hiányzó készségek, hiányosságok
-4. **Gap Analyzer kimenete** – Egyedi hiányosság kártyák minden hiányzó készséghez, Microsoft Learn URL-ekkel
+1. **Önéletrajz elemző kimenete** – Két felcímkézett szekció: `[PARSED RESUME]` (jelölt profilja csoportosított készségekkel) és `[JOB DESCRIPTION PASS-THROUGH]` (szó szerinti munkaköri leírás, ami a JD Agentnek ad inputot)
+2. **JD Agent kimenete** – Strukturált követelmények, elválasztva a kötelező és az előnyös készségekre
+3. **Matching Agent kimenete** – Illeszkedési pontszám (0-100) részletezéssel, egyező készségek, hiányzó készségek, hiátusok
+4. **Gap Analyzer kimenete** – Egyedi hiátuskártyák minden hiányzó készségről, mindegyik Microsoft Learn URL-ekkel
 
-![Agent Inspector showing complete response with fit score, gap cards, and Microsoft Learn URLs](../../../../../translated_images/hu/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector teljes választ mutat illeszkedési pontszámmal, hiátuskártyákkal és Microsoft Learn URL-ekkel](../../../../../translated_images/hu/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Agent Inspector response panel showing learning resources with Microsoft Learn links](../../../../../translated_images/hu/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Agent Inspector válasz panel tanulási forrásokkal Microsoft Learn linkekkel](../../../../../translated_images/hu/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### Amit a 1. tesztben ellenőrizz
+### Amit ellenőrizni kell az 1. tesztben
 
-| Ellenőrzés | Elvárt | Rendben? |
+| Ellenőrzés | Várt eredmény | Átment? |
 |-------|----------|-------|
-| A válasz tartalmaz illeszkedési pontszámot | 0-100 közötti szám bontással | |
-| Az egyező készségek listázva vannak | Python, CI/CD (részleges), stb. | |
-| A hiányzó készségek listázva vannak | Azure, Kubernetes, Terraform, stb. | |
-| Minden hiányzó készséghez van hiányosság kártya | Egy kártya készségenként | |
-| Microsoft Learn URL-ek szerepelnek | Valódi `learn.microsoft.com` linkek | |
-| Nincs hibajelzés a válaszban | Tiszta, strukturált kimenet | |
+| A válasz tartalmaz illeszkedési pontszámot | 0–100 közötti szám részletezéssel | |
+| Az egyező készségek fel vannak sorolva | Python, CI/CD (részben), stb. | |
+| A hiányzó készségek fel vannak sorolva | Azure, Kubernetes, Terraform, stb. | |
+| Mindegyik hiányzó készségről van hiátuskártya | Egy kártya készségenként | |
+| Microsoft Learn URL-ek jelen vannak | Valós `learn.microsoft.com` linkek | |
+| Nincsenek hibák a válaszban | Tiszta, strukturált kimenet | |
 
-### Teszt 2: Szélső eset – magas pontszámú jelölt
+### 2. teszt: Szélsőséges eset – magas illeszkedésű jelölt
 
-Illessz be egy olyan önéletrajzot, amely közel áll az álláshirdetéshez, hogy ellenőrizd, a GapAnalyzer hogyan kezeli a magas pontszámú eseteket:
+Illessz be egy önéletrajzot, amely szoros megfelelést mutat a munkaköri leíráshoz, hogy megesdőzz a GapAnalyzer viselkedéséről:
 
 ```
 Resume:
@@ -121,39 +122,39 @@ Certifications: Azure Solutions Architect Expert preferred.
 ```
 
 **Várt viselkedés:**
-- Az illeszkedési pontszámnak **80+** kell lennie (a legtöbb készség egyezik)
-- A hiányosság kártyáknak inkább a csiszolásra/interjúra való felkészülésre kell koncentrálniuk, nem az alapvető tanulásra
-- A GapAnalyzer utasításai között szerepel: "Ha fit >= 80, fókuszálj a csiszolásra/interjúra való felkészülésre"
+- Az illeszkedési pontszám **80+** lesz (a legtöbb készség egyezik)
+- A hiátuskártyák inkább a csiszolásra/interjúra való felkészülésre fókuszálnak majd, nem az alapvető tanulásra
+- A GapAnalyzer utasítása így szól: "Ha az illeszkedés >= 80, fókuszálj a csiszolásra/interjúra való felkészülésre"
 
 ---
 
-## 4. lépés: Teszteld a saját adataiddal (opcionális)
+## 4. lépés: Teszteld saját adataiddal (opcionális)
 
-Próbáld meg beilleszteni a saját önéletrajzodat és egy valós álláshirdetést. Ez segít ellenőrizni:
+Próbáld meg beilleszteni a saját önéletrajzodat és egy valós munkaköri leírást. Ez segít ellenőrizni:
 
-- Az ügynökök kezelik a különböző önéletrajz formátumokat (időrendi, funkcionális, hibrid)
-- A JD Agent különböző álláshirdetés stílusokat kezel (felsorolás, bekezdések, strukturált)
-- Az MCP eszköz releváns erőforrásokat ad valós készségekhez
-- A hiányosság kártyák személyre szabottak a te háttéredhez
+- Az ügynökök kezelik a különböző önéletrajz-formátumokat (időrendi, funkcionális, hibrid)
+- A JD Agent kezeli a különböző JD stílusokat (felsorolás, bekezdések, strukturált)
+- Az MCP eszköz releváns forrásokat ad vissza valós készségekhez
+- A hiátuskártyák személyre szabottak a te háttéredhez
 
-> **Adatvédelem - A út (Foundry felhő):** Az önéletrajz és az álláshirdetés szövege az Azure OpenAI példányodnak megy ki feldolgozásra. Nem naplózza vagy tárolja a workshop infrastruktúra. Használj helyettesítő neveket (pl. „Jane Doe”), ha szeretnéd.
+> **Adatvédelem – A útvonal (Foundry felhő):** Az önéletrajz és JD szöveg az Azure OpenAI telepítésedre kerül az inferenciához. Nem kerül naplózásra vagy tárolásra a workshop infrastruktúrában. Ha szeretnéd, használj helyettesítő neveket (pl. „Jane Doe”).
 >
-> **Adatvédelem - B út (Foundry helyi):** Mind a négy ügynök elemzése kizárólag a te eszközödön fut. Az önéletrajzod és az álláshirdetés szövege **soha nem hagyja el a gépedet**. Az egyetlen kimenő hívás az MCP eszköz erőforrásokat kér a `https://learn.microsoft.com/api/mcp` címen; ez a lekérdezés csak a készség nevét tartalmazza, nem a személyes adataidat.
+> **Adatvédelem – B útvonal (Foundry helyi):** Mind a négy ügynök inferenciája teljes egészében a te eszközödön fut. Az önéletrajzod és a munkaköri leírás szövege **soha nem hagyja el a gépedet**. Az egyetlen kimenő hívás az MCP eszköz részéről történik erőforrások lekérésére a `https://learn.microsoft.com/api/mcp`-ról; ez a lekérdezés csak a készség nevét tartalmazza, nem a személyes adataidat.
 
 ---
 
-### Ellenőrzőpont
+### Ellenőrző pont
 
-- [ ] A szerver sikeresen elindult a `8088` porton (naplóban "Server running" látható)
+- [ ] A szerver sikeresen elindult a `8088` porton (a naplóban megjelenik `Running on http://0.0.0.0:8088`)
 - [ ] Az Agent Inspector megnyílt és csatlakozott az ügynökhöz
-- [ ] 1. teszt: Teljes válasz illeszkedési pontszámmal, egyező/hiányzó készségekkel, hiányosság kártyákkal és Microsoft Learn URL-ekkel
-- [ ] 2. teszt: Magas pontszámú jelölt 80+ ponttal, csiszolásra fókuszáló ajánlásokkal
-- [ ] Minden hiányosság kártya megvan (egy kártya hiányzó készségenként, nincs levágva)
-- [ ] Nincs hiba vagy stack trace a szerver terminálban
+- [ ] 1. teszt: Teljes válasz illeszkedési pontszámmal, egyező/hiányzó készségekkel, hiátuskártyákkal és Microsoft Learn URL-ekkel
+- [ ] 2. teszt: Magas illeszkedésű jelölt 80+ pontszámmal és csiszolásra fókuszáló ajánlásokkal
+- [ ] Minden hiátuskártya jelen van (egy kártya hiányzó készségenként, nincs levágás)
+- [ ] Nincsenek hibák vagy stack tracek a szerver terminálban
 
 ---
 
-**Előző:** [04 - Orkesztrációs minták](04-orchestration-patterns.md) · **Következő:** [06 - Telepítés a Foundryba →](06-deploy-to-foundry.md)
+**Előző:** [04 – Orchestration Patterns](04-orchestration-patterns.md) · **Következő:** [06 – Telepítés a Foundry-ba →](06-deploy-to-foundry.md)
 
 ---
 

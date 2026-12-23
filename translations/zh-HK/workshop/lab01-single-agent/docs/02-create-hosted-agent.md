@@ -1,26 +1,27 @@
-# 模組 2 - 建立新的託管代理
+# 第 2 模組 - 建立新的託管代理程式
 
-⏱️ 約 5 分鐘
+⏱️ ~5 分鐘
 
-在這個模組中，你將使用 Foundry Toolkit 來<strong>搭建一個託管代理專案的骨架</strong>。這個骨架會生成完整的專案結構－`agent.yaml`、`main.py`、`Dockerfile`、`requirements.txt`，以及 VS Code 除錯設定－讓你可以專注於自訂代理的行為。
+在本模組中，你會使用 Foundry Toolkit <strong>建立託管代理程式專案的基本架構</strong>. 基本架構會產生完整的專案結構 - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`，以及 VS Code 偵錯設定 - 讓你可以專注於自訂代理程式的行為。
 
-> **關鍵概念：** 本實驗中的 `agent/` 資料夾是 Foundry Toolkit 生成範例，你不需要從零編寫這些檔案。
+> **重要概念:** 此 `agent/` 資料夾是本實驗中 Foundry Toolkit 產生內容的示例。你不需要從頭編寫這些檔案。
 
-### 骨架精靈流程
+### 基本架構精靈流程
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["選擇模型"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["已生成項目"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## 第 1 步：開啟建立託管代理精靈
+## 步驟 1：開啟「建立託管代理程式」精靈
 
-1. 按 `Ctrl+Shift+P` 叫出<strong>指令面板</strong>。
-2. 輸入：**Foundry Toolkit: Create new Hosted Agent** 並選擇它。
+1. 按下 `Ctrl+Shift+P` 以開啟 <strong>命令面板</strong>.
+2. 輸入： **Foundry Toolkit: Create new Hosted Agent** 並選取它。
 
-> **替代方式：透過 Foundry Portal 建立**
-> 如果你偏好瀏覽器，可以在 [https://ai.azure.com](https://ai.azure.com) 建立專案。專案建立完成後，返回 VS Code，使用 **Foundry Toolkit** 側邊欄連接該專案。
+> **替代方案：透過 Foundry Portal 建立**
+> 如果你偏好使用瀏覽器，可以在以下位置建立專案 [https://ai.azure.com](https://ai.azure.com)。佈建專案後，返回 VS Code 並使用 **Foundry Toolkit** 側邊欄連線至該專案。
 
-> **替代方式：** 點擊 Foundry Toolkit 側邊欄中 **Hosted Agents (Preview)** 旁的 **+** 圖示。
+> **替代方案:** 在 Foundry Toolkit 側邊欄中，將滑鼠移至 **Agents** （位於你的專案下方），按一下 **+** 圖示，然後選取 **Create in Code With Template**.
 
-## 第 2 步：選擇設定
+## 步驟 2：選擇設定
 
-![從範例建立託管代理 - Agent Details 分頁顯示語言、框架、協定與範本篩選器](../../../../../translated_images/zh-HK/02-hosted-agents-sample.0aabd1638936c591.webp)
+![從範例建立託管代理程式 -「代理程式詳細資料」索引標籤，顯示語言、框架、通訊協定和範本篩選器](../../../../../translated_images/zh-HK/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. 在左側導覽/選項區域選擇：
+1. 在左側導覽的/選項區段中，選取以下項目：
 
-| 選單 | 選擇 | 備註 |
+| 選單 | 選取項目 | 備註 |
 |--------|-----------|-------|
-| <strong>語言</strong> | Python | 也支援 C# |
-| <strong>框架</strong> | Agent Framework | 使用 Agent Framework SDK 的簡易起點 |
-| **API 類型** | Response API | `POST /responses` - 會話型，平台管理對話歷史 |
-| <strong>範本</strong> | Basic | 使用 Agent Framework SDK 的簡單起點 |
+| <strong>語言</strong> | Python | C# 亦受支援 |
+| <strong>框架</strong> | Agent Framework | 使用 Agent Framework SDK 的簡單起點 |
+| **API 類型** | Response API | `POST /responses` - 對話式，並由平台管理記錄 |
+| <strong>範本</strong> | 基本 | 使用 Agent Framework SDK 的簡單起點 |
 
-2. 選擇完畢後，點擊 **Next**
+2. 選取後，按一下 <strong>下一步</strong>
 
-![建立託管代理 - 建立分頁顯示工作區資料夾、資料夾名稱及環境設定選項](../../../../../translated_images/zh-HK/02-create-hosted-agents.9f10b6a566df3053.webp)
+![建立託管代理程式 -「建立」索引標籤，顯示工作區資料夾、資料夾名稱和環境設定選項](../../../../../translated_images/zh-HK/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-3. 接著視窗中選擇：
+3. 在下一個視窗中，選取以下項目：
 
-| 選單 | 選擇 | 備註 |
+| 選單 | 選取項目 | 備註 |
 |--------|-----------|-------|
-| <strong>工作區資料夾</strong> | 選擇目標資料夾 | 例如：`/workspace/Foundry_Toolkit_for_VSCode_Lab/` 或此 repo 的子資料夾 |
-| <strong>代理名稱</strong> | 輸入名稱 | 例如：`executive-summary-agent` |
-| <strong>環境設定</strong> | 目前跳過設定 |  |
+| <strong>工作區資料夾</strong> | 選擇目標資料夾 | 例如： `/workspace/Foundry_Toolkit_for_VSCode_Lab/` 或此存放庫中的子資料夾 |
+| <strong>代理程式名稱</strong> | 輸入名稱 | 例如： `executive-summary-agent` |
+| <strong>環境設定</strong> | 暫時略過設定 |  |
 
-點擊 **create** 建立代理。會新建立一個以託管代理名稱命名的資料夾。
+按一下 <strong>建立</strong> 以建立代理程式。系統會建立一個以託管代理程式名稱命名的新資料夾。
 
-## 第 3 步：檢查生成的專案
+## 步驟 3：檢查產生的專案
 
-搭建完成後，確認在 Explorer (`Ctrl+Shift+E`) 可見以下檔案：
+基本架構建立完成後，確認你在 Explorer 中看到以下檔案 (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -86,29 +87,29 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-### 主要檔案說明
+### 重要檔案說明
 
-| 檔案 | 作用 |
+| 檔案 | 用途 |
 |------|---------|
-| `agent.yaml` | 宣告代理類型為 `kind: hosted`，配置環境變數，定義 `/responses` 協定 |
-| `main.py` | 建立 `FoundryChatClient` → 用指令包裝成 `Agent` → 透過 `ResponsesHostServer` 在 8088 端口提供服務 |
-| `Dockerfile` | 使用 `python:3.12-slim`，安裝相依套件，開放 8088 埠口，執行 `main.py` |
-| `requirements.txt` | `agent-framework-foundry`、`agent-framework-foundry-hosting`、`mcp`、`debugpy` |
+| `agent.yaml` | 將代理程式宣告為 `kind: hosted`，對應環境變數，並定義 `/responses` 通訊協定 |
+| `main.py` | 建立一個 `FoundryChatClient` → 將它包裝在一個 `Agent` 並附上指示 → 透過 `ResponsesHostServer` 在連接埠 8088 提供服務 |
+| `Dockerfile` | 使用 `python:3.12-slim`，安裝相依性、公開連接埠 8088，並執行 `main.py` |
+| `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **重要：** 請直接以該骨架代理資料夾本身 (`agent/` 資料夾) 在 VS Code 開啟，才能讓 `.vscode/launch.json` 與 `tasks.json` 在 F5 除錯時正常運作。
+> **重要:** 直接在 VS Code 中開啟已建立基本架構的代理程式資料夾 (該 `agent/` 資料夾本身) 讓 `.vscode/launch.json` 和 `tasks.json` 能在按 F5 偵錯時正常運作。
 
 ---
 
 ### ✅ 檢查點
 
-- [ ] 骨架專案已建立且含所有預期檔案
-- [ ] `agent.yaml` 顯示 `kind: hosted` 與 `protocol: responses`
-- [ ] `main.py` 匯入 `Agent`、`FoundryChatClient`、`ResponsesHostServer`
-- [ ] 代理資料夾已在 VS Code 作為工作區根目錄開啟
+- [ ] 已建立包含所有預期檔案的基本架構專案
+- [ ] `agent.yaml` 顯示 `kind: hosted` 及 `protocol: responses`
+- [ ] `main.py` 匯入 `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] 代理程式資料夾已在 VS Code 中以工作區根目錄開啟
 
 ---
 
-**上一篇：** [01 - 環境設定](01-setup.md) · **下一篇：** [03 - 配置與編碼 →](03-configure-and-code.md)
+**上一頁:** [01 - 設定](01-setup.md) · **下一頁:** [03 - 設定與編碼 →](03-configure-and-code.md)
 
 ---
 

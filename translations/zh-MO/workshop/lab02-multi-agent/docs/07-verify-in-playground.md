@@ -1,60 +1,60 @@
-# 模組 7 - 在 Playground 驗證
+# 模組 7 - 在 Playground 中驗證
 
-⏱️ 約 10 分鐘
+⏱️ ~約 10 分鐘
 
-在本模組中，您將在 VS Code 與 Foundry Portal 中測試您的已部署多代理工作流，確認代理的行為與本地測試一致。
+在本模組中，你會在 VS Code 和 Foundry Portal 中測試已部署的多代理工作流程，確認代理的行為與本機測試時相同。
 
 ---
 
-## 為什麼部署後還要再測試？
+## 部署後為甚麼要再次測試？
 
-主機環境與本地環境在幾個重要方面有所不同：
+託管環境在幾個重要方面與本機環境不同：
 
-| | 本地 | 主機 |
+| | 本機 | 託管環境 |
 |--|-------|--------|
-| <strong>身份</strong> | 您的個人登入（`DefaultAzureCredential`） | 每個代理專用的 Entra 身份（部署時自動配置） |
+| <strong>身分識別</strong> | 你的個人登入身分 (`DefaultAzureCredential`) | 每個代理專用的 Entra 身分 (在部署時自動佈建) |
 | <strong>端點</strong> | `http://localhost:8088/responses` | 由 Foundry Agent Service 管理的 URL |
-| <strong>網路</strong> | 您的機器 → Azure OpenAI + MCP | Azure 主幹網路（較低延遲） |
+| <strong>網絡</strong> | 你的電腦 → Azure OpenAI + MCP | Azure 骨幹網絡 (較低延遲) |
 
-環境變數配置錯誤、RBAC 問題或 MCP 出站呼叫被阻擋，會先在這裡顯示。
+環境變數設定錯誤、RBAC 問題或 MCP 對外連線遭封鎖，都會首先在這裡顯現。
 
 ---
 
-## 選項 A：在 VS Code Playground 測試（建議優先）
+## 選項 A：在 VS Code Playground 中測試 (建議先使用)
 
-### 步驟 1：導覽至您的主機代理
+### 步驟 1：前往已託管的代理
 
-1. 點擊活動列的 **Foundry Toolkit** 圖示。
-2. 展開您的專案 → **Hosted Agents (Preview)** → 找到您的代理。
+1. 按一下 **Foundry Toolkit** 圖示。該圖示位於活動列。
+2. 在 <strong>我的資源</strong>, 之下，按一下 **Agents** 在你的專案底下，選取 **Hosted Agent** 索引標籤，然後按一下你的代理。
 
-![Foundry Toolkit 側邊欄顯示 Hosted Agents (Preview)，包含 resume-job-fit-evaluator 及其已部署版本](../../../../../translated_images/zh-MO/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![已開啟 Hosted agent playground，並顯示 Details 索引標籤；Deployment Details 顯示代理狀態為 Running](../../../../../translated_images/zh-MO/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### 步驟 2：選擇版本
+### 步驟 2：檢查狀態
 
-1. 點擊代理以展開其版本列表。
-2. 點擊 `v1` → 確認狀態為 **active**（側邊欄可能顯示「Running」或「Started」，兩者皆表示已就緒）。
+1. 「 **Hosted agent playground** 」會在 **Details** 索引標籤中開啟。
+2. 確認 **Deployment Details** → **中的 Status** 為 **active** (VS Code 可能會顯示「Running」或「Started」；兩者都表示已就緒。).
 
 ### 步驟 3：開啟 Playground
 
-1. 點擊 **Playground**（或右鍵版本 → **Open in Playground**）。
-2. 對話視窗會在 VS Code 分頁中打開。
+1. 按一下 **Playground** 索引標籤。
+2. 聊天視窗會在 VS Code 索引標籤中開啟。
 
-### 步驟 4：執行您的煙霧測試
+### 步驟 4：執行冒煙測試
 
-使用 [模組 5](05-test-locally.md) 中的相同 3 項測試。於 Playground 輸入框鍵入每則訊息並按 **Send**（或 **Enter**）。
+執行以下三項冒煙測試——測試 1 會重用 [模組 5](05-test-locally.md)中的提示。請在 Playground 輸入框中輸入每則訊息，然後按 **Send** (或 **Enter**).
 
-#### 測試 1 - 完整履歷與職缺描述（標準流程）
+#### 測試 1 - 完整履歷 + JD (標準流程)
 
-貼上模組 5 測試 1 中的完整履歷與職缺描述提示（Jane Doe + Contoso Ltd 高級雲端工程師）。
+貼上模組 5、測試 1 中的完整履歷 + JD 提示 (Jane Doe + Contoso Ltd 的 Senior Cloud Engineer).
 
-**預期結果：**
-- 配合度分數與細項計算（100 分制）
-- 匹配技能區塊
-- 缺少技能區塊
-- <strong>每個缺少技能一張差距卡</strong>，附帶 Microsoft Learn URL
-- 學習路線圖與時間表
+**預期結果:**
+- 附有計算明細的匹配分數 (以 100 分為滿分)
+- Matched Skills 區段
+- Missing Skills 區段
+- <strong>每項缺少的技能各有一張差距卡</strong> 並附有 Microsoft Learn URL
+- 附有時間表的學習路線圖
 
-#### 測試 2 - 快速簡單測試（最小輸入）
+#### 測試 2 - 快速簡短測試 (最少輸入)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**預期結果：**
-- 配合度較低（< 40）
-- 誠實評估與分階段學習路線
-- 多張差距卡（AWS、Kubernetes、Terraform、CI/CD、經驗差距）
+**預期結果:**
+- 較低的匹配分數 (< 40)
+- 坦誠的評估及分階段學習路徑
+- 多張差距卡 (AWS、Kubernetes、Terraform、CI/CD、經驗差距)
 
-#### 測試 3 - 高配合度候選人
+#### 測試 3 - 高匹配度候選人
 
 ```
 RESUME:
@@ -79,125 +79,125 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**預期結果：**
-- 高配合度分數（≥ 80）
-- 著重於面試準備與打磨
-- 差距卡很少或沒有
-- 短時間表，專注準備
+**預期結果:**
+- 高匹配分數 (≥ 80)
+- 著重面試準備及完善技能
+- 很少或沒有差距卡
+- 著重準備工作的短期時間表
 
-### 步驟 5：與本地結果比較
+### 步驟 5：與本機結果比較
 
-打開您在模組 5 中保存的本地回應筆記或瀏覽器分頁。針對每個測試：
+開啟你在模組 5 中儲存本機回應的筆記或瀏覽器索引標籤。針對每項測試：
 
-- 回應是否有<strong>相同結構</strong>（配合度分數、差距卡、路線圖）？
-- 是否遵循<strong>相同的評分標準</strong>（100 分細項）？
-- 差距卡中是否仍包含<strong>Microsoft Learn URL</strong>？
-- 是否為<strong>每個缺少技能一張差距卡</strong>（無截斷）？
+- 回應是否具有 <strong>相同結構</strong> (匹配分數、差距卡、路線圖)?
+- 是否遵循 <strong>相同的評分準則</strong> (100 分制的分數明細)?
+- 差距卡中是否仍有 **Microsoft Learn URL** ？
+- 是否為 <strong>每項缺少的技能各提供一張差距卡</strong> (而且沒有遭截斷？)?
 
-> <strong>輕微措詞差異屬正常</strong> — 模型本質是非確定性的。重點在結構、評分一致性及 MCP 工具使用。
+> <strong>措辭略有不同是正常的</strong> ——模型的輸出並非完全確定。請著重檢查結構、評分一致性及 MCP 工具的使用情況。
 
 ---
 
-## 選項 B：在 Foundry Portal 測試
+## 選項 B：在 Foundry Portal 中測試
 
-[Foundry Portal](https://ai.azure.com) 提供網頁版 Playground，方便與團隊或利害關係人分享。
+「 [Foundry Portal](https://ai.azure.com) 」提供網頁版 Playground，方便與隊友或持份者分享。
 
 ### 步驟 1：開啟 Foundry Portal
 
-1. 開啟瀏覽器並前往 [https://ai.azure.com](https://ai.azure.com)。
-2. 使用您在整個研討會中使用的相同 Azure 帳號登入。
+1. 開啟瀏覽器並前往 [https://ai.azure.com](https://ai.azure.com).
+2. 使用你在整個工作坊期間一直使用的同一個 Azure 帳戶登入。
 
-### 步驟 2：導覽至您的專案
+### 步驟 2：前往你的專案
 
-1. 在首頁，查看左側邊欄的 **Recent projects**。
-2. 點擊您的專案名稱（例如 `workshop-agents`）。
-3. 若未看到，點擊 **All projects** 並搜尋。
+1. 在首頁尋找 <strong>最近的專案</strong> ，位置在左側邊欄。
+2. 按一下你的專案名稱 (例如， `workshop-agents`).
+3. 如果看不到，請按一下 <strong>所有專案</strong> 並搜尋該專案。
 
-### 步驟 3：尋找您的已部署代理
+### 步驟 3：尋找已部署的代理
 
-1. 在專案左側導覽列，點擊 **Build** → **Agents**（或尋找 **Agents** 區段）。
-2. 您應該會看到代理列表。找到您已部署的代理（例如 `resume-job-fit-evaluator`）。
-3. 點擊代理名稱打開詳細頁。
+1. 在專案左側導覽中，按一下 **Build** → **Agents** (或尋找 **Agents** 區段).
+2. 你應該會看到代理清單。找出已部署的代理 (例如， `PersonalCareerCopilot`).
+3. 按一下代理名稱以開啟其詳細資料頁面。
 
-### 步驟 4：打開 Playground
+### 步驟 4：開啟 Playground
 
-1. 在代理詳細頁，查看頂部工具列。
-2. 點擊 **Open in playground**（或 **Try in playground**）。
-3. 會打開聊天介面。
+1. 代理頁面會在 **Playground** 索引標籤中開啟。如果目前選取的是其他索引標籤，請按一下 **Playground**.
+2. 確認右上方的 **Version** 選擇器顯示你剛部署的版本。
+3. 聊天介面會隨即開啟。
 
-### 步驟 5：執行相同的煙霧測試
+### 步驟 5：執行相同的冒煙測試
 
-重複 VS Code Playground 部分中的 3 項測試。將每次回應與本地結果（模組 5）及 VS Code Playground 結果（上述選項 A）比較。
+重複執行上方 VS Code Playground 區段中的全部 3 項測試。將每項回應與本機結果（ (模組 5) ）及 VS Code Playground 結果（ (上方的選項 A).
 
 ---
 
-## 多代理特定驗證
+## 多代理專屬驗證
 
-除基本正確性外，驗證以下多代理特定行為：
+除了基本正確性外，還要驗證以下多代理專屬行為：
 
 ### MCP 工具執行
 
-| 檢查 | 如何驗證 | 通過條件 |
+| 檢查項目 | 驗證方法 | 通過條件 |
 |-------|---------------|----------------|
-| MCP 呼叫成功 | 差距卡包含 `learn.microsoft.com` URL | 真实 URL，而非備用訊息 |
-| 多次 MCP 呼叫 | 每個高/中優先差距都有資源 | 不只第一張差距卡 |
-| MCP 備用機制工作 | 缺少 URL 時檢查備用文字 | 代理仍生成差距卡（有無 URL 均可） |
+| MCP 呼叫成功 | 差距卡包含 `learn.microsoft.com` URL | 實際 URL，而非後備訊息 |
+| 多次 MCP 呼叫 | 每項高/或中等優先級差距均有資源 | 不只是第一張差距卡 |
+| MCP 後備機制正常運作 | 如果缺少 URL，請檢查是否有後備文字 | 代理仍會產生差距卡 (無論有沒有 URL) |
 
 ### 代理協調
 
-| 檢查 | 如何驗證 | 通過條件 |
+| 檢查項目 | 驗證方法 | 通過條件 |
 |-------|---------------|----------------|
-| 所有 4 個代理有執行 | 輸出包含配合度分數及差距卡 | 分數由 MatchingAgent 產生，差距卡由 GapAnalyzer 提供 |
-| 順序執行 | 回應時間合理（< 2 分鐘） | 若超過 3 分鐘，檢查終端日誌是否有錯誤 |
-| 資料流完整性 | 差距卡參照匹配報告的技能 | 無業務虛構技能（JD 中不存在的） |
+| 全部 4 個代理均已執行 | 輸出包含匹配分數及差距卡 | 分數由 MatchingAgent 提供，卡片由 GapAnalyzer 提供 |
+| 循序執行 | 回應時間合理 (< 2 分鐘) | 如果超過 > 3 分鐘，請檢查終端機記錄中的錯誤 |
+| 資料流程完整性 | 差距卡所列技能均可在匹配報告中找到 | 沒有 JD 中未提及的虛構技能 |
 
 ---
 
-## 驗證評分標準
+## 驗證準則
 
-使用此標準評估您的多代理工作流在主機環境中的行為：
+使用以下準則評估託管環境中的多代理工作流程：
 
-| 編號 | 標準 | 通過條件 | 通過？ |
+| # | 評估準則 | 通過條件 | 是否通過？ |
 |---|----------|---------------|-------|
-| 1 | <strong>功能正確性</strong> | 代理對履歷與職缺描述回應具配合度分數與差距分析 | |
-| 2 | <strong>評分一致性</strong> | 配合度分數使用 100 分制及細項計算 | |
-| 3 | <strong>差距卡完整性</strong> | 每個缺少技能都有一張卡（無截斷或合併） | |
-| 4 | **MCP 工具整合** | 差距卡含真實 Microsoft Learn URL | |
-| 5 | <strong>結構一致性</strong> | 本地與主機輸出結構匹配 | |
-| 6 | <strong>回應時間</strong> | 主機代理於 2 分鐘內回應完整評估 | |
-| 7 | <strong>無錯誤</strong> | 無 HTTP 500 錯誤、逾時或空回應 | |
+| 1 | <strong>功能正確性</strong> | 代理會針對履歷 + JD 回應匹配分數及差距分析 | |
+| 2 | <strong>評分一致性</strong> | 匹配分數採用 100 分制，並附有計算明細 | |
+| 3 | <strong>差距卡完整性</strong> | 每項缺少的技能各有一張卡片 (沒有遭截斷或合併) | |
+| 4 | **MCP 工具整合** | 差距卡包含有效的 Microsoft Learn URL | |
+| 5 | <strong>結構一致性</strong> | 本機與託管環境執行的輸出結構相同 | |
+| 6 | <strong>回應時間</strong> | 託管代理在完整評估時會於 2 分鐘內回應 | |
+| 7 | <strong>沒有錯誤</strong> | 沒有 HTTP 500 錯誤、逾時或空白回應 | |
 
-> 「通過」意指所有 7 項標準於任一 Playground（VS Code 或 Portal）中對 3 項煙霧測試皆符合。
+> 「通過」表示在至少一個 Playground 中，全部 3 項冒煙測試均符合全部 7 項準則 (VS Code 或 Portal).
 
 ---
 
-## 排除 Playground 問題
+## Playground 問題疑難排解
 
-| 症狀 | 可能原因 | 解決方案 |
+| 症狀 | 可能原因 | 解決方法 |
 |---------|-------------|-----|
-| Playground 無法加載 | 容器狀態非 `active` | 回到 [模組 6](06-deploy-to-foundry.md)，確認部署狀態。若為 `creating`，請等待 |
-| 代理回應為空 | 模型部署名稱不符 | 檢查 `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` 是否與已部署模型匹配 |
-| 代理回應錯誤訊息 | 缺少 [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) 權限 | 在專案層級指派 **[Foundry User](https://aka.ms/foundry-ext-project-role)**（先前名稱為 Azure AI User） |
-| 差距卡無 Microsoft Learn URL | MCP 出站被阻擋或 MCP 伺服器不可用 | 檢查容器是否可連 `learn.microsoft.com`。詳見 [模組 8](08-troubleshooting.md) |
-| 只有 1 張差距卡（被截斷） | GapAnalyzer 指令缺少「CRITICAL」區塊 | 複習 [模組 3，步驟 2.4](03-configure-agents.md) |
-| 配合度分數與本地差異大 | 部署了不同的模型或指令 | 比較 `agent.yaml` 環境變數與本地 `.env`。如有需要重新部署 |
-| Portal 顯示「找不到代理」 | 部署仍在傳播或失敗 | 等待 2 分鐘後刷新。若仍然不存在，從 [模組 6](06-deploy-to-foundry.md) 重新部署 |
+| Playground 無法載入 | 容器未處於 `active` 狀態 | 返回 [模組 6](06-deploy-to-foundry.md)，確認部署狀態。如果 `creating` |
+| 代理傳回空白回應 | 模型部署名稱不符 | 檢查 `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` 是否與已部署的模型相符 |
+| 代理傳回錯誤訊息 | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) 缺少權限 | 指派 **[Foundry User](https://aka.ms/foundry-ext-project-role)** (先前稱為 Azure AI User) 並將範圍設為專案 |
+| 差距卡中沒有 Microsoft Learn URL | MCP 對外連線遭封鎖，或 MCP 伺服器無法使用 | 檢查容器是否能連線至 `learn.microsoft.com`。請參閱 [模組 8](08-troubleshooting.md) |
+| 只有 1 張差距卡 (遭截斷) | GapAnalyzer 指示缺少「CRITICAL」區塊 | 請參閱 [模組 3，步驟 2.4](03-configure-agents.md) |
+| 匹配分數與本機結果相差甚遠 | 部署的模型或指示不同 | 比較 `agent.yaml` 環境變數與本機設定 `.env`。如有需要，請重新部署 |
+| Portal 中顯示「Agent not found」 | 部署仍在傳播中或已失敗 | 等候 2 分鐘，然後重新整理。如果仍然找不到，請從 [模組 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### 檢查點
 
-- [ ] 在 VS Code Playground 測試代理 - 3 項煙霧測試皆通過
-- [ ] 在 [Foundry Portal](https://ai.azure.com) Playground 測試代理 - 3 項煙霧測試皆通過
-- [ ] 回應結構與本地測試一致（配合度分數、差距卡、路線圖）
-- [ ] 差距卡含有 Microsoft Learn URL（MCP 工具在主機環境正常運作）
-- [ ] 每個缺少技能一張差距卡（無截斷）
-- [ ] 測試過程中無錯誤或逾時情況
-- [ ] 完成驗證評分表（所有 7 項標準皆通過）
+- [ ] 已在 VS Code Playground 中測試代理——全部 3 項冒煙測試均已通過
+- [ ] 已在 [Foundry Portal](https://ai.azure.com) Playground 中測試代理——全部 3 項冒煙測試均已通過
+- [ ] 回應的結構與本機測試結果一致 (匹配分數、差距卡、路線圖)
+- [ ] 差距卡中有 Microsoft Learn URL (MCP 工具在託管環境中正常運作)
+- [ ] 每項缺少的技能各有一張差距卡 (沒有遭截斷)
+- [ ] 測試期間沒有錯誤或逾時
+- [ ] 已完成驗證準則檢查 (全部 7 項準則均通過)
 
 ---
 
-**上一章：** [06 - 部署至 Foundry](06-deploy-to-foundry.md) · **下一章：** [08 - 疑難排解 →](08-troubleshooting.md)
+**上一頁:** [06 - 部署至 Foundry](06-deploy-to-foundry.md) · **下一頁:** [08 - 疑難排解 →](08-troubleshooting.md)
 
 ---
 

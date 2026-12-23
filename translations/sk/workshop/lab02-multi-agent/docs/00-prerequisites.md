@@ -3,35 +3,35 @@
 ⏱️ ~10 min
 
 > [!WARNING]
-> **Náhľad a obmedzenia:** [Hosted Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) sú momentálne v **verejnom náhľade** - neodporúča sa používať na produkčné záťaže. Niektoré funkcie zobrazené v tomto workshope sa môžu zmeniť, keď služba prejde do GA.
+> **Náhľad a obmedzenia:** [Hosted Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) sú momentálne v **verzii verejného náhľadu** - neodporúča sa pre produkčné pracovné záťaže. Niektoré funkcie zobrazené v tomto workshope sa môžu meniť, keď služba prejde do GA.
 
-## Čo si postavíte
+## Čo si vybudujete
 
-V tomto kurze rozšírite schopnosti jedného agenta z Lab 01 a postavíte **workflow s viacerými agentmi** - Vyhodnocovač životopisu a vhodnosti na pracovnú pozíciu.
+V tomto laboratóriu rozšírite zručnosti jedného agenta z Lab 01 a vytvoríte **workflow viacerých agentov** - evaluátor zhody životopisu na pracovnú pozíciu.
 
-Vložíte sem **životopis** a **popis pracovnej pozície**. Štyria špecializovaní agenti spracujú vstup po sebe a potom vrátia:
-- Skóre vhodnosti (0–100 so rozpisom bodov)
-- Zoznam nedostatkov zručností a certifikátov
-- Personalizovanú učebnú cestu s reálnymi odkazmi na Microsoft Learn pre každý nedostatok
+Vložíte sem **životopis** a **popis pracovnej pozície**. Štyria špecializovaní agenti spracujú vstupy postupne a potom vrátia:
+- Skóre zhody (0–100 so zloženým hodnotením)
+- Zoznam rozdielov v zručnostiach a certifikáciách
+- Personalizovanú cestu učenia s reálnymi odkazmi na Microsoft Learn pre každý rozdiel
 
 **Workflow používa:**
-- **Microsoft Agent Framework** - `WorkflowBuilder` na orchestráciu sekvenčného pipeline
-- **Foundry Toolkit pre VS Code** - scaffoldovanie, lokálne testovanie, nasadenie
+- **Microsoft Agent Framework** - `WorkflowBuilder` pre sekvenčnú orchestráciu pipeline
+- **Foundry Toolkit pre VS Code** - scaffold, testovanie lokálne, nasadenie
 - **AI model** (napr. `gpt-4.1-mini`) - používaný všetkými štyrmi agentmi
-- **Microsoft Learn MCP server** - poskytuje reálne odkazy na vzdelávacie zdroje pre každý nedostatok zručnosti
+- **Microsoft Learn MCP server** - poskytuje reálne odkazy na vzdelávacie zdroje pre každý rozdiel v zručnostiach
 
 ---
 
 ## Vyberte si svoju cestu
 
-> ⚠️ **Pokračujte tou istou cestou, ktorú ste použili v Lab 01.**
+> ⚠️ **Pokračujte tou istou cestou, akú ste použili v Lab 01.**
 
 <details open>
-<summary><strong>🅰️ Cesta A - Azure cloud (vyžaduje predplatné Azure)</strong></summary>
+<summary><strong>🅰️ Cesta A - Azure cloud (vyžaduje Azure predplatné)</strong></summary>
 
 | | Podrobnosti |
 |---|---|
-| **Pre koho je toto určené?** | Dokončili ste Lab 01 s Azure predplatným |
+| **Pre koho je táto cesta?** | Dokončili ste Lab 01 s Azure predplatným |
 | **Model** | Azure OpenAI cez Foundry (napr. `gpt-4.1-mini`) |
 | **Pokryté moduly** | Všetky moduly (00–09) |
 | **Nasadiť do cloudu?** | ✅ Áno - plné end-to-end nasadenie |
@@ -43,10 +43,10 @@ Vložíte sem **životopis** a **popis pracovnej pozície**. Štyria špecializo
 
 | | Podrobnosti |
 |---|---|
-| **Pre koho je toto určené?** | Dokončili ste Lab 01 pomocou Foundry Local |
-| **Model** | Foundry Local (zadarmo, beží na vašom zariadení) |
-| **Pokryté moduly** | Moduly 00–05 (vynechať 06–07 - nasadenie & cloud overenie) |
-| **Nasadiť do cloudu?** | ❌ Nie - iba lokálne testovanie pomocou Agent Inspector |
+| **Pre koho je táto cesta?** | Dokončili ste Lab 01 pomocou Foundry Local |
+| **Model** | Foundry Local (zadarmo, beží na vašom počítači) |
+| **Pokryté moduly** | Moduly 00–05 (preskočte 06–07 - nasadenie a overovanie v cloude) |
+| **Nasadiť do cloudu?** | ❌ Nie - len lokálne testovanie cez Agent Inspector |
 
 </details>
 
@@ -54,9 +54,9 @@ Vložíte sem **životopis** a **popis pracovnej pozície**. Štyria špecializo
 
 ## Kontrola Lab 01
 
-Lab 02 priamo nadväzuje na Lab 01. Dokončite Lab 01 skôr, než začnete tu.
+Lab 02 nadväzuje priamo na Lab 01. Najskôr dokončite Lab 01 predtým, ako začnete tu.
 
-Ešte ste nespravili Lab 01? Začnite tu: [Lab 01 - Úvod](../../lab01-single-agent/docs/00-prerequisites.md)
+Ešte ste neurobili Lab 01? Začnite tu: [Lab 01 - Úvod](../../lab01-single-agent/docs/00-prerequisites.md)
 
 <details open>
 <summary><strong>🅰️ Cesta A - Azure cloud</strong></summary>
@@ -68,11 +68,11 @@ az account show --query "{name:name, id:id}" --output table
 Ak to zlyhá, spustite `az login`. Potom overte vo VS Code:
 
 1. `Ctrl+Shift+P` → zadajte **Foundry Toolkit** → potvrďte, že sa zobrazia príkazy.
-2. Kliknite na ikonu **Foundry Toolkit** → váš projekt a nasadený model ukážu **Succeeded**.
+2. Kliknite na ikonu **Foundry Toolkit** → váš projekt a nasadený model ukazuje **Succeeded**.
 
-![Foundry Toolkit postranný panel zobrazujúci sekciu MY RESOURCES s otvoreným modálnym prepínačom projektov](../../../../../translated_images/sk/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
+![Foundry Toolkit bočný panel ukazujúci projekt pod Moje zdroje, s otvoreným výberom Prepnúť projekt / Vytvoriť projekt](../../../../../translated_images/sk/00-foundry-sidebar-project-model.51036e8b9386e1f4.webp)
 
-> **RBAC:** Priradili ste rolu **Foundry User** v Lab 01. Ak ju potrebujete znova priradiť, pozrite si [Lab 01, Modul 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Rola bola predtým nazvaná **Azure AI User** - rovnako oprávnenia.
+> **RBAC:** Priradili ste **Foundry User** v Lab 01. Ak potrebujete opätovne priradiť, pozrite [Lab 01, Modul 1](../../lab01-single-agent/docs/01-setup.md#deploy-a-model--assign-rbac). Rola sa predtým volala **Azure AI User** - rovnaké oprávnenia.
 
 </details>
 
@@ -83,9 +83,9 @@ Ak to zlyhá, spustite `az login`. Potom overte vo VS Code:
 Invoke-WebRequest -Uri "http://localhost:5273/v1/health" -UseBasicParsing | Select-Object StatusCode
 ```
 
-Očakávané: `StatusCode: 200`. Ak nie, reštartujte Foundry Local z Foundry Toolkit postranného panela.
+Očakávané: `StatusCode: 200`. Ak nie, reštartujte Foundry Local z bočného panela Foundry Toolkit.
 
-> Všetky inferencie bežia na vašom zariadení. Jediný odchádzajúci hovor je nástroj MCP na `https://learn.microsoft.com/api/mcp`.
+> Všetka inferencia beží na vašom počítači. Jediný odchádzajúci hovor je MCP nástroja na `https://learn.microsoft.com/api/mcp`.
 
 </details>
 
@@ -95,10 +95,10 @@ Očakávané: `StatusCode: 200`. Ak nie, reštartujte Foundry Local z Foundry To
 
 | | Lab 01 | Lab 02 |
 |--|--------|--------|
-| Agenti | 1 | 4 (reťazené pomocou WorkflowBuilder) |
-| Šablóna scaffoldu | Základná - Agent Framework | Workflow - Agent Framework |
+| Agent | 1 | 4 (spojené s WorkflowBuilder) |
+| Šablóna scaffoldu | Základná - Agent Framework | Workflows - Agent Framework |
 | Nový balík | - | `mcp` |
-| Orchestrácia | Jeden konverzačný agent | Sekvenčný pipeline (WorkflowBuilder) |
+| Orchestration | Jeden konverzačný agent | Sekvenčná pipeline (WorkflowBuilder) |
 | Nový nástroj | - | `search_microsoft_learn_for_plan` (MCP) |
 
 ---

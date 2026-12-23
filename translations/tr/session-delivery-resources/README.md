@@ -4,11 +4,11 @@ Bu oturumu sunduğunuz için teşekkürler!
 
 Atölyeyi sunmadan önce lütfen:
 
-1. Bu belgeyi ve içindeki tüm kaynakları tamamen okuyun.
-2. Oturum sunum kaydını ve atölye baştan sona yürütmesini izleyin.
-3. Her iki uygulamalı laboratuvarı kendi makinenizde **en az bir kez** baştan sona yürütün.
-4. Microsoft Foundry projenizi, model dağıtımlarınızı ve kota durumunuzu doğrulayın.
-5. Anlaşılmayan bir şey olursa sorumlu kişiye ulaşın.
+1. Bu belgeyi ve içerdiği tüm kaynakları baştan sona okuyun.
+2. Oturum sunum kaydını ve atölyenin baştan sona anlatımını izleyin.
+3. Her iki uygulamalı laboratuvarı da kendi makinenizde baştan sona tamamlayın **en az bir kez** etkinlikten önce.
+4. Microsoft Foundry projenizi, model dağıtımlarınızı ve kotalarınızı doğrulayın.
+5. Bir şey net değilse sorumlu kişiye ulaşın.
 
 ---
 
@@ -16,152 +16,152 @@ Atölyeyi sunmadan önce lütfen:
 
 | Kaynak                      | Bağlantı                                                                             | Açıklama                                                                                |
 |-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Atölye sunum dosyası           | [Atölye Dosyası](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Bu atölye için sunum slaytları, sunucu notları ve gömülü demo videoları                     |
-| Oturum sunum kaydı             | _Sorumlu tarafından sağlanacak_                                               | Atölye giriş ve slayt geçiş kaydı                                                         |
-| Atölye baştan sona kaydı       | _Sorumlu tarafından sağlanacak_                                               | Her iki laboratuvarın katılımcı bakış açısıyla baştan sona kaydı                            |
-| Atölye belgelendirmesi         | [Depo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Kaynak kod deposu, laboratuvar README dosyaları, adım adım modüller                         |
-| Laboratuvar 01 - tek ajan       | [Laboratuvar 01](../workshop/lab01-single-agent/README.md)                               | Uygulamalı laboratuvar: *Executive gibi Açıkla* barındırılan ajan oluşturma, test ve dağıtım |
-| Laboratuvar 02 - çok ajanlı iş akışı | [Laboratuvar 02](../workshop/lab02-multi-agent/README.md)                                | Uygulamalı laboratuvar: 4 ajanlı *Özgeçmişten İş Uyum Değerlendiricisi* iş akışı oluşturma  |
-| Demo 1: Executive Agent             | [Lab01 ajan](../../../workshop/lab01-single-agent/agent)                                              | Laboratuvar 01 demo: teknik jargonları yönetici özeti haline çevirme                        |
-| Demo 2: Resume to Job Fit Evaluator | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Laboratuvar 02 demo: özgeçmiş-iş uyumunu puanlayan ve öneriler üreten 4 ajanlı iş akışı     |
+| Atölye slayt sunumu           | [Atölye Sunumu](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Bu atölyenin sunucu notları ve gömülü demo videolarını içeren sunum slaytları        |
+| Oturum sunum kaydı    | _Sorumlu kişi tarafından sağlanacak_                                               | Atölyeye giriş ve slaytların anlatım kaydı                                              |
+| Atölyenin baştan sona kaydı | _Sorumlu kişi tarafından sağlanacak_                                               | Her iki laboratuvarın da katılımcı gözünden baştan sona kaydı                              |
+| Atölye belgeleri        | [Depo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Kaynak deposu, laboratuvar README dosyaları ve adım adım modüller                                       |
+| Laboratuvar 01 - tek aracı         | [Laboratuvar 01](../workshop/lab01-single-agent/README.md)                               | Uygulamalı laboratuvar: oluşturma, test etme ve dağıtma *Bir Yöneticiye Açıklar Gibi Anlat* barındırılan aracı     |
+| Laboratuvar 02 - çok aracılı iş akışı | [Laboratuvar 02](../workshop/lab02-multi-agent/README.md)                                | Uygulamalı laboratuvar: 4 aracılı iş akışını oluşturma *Özgeçmiş ile İş Uygunluğu Değerlendiricisi* iş akışı                     |
+| Demo 1: Yönetici Aracı             | [Lab01 aracı](../../../workshop/lab01-single-agent/agent)                                              | Laboratuvar 01 demosu: teknik jargonu yönetici özeti hâline getirme                          |
+| Demo 2: Özgeçmiş ile İş Uygunluğu Değerlendiricisi | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Laboratuvar 02 demosu: özgeçmiş-iş uygunluğunu puanlayan ve öneriler oluşturan 4 aracılı iş akışı     |
 
-> **Eğitmenler için not:** Slayt dosyası ve video bağlantıları kayıtlar yayınlandıktan sonra eklenecektir. O zamana kadar en güncel dosyalar için sorumluya ([İletişim](#i̇letişim)) bildirin.
+> **Eğitmenler için not:** Slayt sunumu ve video bağlantıları kayıtlar yayımlandıktan sonra eklenecek. O zamana kadar en güncel materyaller için sorumlu kişiye (bakın: [İletişim](#contacts)) .
 
 ---
 
 ## Başlarken
 
-Bu atölyede geliştiricilere AI ajanları nasıl oluşturacakları, test edecekleri ve VS Code’dan tamamen **Microsoft Foundry Agent Service**’e **Barındırılan Ajanlar** olarak nasıl dağıtacakları öğretilir; kullanılan araç **Microsoft Foundry Toolkit** eklentisidir.
+Bu atölye, geliştiricilere yapay zekâ aracı oluşturmayı, test etmeyi ve dağıtmayı öğretir **Microsoft Foundry Agent Service'e** şu şekilde: **Barındırılan Aracılar** tamamen VS Code üzerinden, **Microsoft Foundry Toolkit** uzantısını kullanarak.
 
-Atölye slaytlar, **2 canlı demo** ve **2 uygulamalı laboratuvar** dahil olmak üzere birkaç bölüme ayrılmıştır.
+Atölye; slaytlar, **2 canlı demo**, ve **2 uygulamalı laboratuvar**.
 
 ### Zamanlama
 
 #### Tam sunum (yaklaşık 2 saat)
 
-| Zaman           | Açıklama                                                          |
+| Süre            | Açıklama                                                          |
 |-----------------|----------------------------------------------------------------------|
-| 0:00 - 10:00    | Giriş: barındırılan ajanlar, Foundry Agent Service ve araç seti      |
-| 10:00 - 20:00   | Demo: Executive Agent baştan sona                                   |
-| 20:00 - 60:00   | Laboratuvar 01 - tek ajan (oluşturma, yerel test, dağıtım, oyun alanı)|
-| 60:00 - 110:00  | Laboratuvar 02 - çok ajanlı iş akışı (Özgeçmişten İş Uyum Değerlendiricisi) |
-| 110:00 - 120:00 | Kapanış, soru-cevap ve devam eden öğrenme kaynakları               |
+| 0:00 - 10:00    | Giriş: barındırılan aracılar, Foundry Agent Service ve araç seti         |
+| 10:00 - 20:00   | Demo: Yönetici Aracı baştan sona                                     |
+| 20:00 - 60:00   | Laboratuvar 01 - tek aracı (oluşturma, yerel olarak test etme, dağıtma, oyun alanı)     |
+| 60:00 - 110:00  | Laboratuvar 02 - çok aracılı iş akışı (Özgeçmiş ile İş Uygunluğu Değerlendiricisi)         |
+| 110:00 - 120:00 | Kapanış, soru-cevap ve öğrenmeye devam etme kaynakları                       |
 
 #### Kısa sunum (yaklaşık 75 dakika)
 
-| Zaman          | Açıklama                                                  |
+| Süre          | Açıklama                                                  |
 |---------------|--------------------------------------------------------------|
-| 0:00 - 10:00  | Giriş ve genel bakış                                      |
-| 10:00 - 20:00 | Demo: Executive Agent                                   |
-| 20:00 - 70:00 | Sadece Laboratuvar 01 (katılımcılara Laboratuvar 02’yi kendi hızlarında yapmalarını söyleyin) |
-| 70:00 - 75:00 | Kapanış ve soru-cevap                                  |
+| 0:00 - 10:00  | Giriş ve genel bakış                                           |
+| 10:00 - 20:00 | Demo: Yönetici Aracı                                        |
+| 20:00 - 70:00 | Yalnızca Laboratuvar 01 (Katılımcıları kendi hızlarında tamamlamaları için Laboratuvar 02'ye yönlendirin)        |
+| 70:00 - 75:00 | Kapanış ve soru-cevap                                              |
 
 ### Hazırlık
 
 | Kaynak                       | Bağlantı                                                                                          | Açıklama                                       |
 |--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
-| Atölye dokümantasyonu         | [Depo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Atölye dokümantasyonu ve kaynak kod                 |
-| Laboratuvar 01 talimatları    | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Uygulamalı laboratuvar: tek barındırılan ajan       |
-| Laboratuvar 02 talimatları    | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Uygulamalı laboratuvar: çok ajanlı iş akışı         |
-| Ön koşullar kontrol listesi   | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Gerekli araçlar, hesaplar ve Azure erişimi           |
-| Barındırılan ajanlar hızlı başlangıç (azd) | [Öğren](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | `azd` ile barındırılan ajan dağıtımına resmi hızlı başlangıç |
-| Barındırılan ajanların bölge kullanılabilirliği | [Öğren](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Barındırılan ajanların desteklenen bölgeleri (önizleme)  |
+| Atölye belgeleri         | [Depo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Atölye belgeleri ve kaynak kodu                 |
+| Laboratuvar 01 yönergeleri            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Uygulamalı laboratuvar: tek barındırılan aracı                 |
+| Laboratuvar 02 yönergeleri            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Uygulamalı laboratuvar: çok aracılı iş akışı                |
+| Ön koşullar kontrol listesi        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Gerekli araçlar, hesaplar ve Azure erişimi        |
+| Barındırılan aracılar hızlı başlangıç kılavuzu (azd) | [Öğren](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Barındırılan bir aracıyı dağıtmaya yönelik resmî hızlı başlangıç kılavuzu `azd` |
+| Barındırılan aracılara açık bölgeler | [Öğren](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Barındırılan aracılar için desteklenen bölgeler (önizleme)     |
 
 ### Eğitmen ön koşulları
 
-Sunum yapmadan önce, aşağıdakilere sahip olduğunuzdan emin olun:
+Sunumdan önce aşağıdakilere sahip olduğunuzdan emin olun:
 
-- Kaynak grupta sahiplik veya katkı sağlayıcı (Owner veya Contributor) izni olan bir **Azure aboneliği**.
-- [Barındırılan ajanları destekleyen bir bölgede](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) bulunan bir **Microsoft Foundry projesine** erişim.
-- Foundry projenizde **gpt-4.1** (veya **gpt-4.1-mini**) kotası.
-- Aşağıdaki araçların yüklü olması:
+- Bir **Azure aboneliği** ve kaynak oluşturma izni (Bir kaynak grubunda Sahip veya Katkıda Bulunan rolü).
+- Erişim **Microsoft Foundry projesine** şu özellikte bir [barındırılan aracıları destekleyen bölgede](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Kotası **gpt-4.1** (veya **gpt-4.1-mini**) için Foundry projenizde.
+- Yüklü şu araçlar:
   - [Visual Studio Code](https://code.visualstudio.com/)
-  - [Microsoft Foundry Toolkit eklentisi](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+  - [Microsoft Foundry Toolkit uzantısı](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
   - [Docker Desktop](https://www.docker.com/) (İsteğe bağlı)
-  - Python 3.10 veya üzeri
+  - Python 3.12 veya üzeri
 
-Teslimattan önce bir kez en az [Hosted agents quickstart with `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) çalıştırarak, sorun yaşanması durumunda referans alınacak iyi durumda bir Foundry projesi, model dağıtımı ve Azure Container Registry’niz olsun.
+Çalıştırın [Barındırılan aracılar hızlı başlangıç kılavuzunu `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) sunumdan önce en az bir kez; böylece bir katılımcı takıldığında başvurabileceğiniz, çalıştığı bilinen bir Foundry projeniz, model dağıtımınız ve Azure Container Registry'niz olur.
 
 ---
 
-## Slayt yürütme
+## Slaytların anlatımı
 
-Dosya laboratuvarlarla aynı akışı takip eder. Her bölüm için önerilen konuşma noktaları:
+Sunum, laboratuvarlarla aynı akışı izler. Her bölüm için önerilen konuşma noktaları:
 
-| Bölüm                      | Temel mesaj                                                                                                |
+| Bölüm                     | Temel mesaj                                                                                                  |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------|
-| Başlık ve gündem            | Portal değiştirmeye gerek olmadan *VS Code’dan Foundry’ye* atölye olarak çerçeveleyin.                        |
-| Neden barındırılan ajanlar? | Yönetilen çalışma zamanı, ACR tabanlı dağıtım, OpenAI uyumlu `/responses` API’si, Foundry projelerine sınırlı erişim. |
-| Mimari diyagramı            | [README mimari](../README.md#architecture) üzerinden geçin: iskelet, Inspector, ACR, Agent Service.            |
-| Barındırılan ajanın anatomisi | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - her dosyanın işlevi.                            |
-| Canlı demo: Executive Agent | VS Code’a geçin ve [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) demoyu baştan sona çalıştırın ([Demo 1](#demo-1-executive-agent) bakınız). |
-| Canlı demo: Resume to Job Fit Evaluator | VS Code’a geçin ve [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) 4 ajan demoyu çalıştırın ([Demo 2](#demo-2-resume-to-job-fit-evaluator) bakınız). |
-| Laboratuvar 01 özeti         | Katılımcılara bırakın. [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md)ye yönlendirin. |
-| Çok ajanlı desenler          | Ardışık, eşzamanlı ve devir - Laboratuvar 02 başlamadan önce ön gösterim.                                     |
-| Laboratuvar 02 özeti         | Katılımcılara bırakın. [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md)ye yönlendirin. |
-| Kapanış ve kaynaklar         | [Ek kaynaklar](#ek-kaynaklar) bölümündeki devam eden öğrenme linkleri.                              |
+| Başlık ve gündem            | Atölyeyi, *VS Code'dan Foundry'ye* portal değiştirmeyi gerektirmeyen bir süreç olarak çerçeveleyin.                                |
+| Neden barındırılan aracılar?          | Yönetilen çalışma zamanı, ACR tabanlı dağıtım, OpenAI uyumlu `/responses` API; Foundry projeleriyle sınırlı kapsam.        |
+| Mimari diyagramı        | Şu akış üzerinde durun: [README mimarisi](../README.md#architecture): iskelet oluşturma, Inspector, ACR, Agent Service.   |
+| Barındırılan bir aracının yapısı   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - her dosyanın işlevi.                              |
+| Canlı demo: Yönetici Aracı  | VS Code'a geçin ve [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) demoyu baştan sona çalıştırın (bkz. [Demo 1](#demo-1-executive-agent)). |
+| Canlı demo: Özgeçmiş ile İş Uygunluğu Değerlendiricisi | VS Code'a geçin ve [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) 4 aracılı demoyu (bkz. [Demo 2](#demo-2-resume-to-job-fit-evaluator)). |
+| Laboratuvar 01 özeti                | Çalışmayı katılımcılara devredin. Şuraya yönlendirin: [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| Çok aracılı örüntüler        | Sıralı, eşzamanlı ve devirli yaklaşımlar - Laboratuvar 02 başlamadan önce ön izleme.                                           |
+| Laboratuvar 02 özeti                | Çalışmayı katılımcılara devredin. Şuraya yönlendirin: [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Kapanış ve kaynaklar       | Öğrenmeye devam etme bağlantıları [Ek kaynaklar](#additional-resources) bölümünden.                      |
 
 ---
 
 ## Demolar
 
-Teslimatta 2 canlı demo vardır. Her biri için 10 dakika ayırın.
+Sunumda iki canlı demo yer alır. Her biri için 10 dakika ayırın.
 
-| Demo | Laboratuvar | Dosyalar | Ne gösterilecek |
+| Demo | Laboratuvar | Dosyalar | Gösterilecekler |
 |------|-----|-------|--------------|
-| Executive Agent | Laboratuvar 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Tek barındırılan ajan; teknik jargonları yönetici özetine çevirir |
-| Resume to Job Fit Evaluator | Laboratuvar 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4 ajanlı orkestrasyon; özgeçmiş-iş uyumunu puanlar ve öneri üretir |
+| Yönetici Aracı | Laboratuvar 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Tek barındırılan aracı; teknik jargonu yönetici özeti hâline getirme |
+| Özgeçmiş ile İş Uygunluğu Değerlendiricisi | Laboratuvar 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4 aracılı orkestrasyon; özgeçmiş-iş uygunluğunu puanlama ve öneri oluşturma |
 
-### Demo 1: Executive Agent
+### Demo 1: Yönetici Aracı
 
-[`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) içindeki bağımsız ajan. Laboratuvar 01 öncesinde 10 dakikalık demo olarak kullanın.
+Bağımsız bir aracı [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Laboratuvar 01'den önce 10 dakikalık demo olarak kullanın.
 
-1. [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) dosyasını açın ve ajan tanımını (sistem istemi, model, çerçeve) inceleyin.
-2. **Agent Inspector**’ı yerelde başlatmak için `F5` tuşuna basın.
-3. [README](../README.md#see-it-in-action) dosyasından örnek istemi yapıştırın ve yönetici özeti yanıtını gösterin.
-4. Dağıtım artefaktlarını açıklamak için [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) ve [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) dosyalarını gösterin.
-5. Tamamlanmayı beklemeden dağıtım akışını (Docker build, ACR push, barındırılan ajan oluşturma) gösterin.
+1. Açın [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) ve aracı tanımını gözden geçirin (sistem istemi, model, çerçeve).
+2. Başlatmak için `F5` tuşuna basın: **Agent Inspector'ı** yerel olarak.
+3. Şuradaki örnek istemi yapıştırın: [README](../README.md#see-it-in-action) ve yönetici özeti yanıtını gösterin.
+4. Gösterin [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) ve [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) dağıtım yapıtlarını açıklamak için.
+5. Dağıtım akışını gösterin (Docker derlemesi, ACR'ye gönderme, barındırılan aracı oluşturma) işlemlerin tamamlanmasını beklemeden.
 
-### Demo 2: Resume to Job Fit Evaluator
+### Demo 2: Özgeçmiş ile İş Uygunluğu Değerlendiricisi
 
-[`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) içindeki 4 ajanlı iş akışı. Laboratuvar 02 öncesinde 10 dakikalık demo olarak kullanın.
+Şurada 4 aracılı bir iş akışı [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Laboratuvar 02'den önce 10 dakikalık demo olarak kullanın.
 
-1. [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) dosyasını açın ve dört ajanın nasıl ardışık bir orkestrasyonda bağlandığını gösterin.
-2. Çok ajanlı iş akışı için **Agent Inspector**’ı başlatmak üzere `F5` tuşuna basın.
+1. Açın [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) ve dört aracının sıralı bir orkestrasyonda nasıl birbirine bağlandığını gösterin.
+2. Başlatmak için `F5` tuşuna basın: **Agent Inspector'ı** çok aracılı iş akışı için.
 3. Inspector sohbetine kısa bir iş tanımı ve örnek bir özgeçmiş yapıştırın.
-4. Dört ajan hattını inceleyin: özgeçmiş ayrıştırıcı, iş gereksinimi çıkarıcı, uygunluk puanlayıcı ve öneri yazarı.
-5. Her alt ajanın çıktısının bir sonraki ajanın bağlamı olması ve devir desenini nasıl vurguladığını gösterin.
-6. Tek ajan versiyonu ile karşılaştırmak için [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) dosyasını gösterin (Demo 1’den).
+4. Dört aracılı işlem hattını gözden geçirin: özgeçmiş ayrıştırıcı, iş gereksinimi çıkarıcı, uygunluk puanlayıcı ve öneri yazarı.
+5. Her alt aracının çıktısının bir sonraki aracının bağlamı hâline geldiğini ve böylece devir örüntüsünü vurgulayın.
+6. Gösterin [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) Demo 1'deki tek aracılı karşılığıyla karşılaştırmak için.
 
 ---
 
 ## Sunum ipuçları
 
-- **Beklentileri erken belirleyin.** Barındırılan ajanlar önizlemede - bölge sınırlarını ve kotayı önceden vurgulayın ki katılımcılar laboratuvar sırasında sürpriz yaşamasın.
-- **Ön koşullar görevini önce çalıştırın.** Her iki laboratuvarda da `Ön koşulları doğrula` adlı VS Code görevi bulunur - kod yazmaya başlamadan önce katılımcılara çalıştırmalarını söyleyin.
-- **Agent Inspector görünür olsun.** Çoğu “aha” anı, katılımcılar yerel `/responses` dolaşımı ışığını gördüğünde olur.
-- **Yedek proje bulundurun.** Bir katılımcının Foundry projesi kota sorununa takılırsa, o adım için önceden sağlanmış proje paylaşarak tüm odayı engellemekten kaçının.
-- **Katılımcıları eşleştirin.** Laboratuvar 02 (çok ajan) katılımcıların bir partnerle orkestrasyonu konuşabildiğinde anlamlı biçimde daha kolaydır.
-- **Doküman modüllerini kontrol noktası olarak kullanın.** Her laboratuvarın `docs/` klasörü 8 numaralı modüle bölünmüştür - bunları doğal duraklama noktaları olarak kullanın.
-- **Paylaşılan laboratuvar makinelerinde temel Docker görüntüsünü önceden çekin** böylece kayıt defteri oran sınırlarına takılmazsınız.
+- **Beklentileri erkenden belirleyin.** Barındırılan aracılar önizleme aşamasındadır. Katılımcıların laboratuvarın ortasında şaşırmaması için bölge kısıtlarını ve kotaları en başta belirtin.
+- **Önce ön koşullar görevini çalıştırın.** Her iki laboratuvar da bir `Validate prerequisites` VS Code görevi içerir; katılımcılardan herhangi bir kod yazmadan önce bunu çalıştırmalarını isteyin.
+- **Agent Inspector'ı görünür tutun.** Öğrenenler yerel `/responses` gidiş-dönüşün çalıştığını gördüğünde çoğu "işte bu" anı yaşanır.
+- **Yedek bir projeniz olsun.** Bir katılımcının Foundry projesi kota sınırına takılırsa grubu bekletmek yerine dağıtım adımı için önceden hazırlanmış bir proje paylaşın.
+- **Katılımcıları eşleştirin.** Laboratuvar 02 (çok aracılı yapı) öğrenenler orkestrasyon hakkında bir eşle konuşabildiğinde belirgin biçimde kolaylaşır.
+- **Belgelerdeki modülleri kontrol noktaları olarak kullanın.** Her laboratuvarın `docs/` klasörü numaralı modüllere ayrılmıştır; bunları doğal duraklama noktaları olarak kullanın.
+- **Temel Docker imajını önceden indirin** kayıt defteri hız sınırlarına takılmamak için ortak laboratuvar makinelerine.
 
 ---
 
 ## Sunum sırasında sorun giderme
 
-| Belirti                                     | İlk denenmesi gereken                                                                             |
-|----------------------------------------------|--------------------------------------------------------------------------------------------------|
-| Agent Inspector bağlanamıyor                 | `8088` portunun boş olduğunu ve `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server` görevlerinin çalıştığını doğrulayın. |
-| Hata ayıklayıcı bağlanamıyor                  | `5679` portunun boş olduğunu kontrol edin; `debugpy` zaten bağlıysa VS Code’u yeniden başlatın.  |
-| `azd up` kimlik doğrulama hatası veriyor       | `az login` ve `azd auth login` komutlarını çalıştırın, doğru kiracı seçili olsun.                  |
-| Dağıtım ACR push aşamasında takılıyor          | Docker Desktop’un çalıştığını ve kullanıcının kayıt defterinde `AcrPush` yetkisi olduğunu kontrol edin. |
-| Model 404 döndürüyor / deployment-not-found hatası veriyor | `agent.yaml` içindeki model dağıtım adı Foundry projesindeki ile eşleşmelidir.                    |
-| Barındırılan ajan `Provisioning` aşamasında takıldı         | Proje bölgesinin [barındırılan ajanları destekleyip desteklemediğini](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) ve kota olup olmadığını doğrulayın. |
-| Playground 401 dönüyor                       | Foundry uzantısını VS Code etkinlik çubuğundan yeniden kimlik doğrulayın.                                   |
+| Belirti                                      | Önce denenecek şey                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Agent Inspector bağlanamıyor               | Bağlantı noktasının `8088` boş olduğunu ve `Run Agent HTTP Server` görevin çalıştığını doğrulayın.               |
+| Hata ayıklayıcı eklenemiyor                     | Bağlantı noktasının `5679` boş olduğunu kontrol edin; `debugpy` zaten kullanılıyorsa VS Code'u yeniden başlatın.                           |
+| `azd up` kimlik doğrulama hatası veriyor               | Çalıştırın `az login` ve `azd auth login`, doğru kiracının seçildiğinden emin olun.                              |
+| Dağıtım, ACR'ye gönderme aşamasında takılıyor                 | Docker Desktop'ın çalıştığını ve kullanıcının kayıt defterinde `AcrPush` yetkisi olduğunu kontrol edin.                              |
+| Model 404 döndürüyor / deployment-not-found     | içindeki model dağıtım adı `agent.yaml` Foundry projesindeki dağıtım adıyla eşleşmelidir.              |
+| Barındırılan aracı şurada takılı kalıyor: `Provisioning`         | Proje bölgesinin [barındırılan aracıları desteklediğini](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) ve kotanın kullanılabilir olduğunu doğrulayın. |
+| Oyun alanı 401 döndürüyor                       | VS Code etkinlik çubuğundan Foundry uzantısında yeniden kimlik doğrulaması yapın.                                     |
 
-Daha derin rehberlik için, her laboratuvar kendi `08-troubleshooting.md` dokümanıyla birlikte gelir - öğrenenleri oraya yönlendirin:
+Daha ayrıntılı yönergeler için her laboratuvarın kendi `08-troubleshooting.md` belgesi vardır; öğrenenleri bu belgeye yönlendirin:
 
 - Laboratuvar 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
 - Laboratuvar 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
@@ -170,35 +170,35 @@ Daha derin rehberlik için, her laboratuvar kendi `08-troubleshooting.md` doküm
 
 ## Bu oturumu özelleştirme
 
-Çalıştayınızı dinleyici kitlenize uyarlayabilirsiniz. Yaygın varyasyonlar:
+Atölyeyi hedef kitlenize uyarlayabilirsiniz. Yaygın değişiklikler:
 
-- **Arka uç dinleyicileri:** `agent.yaml`, Docker ve ACR üzerinde daha fazla zaman harcayın; playground demosunu kısaltın.
-- **Vatandaş geliştirici kitlesi:** iskele oluşturma için Foundry uzantısı UI'sında kalın; CLI adımlarını azaltın.
-- **Tek oturum 60 dakikalık slot:** sadece giriş, demo ve Laboratuvar 01'i sunun.
-- **Sadece çalıştay (slaytsız) formatı:** her iki laboratuvarın README dosyalarını açın ve bunları ana betik olarak kullanın.
+- **Arka uç geliştirici kitleleri:** şunlara daha fazla zaman ayırın: `agent.yaml`, Docker ve ACR; oyun alanı demosunu kısaltın.
+- **Vatandaş geliştirici kitleleri:** iskelet oluşturma için Foundry uzantısının kullanıcı arayüzünde kalın; CLI adımlarını azaltın.
+- **Tek oturumda 60 dakika:** yalnızca girişi, demoyu ve Laboratuvar 01'i sunun.
+- **Yalnızca atölye (slayt yok) biçimi:** her iki laboratuvar README dosyasını da açın ve ana kılavuz olarak kullanın.
 
-Laboratuvarları genişletirseniz, yapılan değişiklikleri diğer eğitmenlerin faydalanması için lütfen pull request ile geri gönderin.
+Laboratuvarları genişletirseniz, diğer eğitmenlerin de yararlanabilmesi için lütfen değişiklikleri PR aracılığıyla katkıda bulunun.
 
 ---
 
 ## Ek kaynaklar
 
-- [Microsoft Foundry belgelendirmesi](https://learn.microsoft.com/azure/ai-foundry/)
-- [Barındırılan ajanlar genel bakış](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Hızlı başlangıç: ilk barındırılan ajanın dağıtımı (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [Barındırılan ajan dağıtımı (nasıl yapılır)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
-- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [Microsoft Foundry belgeleri](https://learn.microsoft.com/azure/ai-foundry/)
+- [Barındırılan aracılara genel bakış](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Hızlı başlangıç: ilk barındırılan aracınızı dağıtın (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Barındırılan bir aracıyı dağıtma (nasıl yapılır)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [VS Code için Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## İletişim
 
-Bu oturumu sunmayla ilgili sorularınız varsa, lütfen [workshop deposunda](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) bir issue açın ve sorumlu kişiyi etiketleyin.
+Bu oturumu sunma hakkında sorularınız varsa, lütfen [atölye deposunda](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) bir sorun açın ve bakım sorumlusunu etiketleyin.
 
-| Rol                 | İsim            | GitHub                                                  |
-|---------------------|-----------------|---------------------------------------------------------|
-| Sorumlu / iletişim  | Shivam Goyal    | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+| Rol                | Ad           | GitHub                                                  |
+|---------------------|----------------|---------------------------------------------------------|
+| Bakım sorumlusu / iletişim| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

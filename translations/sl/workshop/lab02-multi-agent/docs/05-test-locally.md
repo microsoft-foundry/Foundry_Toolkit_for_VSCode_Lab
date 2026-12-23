@@ -1,63 +1,64 @@
-# Modul 5 - Testiraj lokalno
+# Modul 5 – lokalno testiranje
 
 ⏱️ ~15 min
 
-V tem modulu zaženete večagentni potek lokalno, ga testirate z Agent Inspector-jem in preverite, da vsi štirje agenti ter orodje MCP pravilno delujejo, preden jih razporedite.
+V tem modulu boste lokalno zagnali potek dela z več agenti, ga preizkusili z orodjem Agent Inspector ter preverili, ali vsi štirje agenti in orodje MCP delujejo pravilno, preden ga uvedete.
 
 ---
 
-## Korak 1: Zaženi strežnik agenta
+## 1. korak: Zaženite strežnik agentov
 
 ### Možnost A: Uporaba opravila VS Code (priporočeno)
 
-1. Odprite `workshop/lab02-multi-agent/PersonalCareerCopilot/` kot svojo VS Code mapo.
-2. Pritisnite `Ctrl+Shift+P` → vpišite **Tasks: Run Task** → izberite **Run Agent HTTP Server**.
-3. Opravilo zažene strežnik z dodanim debugpy na vratih `5679` in agentom na vratih `8088`.
-4. Počakajte, da se prikaže izhod:
+1. Odprite `workshop/lab02-multi-agent/PersonalCareerCopilot/` kot mapo v VS Code.
+2. Pritisnite `Ctrl+Shift+P` → vnesite **Tasks: Run Task** → izberite **Run Agent HTTP Server**.
+3. Opravilo zažene strežnik z nameščenim razhroščevalnikom debugpy na vratih `5679` in agenta na vratih `8088`.
+4. Počakajte, da se v izpisu prikaže zagonsko sporočilo, ki mu sledi sporočilo strežnika, da je pripravljen (vmes se lahko pojavijo druge vrstice dnevnika):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### Možnost B: Uporaba F5 (debug način)
+### Možnost B: Uporaba tipke F5 (način razhroščevanja)
 
 1. Pritisnite `F5` → izberite **Debug Local Agent HTTP Server**.
-2. Strežnik se zažene s popolno podporo prelomnih točk - uporabno za pregledovanje odgovorov MCP ali izhodov agenta.
+2. Strežnik se zažene s polno podporo za prekinitvene točke – uporabno za pregledovanje odgovorov MCP ali izhodov agentov.
 
 ---
 
-## Korak 2: Odpri Agent Inspector
+## 2. korak: Odprite Agent Inspector
 
-1. Pritisnite `Ctrl+Shift+P` → vpišite **Foundry Toolkit: Open Agent Inspector**.
-2. Agent Inspector se odpre kot plošča v VS Code, povezana na `http://localhost:8088`.
-3. Moral bi videti agentov vmesnik pripravljen za sprejem sporočil.
+1. Pritisnite `Ctrl+Shift+P` → vnesite **Foundry Toolkit: Open Agent Inspector**.
+2. Agent Inspector se odpre kot podokno VS Code, povezano z `http://localhost:8088`.
+3. Prikazati bi se moral vmesnik agenta, pripravljen za sprejemanje sporočil.
 
-![Agent Inspector odprt in pripravljen - Playground prikazuje pozdravni poziv](../../../../../translated_images/sl/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector je odprt in pripravljen – Playground prikazuje pozdravno sporočilo](../../../../../translated_images/sl/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Če se Agent Inspector ne odpre:** Prepričajte se, da je strežnik popolnoma zagnan (vidite zapis "Server running"). Če so vrata 5679 zasedena, glejte [Modul 8 - Reševanje težav](08-troubleshooting.md).
-
----
-
-## Korak 2b: (Neobvezno) Odpri Visualizer poteka dela
-
-Foundry Toolkit vključuje vizualizator poteka dela v realnem času, ki prikazuje, kako agenti medsebojno sodelujejo med izvajanjem grafa. To je posebej uporabno za odpravljanje napak pri večagentnem sistemu.
-
-1. Pritisnite `Ctrl+Shift+P` → vpišite **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Odpre se nov zavihek v VS Code, ki prikazuje graf izvajanja v živo.
-3. Ko pošiljate sporočila v Agent Inspector, se vizualizator samodejno posodablja - zeleni vozli označujejo zaključene agente, animirane povezave prikazujejo pretok podatkov med njimi.
-
-> **Spor vrat:** Če je vrat vizualizatorja že v uporabi, ga spremenite v nastavitvah VS Code → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Če se Agent Inspector ne odpre:** Prepričajte se, da se je strežnik v celoti zagnal (da vidite `Running on http://0.0.0.0:8088` dnevnika). Če so vrata 5679 zasedena, glejte [Modul 8 – Odpravljanje težav](08-troubleshooting.md).
 
 ---
 
-## Korak 3: Zaženi testne primere
+## 2.b korak: (izbirno) Odprite vizualizator poteka dela
 
-Zaženite te tri teste v vrstnem redu. Vsak test postopoma pokrije več poteka dela.
+Foundry Toolkit vključuje vizualizator poteka dela v realnem času, **Workflow Visualizer,** ki prikazuje interakcije med agenti med izvajanjem grafa. To je še posebej uporabno pri razhroščevanju potekov dela z več agenti.
 
-### Test 1: Osnovni življenjepis + opis delovnega mesta
+1. Pritisnite `Ctrl+Shift+P` → vnesite **Foundry Toolkit: Open Visualizer for Hosted Agents**.
+2. Odpre se nov zavihek VS Code s prikazom grafa izvajanja v živo.
+3. Ko v orodju Agent Inspector pošiljate sporočila, se vizualizator samodejno posodablja – zelena vozlišča označujejo dokončane agente, animirani robovi pa prikazujejo pretok podatkov med njimi.
 
-Prilepite naslednje v Agent Inspector:
+> **Spor z vrati:** Če so vrata vizualizatorja že v uporabi, jih spremenite v nastavitvah VS Code → **Razširitve** → **Microsoft Foundry Configuration** → **Gostovani agenti: vrata vizualizatorja**.
+
+---
+
+## 3. korak: Zaženite osnovne preizkuse
+
+Ta dva preizkusa zaženite po vrsti. Vsak preizkusi postopoma večji del poteka dela.
+
+### Preizkus 1: Osnovni življenjepis in opis delovnega mesta
+
+V orodje Agent Inspector prilepite naslednje:
 
 ```
 Resume:
@@ -77,31 +78,31 @@ Certifications: Azure Solutions Architect Expert preferred.
 
 **Pričakovana struktura izhoda:**
 
-Odgovor naj vsebuje izhod vseh štirih agentov zaporedoma:
+Odgovor mora vsebovati izhod vseh štirih agentov v naslednjem vrstnem redu:
 
-1. **Izhod analizatorja življenjepisa** - Dve označeni sekciji: `[PARSED RESUME]` (profil kandidata z združenimi veščinami) in `[JOB DESCRIPTION PASS-THROUGH]` (do besede identičen tekst opisa delovnega mesta, ki gre naprej agentu JD)
-2. **Izhod JD agenta** - Struktura zahtev z ločenimi obveznimi in želenimi veščinami
-3. **Izhod Matching agenta** - Ocena primernosti (0-100) z razčlenitvijo, ujemajoče veščine, manjkajoče veščine, vrzeli
-4. **Izhod Gap Analyzer-ja** - Posamezne kartice vrzeli za vsako manjkajočo veščino, vsaka z Microsoft Learn URL-ji
+1. **Izhod razčlenjevalnika življenjepisa** – Dva označena razdelka: `[PARSED RESUME]` (profil kandidata z združenimi veščinami) in `[JOB DESCRIPTION PASS-THROUGH]` (dobesedno besedilo opisa delovnega mesta, ki se posreduje agentu JD)
+2. **Izhod agenta JD** – Strukturirane zahteve z ločenimi zahtevanimi in zaželenimi veščinami
+3. **Izhod agenta za ujemanje** – Ocena ustreznosti (0-100) z razčlenitvijo, ujemajočimi se veščinami, manjkajočimi veščinami in vrzelmi
+4. **Izhod analizatorja vrzeli** – Posamezne kartice vrzeli za vsako manjkajočo veščino, vsaka z naslovi URL Microsoft Learn
 
-![Agent Inspector prikazuje popoln odgovor z oceno primernosti, karticami vrzeli in Microsoft Learn povezavami](../../../../../translated_images/sl/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector prikazuje celoten odgovor z oceno ustreznosti, karticami vrzeli in naslovi URL Microsoft Learn](../../../../../translated_images/sl/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Plošča odgovora Agent Inspector-ja prikazuje vire za učenje z Microsoft Learn povezavami](../../../../../translated_images/sl/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Podokno z odgovorom v Agent Inspector prikazuje učne vire s povezavami Microsoft Learn](../../../../../translated_images/sl/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### Kaj preveriti v Testu 1
+### Kaj preveriti pri preizkusu 1
 
-| Preveri | Pričakovano | Uspeh? |
+| Preverjanje | Pričakovano | Uspešno? |
 |-------|----------|-------|
-| Odgovor vsebuje oceno primernosti | Število med 0-100 z razčlenitvijo | |
-| Seznam ujemajočih se veščin | Python, CI/CD (delno), itd. | |
-| Seznam manjkajočih veščin | Azure, Kubernetes, Terraform, itd. | |
-| Obstajajo kartice vrzeli za vsako manjkajočo veščino | Ena kartica na veščino | |
-| Prisotni so Microsoft Learn URL-ji | Prave `learn.microsoft.com` povezave | |
-| Ni sporočil o napakah v odgovoru | Čist strukturiran izhod | |
+| Odgovor vsebuje oceno ustreznosti | Število med 0 in 100 z razčlenitvijo | |
+| Navedene so ujemajoče se veščine | Python, CI/CD (delno), itd. | |
+| Navedene so manjkajoče veščine | Azure, Kubernetes, Terraform itd. | |
+| Za vsako manjkajočo veščino obstaja kartica vrzeli | Ena kartica za vsako veščino | |
+| Prisotni so naslovi URL Microsoft Learn | Delujoče `learn.microsoft.com` povezave | |
+| V odgovoru ni sporočil o napakah | Čist, strukturiran izhod | |
 
-### Test 2: Roben primer - kandidat z visoko primernostjo
+### Preizkus 2: Robni primer – zelo ustrezen kandidat
 
-Prilepite življenjepis, ki zelo ustreza opisu delovnega mesta, da preverite, kako GapAnalyzer obdeluje scenarije z visoko primernostjo:
+Prilepite življenjepis, ki se tesno ujema z opisom delovnega mesta, da preverite, kako GapAnalyzer obravnava primere z visoko ustreznostjo:
 
 ```
 Resume:
@@ -120,40 +121,40 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Pričakovano vedenje:**
-- Ocena primernosti naj bo **80+** (večina veščin se ujema)
-- Kartice vrzeli naj bodo osredotočene na izboljšanje/pripravo na razgovor in ne na temeljno učenje
-- Navodila GapAnalyzer-ja pravijo: "Če je primernost >= 80, se osredotoči na izboljšanje/pripravo na razgovor"
+**Pričakovano delovanje:**
+- Ocena ustreznosti mora biti **80+** (večina veščin se ujema)
+- Kartice vrzeli naj se osredotočajo na izpopolnjevanje/in pripravljenost na razgovor, ne pa na učenje osnov
+- Navodila za GapAnalyzer pravijo: »Če je ocena ustreznosti >= 80, se osredotočite na izpopolnjevanje/in pripravljenost na razgovor«
 
 ---
 
-## Korak 4: Testiraj s svojimi podatki (neobvezno)
+## 4. korak: Preizkusite z lastnimi podatki (izbirno)
 
-Poskusi prilepiti svoj življenjepis in pravi opis delovnega mesta. To pomaga preveriti:
+Poskusite prilepiti svoj življenjepis in pravi opis delovnega mesta. Tako boste preverili:
 
-- Ali agenti obdelujejo različne formate življenjepisov (kronološki, funkcionalni, hibridni)
-- Ali JD agent obvladuje različne sloge opisov delovnih mest (točke, odstavki, strukturirano)
+- Ali agenti obravnavajo različne oblike življenjepisov (kronološko, funkcionalno, kombinirano)
+- Ali agent JD obravnava različne sloge opisov delovnih mest (alineje, odstavki, strukturirano besedilo)
 - Ali orodje MCP vrača ustrezne vire za resnične veščine
-- Ali so kartice vrzeli prilagojene tvojemu specifičnemu ozadju
+- Ali so kartice vrzeli prilagojene vašim posebnim izkušnjam
 
-> **Zasebnost - Pot A (Foundry cloud):** Življenjepis in besedilo JD se pošljejo v tvojo Azure OpenAI namestitev za sklepanje. Ne shranjujejo se ali beležijo znotraj infrastrukture delavnice. Uporabi nadomestna imena (npr. "Jane Doe"), če želiš.
+> **Zasebnost – pot A (oblak Foundry):** Besedilo življenjepisa in opisa delovnega mesta se pošlje vaši uvedbi Azure OpenAI za sklepanje. Infrastruktura delavnice ga ne beleži ali shranjuje. Uporabite nadomestna imena, (npr. »Jane Doe«,) če želite.
 >
-> **Zasebnost - Pot B (Foundry Local):** Vse štiri agentne analize tečejo popolnoma na tvoji napravi. Tvoj življenjepis in besedilo opisa delovnega mesta **nikoli ne zapustita tvoje naprave**. Edini odhodni klic je, ko orodje MCP pridobiva vire iz `https://learn.microsoft.com/api/mcp`; ta poizvedba vsebuje samo ime veščine, ne tvoje osebne podatke.
+> **Zasebnost – pot B (Foundry Local):** Sklepanje vseh štirih agentov poteka v celoti v vaši napravi. Besedilo vašega življenjepisa in opisa delovnega mesta **nikoli ne zapusti vaše naprave**. Edini klic navzven je klic orodja MCP za pridobivanje virov iz `https://learn.microsoft.com/api/mcp`; poizvedba vsebuje samo ime veščine, ne pa vaših osebnih podatkov.
 
 ---
 
 ### Kontrolna točka
 
-- [ ] Strežnik je uspešno zagnan na vratih `8088` (v dnevniku piše "Server running")
-- [ ] Agent Inspector odprt in povezan z agentom
-- [ ] Test 1: Popoln odgovor z oceno primernosti, ujemajočimi/manjkajočimi veščinami, karticami vrzeli in Microsoft Learn URL-ji
-- [ ] Test 2: Kandidat z visoko primernostjo dobi oceno 80+ s priporočili osredotočenimi na izboljšave
-- [ ] Vse kartice vrzeli prisotne (ena na manjkajočo veščino, brez okrajšav)
-- [ ] Brez napak ali sledi napak v terminalu strežnika
+- [ ] Strežnik se je uspešno zagnal na vratih `8088` (dnevnik prikazuje `Running on http://0.0.0.0:8088`)
+- [ ] Agent Inspector se je odprl in povezal z agentom
+- [ ] Preizkus 1: Celoten odgovor z oceno ustreznosti, ujemajočimi se/in manjkajočimi veščinami, karticami vrzeli ter naslovi URL Microsoft Learn
+- [ ] Preizkus 2: Zelo ustrezen kandidat dobi oceno 80+ in priporočila, osredotočena na izpopolnjevanje
+- [ ] Prisotne so vse kartice vrzeli (ena za vsako manjkajočo veščino, brez krajšanja)
+- [ ] V terminalu strežnika ni napak ali izpisov sklada
 
 ---
 
-**Prejšnji:** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **Naslednji:** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
+**Prejšnje:** [04 – Vzorci orkestracije](04-orchestration-patterns.md) · **Naprej:** [06 – Uvedba v Foundry →](06-deploy-to-foundry.md)
 
 ---
 

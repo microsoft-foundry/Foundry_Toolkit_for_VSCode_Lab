@@ -1,6 +1,6 @@
-# PersonalCareerCopilot - 履歴書 → 仕事適合度評価ツール
+# PersonalCareerCopilot - 履歴書→求人適合度評価ツール
 
-履歴書が求人情報にどの程度適合しているかを評価し、不足部分を埋めるためのパーソナライズされた学習ロードマップを生成する、ワークフロー優先のマルチエージェントアプリです。
+ワークフローを中心としたマルチエージェントアプリです。履歴書と求人内容の適合度を評価し、不足を補うための個別学習ロードマップを生成します。
 
 ---
 
@@ -8,29 +8,29 @@
 
 | エージェント | 役割 | ツール |
 |-------|------|-------|
-| **ResumeParser** | 履歴書テキストからスキル、経験、資格を構造化して抽出 | - |
-| **JobDescriptionAgent** | 求人情報から必要/推奨スキル、経験、資格を抽出 | - |
-| **MatchingAgent** | プロフィールと要件を比較 → 適合スコア (0-100) + マッチ/不足スキル | - |
-| **GapAnalyzer** | Microsoft Learnリソースでパーソナル学習ロードマップを作成 | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | 履歴書のテキストからスキル、経験、資格を構造化データとして抽出します | - |
+| **JobDescriptionAgent** | 必須/スキル、経験、資格と、JDで優先される項目を抽出します | - |
+| **MatchingAgent** | プロフィールと要件を比較し、適合度スコアを算出します (0-100) 一致する/不足しているスキル | - |
+| **GapAnalyzer** | Microsoft Learnのリソースを使った個別学習ロードマップを作成します | `search_microsoft_learn_for_plan` (MCP) |
 
 ## ワークフロー
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: 履歴書 + 職務内容"] --> ResumeParser
-    ResumeParser -- "解析された履歴書 + 職務内容中継" --> JobDescriptionAgent
-    JobDescriptionAgent -- "職務内容要件 + 履歴書中継" --> MatchingAgent
-    MatchingAgent -- "適合レポート + ギャップ" --> GapAnalyzerMCP["ギャップ分析 +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\n適合スコア + ロードマップ"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
 ## クイックスタート
 
-### 1. 環境設定
+### 1. 環境をセットアップする
 
-このフォルダーはワークフロー基盤の Lab 02 スキャフォールドの参照実装です。`main.py` は既存のプロンプトブロックに加え `WorkflowBuilder` を使い、4つのエージェントを連結しています。
+このフォルダーは、ワークフローベースのLab 02スキャフォールドのリファレンス実装です。 `main.py` は既存のプロンプトブロックと `WorkflowBuilder` を使用して、4つのエージェントを連携させます。
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
@@ -40,41 +40,41 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. 認証情報の設定
+### 2. 認証情報を設定する
 
-このフォルダに `.env` ファイルを作成します：
+このフォルダーに `.env` ファイルを作成します:
 
 ```powershell
 copy .env .env.bak 2>$null; echo $null > .env
 ```
 
-`.env` を編集してください：
+編集する `.env`:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-| 値 | 入手場所 |
+| 値 | 確認場所 |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit サイドバー → プロジェクトを右クリック → **Copy Project Endpoint** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry サイドバー → プロジェクト展開 → **Models + endpoints** → デプロイ名 |
+| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkitのサイドバー → プロジェクトを右クリック → <strong>プロジェクトのエンドポイントをコピー</strong> |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundryのサイドバー → プロジェクトを展開 → <strong>モデルとエンドポイント</strong> → デプロイ名 |
 
-### 3. ローカル実行
+### 3. ローカルで実行する
 
 ```powershell
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-または VS Code タスクを使用：`Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**。
+または、VS Codeのタスクを使用します: `Ctrl+Shift+P` → **タスク: タスクの実行** → **Agent HTTP Serverを実行**.
 
-F5 デバッグの場合は **Debug Local Agent HTTP Server** を使用してください。
+F5でデバッグする場合は、 **ローカルのAgent HTTP Serverをデバッグ**.
 
-### 4. Agent Inspector でテスト
+### 4. Agent Inspectorでテストする
 
-Agent Inspector を開く：`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**。
+Agent Inspectorを開きます: `Ctrl+Shift+P` → **Foundry Toolkit: Agent Inspectorを開く**.
 
-下記のテストプロンプトを貼り付けてください：
+次のテストプロンプトを貼り付けます:
 
 ```
 Resume:
@@ -92,15 +92,15 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**期待される結果：** 適合スコア (0-100)、マッチ・不足スキル、Microsoft Learn の URL を含むパーソナライズ学習ロードマップが返されます。
+**期待される結果:** 適合度スコア (0-100)、一致した/不足しているスキル、およびMicrosoft LearnのURLを含む個別学習ロードマップ。
 
-### 5. Foundry へデプロイ
+### 5. Foundryにデプロイする
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → プロジェクトを選択 → 確認。
+`Ctrl+Shift+P` → **Foundry Toolkit: ホステッドエージェントをデプロイ** → プロジェクトを選択 → 確認します。
 
 ---
 
-## プロジェクト構造
+## プロジェクトの構成
 
 ```
 PersonalCareerCopilot/
@@ -111,50 +111,50 @@ PersonalCareerCopilot/
 └── requirements.txt    ← Python dependencies
 ```
 
-## 重要なファイル
+## 主なファイル
 
 ### `agent.yaml`
 
-Foundry Agent Service 用ホステッドエージェントを定義：
-- `kind: hosted` - マネージドコンテナとして実行
-- `protocols` - `responses` プロトコル、`version: 1.0.0` で `/responses` HTTP エンドポイントを公開
-- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` を宣言し、`FOUNDRY_PROJECT_ENDPOINT` はデプロイ時に自動注入
+Foundry Agent Service用のホステッドエージェントを定義します:
+- `kind: hosted` - マネージドコンテナーとして実行
+- `protocols` - `responses` プロトコルを使用し、 `version: 2.0.0`を公開する `/responses` HTTPエンドポイント
+- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` はここで宣言されます。 `FOUNDRY_PROJECT_ENDPOINT` はデプロイ時に自動的に注入されます
 
 ### `main.py`
 
-含むもの：
-- <strong>エージェント指示</strong> - エージェント毎の4つの `*_INSTRUCTIONS` 定数
-- **MCP ツール** - `search_microsoft_learn_for_plan()` は Streamable HTTP 経由で `https://learn.microsoft.com/api/mcp` を呼び出す
-- <strong>エージェント作成</strong> - 1つの `FoundryChatClient` を共有する4つの `Agent()` + `AgentExecutor()` インスタンス
-- <strong>ワークフローグラフ</strong> - `WorkflowBuilder` がエージェントを順番に連結：ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
-- <strong>サーバ起動</strong> - `ResponsesHostServer` がポート8088で起動
+以下を含みます:
+- <strong>エージェントの指示</strong> - 4つの `*_INSTRUCTIONS` 定数（エージェントごとに1つ）
+- **MCPツール** - `search_microsoft_learn_for_plan()` 呼び出し `https://learn.microsoft.com/api/mcp` Streamable HTTP経由
+- <strong>エージェントの作成</strong> - 4つの `Agent()` + `AgentExecutor()` 1つの `FoundryChatClient`
+- <strong>を共有するインスタンス</strong> - `WorkflowBuilder` エージェントを順次パイプラインとして接続します: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- <strong>サーバーの起動</strong> - `ResponsesHostServer` ポート8088で実行
 
 ### `requirements.txt`
 
-| パッケージ | 用途 |
+| パッケージ | 目的 |
 |---------|----------|
-| `agent-framework-foundry` | コアランタイム：`Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + Foundry ホスティング統合 |
-| `mcp<2,>=1.24.0` | GapAnalyzer 用 MCP クライアント (`streamable_http_client`) |
-| `debugpy` | Python デバッグ用（VS Code F5） |
+| `agent-framework-foundry` | コアランタイム: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
+| `agent-framework-foundry-hosting` | `ResponsesHostServer` とFoundryホスティング統合 |
+| `mcp<2,>=1.24.0` | GapAnalyzer用MCPクライアント (`streamable_http_client`) |
+| `debugpy` | Pythonのデバッグ (VS CodeでF5) |
 
 ---
 
 ## トラブルシューティング
 
-| 問題 | 対処法 |
+| 問題 | 解決方法 |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` または `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | 両方を設定した `.env` ファイルを作成 |
-| `ModuleNotFoundError: No module named 'agent_framework'` | venv を有効化して `pip install -r requirements.txt` 実行 |
-| 出力に Microsoft Learn の URL がない | `https://learn.microsoft.com/api/mcp` へのインターネット接続を確認 |
-| ギャップカードが1枚だけ (途中切れ) | `GAP_ANALYZER_INSTRUCTIONS` に `CRITICAL:` ブロックが含まれているか確認 |
-| ポート8088が使用中 | 他のサーバを停止：`netstat -ano \| findstr :8088` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` または `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | 作成する `.env` 両方を指定して `FOUNDRY_PROJECT_ENDPOINT` と `AZURE_AI_MODEL_DEPLOYMENT_NAME` を設定する |
+| `ModuleNotFoundError: No module named 'agent_framework'` | 仮想環境を有効化して実行します `pip install -r requirements.txt` |
+| 出力にMicrosoft LearnのURLがない | 次へのインターネット接続を確認します `https://learn.microsoft.com/api/mcp` |
+| ギャップカードが1件しかない (（truncated）) | 次を確認します: `GAP_ANALYZER_INSTRUCTIONS` に次の `CRITICAL:` ブロックが含まれていること |
+| ポート8088が使用中 | 他のサーバーを停止します: `netstat -ano \| findstr :8088` |
 
-詳細なトラブルシューティングは [Module 8 - Troubleshooting](../docs/08-troubleshooting.md) を参照してください。
+詳細なトラブルシューティングについては、 [Module 8 - トラブルシューティング](../docs/08-troubleshooting.md).
 
 ---
 
-**完全な手順:** [Lab 02 Docs](../docs/README.md) · **戻る:** [Lab 02 README](../README.md) · [Workshop ホーム](../../../README.md)
+**手順の全体:** [Lab 02ドキュメント](../docs/README.md) · **戻る::** [Lab 02 README](../README.md) · [ワークショップホーム](../../../README.md)
 
 ---
 

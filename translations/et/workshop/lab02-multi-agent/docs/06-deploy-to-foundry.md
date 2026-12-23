@@ -1,48 +1,48 @@
-# Moodul 6 - Avaldamine Foundry agentideenusesse
+# Moodul 6 – juurutamine Foundry Agent Service'i
 
 ⏱️ ~10 min
 
-Selles moodulis avaldate oma kohapeal testitud mitme agendiga töövoo [Microsoft Foundrysse](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kui **hostitud agenti**. Avaldamisprotsess ehitab Docker konteineri kujutise, lükkab selle [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) ja loob versiooni hostitud agendist [Foundry agentiteenuses](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Selles moodulis juurutate kohapeal testitud mitme agendiga töövoo [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kui **majutatud agent**. Juurutusprotsess koostab Dockeri konteineripildi, laadib selle üles [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)ning loob majutatud agendi versiooni teenuses [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Põhiline erinevus Lab 01-st:** Avaldamisprotsess on identne. Foundry käsitleb teie mitmeagendilist töövoogu kui ühte hostitud agenti – keerukus on konteineri sees, kuid avaldamise peapunkt on sama `/responses` lõpp-punkt.
+> **Peamine erinevus laborist 01:** Juurutusprotsess on identne. Foundry käsitleb teie mitme agendiga töövoogu ühe majutatud agendina – keerukus on konteineri sees, kuid juurutusliides on sama `/responses` lõpp-punkt.
 
-### Avaldamistoru
+### Juurutustorustik
 
 ```mermaid
 flowchart LR
-    A[VS Code: Paigalda hostitud agent] --> B[Dockeri ehitus & push ACR-i]
-    B --> C[Foundry Agent Service: Loo hostitud agendi versioon]
-    C --> D[Hostitud agendi konteiner käivitub Foundrys]
-    D --> E[WorkflowBuilder käitab konteineri sees järjestikku 4 agenti]
-    E --> F[Agent vastab /responses päringutele]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## Eeltingimuste kontroll
 
-Enne avaldamist kontrollige kõiki allolevaid punkte:
+Enne juurutamist kontrollige kõiki allolevaid punkte:
 
-1. **Agent läbib kohapealsed suitsutestid:**
-   - Olete sooritanud kõik 3 testi [moodulis 5](05-test-locally.md) ja töövoo väljund sisaldab täielikku infot koos tühikukaartide ja Microsoft Learn URL-idega.
+1. **Agent läbib kohalikud suitsutestid::**
+   - Olete läbinud mõlemad suitsutestid [moodulis 5](05-test-locally.md) ja töövoog andis täieliku väljundi koos lünkkaartide ja Microsoft Learn URL-idega.
 
-2. **Teil on [Foundry kasutaja](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) roll** (avalduseks vajate vähemalt **Foundry projekti halduri** rolli projekti ulatuses):
+2. **Teil on roll [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) .** (juurutamiseks vajate vähemalt rolli **Foundry Project Manager** projekti ulatuses):
 
-   > **Märkus:** Foundry RBAC rolle nimetati hiljuti ümber - **Foundry kasutaja**, **Foundry omanik** ja **Foundry projekti haldur** olid varem Azure AI kasutaja, Azure AI omanik ja Azure AI projekti halduri rollid. Rolli ID-d ja õigused on samad.
+   > **Märkus:** Foundry RBAC-rollid nimetati hiljuti ümber – **Foundry User**, **Foundry Owner**, ja **Foundry Project Manager** olid varem nimega Azure AI User, Azure AI Owner ja Azure AI Project Manager. Rolli ID-d ja õigused pole muutunud.
 
-   - Kontrollige [Azure portaali](https://portal.azure.com) kaudu → oma Foundry **projekti** ressurss → **Juurdepääsu kontroll (IAM)** → **Rolli määrangud** → veenduge, et teie kontol kuvatakse **Foundry kasutaja** (või kõrgem) roll.
+   - Kontrollige seda [Azure Portalist](https://portal.azure.com) → oma Foundry **projekti** ressurss → **Access control (IAM)** → **Role assignments** → kinnitage, et **Foundry User** (või kõrgem roll) on teie kontole määratud.
 
-3. **Olete sisse logitud Azure i VS Code’is:**
-   - Vaadake vasakus allnurgas asuvat Kontode ikooni. Teie kontonimi peaks seal olema nähtav.
+3. **Olete VS Code'is Azure'isse sisse logitud:**
+   - Kontrollige VS Code'i vasakus alanurgas ikooni Accounts. Seal peaks olema näha teie konto nimi.
 
 4. **`agent.yaml` sisaldab õigeid väärtusi:**
-   - Avage `PersonalCareerCopilot/agent.yaml` ja kontrollige:
+   - Avage `PersonalCareerCopilot/agent.yaml` ja kontrollige järgmist:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` ei ole siin loetletud - Foundry määrab selle jooksutamisel. Avaldama peab ainult `AZURE_AI_MODEL_DEPLOYMENT_NAME`.
+   - `FOUNDRY_PROJECT_ENDPOINT` on **pole** siin loetletud – Foundry lisab selle käitusajal. Deklareerida tuleb ainult `AZURE_AI_MODEL_DEPLOYMENT_NAME` deklareerimine on vajalik.
 
 5. **`requirements.txt` sisaldab õigeid versioone:**
    ```
@@ -54,60 +54,60 @@ Enne avaldamist kontrollige kõiki allolevaid punkte:
 
 ---
 
-## 1. samm: Avaldamise alustamine
+## 1. samm: alustage juurutamist
 
-### Variant A: Avalda Agent Inspectorist (soovitatav)
+### Variant A: juurutage Agent Inspectorist (soovitatav)
 
-Kui agent jookseb F5-ga ja Agent Inspectori aken on avatud:
+Kui agent töötab klahviga F5 ja Agent Inspector on avatud:
 
-1. Vaadake Agent Inspector-paneeli **paremas ülanurgas**.
-2. Vajutage nuppu **Avalda** (pilveikoon ülesnoolega ↑).
-3. Avaneb avaldamisviisard.
+1. Vaadake **Agent Inspectori paneeli** paremat ülanurka.
+2. Klõpsake nuppu **Juuruta** nuppu (pilveikooni, millel on ülespoole suunatud nool ↑).
+3. Avaneb juurutusviisard.
 
-![Agent Inspectori paremas ülanurgas asuv Avalda nupp (pilveikoon)](../../../../../translated_images/et/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Agent Inspectori paremas ülanurgas on näha nupp Juuruta (pilveikoon)](../../../../../translated_images/et/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Variant B: Avalda käsukomplektist
+### Variant B: juurutage käsupaletist
 
-1. Vajutage `Ctrl+Shift+P`, et avada **Käsukomplekt**.
+1. Vajutage klahvikombinatsiooni `Ctrl+Shift+P` avamiseks **käsupalett**.
 2. Tippige: **Foundry Toolkit: Deploy Hosted Agent** ja valige see.
-3. Avaneb avaldamisviisard.
+3. Avaneb juurutusviisard.
 
 ---
 
-## 2. samm: Avaldamise seadistamine
+## 2. samm: juurutuse konfigureerimine
 
-### 2.1 Valige sihtprojekt
+### 2.1 Sihtprojekti valimine
 
-1. Rippmenüüs on päring teie Foundry projektidest.
-2. Valige kogu töötoa jooksul kasutatud projekt (nt `workshop-agents`).
+1. Rippmenüüs kuvatakse teie Foundry projektid.
+2. Valige projekt, mida kasutasite kogu töötoa jooksul (nt `workshop-agents`).
 
-### 2.2 Valige konteineri agentfail
+### 2.2 Konteineri agendifaili valimine
 
-1. Teilt küsitakse agendi stardipunkti.
-2. Minge kataloogi `workshop/lab02-multi-agent/PersonalCareerCopilot/` ja valige **`main.py`**.
+1. Teil palutakse valida agendi sisenemispunkt.
+2. Liikuge asukohta `workshop/lab02-multi-agent/PersonalCareerCopilot/` ja valige **`main.py`**.
 
-### 2.3 Seadistage ressursid
+### 2.3 Ressursside konfigureerimine
 
-| Seadistus | Soovitatav väärtus | Märkused |
+| Säte | Soovitatav väärtus | Märkused |
 |---------|------------------|-------|
-| **Avaldamise meetod** | **Konteiner** (soovitatav) või **Kood** | Konteiner ehitab Docker-pildi; Kood laeb lähtekoodi ZIP-failina (eelvaade) üles |
-| **Container Registry** | **Vaikimisi ACR** | Foundry loob ja haldab seda teie eest |
-| **CPU** | `0.25` | Vaikimisi. Mitmeagendilised töövood ei vaja rohkem CPU-d, sest mudeli kutsed on I/O-lähedased |
-| **Mälu** | `0.5Gi` | Vaikimisi. Suurte andmetöötlustööriistade lisamisel suureneda 1Gi-ni |
+| **Juurutusmeetod** | **Konteiner** (soovitatav) või **Kood** | Konteiner loob Dockeri pildi; kood laadib lähtekoodi üles ZIP-failina (eelvaade) |
+| **Konteineriregister** | **Vaikimisi ACR** | Foundry loob ja haldab selle teie eest |
+| **CPU** | `0.5` | Vaikimisi. Mitme agendiga töövood ei vaja rohkem CPU-d, sest mudelikutsed on I/O-mahukad |
+| **Mälu** | `1.0Gi` | Vaikimisi. Suurendage seda, kui lisate suuri andmetöötlustööriistu |
 
 ---
 
-## 3. samm: Kinnitage ja avaldage
+## 3. samm: kinnitage ja juurutage
 
-1. Viisard kuvab avaldamise kokkuvõtte.
-2. Kontrollige ja klõpsake **Kinnita ja avalda**.
-3. Jälgige edenemist VS Code’is.
+1. Viisard kuvab juurutuse kokkuvõtte.
+2. Vaadake üle ja klõpsake nuppu **Kinnita ja juuruta**.
+3. Jälgige edenemist VS Code'is.
 
-### Mis avaldamise ajal juhtub
+### Mis juhtub juurutamise ajal
 
-Jälgige VS Code **Output** paneeli (valige rippmenüüst "Microsoft Foundry"):
+Jälgige VS Code'i **Output** paneeli (ja valige rippmenüüst „Microsoft Foundry”):
 
-1. **Docker ehitus** - Ehitatakse konteiner teie `Dockerfile´st`
+1. **Dockeri koostamine** – koostab konteineri teie `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,54 +115,53 @@ Jälgige VS Code **Output** paneeli (valige rippmenüüst "Microsoft Foundry"):
    Successfully built abc123def456
    ```
 
-2. **Docker lükkamine** - Lükatakse kujutis ACR-i (esimesel avaldamisel 1–3 minutit).
+2. **Dockeri üleslaadimine** – laadib pildi üles ACR-i (Esimesel juurutamisel kulub 1–3 minutit).
 
-3. **Agendi registreerimine** - Foundry loob hostitud agendi, kasutades `agent.yaml` metaandmeid. Agendi nimeks on `resume-job-fit-evaluator`.
+3. **Agendi registreerimine** – Foundry loob majutatud agendi, kasutades `agent.yaml` metaandmeid. Agendi nimi on `PersonalCareerCopilot`.
 
-4. **Konteineri käivitamine** - Konteiner käivitatakse Foundry hallatud infrastruktuuris süsteemihaldatud identiteediga.
+4. **Konteineri käivitamine** – konteiner käivitub Foundry hallatavas taristus süsteemi hallatava identiteediga.
 
-> **Esimene avaldamine on aeglasem** (Docker lükkab kõik kihid). Järgmistel avaldamistel taaskasutatakse vahemälustatud kihte ja need on kiirem.
+> **Esimene juurutamine võtab kauem aega** (Docker laadib üles kõik kihid). Järgmistes juurutustes kasutatakse vahemällu salvestatud kihte uuesti ja need on kiiremad.
 
-### Mitme agendi spetsiifilised märkused
+### Märkused mitme agendiga töövoogude kohta
 
-- **Kõik neli agenti on ühes konteineris.** Foundry näeb seda kui ühte hostitud agenti. WorkflowBuilderi graafik jookseb konteineri sees.
-- **MCP kõned lähevad väljapoole.** Konteiner vajab internetiühendust aadressile `https://learn.microsoft.com/api/mcp`. Foundry hallatud infrastruktuur tagab selle vaikimisi.
-- **[Hallatud identiteet](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry loob automaatselt iga hostitud agendi jaoks spetsiaalse Entra identiteedi avaldamise ajal. Hostitud keskkonnas lahendab `DefaultAzureCredential` selle agendi identiteedi automaatselt – käsitsi hallatud identiteedi seadistust ei ole vaja.
+- **Kõik neli agenti asuvad ühes konteineris.** Foundry näeb üht majutatud agenti. WorkflowBuilderi graaf töötab konteineri sees.
+- **MCP-kutsed suunduvad väljapoole.** Konteiner vajab internetiühendust, et jõuda `https://learn.microsoft.com/api/mcp`. Foundry hallatav taristu võimaldab seda vaikimisi.
+- **[Hallatav identiteet](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry loob automaatselt **igale agendile eraldi Entra identiteedi** igale majutatud agendile juurutamise ajal. Majutatud keskkonnas `DefaultAzureCredential` lahendub see automaatselt selle agendi identiteediks – hallatavat identiteeti pole vaja käsitsi konfigureerida.
 
 ---
 
-## 4. samm: Kontrollige avaldamise olekut
+## 4. samm: kontrollige juurutuse olekut
 
-1. Avage **Microsoft Foundry** külgriba (klõpsake Foundry ikooni tegevusribal).
-2. Laiendage oma projekti all olevat **Hosted Agents (Preview)**.
-3. Leidke **resume-job-fit-evaluator** (või oma agendi nimi).
-4. Klõpsake agendi nimele → laiendage versioone (nt `v1`).
-5. Klõpsake versioonil → vaadake **Konteineri andmeid** → **Oleku**t:
+1. Avage **Foundry Toolkit** külgriba (klõpsake Foundry Toolkit ikooni tegevusribal).
+2. Oma projekti all jaotises **My Resources**, klõpsake **Agents**, seejärel valige vahekaart **Hosted Agent** .
+3. Klõpsake **PersonalCareerCopilot** (või oma agendi nime).
+4. Avaneb **Hosted agent playground** vahekaardil **Details** . Kontrollige **Deployment Details** → **olekut.**:
 
-![Foundry külgriba, kus on laiendatud Hosted Agents koos agendi versiooni ja olekuga](../../../../../translated_images/et/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Majutatud agendi mänguväljak on avatud vahekaardil Details ja jaotises Deployment Details on agendi olekuks märgitud Running](../../../../../translated_images/et/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| Oleku | Tähendus |
+| Olek | Tähendus |
 |--------|---------|
-| **aktiivne** | Agent töötab ja on valmis vastu võtma päringuid |
-| **loomisel** | Konteiner käivitub (ootage 30–60 sekundit) |
-| **midagi läks valesti** | Konteiner ei alustanud (kontrollige logisid - vt allpool) |
+| **aktiivne** | Agent töötab ja on päringute vastuvõtmiseks valmis |
+| **loomisel** | Konteiner käivitub (oodake 30–60 sekundit) |
+| **nurjunud** | Konteineri käivitamine nurjus (kontrollige logisid – vt allpool) |
 
-> **Märkus:** VS Code külgribal võib kujutada sildid nagu "Running" või "Started", samal ajal kui API olek on `active`/`creating`. Mõlemad tähistavad sama olekut.
+> **Märkus:** Vahekaardil **Details** võidakse kuvada silte, nagu „Running” või „Started”, samas kui aluseks oleva API olek kasutab väärtust `active`/`creating`. Mõlemad kuvad tähistavad sama olekut.
 
-> **Mitme agendi käivitamine võtab kauem aega** kui ühe agendi puhul, sest konteiner loob käivitamisel 4 agenti. `creating` olek kuni 2 minutit on normaalne.
+> **Mitme agendiga süsteemi käivitamine võtab kauem aega** kui ühe agendiga süsteemil, sest konteiner loob käivitamisel 4 agendi eksemplari. `creating` kuni 2 minutit on normaalne.
 
 ---
 
-## Levinumad avaldamisvead ja parandused
+## Levinud juurutusvead ja lahendused
 
-### Viga 1: Luba keelatud - `agents/write`
+### Viga 1: juurdepääs keelatud – `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Parandus:** Määrake **[Foundry kasutaja](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** roll (varem **Azure AI kasutaja**) projekti tasandil. Vaadake [moodulit 8 – tõrkeotsing](08-troubleshooting.md) samm-sammult juhiste saamiseks.
+**Lahendus:** Määrake roll **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** roll (mida varem nimetati **Azure AI User**) järgmisel **projekti** tasemel. Vt [Moodul 8 – tõrkeotsing](08-troubleshooting.md) üksikasjalikke juhiseid.
 
 ### Viga 2: Docker ei tööta
 
@@ -170,20 +169,20 @@ Microsoft.CognitiveServices/accounts/AIServices/agents/write
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Parandus:**
+**Lahendus:**
 1. Käivitage Docker Desktop.
-2. Oodake kuni kuvatakse “Docker Desktop is running”.
+2. Oodake, kuni kuvatakse „Docker Desktop is running”.
 3. Kontrollige: `docker info`
-4. **Windows:** Veenduge, et Docker Desktop seadetest on lubatud WSL 2.
+4. **Windowsis:** Veenduge, et Docker Desktopi seadetes oleks WSL 2 taustaprogramm lubatud.
 5. Proovige uuesti.
 
-### Viga 3: pip install ebaõnnestub Docker ehituse ajal
+### Viga 3: pip install nurjub Dockeri koostamise ajal
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Parandus:** Kontrollige, et `requirements.txt` vastab:
+**Lahendus:** Veenduge, et `requirements.txt` ühtiks:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Kui ehitus jätkuvalt ebaõnnestub, võib Docker'i võrk blokeerida PyPI. Kontrollige `docker info` kaudu, kas on seatud proksid.
+Kui koostamine ikka nurjub, võib teie Dockeri võrk PyPI-d blokeerida. Kontrollige `docker info` puhverserveri seadeid.
 
-### Viga 4: MCP tööriist ebaõnnestub hostitud agentis
+### Viga 4: MCP-tööriist nurjub majutatud agendis
 
-Kui Gap Analyzer lõpetab Microsoft Learn URL-ide loomise pärast avaldamist:
+Kui Gap Analyzer lõpetab pärast juurutamist Microsoft Learn URL-ide väljastamise:
 
-**Põhjus:** Võrgupoliitika võib blokeerida konteineri väljaminevat HTTPS liiklust.
+**Algpõhjus:** Võrgupoliitika võib blokeerida konteinerist väljuva HTTPS-liikluse.
 
-**Parandus:**
-1. Tavaliselt pole see probleem Foundry vaikeseadistustega.
-2. Kui see tekib, kontrollige, kas Foundry projekti virtuaalvõrgus on NSG, mis blokeerib väljamineva HTTPS.
-3. MCP tööriist kasutab sisseehitatud varu-URL-e, nii et agent toodab ikkagi väljundeid (ilma reaalsete URL-ideta).
+**Lahendus:**
+1. Tavaliselt pole see Foundry vaikesätete puhul probleem.
+2. Kui see juhtub, kontrollige, kas Foundry projekti virtuaalvõrgus on NSG, mis blokeerib väljamineva HTTPS-liikluse.
+3. MCP-tööriistal on sisseehitatud varu-URL-id, seega agent väljastab tulemuse ikkagi (ilma reaalajas URL-ideta).
 
 ---
 
 ### Kontrollpunkt
 
-- [ ] Avaldamiskäsk lõppes edukalt VS Code’is
-- [ ] Agent on kuvatud **Hosted Agents (Preview)** jaotises Foundry külgribal
-- [ ] Agendi nimi on `resume-job-fit-evaluator` (või soovitud nimi)
+- [ ] Juurutuskäsk lõppes VS Code'is vigadeta
+- [ ] Agent kuvatakse vahekaardil **Hosted Agent** kui klõpsate nupul **Agents** Foundry Toolkitu külgribal oma projekti all
+- [ ] Agendi nimi on `PersonalCareerCopilot` (või teie valitud nimi)
 - [ ] Konteineri olek näitab **Started** või **Running**
-- [ ] (Kui esines vigu) Te tuvastasite vea, rakendasite paranduse ja avaldasite uuesti edukalt
+- [ ] (Vigade korral) Tuvastasite vea, rakendasite lahenduse ja juurutasite edukalt uuesti
 
 ---
 
-**Eelmine:** [05 - Kohapealne testimine](05-test-locally.md) · **Järgmine:** [07 - Kontroll Playground’is →](07-verify-in-playground.md)
+**Eelmine:** [05 – Testi kohapeal](05-test-locally.md) · **Järgmine:** [07 – Kontrolli mänguväljakul →](07-verify-in-playground.md)
 
 ---
 

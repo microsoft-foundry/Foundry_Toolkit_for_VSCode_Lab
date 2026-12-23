@@ -1,26 +1,27 @@
-# Modulul 2 - Creează un Agent Găzduit Nou
+# Modulul 2 - Crearea unui nou agent găzduit
 
-⏱️ ~5 min
+⏱️ ~5 minute
 
-În acest modul, folosești Foundry Toolkit pentru a **configura un proiect agent găzduit**. Scheletul generează structura completă a proiectului - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt` și configurația de depanare VS Code - astfel încât să te poți concentra pe personalizarea comportamentului agentului.
+În acest modul, folosești Foundry Toolkit pentru a **crea structura unui proiect de agent găzduit**. Structura generată include întregul schelet al proiectului - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt` și configurația de depanare VS Code - astfel încât să te concentrezi pe personalizarea comportamentului agentului.
 
 > **Concept cheie:** Folderul `agent/` din acest laborator este un exemplu de ceea ce generează Foundry Toolkit. Nu scrii aceste fișiere de la zero.
 
-### Fluxul expertului pentru configurare
+### Fluxul asistentului de creare a structurii
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["Selectați modelul"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["Proiect generat"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -33,49 +34,49 @@ flowchart LR
 
 ---
 
-## Pasul 1: Deschide expertul pentru Crearea Agentului Găzduit
+## Pasul 1: Deschide asistentul Create Hosted Agent
 
-1. Apasă `Ctrl+Shift+P` pentru a deschide **Paleta de Comenzi**.
+1. Apasă `Ctrl+Shift+P` pentru a deschide **Command Palette**.
 2. Tastează: **Foundry Toolkit: Create new Hosted Agent** și selectează-l.
 
-> **Alternativ: Creare via Foundry Portal**
-> Dacă preferi browserul, poți crea proiectul tău la [https://ai.azure.com](https://ai.azure.com). După ce proiectul este provisionat, revino în VS Code și folosește bara laterală **Foundry Toolkit** pentru a te conecta la el.
+> **Alternativ: Creare prin Foundry Portal**
+> Dacă preferi browserul, poți crea proiectul tău la [https://ai.azure.com](https://ai.azure.com). Odată ce proiectul este creat, revino în VS Code și folosește bara laterală **Foundry Toolkit** pentru a te conecta la el.
 
-> **Alternativ:** Fă clic pe pictograma **+** de lângă **Hosted Agents (Preview)** din bara laterală Foundry Toolkit.
+> **Alternativ:** În bara laterală Foundry Toolkit, poziționează cursorul peste **Agents** sub proiectul tău, fă clic pe icoana **+**, apoi selectează **Create in Code With Template**.
 
 ## Pasul 2: Alege setările
 
-![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/ro/02-hosted-agents-sample.0aabd1638936c591.webp)
+![Creare agent găzduit din eșantion - fila Agent Details afișând filtrele Language, Framework, Protocol și Template](../../../../../translated_images/ro/02-hosted-agents-sample.0aabd1638936c591.webp)
 
 1. În secțiunea de navigare/opțiuni din stânga selectează următoarele:
 
 | Meniu | Selecție | Note |
 |--------|-----------|-------|
-| **Language** | Python | De asemenea, este suportat C# |
-| **Framework** | Agent Framework | Punct de plecare simplu folosind Agent Framework SDK |
+| **Language** | Python | C# este de asemenea suportat |
+| **Framework** | Agent Framework | Punct de început simplu folosind Agent Framework SDK |
 | **API type** | Response API | `POST /responses` - conversațional, cu istoric gestionat de platformă |
-| **Template** | Basic | Punct de plecare simplu folosind Agent Framework SDK |
+| **Template** | Basic | Punct de început simplu folosind Agent Framework SDK |
 
-2. După ce selecția este făcută, apasă pe **Next**
+2. După selecție, apasă **Next**
 
-![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/ro/02-create-hosted-agents.9f10b6a566df3053.webp)
+![Creare agent găzduit - fila Create afișând Workspace Folder, Folder Name și opțiuni de Environment Setup](../../../../../translated_images/ro/02-create-hosted-agents.9f10b6a566df3053.webp)
 
 3. În fereastra următoare, selectează următoarele:
 
 | Meniu | Selecție | Note |
 |--------|-----------|-------|
-| **Workspace folder** | Alege un folder țintă | de ex., `/workspace/Foundry_Toolkit_for_VSCode_Lab/` sau un subfolder din acest repo |
-| **Agent name** | Introdu un nume | de ex., `executive-summary-agent` |
-| **Environment Setup** | sărim peste configurare deocamdată |  |
+| **Workspace folder** | Alege un folder țintă | ex., `/workspace/Foundry_Toolkit_for_VSCode_Lab/` sau un subfolder din acest repo |
+| **Agent name** | Introdu un nume | ex., `executive-summary-agent` |
+| **Environment Setup** | sărind configurarea pentru acum |  |
 
-Apasă **create** pentru a crea agentul nostru. Se va crea un folder nou cu numele agentului găzduit.
+Apasă **create** pentru a crea agentul. Va fi creat un dosar nou cu numele agentului găzduit.
 
 ## Pasul 3: Inspectează proiectul generat
 
-După ce scheletul este complet, verifică să vezi aceste fișiere în Explorer (`Ctrl+Shift+E`):
+După finalizarea structurării, verifică dacă vezi aceste fișiere în Explorer (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -95,20 +96,20 @@ După ce scheletul este complet, verifică să vezi aceste fișiere în Explorer
 | `Dockerfile` | Folosește `python:3.12-slim`, instalează dependențe, expune portul 8088, rulează `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **Important:** Deschide direct în VS Code folderul agentului scheletat (folderul `agent/` în sine) astfel încât `.vscode/launch.json` și `tasks.json` să funcționeze corect pentru depanarea cu F5.
+> **Important:** Deschide direct folderul agentului creat în VS Code (folderul `agent/` în sine) pentru ca `.vscode/launch.json` și `tasks.json` să funcționeze corect la depanarea cu F5.
 
 ---
 
 ### ✅ Punct de verificare
 
-- [ ] Proiectul scheletat creat cu toate fișierele așteptate
-- [ ] `agent.yaml` arată `kind: hosted` și `protocol: responses`
+- [ ] Proiectul creat cu structura completă și toate fișierele așteptate
+- [ ] `agent.yaml` afișează `kind: hosted` și `protocol: responses`
 - [ ] `main.py` importă `Agent`, `FoundryChatClient`, `ResponsesHostServer`
-- [ ] Folderul agent este deschis în VS Code ca rădăcină a spațiului de lucru
+- [ ] Folderul agentului este deschis în VS Code ca rădăcină de spațiu de lucru
 
 ---
 
-**Anterior:** [01 - Setup](01-setup.md) · **Următor:** [03 - Configure & Code →](03-configure-and-code.md)
+**Anterior:** [01 - Instalare](01-setup.md) · **Următor:** [03 - Configurare & Cod →](03-configure-and-code.md)
 
 ---
 

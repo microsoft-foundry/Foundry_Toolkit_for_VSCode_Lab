@@ -1,10 +1,10 @@
-# Lab 02 - Víceagentní pracovní postup: Hodnocení shody životopisu a práce
+# Lab 02 - Víceagentní workflow: Hodnotitel shody životopisu a pozice
 
 ## Přehled
 
-V tomto praktickém laboratoři vytvoříte **aplikaci více agentů řízenou pracovním postupem** pomocí Foundry Toolkit ve VS Code a nasadíte ji do Microsoft Foundry Agent Service.
+V tomto praktickém labu vytvoříte **workflow-prvotní víceagentní aplikaci** pomocí Foundry Toolkit ve VS Code a nasadíte ji do Microsoft Foundry Agent Service.
 
-**Co vytvoříte:** hodnotič shody životopisu a pracovní pozice, který analyzuje životopis a popis pracovní pozice, ohodnotí shodu a vytvoří personalizovanou vzdělávací cestu pomocí zdrojů Microsoft Learn.
+**Co vytvoříte:** hodnotitel shody životopisu a pozice, který analyzuje životopis a popis práce, ohodnotí shodu a vytvoří personalizovanou vzdělávací cestu s využitím zdrojů Microsoft Learn.
 
 ---
 
@@ -12,11 +12,11 @@ V tomto praktickém laboratoři vytvoříte **aplikaci více agentů řízenou p
 
 ```mermaid
 flowchart TD
-    A["Uživatelský vstup"] --> B["Analyzátor životopisu"]
-    B -->|"[ANALYZOVANÝ ŽIVOTOPIS] + [PŘEDÁNÍ POPISU PRÁCE]"| C["Agent popisu práce"]
-    C -->|"[POŽADAVKY POPISU PRÁCE] + [PŘEDÁNÍ ANALYZOVANÉHO ŽIVOTOPISU]"| D["Agent pro porovnání"]
-    D -->|zpráva o shodě + mezery| E["Analýza mezer + Microsoft Learn MCP"]
-    E -->|skóre shody + plán cesty| F["Výstup"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -27,15 +27,15 @@ flowchart TD
 ```
 
 **Jak to funguje:**
-1. Uživatel vloží životopis a popis pracovní pozice.
-2. **ResumeParser** analyzuje životopis a přesnou kopii popisu pracovní pozice vloží do sekce `[JOB DESCRIPTION PASS-THROUGH]`.
-3. **JD Agent** extrahuje strukturované požadavky z předané části, poté předá `[PARSED RESUME]` dál jako `[PARSED RESUME PASS-THROUGH]`.
-4. **MatchingAgent** porovnává `[PARSED RESUME PASS-THROUGH]` a `[JD REQUIREMENTS]` a vypočítá skóre shody.
-5. **GapAnalyzer** převede mezery na praktickou cestu a pomocí MCP načte reálné odkazy Microsoft Learn.
+1. Uživatel vloží životopis a popis práce.
+2. **ResumeParser** analyzuje životopis a zkopíruje popis práce beze změn do sekce `[JOB DESCRIPTION PASS-THROUGH]`.
+3. **JD Agent** vytáhne strukturované požadavky z průchozí části, pak přepošle `[PARSED RESUME]` dále jako `[PARSED RESUME PASS-THROUGH]`.
+4. **MatchingAgent** porovná `[PARSED RESUME PASS-THROUGH]` s `[JD REQUIREMENTS]` a vygeneruje skóre shody.
+5. **GapAnalyzer** promění mezery ve vzdělávací plán a získá skutečné odkazy Microsoft Learn přes MCP.
 
 ---
 
-## Požadavky
+## Předpoklady
 
 Nejprve dokončete Lab 01:
 
@@ -47,28 +47,29 @@ Nejprve dokončete Lab 01:
 
 Kompletní vzdělávací cestu najdete v:
 
-- [Lab 2 Docs - Prerequisites](docs/00-prerequisites.md)
-- [Lab 2 Docs - Full Learning Path](docs/README.md)
-- [PersonalCareerCopilot run guide](PersonalCareerCopilot/README.md)
+- [Lab 2 Docs - Předpoklady](docs/00-prerequisites.md)
+- [Lab 2 Docs - Kompletní vzdělávací cesta](docs/README.md)
+- [Průvodce pro PersonalCareerCopilot](PersonalCareerCopilot/README.md)
 
 ---
 
-## Část 2: Vytvořte a otestujte pracovní postup
+## Část 2: Vytvořte a otestujte workflow
 
-1. Použijte průvodce Foundry Toolkit k vytvoření projektu založeného na pracovním postupu.
-2. Zkopírujte bloky promptů a graf pracovního postupu z `PersonalCareerCopilot/main.py` do svého pracovního prostoru.
-3. Spusťte lokálně s Agent Inspector a ověřte všechny čtyři agenty plus nástroj MCP.
-4. Nasadíte hostovaného agenta do Foundry, když lokální testování projde.
+1. Použijte průvodce Foundry Toolkit pro vytvoření projektu založeného na workflow.
+2. Zkopírujte prompt bloky a workflow diagram z `PersonalCareerCopilot/main.py` do svého pracovního prostoru.
+3. Spusťte lokálně s Agent Inspector a ověřte všechny čtyři agenty i nástroj MCP.
+4. Když lokální testy projdou, nasadíte hostovaného agenta do Foundry.
 
 ---
 
 ## Vzory orchestrací
 
-Lab 02 zahrnuje výchozí tok **fan-out → fan-in → sekvenční**, a dokumentace také popisuje alternativní vzory orchestrací pro experimentování.
+Lab 02 používá **sekvenční pipeline**: výstup každého agenta přivádí dalšího a workflow vrací odpověď posledního agenta. Pomáhají tomu dva vzory:
 
-- **Fan-out/Fan-in s váženým konsensem**
-- **Průchod recenzenta/kritika před finální cestou**
-- **Podmíněný směrovač** založený na skóre shody a chybějících dovednostech
+- **Sekvenční řetězec** - `WorkflowBuilder` spojuje ResumeParser → JD Agent → MatchingAgent → GapAnalyzer jedním `add_edge()` voláním na každý krok
+- **Přenášení obsahu** - protože každý agent vidí pouze výstup svého přímého předchůdce, ResumeParser a JD Agent překopírují data, která downstream agenti potřebují, do označených průchozích sekcí
+
+Dokumentace také vysvětluje, proč lab nepoužívá fan-out/fan-in, a jak graf rozšířit o dalšího agenta.
 
 Viz [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 

@@ -1,44 +1,44 @@
-# Einrichtung: Erweiterung, Projekt & Modell
+# Einrichtung: Erweiterung, Projekt und Modell
 
 ⏱️ ~15 Min.
 
-In diesem Modul installieren und überprüfen Sie die Foundry Toolkit-Erweiterung, erstellen (oder verbinden sich mit) ein Foundry-Projekt und setzen ein Modell ein, das Ihr Agent verwenden wird.
+In diesem Modul installieren und überprüfen Sie die Foundry Toolkit-Erweiterung, erstellen (oder stellen eine Verbindung zu) einem Foundry-Projekt her und stellen ein Modell bereit, das Ihr Agent verwenden wird.
 
 ## Schritt 1: Foundry Toolkit installieren
 
-**Foundry Toolkit für VS Code** ist die Haupt-Erweiterung für diesen Workshop. Sie bietet Projekterstellung, Modellauslieferung, Agentengerüst, lokale Tests (Agent Inspector) und Cloud-Bereitstellung – alles aus VS Code.
+**Foundry Toolkit für VS Code** ist die primäre Erweiterung für diesen Workshop. Sie ermöglicht das Erstellen von Projekten, die Bereitstellung von Modellen, das Erstellen von Agent-Grundgerüsten und lokale Tests (Agent Inspector), sowie die Bereitstellung in der Cloud – alles direkt in VS Code.
 
-1. Öffnen Sie VS Code und drücken Sie `Strg+Shift+X`, um das **Extensions**-Panel zu öffnen.
+1. Öffnen Sie VS Code und drücken Sie anschließend `Ctrl+Shift+X` um den Bereich **Erweiterungen** zu öffnen.
 2. Suchen Sie nach **Foundry Toolkit**.
-3. Installieren Sie **Foundry Toolkit für VS Code** (Publisher: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
-4. Nach der Installation erscheint das **Foundry Toolkit**-Symbol in der Aktivitätsleiste (linke Seitenleiste).
+3. Installieren Sie **Foundry Toolkit für VS Code** (Herausgeber: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
+4. Nach der Installation wird das Symbol von **Foundry Toolkit** in der Aktivitätsleiste angezeigt (linken Seitenleiste).
 
-> *Hinweis: Die Aktivitätsleiste kann in älteren Erweiterungsversionen "AI TOOLKIT" anzeigen. Die Funktionalität ist jedoch gleich.*
+> *Hinweis: In älteren Versionen der Erweiterung wird in der Aktivitätsleiste möglicherweise „AI TOOLKIT“ angezeigt. Die Funktionalität ist identisch.*
 
-![Foundry Toolkit-Symbol in VS Code Aktivitätsleiste mit Seitenleiste, die die Abschnitte MEINE RESSOURCEN, ENTWICKLERWERKZEUGE und Hosted Agents zeigt](../../../../../translated_images/de/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![Foundry Toolkit-Symbol in der Aktivitätsleiste von VS Code ausgewählt; in der Seitenleiste wird „Meine Ressourcen“ angezeigt (Projekt mit Modellen, Agents, Tools, Wissen und Evaluierungen) und Entwicklertools](../../../../../translated_images/de/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## Schritt 2: Einrichtung basierend auf Ihrem Zugang
+## Schritt 2: Einrichtung entsprechend Ihrem Zugriff
 
-> **Wählen Sie Ihren Pfad:** Erweitern Sie den Bereich unten, der zu Ihrer Einrichtung passt. Sie müssen nur **einen** Pfad abschließen.
+> **Wählen Sie Ihren Pfad:** Klappen Sie den Abschnitt auf, der Ihrer Einrichtung entspricht. Sie müssen nur **einen** Pfad abschließen.
 
 <details>
-<summary><strong>🅰️ Pfad A - Azure Cloud (erfordert Azure-Abonnement)</strong></summary>
+<summary><strong>🅰️ Pfad A – Azure-Cloud (erfordert ein Azure-Abonnement)</strong></summary>
 
 ### Azure CLI
 
-1. Installation unter [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
-2. Überprüfen: `az --version` (mindestens Version 2.80.0).
-3. Anmeldung: `az login`
+1. Installieren Sie es von [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. Überprüfen: `az --version` (es wird 2.80.0+ erwartet).
+3. Anmelden: `az login`
 
 ### Authentifizierungsoptionen
 
-Das [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) verwendet [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview), das mehrere Authentifizierungsmethoden der Reihenfolge nach ausprobiert. Wählen Sie jene aus, die am besten zu Ihrer Umgebung passt:
+Das [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) verwendet [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) und probiert mehrere Authentifizierungsmethoden der Reihe nach aus. Wählen Sie die Methode, die zu Ihrer Umgebung passt:
 
-#### Option 1: VS Code Konten (empfohlen für Workshops)
-1. Klicken Sie auf das **Konten**-Symbol (Personen-Silhouette) unten links in VS Code.
-2. Wählen Sie **Anmelden, um Microsoft Foundry zu nutzen** (oder **Mit Azure anmelden**).
-3. Ein Browser öffnet sich – melden Sie sich mit dem Azure-Konto an, das Zugriff auf Ihr Abonnement hat.
-4. Kehren Sie zu VS Code zurück. Ihr Kontoname sollte unten links angezeigt werden.
+#### Option 1: VS Code-Konten (für Workshops empfohlen)
+1. Klicken Sie auf das **Konten** Symbol (Personensilhouette) in der unteren linken Ecke von VS Code.
+2. Wählen Sie **Bei Microsoft Foundry anmelden** (oder **Mit Azure anmelden**).
+3. Ein Browserfenster wird geöffnet – melden Sie sich mit dem Azure-Konto an, das Zugriff auf Ihr Abonnement hat.
+4. Kehren Sie zu VS Code zurück. Unten links sollte Ihr Kontoname angezeigt werden.
 
 #### Option 2: Azure CLI
 ```bash
@@ -46,15 +46,15 @@ az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### Option 3: Service Principal (Enterprise/CI)
-Für gesicherte Umgebungen oder CI/CD-Pipelines setzen Sie diese Umgebungsvariablen in Ihrer `.env`-Datei:
+#### Option 3: Dienstprinzipal (Unternehmen/CI)
+Legen Sie für gesperrte Umgebungen oder CI/CD-Pipelines/CD-Pipelines diese Umgebungsvariablen in Ihrer `.env` Datei fest:
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **Funktionsweise von `DefaultAzureCredential`:** Es versucht zuerst Umgebungsvariablen, dann verwaltete Identität, anschließend VS Code-Anmeldung und zuletzt Azure CLI – und verwendet die erste erfolgreiche Methode. Siehe [Dokumentation zur Credential-Kette](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
+> **Funktionsweise von `DefaultAzureCredential` How:** Zuerst werden Umgebungsvariablen geprüft, dann die verwaltete Identität, anschließend die VS Code-Anmeldung und zuletzt Azure CLI. Verwendet wird die erste erfolgreiche Methode. Siehe [Dokumentation zur Anmeldeinformationskette](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
@@ -64,143 +64,143 @@ AZURE_CLIENT_SECRET=<your-client-secret>
 
 ### Docker Desktop (optional)
 
-Docker wird nur benötigt, wenn Sie Container lokal bauen möchten. Die Foundry-Erweiterung übernimmt Builds automatisch während der Bereitstellung.
+Docker wird nur benötigt, wenn Sie Container lokal erstellen möchten. Die Foundry-Erweiterung übernimmt die Erstellung während der Bereitstellung automatisch.
 
-1. Installation unter [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+1. Installieren Sie es von [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
 2. Überprüfen: `docker info`
 
-### Azure Abonnement & RBAC
+### Azure-Abonnement und RBAC
 
-1. Melden Sie sich unter [portal.azure.com](https://portal.azure.com) an.
-2. Navigieren Sie zu **Abonnements** und bestätigen Sie, dass mindestens eines **Aktiv** ist.
-3. Notieren Sie Ihre **Abonnement-ID** – Sie benötigen sie in Modul 01.
+1. Melden Sie sich unter [portal.azure.com](https://portal.azure.com).
+2. an. Navigieren Sie zu **Abonnements** und vergewissern Sie sich, dass mindestens eines den Status **Aktiv**.
+3. hat. Notieren Sie sich Ihre **Abonnement-ID** – Sie benötigen sie in Modul 01.
 
-![Azure Portal Abonnementsblatt zeigt aktives Abonnement mit Abonnement-ID](../../../../../translated_images/de/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Azure-Portal-Ansicht „Abonnements“ mit einem aktiven Abonnement und dessen Abonnement-ID](../../../../../translated_images/de/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### RBAC-Szenarientabelle
+#### RBAC-Szenariotabelle
 
-Die Bereitstellung von [Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) erfordert **Data Action**-Berechtigungen, die Standard-Azure-`Owner`- und `Contributor`-Rollen **nicht** beinhalten. Verwenden Sie die folgende Tabelle, um die benötigten Rollen zu bestimmen:
+[Die Bereitstellung gehosteter Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) erfordert **Datenaktions-** Berechtigungen, die in den standardmäßigen Azure- `Owner` und `Contributor` Rollen nicht **enthalten** sind. Ermitteln Sie anhand der folgenden Tabelle, welche Rollen Sie benötigen:
 
 | Szenario | Erforderliche Rollen | Zuweisungsort |
-|----------|---------------------|---------------|
-| Neues Foundry-Projekt erstellen | **Azure AI Owner** auf Foundry-Ressource | Foundry-Ressource im Azure-Portal |
-| Bereitstellung in bestehendes Projekt (neue Ressourcen) | **Azure AI Owner** + **Contributor** auf Abonnement | Abonnement + Foundry-Ressource |
-| Bereitstellung in voll konfiguriertes Projekt | **Reader** auf Konto + **Azure AI User** auf Projekt | Konto + Projekt im Azure-Portal |
-| Nur lokale Tests (keine Bereitstellung) | **Azure AI User** auf Projekt | Projekt im Azure-Portal |
+|----------|---------------|----------------------|
+| Neues Foundry-Projekt erstellen | **Azure AI Owner** für die Foundry-Ressource | Foundry-Ressource im Azure-Portal |
+| In vorhandenem Projekt bereitstellen (neue Ressourcen) | **Azure AI Owner** + **Contributor** für das Abonnement | Abonnement + Foundry-Ressource |
+| In vollständig konfiguriertem Projekt bereitstellen | **Reader** für das Konto + **Azure AI User** für das Projekt | Konto + Projekt im Azure-Portal |
+| Nur lokale Tests (keine Bereitstellung) | **Azure AI User** für das Projekt | Projekt im Azure-Portal |
 
-> **Wichtig:** Azure-`Owner`- und `Contributor`-Rollen decken nur *Verwaltungs*berechtigungen (ARM-Operationen) ab. Für *Data Actions* wie `agents/write`, die zum Erstellen und Bereitstellen von Agents erforderlich sind, brauchen Sie [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (oder höher).
+> **Wichtig:** Azure- `Owner` und `Contributor` Rollen decken nur *Verwaltungs-* Berechtigungen ((ARM-Vorgänge))ab. Sie benötigen [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (oder höher) für *Datenaktionen* wie `agents/write` , was zum Erstellen und Bereitstellen von Agents erforderlich ist.
 
-## Mit Foundry-Projekt verbinden oder neues erstellen
+## Mit einem Foundry-Projekt verbinden oder ein Projekt erstellen
 
-![Foundry Toolkit-Befehle in der VS Code Befehlspalette](../../../../../translated_images/de/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![Foundry Toolkit-Befehle in der Befehlspalette von VS Code](../../../../../translated_images/de/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. Drücken Sie `Strg+Shift+P` → geben Sie **Foundry Toolkit: Projekt erstellen** ein → auswählen.
-2. Wählen Sie Ihr **Azure-Abonnement** aus dem Dropdown.
+1. Drücken Sie `Ctrl+Shift+P` → geben Sie **Foundry Toolkit: Create Project** ein → wählen Sie den Befehl aus.
+2. Wählen Sie Ihr **Azure-Abonnement** aus der Dropdownliste aus.
 3. Wählen oder erstellen Sie eine **Ressourcengruppe** (z. B. `rg-hosted-agents-workshop`).
-4. Wählen Sie eine **Region**, die Hosted Agents unterstützt: `East US`, `West US 2` oder `Sweden Central`. Siehe [Verfügbarkeitsregionen](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+4. Wählen Sie eine **Region** aus, die gehostete Agents unterstützt: `East US`, `West US 2`, oder `Sweden Central`. Siehe [Regionenverfügbarkeit](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 5. Geben Sie einen Projektnamen ein (z. B. `workshop-agents`).
-6. Warten Sie 2–5 Minuten für die Bereitstellung. Eine Fortschrittsbenachrichtigung erscheint in VS Code.
-7. Nach Abschluss erscheint Ihr Projekt in der **Foundry Toolkit**-Seitenleiste unter **MEINE RESSOURCEN**.
+6. Warten Sie 2–5 Minuten, bis die Bereitstellung abgeschlossen ist. In VS Code wird eine Fortschrittsmeldung angezeigt.
+7. Nach Abschluss wird Ihr Projekt in der Seitenleiste von **Foundry Toolkit** unter **Meine Ressourcen**.
 
-![Foundry Toolkit-Seitenleiste zeigt neu erstelltes Projekt unter MEINE RESSOURCEN mit den Abschnitten Modelle und Agents](../../../../../translated_images/de/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![Seitenleiste von Foundry Toolkit mit dem Projekt unter „Meine Ressourcen“ und den zugehörigen Knoten „Modelle“ und „Agents“](../../../../../translated_images/de/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## Modell bereitstellen & RBAC zuweisen
+## Modell bereitstellen und RBAC zuweisen
 
-Ihr Hosted Agent benötigt ein KI-Modell, um Antworten zu generieren.
+Ihr gehosteter Agent benötigt ein KI-Modell, um Antworten zu generieren.
 
-#### Modell-Auswahlmatrix
-Je nach Bedarf können Sie zwischen verschiedenen Modellstufen wählen:
+#### Modellauswahlmatrix
+Je nach Bedarf können Sie zwischen verschiedenen Modellklassen wählen:
 
-| Modell | Am besten für | Kosten | Hinweise |
-|--------|--------------|--------|----------|
-| `gpt-4.1` | Hochwertige, nuancierte Antworten | Höher | Beste Ergebnisse, empfohlen für abschließende Tests |
-| `gpt-4.1-mini/gpt-5-mini` | Schnelle Iteration, niedriger Kosten | Niedriger | Gut für Workshop-Entwicklung und schnelle Tests |
-| `gpt-4.1-nano` | Leichte Aufgaben | Am niedrigsten | Kosteneffektiv, aber einfachere Antworten |
+| Modell | Am besten geeignet für | Kosten | Hinweise |
+|-------|----------|------|-------|
+| `gpt-4.1` | Hochwertige, nuancierte Antworten | Höher | Beste Ergebnisse, für abschließende Tests empfohlen |
+| `gpt-4.1-mini/gpt-5-mini` | Schnelle Iterationen, geringere Kosten | Niedriger | Gut geeignet für die Workshop-Entwicklung und schnelle Tests |
+| `gpt-4.1-nano` | Einfache Aufgaben | Am niedrigsten | Am kostengünstigsten, aber mit einfacheren Antworten |
 
-1. Drücken Sie `Strg+Shift+P` → **Foundry Toolkit: Modellkatalog öffnen** (oder klicken Sie im Sidebar unter ENTWICKLERWERKZEUGE → Entdecken auf **Modellkatalog**).
-2. Suchen Sie im Katalog nach **gpt-4.1**.
-3. Finden Sie **OpenAI GPT-4.1-mini** (oder `gpt-5-mini` für bessere Qualität) und klicken Sie auf **Bereitstellen**.
+1. Drücken Sie `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (oder klicken Sie in der Seitenleiste unter **Modellkatalog** auf **Entwicklertools** → **Erkunden**).
+2. Sie den Katalog nach **gpt-4.1** durchsuchen
+3. Suchen Sie nach **OpenAI GPT-4.1-mini** (oder `gpt-5-mini` für bessere Qualität) und klicken Sie auf **Bereitstellen**.
 
-![Modellkatalog zeigt gpt-4.1 Modelle zur Bereitstellung in Microsoft Foundry](../../../../../translated_images/de/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Modellkatalog mit für die Bereitstellung in Microsoft Foundry verfügbaren gpt-4.1-Modellen](../../../../../translated_images/de/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
 4. In der Bereitstellungskonfiguration:
-   - **Bereitstellungsname:** Belassen Sie den Standard oder geben Sie einen eigenen Namen ein. **Merken Sie sich diesen Namen.**
-   - **Ziel:** Wählen Sie **Bereitstellen im Foundry Toolkit** → wählen Sie Ihr Projekt.
+   - **Bereitstellungsname:** Behalten Sie den Standardnamen bei oder geben Sie einen benutzerdefinierten Namen ein. **Merken Sie sich diesen Namen.**
+   - **Ziel:** Wählen Sie **In Foundry Toolkit bereitstellen** → wählen Sie Ihr Projekt aus.
 5. Klicken Sie auf **Bereitstellen** und warten Sie 1–3 Minuten.
 
-> **Empfehlung:** Nutzen Sie `gpt-4.1-mini/gpt-5-mini` für den Workshop – schnell, günstig und gute Ergebnisse erzielend.
+> **Empfehlung:** Verwenden Sie `gpt-4.1-mini/gpt-5-mini` für den Workshop – schnell, preiswert und mit guten Ergebnissen.
 
-### Werte notieren
+### Notieren Sie sich Ihre Werte
 
-Nach der Bereitstellung notieren Sie sich diese zwei Werte (benötigen Sie in Modul 03):
+Notieren Sie sich nach der Bereitstellung die folgenden beiden Werte (Sie benötigen sie in Modul 03):
 
-| Wert | Wo zu finden |
-|------|--------------|
-| **Projekt-Endpunkt** | Klicken Sie in der Seitenleiste auf Ihr Projekt → Detailansicht zeigt die URL (z. B. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **Name der Modellbereitstellung** | Erweitern Sie Projekt → **Modelle** → Name neben Ihrem bereitgestellten Modell (z. B. `gpt-4.1-mini/gpt-5-mini`) |
+| Wert | Wo Sie ihn finden |
+|-------|-----------------|
+| **Projektendpunkt** | Klicken Sie in der Seitenleiste auf Ihr Projekt → die Detailansicht zeigt die URL (z. B. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **Modellbereitstellungsname** | Klappen Sie das Projekt auf → **Modelle** → der Name neben Ihrem bereitgestellten Modell (z. B. `gpt-4.1-mini/gpt-5-mini`) |
 
 ### RBAC-Rolle zuweisen
 
-> ⚠️ **Dies ist der häufigste vergessene Schritt.** Ohne die richtige Rolle wird die Bereitstellung in Modul 05 fehlschlagen.
+> ⚠️ **Dieser Schritt wird am häufigsten übersehen.** Ohne die richtige Rolle schlägt die Bereitstellung in Modul 05 fehl.
 
 #### Welche Rolle benötige ich?
-Je nach Szenario benötigen Sie folgende Rollenkombinationen:
+Je nach Szenario benötigen Sie die folgenden Rollenkombinationen:
 
 | Szenario | Erforderliche Rollen | Zuweisungsort |
-|----------|---------------------|---------------|
-| Neues Foundry-Projekt erstellen | **Azure AI Owner** auf Foundry-Ressource | Foundry-Ressource im Azure-Portal |
-| Bereitstellung in bestehendes Projekt (neue Ressourcen) | **Azure AI Owner** + **Contributor** auf Abonnement | Abonnement + Foundry-Ressource |
-| Bereitstellung in voll konfiguriertes Projekt | **Reader** auf Konto + **Azure AI User** auf Projekt | Konto + Projekt im Azure-Portal |
+|----------|---------------|----------------------|
+| Neues Foundry-Projekt erstellen | **Azure AI Owner** für die Foundry-Ressource | Foundry-Ressource im Azure-Portal |
+| In vorhandenem Projekt bereitstellen (neue Ressourcen) | **Azure AI Owner** + **Contributor** für das Abonnement | Abonnement + Foundry-Ressource |
+| In vollständig konfiguriertem Projekt bereitstellen | **Reader** für das Konto + **Azure AI User** für das Projekt | Konto + Projekt im Azure-Portal |
 
-**Wichtig:** Azure-`Owner`- und `Contributor`-Rollen decken nur *Verwaltungs*berechtigungen ab. Für *Data Actions* wie `agents/write`, die zum Erstellen und Bereitstellen von Agents nötig sind, benötigen Sie **Azure AI User** (oder höher).
+**Wichtig:** Azure- `Owner` und `Contributor` Rollen decken nur *Verwaltungs-* Berechtigungen ab. Sie benötigen **Azure AI User** (oder höher) für *Datenaktionen* wie `agents/write` , die zum Erstellen und Bereitstellen von Agents erforderlich sind.
 
 1. Öffnen Sie [portal.azure.com](https://portal.azure.com).
-2. Suchen Sie Ihren **Foundry-Projektnamen** → klicken Sie das Ergebnis vom Typ **"Foundry Toolkit project"** (NICHT das übergeordnete Konto).
-3. Klicken Sie links auf **Zugriffssteuerung (IAM)**.
+2. Suchen Sie nach dem Namen Ihres **Foundry-Projekts** → klicken Sie auf das Ergebnis vom Typ **"Foundry Toolkit project"** (NICHT auf das übergeordnete Konto).
+3. Klicken Sie links im Navigationsbereich auf **Zugriffssteuerung (IAM)** .
 4. Klicken Sie auf **+ Hinzufügen** → **Rollenzuweisung hinzufügen**.
-5. **Rollen-Tab:** Suchen Sie nach **Azure AI User**, wählen Sie diese Rolle aus und klicken Sie auf **Weiter**.
-6. **Mitglieder-Tab:** Wählen Sie **Benutzer, Gruppe oder Dienstprinzipal** → klicken Sie auf **+ Mitglieder auswählen** → suchen und wählen Sie sich selbst aus → klicken Sie auf **Auswählen**.
-7. Klicken Sie auf **Überprüfen + zuweisen** → erneut auf **Überprüfen + zuweisen**.
-8. **Warten Sie 1–2 Minuten** auf die Propagierung.
+5. **Registerkarte „Rolle“:** Suchen Sie nach **Azure AI User**, Wählen Sie die Rolle aus und klicken Sie auf **Weiter**.
+6. **Registerkarte „Mitglieder“:** Wählen Sie **Benutzer, Gruppe oder Dienstprinzipal** → klicken Sie auf **+ Mitglieder auswählen** → suchen Sie nach sich selbst, wählen Sie sich aus und klicken Sie auf **Auswählen**.
+7. Klicken Sie auf **Überprüfen + zuweisen** → **Überprüfen + zuweisen** erneut.
+8. **Warten Sie 1–2 Minuten** auf die Übernahme der Änderungen.
 
-> **Warum diese Rolle?** Azure-`Owner`/`Contributor` gewähren nur Verwaltungsberechtigungen. Die **Azure AI User**-Rolle enthält die `agents/write` Data Action, die zum Erstellen und Bereitstellen von Agents erforderlich ist. Siehe [Foundry RBAC-Dokumentation](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
+> **Warum diese Rolle??** Azure- `Owner`/`Contributor` Rollen gewähren nur Verwaltungsberechtigungen. Die Rolle **Azure AI User** gewährt die erforderliche `agents/write` Datenaktion zum Erstellen und Bereitstellen von Agents. Siehe [Foundry-RBAC-Dokumentation](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure Portal Zugriffssteuerung IAM Seite zeigt Zuweisung der Azure AI User Rolle](../../../../../translated_images/de/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Azure-Portal-Seite „Zugriffssteuerung (IAM)“ mit der Rollenzuweisung „Azure AI User“](../../../../../translated_images/de/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ Pfad B - Lokal / Free-Tier (kein Azure-Abonnement benötigt)</strong></summary>
+<summary><strong>🅱️ Pfad B – Lokal / kostenlose Stufe (kein Azure-Abonnement erforderlich)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local ermöglicht es Ihnen, KI-Modelle auf Ihrem eigenen Rechner auszuführen – kein Cloud-Konto erforderlich. Sie können Foundry Local-Modelle mit Foundry Toolkit über den Modellkatalog wie folgt verwenden:
+Mit Foundry Local können Sie KI-Modelle auf Ihrem eigenen Computer ausführen – ohne Cloudkonto. Über den Modellkatalog können Sie mit Foundry Toolkit auf Foundry Local-Modelle zugreifen:
 
-1. Öffnen Sie die Foundry Toolkit-Erweiterung.
-2. Navigieren Sie in Foundry Toolkit zu **Entwicklerwerkzeuge** > und wählen Sie **Modellkatalog**.
-3. Wählen Sie im neuen Fenster in der Navigationsleiste **lokal** aus.
-4. Scrollen Sie zu **Phi 4 Mini** und klicken Sie auf die **Hinzufügen-Schaltfläche**. Ein Popup erscheint, das anzeigt, dass das Modell heruntergeladen wird.
-5. Sobald das Modell heruntergeladen ist, können Sie zum nächsten Schritt fortfahren.
+1. Wechseln Sie zur Foundry Toolkit-Erweiterung.
+2. Navigieren Sie in der Foundry Toolkit-Navigation zu **Entwicklertools** > und wählen Sie **Modellkatalog**
+3. Wählen Sie im neuen Fenster **local** in der Navigationsleiste aus. 
+4. Scrollen Sie nach unten zu **Phi 4 Mini,** und klicken Sie auf die **Schaltfläche „Hinzufügen“** Es erscheint ein Pop-up, das anzeigt, dass das Modell heruntergeladen wird.
+5. Sobald das Modell heruntergeladen wurde, können Sie mit dem nächsten Schritt fortfahren.
 
 </details>
 
 ### ✅ Kontrollpunkt
 
 
-- [ ] `Strg+Shift+P` → "Foundry Toolkit" zeigt verfügbare Befehle an
-- [ ] Foundry Toolkit-Erweiterung installiert und Seitenleiste lädt ohne Fehler
-- [ ] VS Code öffnet und läuft korrekt
-- [ ] `python --version` zeigt 3.10+
-- [ ] Foundry Toolkit-Symbol sichtbar in der VS Code Aktivitätsleiste
-- [ ] **Pfad A:** `az login` erfolgreich, Abonnement ist aktiv
+- [ ] `Ctrl+Shift+P` → „Foundry Toolkit“ zeigt verfügbare Befehle an
+- [ ] Die Foundry Toolkit-Erweiterung ist installiert und die Seitenleiste wird fehlerfrei geladen
+- [ ] VS Code lässt sich öffnen und läuft ordnungsgemäß
+- [ ] `python --version` zeigt 3.12+ an
+- [ ] Das Foundry Toolkit-Symbol ist in der Aktivitätsleiste von VS Code sichtbar
+- [ ] **Pfad A:** `az login` ist erfolgreich; das Abonnement ist aktiv
 - [ ] **Pfad B:** Foundry Local läuft (`foundry local status`)
-- [ ] **Pfad A:** Foundry-Projekt sichtbar in Seitenleiste, Modell bereitgestellt, Azure AI User Rolle zugewiesen
+- [ ] **Pfad A:** Foundry-Projekt in der Seitenleiste sichtbar, Modell bereitgestellt, Azure AI User-Rolle zugewiesen
 - [ ] **Pfad B:** Foundry Local läuft mit einem Modell
-- [ ] Sie haben Ihren **Endpunkt** und **Modelbereitstellungsnamen** notiert
+- [ ] Sie haben sich Ihren **Endpunkt** und den **Modellbereitstellungsnamen**
 
 
 
-**Vorheriges:** [00 - Voraussetzungen](00-prerequisites.md) · **Nächstes:** [02 - Hosting-Agent erstellen →](02-create-hosted-agent.md)
+**Zurück:** [00 – Voraussetzungen](00-prerequisites.md) · **Weiter:** [02 – Gehosteten Agent erstellen →](02-create-hosted-agent.md)
 
 ---
 

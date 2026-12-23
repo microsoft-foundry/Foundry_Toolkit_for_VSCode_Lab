@@ -2,9 +2,9 @@
 
 ## Áttekintés
 
-Ebben a gyakorlati laborban egy **munkafolyamat-központú többügynökös alkalmazást** építesz a Foundry Toolkit segítségével VS Code-ban, és telepíted a Microsoft Foundry Agent Service-be.
+Ebben a gyakorlati laborban egy **munkafolyamat-központú többügynökös alkalmazást** építesz a Foundry Toolkit segítségével VS Code-ban, majd telepíted a Microsoft Foundry Agent Service-re.
 
-**Amit építesz:** egy Önéletrajz → Állásalkalmasság értékelő, amely elemzi az önéletrajzot és az állásleírást, pontozza az illeszkedést, és személyre szabott tanulási ütemtervet készít Microsoft Learn források felhasználásával.
+**Amit építesz:** egy Önéletrajz → Állásalkalmasság értékelőt, amely elemzi az önéletrajzot és az állásleírást, pontozza az illeszkedést, és személyre szabott tanulási ütemtervet állít elő Microsoft Learn erőforrások felhasználásával.
 
 ---
 
@@ -12,11 +12,11 @@ Ebben a gyakorlati laborban egy **munkafolyamat-központú többügynökös alka
 
 ```mermaid
 flowchart TD
-    A["Felhasználói input"] --> B["Önéletrajz elemző"]
-    B -->|"[FELDOLGOZOTT ÖNÉLETRAJZ] + [ÁLLOMÁNY TARTALOM ÁTADÁS]"| C["Állásleírás ügynök"]
-    C -->|"[ÁLLÁSKÖVETELMÉNYEK] + [FELDOLGOZOTT ÖNÉLETRAJZ ÁTADÁS]"| D["Illesztési ügynök"]
-    D -->|illeszkedési jelentés + hiányosságok| E["Hiányosság elemző + Microsoft Learn MCP"]
-    E -->|illeszkedési pontszám + ütemterv| F["Kimenet"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -26,55 +26,56 @@ flowchart TD
     style F fill:#4A90D9,color:#fff
 ```
 
-**Működése:**
-1. A felhasználó beilleszt egy önéletrajzot és állásleírást.
-2. A **ResumeParser** elemzi az önéletrajzot, és szó szerint bemásolja az állásleírást egy `[ÁLLÁSLEÍRÁS ÁTADÓ]` szakaszba.
-3. A **JD Agent** struktúrált követelményeket húz ki az átadóból, majd továbbítja a `[FELDOLGOZOTT ÖNÉLETRAJZ]`-t `[FELDOLGOZOTT ÖNÉLETRAJZ ÁTADÓ]` formában.
-4. A **MatchingAgent** összehasonlítja a `[FELDOLGOZOTT ÖNÉLETRAJZ ÁTADÓ]`-t a `[ÁLLÁSKÖVETELMÉNYEK]`-kel, és pontszámot ad az illeszkedésre.
-5. A **GapAnalyzer** a hiányosságokat gyakorlati ütemtervvé alakítja, és a Microsoft Learn valódi linkjeit lekéri az MCP-n keresztül.
+**Hogyan működik:**
+1. A felhasználó beilleszt egy önéletrajzot és egy állásleírást.
+2. A **ResumeParser** elemzi az önéletrajzot és szó szerint bemásolja az állásleírást egy `[JOB DESCRIPTION PASS-THROUGH]` szekcióba.
+3. A **JD Agent** kinyeri a strukturált követelményeket a továbbított anyagból, majd továbbítja a `[PARSED RESUME]`-et `[PARSED RESUME PASS-THROUGH]`-ként.
+4. A **MatchingAgent** összehasonlítja a `[PARSED RESUME PASS-THROUGH]` és `[JD REQUIREMENTS]` között, és pontszámot ad az illeszkedésre.
+5. A **GapAnalyzer** a hiányosságokat gyakorlati ütemtervvé alakítja, és valós Microsoft Learn linkeket kér le az MCP-n keresztül.
 
 ---
 
 ## Előfeltételek
 
-Először végezd el az 01-es laboratóriumot:
+Először fejezd be az 1. laboratóriumot:
 
-- [Labor 01 - Egyetlen ügynök](../lab01-single-agent/README.md)
-
----
-
-## 1. rész: Olvasd el a modulokat sorrendben
-
-Lásd a teljes tanulási utat:
-
-- [Labor 2 dokumentáció - Előfeltételek](docs/00-prerequisites.md)
-- [Labor 2 dokumentáció - Teljes tanulási út](docs/README.md)
-- [PersonalCareerCopilot használati útmutató](PersonalCareerCopilot/README.md)
+- [Labor 01 - Együgynökös](../lab01-single-agent/README.md)
 
 ---
 
-## 2. rész: Építsd fel és teszteld a munkafolyamatot
+## 1. rész: Az egyes modulok sorrendben történő elolvasása
 
-1. Használd a Foundry Toolkit varázslót a munkafolyamat-alapú projekt létrehozásához.
-2. Másold át a prompt blokkokat és a munkafolyamat gráfot a `PersonalCareerCopilot/main.py` fájlból a munkaterületedre.
-3. Futtasd helyben az Agent Inspectorral, és ellenőrizd mind a négy ügynököt, valamint az MCP eszközt.
-4. Telepítsd a hosztolt ügynököt a Foundry-be, ha a helyi teszt sikeres.
+Lásd a teljes tanulási utat itt:
 
----
-
-## Működtetési minták
-
-A 02-es labor tartalmazza az alapértelmezett **szétosztás → összegzés → szekvenciális** folyamatot, a dokumentáció pedig alternatív működtetési mintákat is bemutat kísérletezéshez.
-
-- **Szétosztás/összegzés súlyozott konszenzussal**
-- **Átnéző/kritikus átfutás a végső ütemterv előtt**
-- **Feltételes útválasztó** az illeszkedési pontszám és hiányzó készségek alapján
-
-Lásd [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
+- [Labor 2 dokumentációk - Előfeltételek](docs/00-prerequisites.md)
+- [Labor 2 dokumentációk - Teljes tanulási út](docs/README.md)
+- [PersonalCareerCopilot futtatási útmutató](PersonalCareerCopilot/README.md)
 
 ---
 
-**Előző:** [Labor 01 - Egyetlen ügynök](../lab01-single-agent/README.md) · **Vissza ide:** [Workshop főoldal](../../README.md)
+## 2. rész: A munkafolyamat felépítése és tesztelése
+
+1. Használd a Foundry Toolkit varázslót a munkafolyamat-alapú projekt felépítéséhez.
+2. Másold át a prompt blokkokat és a munkafolyamat gráfot `PersonalCareerCopilot/main.py`-ből a munkaterületedre.
+3. Fuss helyben az Agent Inspectorral, és ellenőrizd az összes négy ügynököt, valamint az MCP eszközt.
+4. Ha a helyi teszt sikeres, telepítsd az ügynököt Foundry-ra.
+
+---
+
+## Orkesztrációs minták
+
+A Labor 02 egy **sorrendben futó csővezetéket** használ: minden ügynök kimenete a következő ügynök bemenete lesz, és a munkafolyamat a végső ügynök válaszát adja vissza. Két minta biztosítja ezt a működést:
+
+- **Sorrendben futó lánc** - `WorkflowBuilder` összefűzi a ResumeParser → JD Agent → MatchingAgent → GapAnalyzer részeket egyetlen `add_edge()` hívással lépésenként
+- **Tartalom továbbítás** - mivel minden ügynök csak közvetlen elődje kimenetét látja, a ResumeParser és a JD Agent a downstream ügynökök szükséges adatait címkézett továbbítási szekciókba másolja
+
+A dokumentációk azt is elmagyarázzák, hogy a labor miért nem használ fan-out/fan-in mintát, és hogyan bővíthető a gráf további ügynökkel.
+
+Lásd: [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
+
+---
+
+**Előző:** [Labor 01 - Együgynökös](../lab01-single-agent/README.md) · **Vissza a:** [Műhely kezdőlapja](../../README.md)
 
 ---
 

@@ -1,200 +1,200 @@
-# Kako izvesti to sejo
+# Kako izvesti to srečanje
 
-Hvala, ker izvajaš to sejo!
+Hvala, ker izvajate to srečanje!
 
-Pred izvedbo delavnice, prosimo:
+Pred izvedbo delavnice:
 
-1. Preberi ta dokument in vse vključene vire v celoti.
-2. Oglej si posnetek izvedbe seje in celoten pregled delavnice.
-3. Na svojem računalniku **vsaj enkrat** preizkusi obe praktični delavnici od začetka do konca pred dogodkom.
-4. Preveri svoj Microsoft Foundry projekt, namestitve modelov in kvote.
-5. Obrni se na skrbnika, če je kaj nejasno.
-
----
-
-## Povzetek datotek
-
-| Vir                           | Povezava                                                                        | Opis                                                                                      |
-|-------------------------------|---------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| Predstavitvena datoteka delavnice | [Glavni diapozitivi](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                               | Diapozitivi delavnice z notami za predavatelja in vgrajenimi demo videi                    |
-| Posnetek izvedbe seje          | _Bomo zagotovili skrbnik_                                                        | Posnetek uvoda v delavnico in predstavitev diapozitivov                                  |
-| Posnetek celotne delavnice     | _Bomo zagotovili skrbnik_                                                        | Celovit posnetek obeh delavnic s perspektive udeleženca                                 |
-| Dokumentacija delavnice         | [Repozitorij](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Izvorni repozitorij, navodila za delavnice, korak-po-korak moduli                         |
-| Delavnica 01 - en sam agent     | [Delavnica 01](../workshop/lab01-single-agent/README.md)                         | Praktična delavnica: zgradi, preizkusi in namesti gostujočega agenta *Explain Like I'm an Executive* |
-| Delavnica 02 - več agentov      | [Delavnica 02](../workshop/lab02-multi-agent/README.md)                          | Praktična delavnica: zgradi 4-agentni potek *Resume to Job Fit Evaluator*                 |
-| Demo 1: Izvršni agent           | [Agent Delavnica01](../../../workshop/lab01-single-agent/agent)                       | Demo Delavnica 01: prevedi tehnični jezik v izvršni povzetek                             |
-| Demo 2: Evalvator skladnosti CV s delom | [OsebniKarierniPomočnik](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Demo Delavnica 02: 4-agentni potek, ki oceni skladnost CV z delom in ustvari priporočila  |
-
-> **Opomba za trenerje:** Diapozitivi in video povezave bodo dodane, ko bodo posnetki objavljeni. Do takrat kontaktirajte skrbnika (glej [Kontakte](#kontakti)) za najnovejše materiale.
+1. V celoti preberite ta dokument in vse priložene vire.
+2. Oglejte si posnetek izvedbe srečanja in celoten pregled delavnice od začetka do konca.
+3. Sami od začetka do konca izvedite obe praktični vaji na svojem računalniku **vsaj enkrat** pred dogodkom.
+4. Preverite projekt Microsoft Foundry, uvedbe modelov in kvote.
+5. Če karkoli ni jasno, se obrnite na vzdrževalca.
 
 ---
 
-## Začni
+## Pregled datotek
 
-Ta delavnica uči razvijalce, kako zgraditi, preizkusiti in namestiti AI agente v **Microsoft Foundry Agent Service** kot **gostujoče agente**, vse skupaj iz okolja VS Code, z uporabo razširitve **Microsoft Foundry Toolkit**.
+| Vir                      | Povezava                                                                             | Opis                                                                                |
+|-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| Diapozitivi delavnice           | [Diapozitivi delavnice](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Predstavitveni diapozitivi za to delavnico z opombami za predavatelja in vdelanimi predstavitvenimi videoposnetki        |
+| Posnetek izvedbe srečanja    | _Priskrbi ga vzdrževalec_                                               | Posnetek uvoda v delavnico in pregleda diapozitivov                                              |
+| Posnetek celotne delavnice od začetka do konca | _Priskrbi ga vzdrževalec_                                               | Posnetek obeh vaj od začetka do konca z vidika udeleženca                              |
+| Dokumentacija delavnice        | [Skladišče](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Izvorno skladišče, datoteke README za vaje, moduli z navodili po korakih                                       |
+| Vaja 01 – en agent         | [Vaja 01](../workshop/lab01-single-agent/README.md)                               | Praktična vaja: izdelajte, preizkusite in uvedite agenta *Razloži, kot da govorim z vodstvenim delavcem* v gostovanju     |
+| Vaja 02 – potek dela z več agenti | [Vaja 02](../workshop/lab02-multi-agent/README.md)                                | Praktična vaja: izdelajte potek dela s štirimi agenti *Ocenjevalnik ujemanja življenjepisa z delovnim mestom* poteka dela                     |
+| Predstavitev 1: agent za vodstvene delavce             | [Agent iz Lab01](../../../workshop/lab01-single-agent/agent)                                              | Predstavitev vaje 01: prevedite tehnični žargon v povzetek za vodstvene delavce                          |
+| Predstavitev 2: ocenjevalnik ujemanja življenjepisa z delovnim mestom | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Predstavitev vaje 02: potek dela s štirimi agenti, ki ocenjuje ujemanje življenjepisa z delovnim mestom in oblikuje priporočila     |
 
-Delavnica je razdeljena na več delov, vključno z diapozitivi, **2 živima demonstracijama** in **2 praktičnima delavnicama**.
+> **Opomba za izvajalce:** Povezave do diapozitivov in videoposnetkov bodo dodane, ko bodo posnetki objavljeni. Do takrat pišite vzdrževalcu (glejte [Stiki](#contacts)) za najnovejše gradivo.
 
-### Časovni okvir
+---
+
+## Začnite
+
+Na tej delavnici se bodo razvijalci naučili izdelovati, preizkušati in uvajati agente umetne inteligence v storitev **Microsoft Foundry Agent Service** kot **agente v gostovanju** v celoti iz okolja VS Code z uporabo razširitve **Microsoft Foundry Toolkit** .
+
+Delavnica je razdeljena na več sklopov, vključno z diapozitivi, **dvema predstavitvama v živo**, in **dvema praktičnima vajama**.
+
+### Časovni razpored
 
 #### Celotna izvedba (približno 2 uri)
 
-| Čas            | Opis                                                                 |
+| Čas            | Opis                                                          |
 |-----------------|----------------------------------------------------------------------|
-| 0:00 - 10:00    | Uvod: gostujoči agenti, Foundry Agent Service in orodna oprema       |
-| 10:00 - 20:00   | Demo: Izvršni agent od začetka do konca                              |
-| 20:00 - 60:00   | Delavnica 01 - en sam agent (gradnja, lokalno testiranje, namestitev, igralno okolje) |
-| 60:00 - 110:00  | Delavnica 02 - večagentni potek (Evalvator skladnosti CV z delom)    |
-| 110:00 - 120:00 | Zaključek, Q&A in viri za nadaljnje učenje                           |
+| 0:00 - 10:00    | Uvod: agenti v gostovanju, Foundry Agent Service in nabor orodij         |
+| 10:00 - 20:00   | Predstavitev: agent za vodstvene delavce od začetka do konca                                     |
+| 20:00 - 60:00   | Vaja 01 – en agent (izdelava, lokalno preizkušanje, uvedba, igrišče)     |
+| 60:00 - 110:00  | Vaja 02 – potek dela z več agenti (Ocenjevalnik ujemanja življenjepisa z delovnim mestom)         |
+| 110:00 - 120:00 | Zaključek, vprašanja in odgovori ter viri za nadaljnje učenje                       |
 
-#### Kratka izvedba (približno 75 minut)
+#### Krajša izvedba (približno 75 minut)
 
-| Čas          | Opis                                                            |
-|---------------|----------------------------------------------------------------|
-| 0:00 - 10:00  | Uvod in pregled                                                |
-| 10:00 - 20:00 | Demo: Izvršni agent                                           |
-| 20:00 - 70:00 | Samo Delavnica 01 (udeležencem pokaži Delavnico 02 kot samostojno) |
-| 70:00 - 75:00 | Zaključek in Q&A                                              |
+| Čas          | Opis                                                  |
+|---------------|--------------------------------------------------------------|
+| 0:00 - 10:00  | Uvod in pregled                                           |
+| 10:00 - 20:00 | Predstavitev: agent za vodstvene delavce                                        |
+| 20:00 - 70:00 | Samo vaja 01 (udeležence usmerite k vaji 02 za samostojno delo)        |
+| 70:00 - 75:00 | Zaključek ter vprašanja in odgovori                                              |
 
 ### Priprava
 
-| Vir                        | Povezava                                                                                         | Opis                                                |
-|-----------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------|
-| Dokumentacija delavnice      | [Repozitorij](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)               | Dokumentacija delavnice in izvorni kod               |
-| Navodila za Delavnico 01    | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                   | Praktična delavnica: en sam gostujoči agent          |
-| Navodila za Delavnico 02    | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                     | Praktična delavnica: večagentni potek                |
-| Kontrolni seznam predpogojev | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                   | Orodja, računi in dostop do Azure, potrebni za delavnico|
-| Hiter začetek z gostujočim agentom (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Uradni hiter začetek za namestitev gostujočega agenta z `azd` |
-| Razpoložljivost regij za gostujoče agente | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Podprte regije za gostujoče agente (predogled)       |
+| Vir                       | Povezava                                                                                          | Opis                                       |
+|--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Dokumentacija delavnice         | [Skladišče](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Dokumentacija delavnice in izvorna koda                 |
+| Navodila za vajo 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Praktična vaja: en gostujoči agent                 |
+| Navodila za vajo 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Praktična vaja: potek dela z več agenti                |
+| Kontrolni seznam predpogojev        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Potrebna orodja, računi in dostop do Azure        |
+| Hitri začetek za agente v gostovanju (azd) | [Več informacij](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Uradni hitri začetek za uvedbo agenta v gostovanju z orodjem `azd` |
+| Razpoložljivost regij za agente v gostovanju | [Več informacij](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Podprte regije za agente v gostovanju (predogledna različica)     |
 
-### Zahteve za trenerja
+### Predpogoji za izvajalca
 
-Preden začneš, poskrbi, da imaš:
+Pred izvedbo poskrbite, da imate:
 
-- **Azure naročnino** s pravico ustvarjanja virov (Lastnik ali Sodelavec na skupini virov).
-- Dostop do **Microsoft Foundry projekta** v [regiji, ki podpira gostujoče agente](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-- Kvoto za **gpt-4.1** (ali **gpt-4.1-mini**) v tvojem Foundry projektu.
-- Namestljena naslednja orodja:
+- Naročnino na **Azure** z dovoljenjem za ustvarjanje virov (vlogo lastnika ali sodelavca v skupini virov).
+- Dostop do projekta **Microsoft Foundry** v [regiji, ki podpira agente v gostovanju](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Kvote za **gpt-4.1** (ali **gpt-4.1-mini**) v projektu Foundry.
+- Nameščena naslednja orodja:
   - [Visual Studio Code](https://code.visualstudio.com/)
-  - [Microsoft Foundry Toolkit razširitev](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+  - [razširitev Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/) (izbirno)
-  - Python 3.10 ali novejši
+  - [Docker Desktop](https://www.docker.com/) (Izbirno)
+  - Python 3.12 ali novejši
 
-Zaženi [hiter začetek z gostujočimi agenti `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) vsaj enkrat pred izvedbo, da imaš znan in ustrezen Foundry projekt, namestitev modela in Azure Container Registry, na katerega se lahko sklicuješ, če udeleženec obstane.
+Vsaj enkrat zaženite [hitri začetek za agente v gostovanju `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) pred izvedbo, da boste imeli preverjen projekt Foundry, uvedbo modela in Azure Container Registry, na katere se lahko sklicujete, če se udeleženec zatakne.
 
 ---
 
 ## Pregled diapozitivov
 
-Predstavitev sledi istemu zaporedju kot delavnice. Priporočene točke za pogovor za vsak razdelek:
+Diapozitivi sledijo enakemu poteku kot vaje. Predlagane točke za razpravo za vsak sklop:
 
-| Razdelek                   | Ključno sporočilo                                                                                     |
-|----------------------------|-----------------------------------------------------------------------------------------------------|
-| Naslov in agenda           | Predstavi delavnico kot *VS Code do Foundry*, brez preklapljanja na portale.                         |
-| Zakaj gostujoči agenti?    | Upravljano izvajanje, namestitev na osnovi ACR, OpenAI združljiv `/responses` API, usmerjeno na Foundry projekte. |
-| Diagram arhitekture         | Preglej [README arhitekturo](../README.md#architecture): ogrodje, pregledovalnik, ACR, Agent Service.|
-| Zgradba gostujočega agenta | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - funkcije vsake datoteke.                  |
-| Živa demonstracija: Izvršni agent | Preklopi v VS Code in zaženi demo [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) od začetka do konca (glej [Demo 1](#demo-1-izvršni-agent)). |
-| Živa demonstracija: Evalvator skladnosti CV z delom | Preklopi v VS Code in zaženi 4-agentni demo [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) (glej [Demo 2](#demo-2-evalvator-skladnosti-cv-z-delom)). |
-| Kratek povzetek Delavnice 01 | Predaj naprej udeležencem. Pokaži [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
-| Vzorce več agentov         | Zaporedno vs sočasno vs predaja - predogled pred začetkom Delavnice 02.                              |
-| Kratek povzetek Delavnice 02 | Predaj naprej udeležencem. Pokaži [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
-| Zaključek in viri          | Povezave za nadaljnje učenje iz razdelka [Dodatni viri](#dodatni-viri).                      |
+| Sklop                     | Ključno sporočilo                                                                                                  |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------|
+| Naslov in dnevni red            | Predstavite delavnico kot pot od *VS Code do Foundryja* brez preklapljanja na portal.                                |
+| Zakaj agenti v gostovanju?          | Upravljano izvajalno okolje, uvedba na osnovi ACR, združljivost z OpenAI `/responses` API, omejen na projekte Foundry.        |
+| Arhitekturni diagram        | Predstavite arhitekturo v datoteki [README](../README.md#architecture): ogrodje, Inspector, ACR, Agent Service.   |
+| Zgradba agenta v gostovanju   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` – kaj počne posamezna datoteka.                              |
+| Predstavitev v živo: agent za vodstvene delavce  | Preklopite v VS Code in izvedite [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) predstavitev od začetka do konca (glejte [Predstavitev 1](#demo-1-executive-agent)). |
+| Predstavitev v živo: ocenjevalnik ujemanja življenjepisa z delovnim mestom | Preklopite v VS Code in izvedite [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) predstavitev s štirimi agenti (glejte [Predstavitev 2](#demo-2-resume-to-job-fit-evaluator)). |
+| Kratek pregled vaje 01                | Predajte delo udeležencem. Usmerite jih k [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| vzorcem za več agentov        | Zaporedno izvajanje, sočasno izvajanje in predaja – kratek pregled pred začetkom vaje 02.                                           |
+| Kratek pregled vaje 02                | Predajte delo udeležencem. Usmerite jih k [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Zaključek in viri       | Povezave za nadaljnje učenje v razdelku [Dodatni viri](#additional-resources) .                      |
 
 ---
 
-## Demonstracije
+## Predstavitve
 
-V izvedbi sta vključeni dve živi demonstraciji. Za vsako načrtuj 10 minut.
+V izvedbo sta vključeni dve predstavitvi v živo. Za vsako namenite 10 minut.
 
-| Demo | Delavnica | Datoteke | Kaj prikazati |
-|------|-----------|----------|--------------|
-| Izvršni agent | Delavnica 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | En sam gostujoči agent; prevod tehničnega jezika v izvršni povzetek |
-| Evalvator skladnosti CV z delom | Delavnica 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orkestracija štirih agentov; ocena skladnosti CV z delom in predlog priporočila |
+| Predstavitev | Vaja | Datoteke | Kaj prikazati |
+|------|-----|-------|--------------|
+| Agent za vodstvene delavce | Vaja 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | En gostujoči agent; prevede tehnični žargon v povzetek za vodstvene delavce |
+| Ocenjevalnik ujemanja življenjepisa z delovnim mestom | Vaja 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Orkestracija s štirimi agenti; oceni ujemanje življenjepisa z delovnim mestom in pripravi priporočilo |
 
-### Demo 1: Izvršni agent
+### Predstavitev 1: agent za vodstvene delavce
 
-Samostojen agent v [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Uporabi kot 10-minutni demo pred Delavnico 01.
+Samostojni agent v [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Uporabite ga za 10-minutno predstavitev pred vajo 01.
 
-1. Odpri [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) in preglej definicijo agenta (sistema prompt, model, ogrodje).
-2. Pritisni `F5` za lokalni zagon **Agent Inspector**.
-3. Prilepi vzorčni poziv iz [README](../README.md#see-it-in-action) in prikaži odgovor izvršnega povzetka.
-4. Prikaži [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) in [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) ter pojasni artefakte namestitve.
-5. Prikaži tok namestitve (Docker build, ACR push, ustvarjanje gostujočega agenta) brez čakanja na dokončanje.
+1. Odprite [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) in predstavite definicijo agenta (sistemski poziv, model, ogrodje).
+2. Pritisnite `F5` za zagon orodja **Agent Inspector** lokalno.
+3. Prilepite vzorčni poziv iz datoteke [README](../README.md#see-it-in-action) in prikažite odgovor v obliki povzetka za vodstvene delavce.
+4. Prikažite [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) in [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) ter razložite artefakte za uvedbo.
+5. Predstavite potek uvedbe (izdelava slike Docker, potisk v ACR, ustvarjanje gostujočega agenta) ne da bi čakali na dokončanje.
 
-### Demo 2: Evalvator skladnosti CV z delom
+### Predstavitev 2: ocenjevalnik ujemanja življenjepisa z delovnim mestom
 
-Štir- agentski potek v [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Uporabi kot 10-minutni demo pred Delavnico 02.
+Potek dela s štirimi agenti v [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Uporabite ga za 10-minutno predstavitev pred vajo 02.
 
-1. Odpri [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) in prikaži, kako so štirje agenti povezani v zaporedno orkestracijo.
-2. Pritisni `F5` za zagon **Agent Inspector** za večagentni potek.
-3. V Inspector klepet prilepi kratek opis delovnega mesta in vzorčni življenjepis.
-4. Preberi potek štirih agentov: parser življenjepisa, izvleček zahtev delovnega mesta, ocenjevalec skladnosti, pisec priporočil.
-5. Izpostavi, kako izhod vsakega podagenta postane kontekst naslednjega agenta, poudarjajoč vzorec predaje.
-6. Prikaži [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) za primerjavo s samostojnim agentom iz Demo 1.
+1. Odprite [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) in pokažite, kako so štirje agenti povezani v zaporedno orkestracijo.
+2. Pritisnite `F5` za zagon orodja **Agent Inspector** za potek dela z več agenti.
+3. V klepetu orodja Inspector prilepite kratek opis delovnega mesta in vzorčni življenjepis.
+4. Predstavite cevovod s štirimi agenti: razčlenjevalnik življenjepisa, orodje za pridobivanje zahtev delovnega mesta, ocenjevalnik ujemanja in pripravljalnik priporočil.
+5. Poudarite, kako izhod vsakega podagenta postane kontekst naslednjega agenta, in izpostavite vzorec predaje.
+6. Pokažite [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) za primerjavo z enakovredno različico z enim agentom iz predstavitve 1.
 
 ---
 
 ## Nasveti za izvedbo
 
-- **Določi pričakovanja zgodaj.** Gostujoči agenti so v predogledu – jasno povej omejitve regij in kvote, da udeleženci med delavnico niso presenečeni.
-- **Najprej zaženi preverjanje predpogojev.** Obe delavnici imata `Validate prerequisites` VS Code opravilo – udeleženci naj ga zaženejo pred pisanjem kode.
-- **Ohrani vidnost Agent Inspector-ja.** Večina "aha" trenutkov se zgodi, ko udeleženci vidijo osvetlitev lokalnega `/responses` round-trip.
-- **Ima rezervni projekt.** Če udeleženčev Foundry projekt naleti na omejitev kvote, deli vnaprej pripravljen projekt za namestitveni korak, namesto da bi blokiral sobo.
-- **Poveži udeležence v pare.** Delavnica 02 (več agentov) je znatno lažja, če lahko udeleženci skupaj razpravljajo o orkestraciji.
-- **Uporabi dokumentacijske module kot kontrolne točke.** Vsaka delavnica vsebuje `docs/` mapo razdeljeno na 8 številčenih modulov – uporabi jih kot naravne točke za premor.
-- **Predhodno potegni osnovno Docker sliko** na skupnih delavnicah, da se izogneš omejitvam hitrosti v registru.
+- **Pričakovanja določite že na začetku.** Agenti v gostovanju so v predogledni različici – vnaprej opozorite na omejitve regij in kvot, da udeleženci med vajo ne bodo presenečeni.
+- **Najprej zaženite opravilo za preverjanje predpogojev.** Obe vaji vključujeta opravilo `Validate prerequisites` za VS Code – poskrbite, da ga udeleženci zaženejo, preden napišejo kodo.
+- **Orodje Agent Inspector naj bo vidno.** Večina trenutkov »aha« nastopi, ko udeleženci vidijo, kako lokalno deluje `/responses` povratna izmenjava.
+- **Imejte pripravljen rezervni projekt.** Če udeleženčev projekt Foundry naleti na omejitev kvote, mu za korak uvedbe ponudite vnaprej pripravljen projekt, namesto da bi zaustavili delo celotne skupine.
+- **Udeležence razporedite v pare.** Vaja 02 z (več agenti) je občutno lažja, če se lahko udeleženci o orkestraciji pogovorijo s partnerjem.
+- **Module dokumentacije uporabite kot kontrolne točke.** Mapa vsake vaje `docs/` je razdeljena na oštevilčene module – uporabite jih kot naravne točke za premor.
+- **Vnaprej prenesite osnovno sliko Docker** na računalnike, ki jih uporablja več udeležencev, da se izognete omejitvam hitrosti registra.
 
 ---
 
-## Reševanje težav med izvedbo
+## Odpravljanje težav med izvedbo
 
-| Simptomi                                     | Prvi korak za poskus rešitve                                                                           |
-|---------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| Agent Inspector se ne more povezati         | Preveri, da je vrata `8088` prosta in da sta opravili `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server`.  |
-| Odpravljanje napak se ne more pritrditi      | Preveri, da je vrata `5679` prosta; znova zaženi VS Code, če je `debugpy` že zaseden.                  |
-| `azd up` ne uspe zaradi napake pri avtentikaciji | Zaženi `az login` in `azd auth login`, preveri, da je izbran pravi zakupnik.                          |
-| Namestitev se zatakne pri ACR push           | Preveri, da je Docker Desktop zagnan in da ima uporabnik pravico `AcrPush` v registru.                |
-| Model vrne 404 / deployment-not-found         | Ime namestitve modela v `agent.yaml` mora ustrezati tisti v Foundry projektu.                          |
-| Gostujoči agent zataknjen v `Provisioning`         | Preverite, ali regija projekta [podpira gostujoče agente](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) in ali je kvota na voljo. |
-| Igralna površina vrne 401                       | Ponovno se overite v razširitvi Foundry iz vrstice dejavnosti VS Code.                                     |
+| Simptom                                      | Najprej poskusite                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Orodje Agent Inspector se ne more povezati               | Preverite, ali so vrata `8088` prosta in ali se opravilo `Run Agent HTTP Server` izvaja.               |
+| Razhroščevalnika ni mogoče priključiti                     | Preverite, ali so vrata `5679` prosta; če so vrata `debugpy` že zasedena, znova zaženite VS Code.                           |
+| `azd up` vrne napako pri preverjanju pristnosti               | Zaženite `az login` in `azd auth login`, nato preverite, ali je izbran pravi najemnik.                              |
+| Uvedba obstane pri potiskanju v ACR                 | Preverite, ali se Docker Desktop izvaja in ali ima uporabnik `AcrPush` dovoljenje v registru.                              |
+| Model vrne 404 / uvedba-ni-najdena     | Ime uvedbe modela v `agent.yaml` se mora ujemati z uvedbo v projektu Foundry.              |
+| Gostujoči agent obtiči v stanju `Provisioning`         | Preverite, ali regija projekta [podpira agente v gostovanju](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) in ali je na voljo kvota. |
+| Igrišče vrne 401                       | Znova se avtenticirajte z razširitvijo Foundry v vrstici dejavnosti VS Code.                                     |
 
-Za poglobljena navodila ima vsak laboratorij svoj dokument `08-troubleshooting.md` - udeležence usmerite tja:
+Za podrobnejša navodila ima vsaka vaja svojo `08-troubleshooting.md` datoteko z dokumentacijo – udeležence usmerite tja:
 
-- Laboratorij 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
-- Laboratorij 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
+- Vaja 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
+- Vaja 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
 ## Prilagajanje tega srečanja
 
-Dobrodošli, da delavnico prilagodite svoji publiki. Pogoste različice:
+Delavnico lahko prilagodite svojemu občinstvu. Pogoste različice:
 
-- **Za backend publiko:** preživite več časa na `agent.yaml`, Dockerju in ACR; skrajšajte demo igralne površine.
-- **Za občane-razvijalce:** ostanite v uporabniškem vmesniku razširitve Foundry za ustvarjanje ogrodja; zmanjšajte korake CLI.
-- **Enostopenjski 60-minutni blok:** izvedite le uvod, demo in laboratorij 01.
-- **Samo delavnica (brez diapozitivov):** odprite oba lab README-ja in ju uporabite kot glavni skript.
+- **Za občinstvo zalednih razvijalcev:** namenite več časa `agent.yaml`, Dockerju in ACR; skrajšajte predstavitev igrišča.
+- **Za občinstvo razvijalcev brez programerskega znanja:** ostanite v uporabniškem vmesniku razširitve Foundry za pripravo ogrodja; zmanjšajte število korakov CLI.
+- **Enourni termin za eno skupino:** izvedite samo uvod, predstavitev in vajo 01.
+- **Samo delavniški (brez diapozitivov) format:** odprite oba README-ja laboratorijskih vaj in ju uporabite kot glavni scenarij.
 
-Če razširite laboratorije, prosim prispevajte spremembe nazaj preko PR, da drugi trenerji koristijo.
+Če razširite laboratorijske vaje, prosimo, prispevajte spremembe nazaj prek PR-ja, da bodo koristile tudi drugim izvajalcem.
 
 ---
 
 ## Dodatni viri
 
-- [Microsoft Foundry dokumentacija](https://learn.microsoft.com/azure/ai-foundry/)
-- [Pregled gostujočih agentov](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Hitri začetek: namestite svojega prvega gostujočega agenta (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [Namestitev gostujočega agenta (kako)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
+- [Dokumentacija za Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
+- [Pregled gostovanih agentov](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Hitri začetek: uvedite svojega prvega gostovanega agenta (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Uvedba gostovanega agenta (navodila)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
 - [Microsoft Foundry Toolkit za VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
-## Kontakti
+## Stiki
 
-Če imate vprašanja glede izvedbe tega srečanja, prosim odprite zadevo na [delavničnem repozitoriju](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) in označite vzdrževalca.
+Če imate vprašanja o izvedbi te seje, odprite prijavo v [repozitoriju delavnice](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) in označite vzdrževalca.
 
 | Vloga                | Ime           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|

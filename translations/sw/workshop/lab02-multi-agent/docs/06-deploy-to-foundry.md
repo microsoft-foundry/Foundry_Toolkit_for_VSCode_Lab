@@ -1,50 +1,50 @@
-# Moduli 6 - Weka Huduma ya Wakala ya Foundry
+# Moduli ya 6 - Sambaza kwenye Foundry Agent Service
 
-⏱️ ~10 min
+⏱️ ~Dakika 10
 
-Katika moduli hii, unaweka kazi yako ya wakala wengi uliyojaribu ndani kwa ndani kwenye [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kama **Wakala Aliyehudhuriwa**. Mchakato wa kuweka unajenga picha ya kontena la Docker, inaichukua na kuipeleka kwenye [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro), na kuunda toleo la wakala uliopokelewa katika [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Katika moduli hii, unasambaza mtiririko wako wa kazi wa mawakala wengi uliojaribiwa ndani ya kompyuta yako kwenye [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kama **Hosted Agent**. Mchakato wa usambazaji huunda picha ya kontena ya Docker, huisukuma kwenye [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro), na kuunda toleo la wakala mwenyeji katika [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Tofauti kuu na Kifundo 01:** Mchakato wa kuweka ni sawa. Foundry inaona kazi yako ya wakala wengi kama wakala mmoja aliyehudhuriwa - ugumu uko ndani ya kontena, lakini uso wa kuweka ni sawa kwenye njia `/responses`.
+> **Tofauti kuu na Lab 01:** Mchakato wa usambazaji ni uleule. Foundry huchukulia mtiririko wako wa kazi wa mawakala wengi kama wakala mmoja mwenyeji - utata upo ndani ya kontena, lakini sehemu ya usambazaji ni ileile `/responses` ya mwisho.
 
-### Mfuatano wa kuweka
+### Mtiririko wa usambazaji
 
 ```mermaid
 flowchart LR
-    A[VS Code: Wapeleka Wakala Aliyesimamiwa] --> B[Jenga Docker & sukuma kwenye ACR]
-    B --> C[Foundry Agent Service: Unda toleo la wakala aliyehudumiwa]
-    C --> D[Kontena la wakala aliyehudumiwa linaanza katika Foundry]
-    D --> E[WorkflowBuilder inaendesha wakala 4 mfululizo ndani ya kontena]
-    E --> F[Wakala anajibu ombi za /responses]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## Kukagua mahitaji kabla ya kuweka
+## Ukaguzi wa mahitaji ya awali
 
-Kabla ya kuweka, hakiki kila kipengele kilicho chini:
+Kabla ya kusambaza, hakikisha kila kipengee hapa chini:
 
-1. **Wakala anapita vipimo vya ndani:**
-   - Umefanya vipimo vitatu katika [Moduli 5](05-test-locally.md) na mchakato ulizalisha matokeo kamili na kadi za pengo na URL za Microsoft Learn.
+1. **Wakala hufaulu majaribio ya awali ya ndani:**
+   - Umekamilisha majaribio yote mawili ya awali katika [Moduli ya 5](05-test-locally.md) na mtiririko wa kazi umetoa matokeo kamili yenye kadi za mapengo na URL za Microsoft Learn.
 
-2. **Una jukumu la [Mtumiaji wa Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (kwa kuweka, unahitaji angalau **Msimamizi wa Mradi wa Foundry** kwa wigo wa mradi):
+2. **Una jukumu la [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) ili kusambaza, unahitaji angalau jukumu la** (ili kusambaza, unahitaji angalau **Foundry Project Manager** katika upeo wa mradi):
 
-   > **Kumbuka:** Majukumu ya RBAC ya Foundry yamebadilishwa hivi karibuni - **Mtumiaji wa Foundry**, **Mmiliki wa Foundry**, na **Msimamizi wa Mradi wa Foundry** awali walijulikana kama Mtumiaji wa Azure AI, Mmiliki wa Azure AI, na Msimamizi wa Mradi wa Azure AI. Vitambulisho vya jukumu na ruhusa hazijabadilika.
+   > **Kumbuka:** Majukumu ya Foundry RBAC yalipewa majina mapya hivi karibuni - **Foundry User**, **Foundry Owner**, na **Foundry Project Manager** hapo awali yaliitwa Azure AI User, Azure AI Owner, na Azure AI Project Manager. Vitambulisho vya majukumu na ruhusa havijabadilika.
 
-   - Hakiki katika [Azure Portal](https://portal.azure.com) → rasilimali ya **mradi** wa Foundry → **Kudhibiti upatikanaji (IAM)** → **Uteuzi wa majukumu** → thibitisha **Mtumiaji wa Foundry** (au juu zaidi) yamo kwenye akaunti yako.
+   - Thibitisha katika [Azure Portal](https://portal.azure.com) → rasilimali ya **mradi** wako wa Foundry → **Udhibiti wa ufikiaji (IAM)** → **Mabadiliko ya majukumu** → thibitisha kuwa **Foundry User** (au jukumu la juu zaidi) limeorodheshwa kwa akaunti yako.
 
-3. **Umeingia Azure kwenye VS Code:**
-   - Angalia ikoni ya Akaunti chini kushoto ya VS Code. Jina la akaunti yako linapaswa kuonekana.
+3. **Umeingia kwenye Azure katika VS Code:**
+   - Angalia ikoni ya Akaunti katika kona ya chini kushoto ya VS Code. Jina la akaunti yako linapaswa kuonekana.
 
-4. **`agent.yaml` ina maadili sahihi:**
-   - Fungua `PersonalCareerCopilot/agent.yaml` na hakiki:
+4. **`agent.yaml` ina thamani sahihi:**
+   - Fungua `PersonalCareerCopilot/agent.yaml` na uthibitishe:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` haipo hapa - Foundry inaingiza wakati wa utekelezaji. Ni `AZURE_AI_MODEL_DEPLOYMENT_NAME` tu inahitajika kutangazwa.
+   - `FOUNDRY_PROJECT_ENDPOINT` ni **haijaorodheshwa** hapa - Foundry huiweka wakati wa utekelezaji. Ni `AZURE_AI_MODEL_DEPLOYMENT_NAME` pekee inayohitaji kutangazwa.
 
-5. **`requirements.txt` ina toleo sahihi:**
+5. **`requirements.txt` ina matoleo sahihi:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ Kabla ya kuweka, hakiki kila kipengele kilicho chini:
 
 ---
 
-## Hatua 1: Anza kuweka
+## Hatua ya 1: Anza usambazaji
 
-### Chaguo A: Weka kutoka kwa Mpangilio Wakala (inapendekezwa)
+### Chaguo A: Sambaza kutoka kwa Agent Inspector (inapendekezwa)
 
-Ikiwa wakala anaendesha kwa F5 na Mpangilio Wakala umefunguliwa:
+Ikiwa wakala anaendeshwa kwa kutumia F5 huku Agent Inspector ikiwa wazi:
 
-1. Angalia **kona ya juu kulia** ya paneli ya Mpangilio Wakala.
-2. Bonyeza kitufe cha **Weka** (ikoni ya wingu na mshale wa juu ↑).
-3. Mtaalam wa kuweka utafunguka.
+1. Angalia **kona ya juu kulia** ya paneli ya Agent Inspector.
+2. Bofya kitufe cha **Deploy** Bofya kitufe (ikoni ya wingu yenye mshale unaoelekea juu ↑).
+3. Mchawi wa usambazaji utafunguka.
 
-![Kona ya juu kulia ya Mpangilio Wakala ikionyesha kitufe cha Weka (ikoni ya wingu)](../../../../../translated_images/sw/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Kona ya juu kulia ya Agent Inspector ikionyesha kitufe cha Deploy (ikoni ya wingu)](../../../../../translated_images/sw/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Chaguo B: Weka kutoka kwa Orodha ya Amri
+### Chaguo B: Sambaza kutoka kwa Command Palette
 
-1. Bonyeza `Ctrl+Shift+P` kufungua **Orodha ya Amri**.
-2. Andika: **Foundry Toolkit: Deploy Hosted Agent** na ichague.
-3. Mtaalam wa kuweka utafunguka.
+1. Bonyeza `Ctrl+Shift+P` ili kufungua **Command Palette**.
+2. Andika: **Foundry Toolkit: Deploy Hosted Agent** na ukichague.
+3. Mchawi wa usambazaji utafunguka.
 
 ---
 
-## Hatua 2: Sanidi kuweka
+## Hatua ya 2: Sanidi usambazaji
 
 ### 2.1 Chagua mradi lengwa
 
-1. Dropdown inaonyesha miradi yako ya Foundry.
-2. Chagua mradi uliotumia katika warsha yote (mfano, `workshop-agents`).
+1. Menyu kunjuzi inaonyesha miradi yako ya Foundry.
+2. Chagua mradi uliotumia katika warsha nzima (kwa mfano, `workshop-agents`).
 
-### 2.2 Chagua faili la agenti la kontena
+### 2.2 Chagua faili ya wakala wa kontena
 
-1. Utaombwa kuchagua sehemu ya kuanzia ya wakala.
-2. Nenda kwenda `workshop/lab02-multi-agent/PersonalCareerCopilot/` na chagua **`main.py`**.
+1. Utaombwa kuchagua sehemu ya kuingilia ya wakala.
+2. Nenda kwenye `workshop/lab02-multi-agent/PersonalCareerCopilot/` na uchague **`main.py`**.
 
 ### 2.3 Sanidi rasilimali
 
-| Kusanidi | Thamani inayopendekezwa | Maelezo |
+| Mpangilio | Thamani inayopendekezwa | Maelezo |
 |---------|------------------|-------|
-| **Njia ya Kuweka** | **Kontena** (inapendekezwa) au **Msimbo** | Kontena hujenga picha ya Docker; Msimbo hupeleka chanzo kama ZIP (mtangulizi) |
-| **Kumbukumbu ya Kontena** | **Kumbukumbu ya ACR ya Chaguo** | Foundry huunda na kusimamia moja kwa niaba yako |
-| **CPU** | `0.25` | Chaguo-msingi. Kazi nyingi za wakala hazihitaji CPU zaidi kwa sababu simu za modeli zinaweza kufanywa kwa I/O|
-| **Kumbukumbu** | `0.5Gi` | Chaguo-msingi. Ongeza hadi `1Gi` ikiwa utaongeza zana kubwa za usindikaji data |
+| **Mbinu ya usambazaji** | **Kontena** (inapendekezwa) au **Msimbo** | Kontena huunda picha ya Docker; Msimbo hupakia chanzo kama ZIP (hakikisho) |
+| **Usajili wa kontena** | **ACR chaguomsingi** | Foundry hukuundia na kukusimamia moja |
+| **CPU** | `0.5` | Chaguomsingi. Mitiririko ya kazi ya mawakala wengi haihitaji CPU zaidi kwa sababu miito ya modeli hutegemea I/O |
+| **Kumbukumbu** | `1.0Gi` | Chaguomsingi. Ongeza ikiwa utaongeza zana kubwa za kuchakata data |
 
 ---
 
-## Hatua 3: Thibitisha na weka
+## Hatua ya 3: Thibitisha na usambaze
 
-1. Mtaalam anaonyesha muhtasari wa kuweka.
-2. Pitia na bonyeza **Thibitisha na Weka**.
-3. Tazama maendeleo katika VS Code.
+1. Mchawi unaonyesha muhtasari wa usambazaji.
+2. Kagua na ubofye **Confirm and Deploy**.
+3. Fuatilia maendeleo katika VS Code.
 
-### Kinachotokea wakati wa kuweka
+### Kinachotokea wakati wa usambazaji
 
-Tazama paneli ya **Output** ya VS Code (chagua dropdown "Microsoft Foundry"):
+Tazama paneli ya **Output** ya VS Code (chagua menyu kunjuzi ya "Microsoft Foundry"):
 
-1. **Jengo la Docker** - Huunda kontena kutoka kwa `Dockerfile` yako
+1. **Ujenzi wa Docker** - Huunda kontena kutoka kwa `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ Tazama paneli ya **Output** ya VS Code (chagua dropdown "Microsoft Foundry"):
    Successfully built abc123def456
    ```
 
-2. **Push ya Docker** - Huchukua picha na kuipeleka kwenye ACR (dakika 1-3 mara ya kwanza kuweka).
+2. **Kusukuma Docker** - Husukuma picha hadi ACR (dakika 1-3 kwa usambazaji wa kwanza).
 
-3. **Usajili wa Wakala** - Foundry huunda wakala aliyehudhuriwa kwa kutumia metadata ya `agent.yaml`. Jina la wakala ni `resume-job-fit-evaluator`.
+3. **Usajili wa wakala** - Foundry huunda wakala mwenyeji kwa kutumia `agent.yaml` metadata. Jina la wakala ni `PersonalCareerCopilot`.
 
-4. **Anza kontena** - Kontena huanza katika miundombinu inayoendeshwa na Foundry na kitambulisho kinachosimamiwa na mfumo.
+4. **Kuanzisha kontena** - Kontena huanza katika miundombinu inayosimamiwa na Foundry kwa kutumia utambulisho unaosimamiwa na mfumo.
 
-> **Kuweka kwa mara ya kwanza ni polepole** (Docker hupeleka tabaka zote). Kuweka kwa mara nyingine hutumia tabaka zilizohifadhiwa na ni haraka zaidi.
+> **Usambazaji wa kwanza huchukua muda zaidi** (Docker husukuma tabaka zote). Usambazaji unaofuata hutumia tena tabaka zilizohifadhiwa kwenye akiba na huwa haraka zaidi.
 
-### Vidokezo maalum kwa wakala wengi
+### Maelezo mahususi kwa mawakala wengi
 
-- **Wakala wote wanne wako ndani ya kontena moja.** Foundry inaona wakala mmoja tu aliyehudhuriwa. Grafu ya WorkflowBuilder inaendeshwa ndani.
-- **MCP hufanya simu za kwenda nje.** Kontena inahitaji ufikiaji wa intaneti kufikia `https://learn.microsoft.com/api/mcp`. Miundombinu inayosimamiwa ya Foundry hutoa hivi kama kawaida.
-- **[Kitambulisho Kinachosimamiwa](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry huunda kiotomatiki **kitambulisho cha Entra kwa kila wakala aliyehudhuriwa** wakati wa kuweka. Katika mazingira ya kuandikika, `DefaultAzureCredential` hutatua kwa kiotomatiki kitambulisho hiki cha wakala - hakuna usanidi wa mkono wa kitambulisho kinachosimamiwa unahitajika.
+- **Mawakala wote wanne wako ndani ya kontena moja.** Foundry huona wakala mmoja mwenyeji. Grafu ya WorkflowBuilder huendeshwa ndani.
+- **Miito ya MCP hutoka nje.** Kontena linahitaji ufikiaji wa intaneti ili kufikia `https://learn.microsoft.com/api/mcp`. Miundombinu inayosimamiwa na Foundry hutoa ufikiaji huu kwa chaguomsingi.
+- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry huunda kiotomatiki **utambulisho maalum wa Entra kwa kila wakala** kwa kila wakala mwenyeji wakati wa usambazaji. Katika mazingira ya mwenyeji, `DefaultAzureCredential` hutatuliwa kiotomatiki kuwa utambulisho huu wa wakala - hakuna haja ya kusanidi utambulisho unaosimamiwa mwenyewe.
 
 ---
 
-## Hatua 4: Thibitisha hali ya kuweka
+## Hatua ya 4: Thibitisha hali ya usambazaji
 
-1. Fungua kando ya **Microsoft Foundry** (bonyeza ikoni ya Foundry katika Mbao ya Shughuli).
-2. Panua **Wakala Aliyehudhuriwa (Preview)** chini ya mradi wako.
-3. Tafuta **resume-job-fit-evaluator** (au jina la wakala wako).
-4. Bonyeza jina la wakala → panua matoleo (mfano, `v1`).
-5. Bonyeza toleo → angalia **Maelezo ya Kontena** → **Hali**:
+1. Fungua **Foundry Toolkit** upau wa pembeni (bofya ikoni ya Foundry Toolkit kwenye Upau wa Shughuli).
+2. Chini ya mradi wako katika **My Resources**, bofya **Agents**, kisha uchague kichupo cha **Hosted Agent** .
+3. Bofya **PersonalCareerCopilot** (au jina la wakala wako).
+4. Eneo la majaribio la wakala mwenyeji **hufunguka kwenye kichupo cha** Maelezo **. Kagua** Maelezo ya usambazaji **Hali** → **Hali**:
 
-![Kando ya Foundry ikionyesha Wakala Aliyehudhuriwa ulipanuliwa na toleo la wakala na hali](../../../../../translated_images/sw/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Eneo la majaribio la wakala mwenyeji likiwa wazi kwenye kichupo cha Details, huku Deployment Details ikionyesha hali ya wakala kuwa Running](../../../../../translated_images/sw/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | Hali | Maana |
 |--------|---------|
-| **active** | Wakala anaendesha na yuko tayari kupokea maombi |
-| **creating** | Kontena inaanza (subiri sekunde 30–60) |
-| **failed** | Kontena haikuweza kuanza (angalia logi - angalia chini) |
+| **inatumika** | Wakala anaendesha na yuko tayari kupokea maombi |
+| **inaundwa** | Kontena linaanza (subiri sekunde 30–60) |
+| **imeshindwa** | Kontena limeshindwa kuanza (kagua kumbukumbu - tazama hapa chini) |
 
-> **Kumbuka:** Kando ya VS Code inaweza kuonyesha lebo kama "Running" au "Started" wakati hali halisi ya API ni `active`/`creating`. Zaidi ya hayo zina maana ile ile.
+> **Kumbuka:** Kichupo cha **Details** kinaweza kuonyesha lebo kama "Running" au "Started" ilhali hali ya API ya msingi hutumia `active`/`creating`. Hali zote mbili zinamaanisha kitu kilekile.
 
-> **Kuanza kwa wakala wengi kunachukua muda mrefu** kuliko wakala mmoja kwa sababu kontena huunda mfano 4 za wakala wakati wa kuanzisha. `creating` kwa hadi dakika 2 ni kawaida.
+> **Kuanzisha mawakala wengi huchukua muda zaidi** kuliko wakala mmoja kwa sababu kontena huunda matukio 4 ya wakala wakati wa kuwasha. `creating` ni kawaida kusubiri hadi dakika 2.
 
 ---
 
-## Makosa ya kawaida ya kuweka na marekebisho
+## Hitilafu za kawaida za usambazaji na utatuzi wake
 
-### Hitilafu 1: Ruhusa imekataa - `agents/write`
+### Hitilafu ya 1: Ruhusa imekataliwa - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Rekebisha:** Mpe jukumu la **[Mtumiaji wa Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (awali **Mtumiaji wa Azure AI**) katika kiwango cha **mradi**. Angalia [Moduli 8 - Kutatua Matatizo](08-troubleshooting.md) kwa maelekezo ya hatua kwa hatua.
+**Suluhisho:** Weka jukumu la **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** kwa (awali **Azure AI User**) katika kiwango cha **mradi** . Tazama [Moduli ya 8 - Utatuzi wa Matatizo](08-troubleshooting.md) kwa maelekezo ya hatua kwa hatua.
 
-### Hitilafu 2: Docker haianzi
+### Hitilafu ya 2: Docker haifanyi kazi
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Rekebisha:**
+**Suluhisho:**
 1. Anzisha Docker Desktop.
-2. Subiri "Docker Desktop inaendesha".
-3. Hakiki: `docker info`
-4. **Windows:** Hakikisha WSL 2 backend imewezeshwa katika mipangilio ya Docker Desktop.
+2. Subiri hadi ujumbe wa "Docker Desktop is running" uonekane.
+3. Thibitisha: `docker info`
+4. **Windows:** Hakikisha kuwa mfumo wa nyuma wa WSL 2 umewashwa katika mipangilio ya Docker Desktop.
 5. Jaribu tena.
 
-### Hitilafu 3: pip install inashindwa wakati wa ujenzi wa Docker
+### Hitilafu ya 3: pip install inashindwa wakati wa ujenzi wa Docker
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Rekebisha:** Hakiki `requirements.txt` inalingana:
+**Suluhisho:** Thibitisha kuwa `requirements.txt` inalingana:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Ikiwa ujenzi bado unashindwa, mtandao wa Docker unaweza kuzuia PyPI. Angalia mipangilio ya wakala (proxy) kwa `docker info`.
+Ikiwa ujenzi bado unashindwa, mtandao wako wa Docker huenda unazuia PyPI. Kagua `docker info` mipangilio ya seva mbadala.
 
-### Hitilafu 4: Zana ya MCP inashindwa katika wakala aliyehudhuriwa
+### Hitilafu ya 4: Zana ya MCP inashindwa katika wakala mwenyeji
 
-Ikiwa Gap Analyzer inaacha kutoa URL za Microsoft Learn baada ya kuweka:
+Ikiwa Gap Analyzer itaacha kutoa URL za Microsoft Learn baada ya usambazaji:
 
-**Sababu kuu:** Sera ya mtandao inaweza kuziba HTTPS inayotoka kutoka kontena.
+**Chanzo kikuu:** Sera ya mtandao inaweza kuzuia HTTPS inayotoka kwenye kontena.
 
-**Rekebisha:**
-1. Hii kwa kawaida si tatizo katika usanidi wa kawaida wa Foundry.
-2. Ikiwa itatokea, hakiki ikiwa mtandao wa foundry wa mradi una NSG inayozuia HTTPS inayotoka.
-3. Zana ya MCP ina URL za akiba zilizojengwa, hivyo wakala bado atazalisha matokeo (bila URL za moja kwa moja).
-
----
-
-### Kiwovu cha ukaguzi
-
-- [ ] Amri ya kuweka imetekelezwa bila makosa katika VS Code
-- [ ] Wakala anaonekana chini ya **Wakala Aliyehudhuliwa (Preview)** katika kidirisha cha Foundry
-- [ ] Jina la wakala ni `resume-job-fit-evaluator` (au jina lako ulilochagua)
-- [ ] Hali ya kontena inaonyesha **Imeanza** au **Inaendesha**
-- [ ] (Kama kuna makosa) Umetambua hitilafu, umefanya marekebisho, na umeweka tena kwa mafanikio
+**Suluhisho:**
+1. Kwa kawaida hili si tatizo katika usanidi chaguomsingi wa Foundry.
+2. Likitokea, angalia ikiwa mtandao pepe wa mradi wa Foundry una NSG inayozuia HTTPS inayotoka.
+3. Zana ya MCP ina URL mbadala zilizojengewa ndani, kwa hiyo wakala bado utatoa matokeo (bila URL za moja kwa moja).
 
 ---
 
-**Iliyopita:** [05 - Jaribu Ndani](05-test-locally.md) · **Ifuatayo:** [07 - Thibitisha katika Uwanja wa Michezo →](07-verify-in-playground.md)
+### Ukaguzi wa hatua
+
+- [ ] Amri ya usambazaji imekamilika bila hitilafu katika VS Code
+- [ ] Wakala anaonekana kwenye kichupo cha **Hosted Agent** unapobofya **Agents** chini ya mradi wako katika upau wa pembeni wa Foundry Toolkit
+- [ ] Jina la wakala ni `PersonalCareerCopilot` (au jina ulilochagua)
+- [ ] Hali ya kontena inaonyesha **Started** au **Running**
+- [ ] (Ikiwa kuna hitilafu) Umetambua hitilafu, umetumia suluhisho, na umefanikiwa kusambaza tena
+
+---
+
+**Iliyotangulia:** [05 - Jaribu Ndani](05-test-locally.md) · **Inayofuata:** [07 - Thibitisha katika Playground →](07-verify-in-playground.md)
 
 ---
 

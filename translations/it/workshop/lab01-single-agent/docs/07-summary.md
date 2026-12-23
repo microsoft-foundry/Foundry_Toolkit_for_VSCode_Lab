@@ -1,88 +1,88 @@
-# Modulo 7 - Riepilogo e Passi Successivi
+# Modulo 7 - Riepilogo e prossimi passi
 
 ⏱️ ~5 min
 
-**Congratulazioni!** Hai creato, testato e (se nel Percorso A) distribuito un agente AI ospitato utilizzando Microsoft Foundry e il Foundry Toolkit per VS Code.
+**Complimenti!** Hai creato, testato e (se hai seguito il percorso A) distribuito un agente IA ospitato usando Microsoft Foundry e Foundry Toolkit per VS Code.
 
 ---
 
 ## Cosa hai creato
 
-Un agente **"Spiega come se fossi un Dirigente"** che:
-- Riceve rapporti tecnici di incidenti o aggiornamenti operativi tramite HTTP (`POST /responses`)
-- Li traduce in riassunti esecutivi in linguaggio semplice
-- Segue un formato di output strutturato (Cosa è successo / Impatto sul business / Passo successivo)
+Un **"Spiega come se parlassi a un dirigente"** agente che:
+- Riceve segnalazioni tecniche di incidenti o aggiornamenti operativi tramite HTTP (`POST /responses`)
+- Li traduce in riepiloghi per dirigenti in un linguaggio semplice
+- Segue un formato di output strutturato (Cosa è successo / Impatto aziendale / Passaggio successivo)
 - Rifiuta richieste fuori tema e tentativi di prompt injection
-- Funziona come agente ospitato containerizzato nel Microsoft Foundry Agent Service
+- Viene eseguito come agente ospitato containerizzato in Microsoft Foundry Agent Service
 
 ---
 
 ## Concetti chiave appresi
 
-| Concetto | Cosa hai praticato |
+| Concetto | Cosa hai messo in pratica |
 |---------|-------------------|
-| **Architettura Agent Framework** | pipeline `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Ciclo di vita dell'agente ospitato** | Scaffold → Configura → Test locale → Distribuisci → Verifica sul cloud |
-| **Progettazione prompt di sistema** | Ruolo, pubblico, formato output, regole, vincoli di sicurezza ed esempi |
-| **Differenze locale vs ospitato** | Identità (credenziale personale vs identità gestita), endpoint, percorso di rete |
-| **Confini di sicurezza** | Difesa da prompt injection, rispetto del ruolo, gestione elegante di casi limite |
-| **Workflow Foundry Toolkit** | Creazione progetto, deployment modello, scaffolding agente, Agent Inspector, deploy con un clic |
+| **Architettura di Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` pipeline |
+| **Ciclo di vita dell'agente ospitato** | Impalcatura → Configurazione → Test locale → Distribuzione → Verifica nel cloud |
+| **Progettazione dei prompt di sistema** | Ruolo, pubblico, formato di output, regole, vincoli di sicurezza ed esempi |
+| **Differenze tra locale e ospitato** | Identità (credenziale personale vs identità gestita)endpoint, percorso di rete |
+| **Limiti di sicurezza** | Difesa dai prompt injection, rispetto del ruolo, gestione appropriata dei casi limite |
+| **Flusso di lavoro di Foundry Toolkit** | Creazione del progetto, distribuzione del modello, scaffolding dell'agente, Agent Inspector, distribuzione con un clic |
 
 ---
 
 ## Cosa hai completato
 
-### Percorso A (Sottoscrizione Foundry)
+### Percorso A (sottoscrizione Foundry)
 
 - [x] Configurato Foundry Toolkit e creato un progetto Foundry con un modello distribuito
-- [x] Scaffolded un agente ospitato con struttura progetto auto-generata
+- [x] Creato la struttura di un agente ospitato con struttura del progetto generata automaticamente
 - [x] Scritto istruzioni strutturate per l'agente con regole di sicurezza
 - [x] Testato localmente con 3 scenari funzionali (Agent Inspector)
-- [x] Distribuito su Foundry Agent Service (containerizzato)
-- [x] Verificato nel playground cloud con 4 test di casi limite/sicurezza
+- [x] Distribuito in Foundry Agent Service (containerizzato)
+- [x] Verificato nel playground cloud con 4 test di casi limite/di sicurezza
 
-### Percorso B (Foundry Locale)
+### Percorso B (Foundry Local)
 
-- [x] Configurato Foundry Toolkit con endpoint modello locale
-- [x] Scaffolded un progetto agente ospitato
+- [x] Configurato Foundry Toolkit con un endpoint di modello locale
+- [x] Creato la struttura di un progetto di agente ospitato
 - [x] Scritto istruzioni strutturate per l'agente con regole di sicurezza
 - [x] Testato localmente con 3 scenari funzionali
-- [x] Validato comportamento dell'agente senza bisogno di risorse cloud
+- [x] Convalidato il comportamento dell'agente senza bisogno di risorse cloud
 
 ---
 
-## Passi successivi
+## Prossimi passi
 
-### Continua ad imparare
+### Continua ad apprendere
 
 | Risorsa | Descrizione |
 |----------|-------------|
-| **[Lab 02 - Orchestrazione Multi-Agente](../../lab02-multi-agent/docs/README.md)** | Costruisci un workflow a 4 agenti (Resume → Valutatore di Fit Lavorativo) con pattern di orchestrazione |
-| **[Aggiungi strumenti al tuo agente](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Connetti API, database o funzioni personalizzate tramite il Catalogo Strumenti |
-| **[Aggiungi conoscenza (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Fondamenta il tuo agente con documenti, archivi vettoriali o ricerca Bing |
-| **[Documentazione Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Riferimento completo della piattaforma |
-| **[Riferimento Agent Framework SDK](https://learn.microsoft.com/agent-framework/)** | Documentazione API per il pacchetto `agent-framework` |
-| **[Foundry Toolkit - Novità](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Note di rilascio ed elenco modifiche dell'estensione |
+| **[Laboratorio 02 - Orchestrazione multi-agente](../../lab02-multi-agent/docs/README.md)** | Crea un flusso di lavoro con 4 agenti (Valutatore di compatibilità tra curriculum e offerta di lavoro) con modelli di orchestrazione |
+| **[Aggiungi strumenti al tuo agente](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Connetti API, database o funzioni personalizzate tramite Tool Catalog |
+| **[Aggiungi conoscenze (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Fornisci basi informative al tuo agente con documenti, archivi vettoriali o ricerca Bing |
+| **[Documentazione di Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Riferimento completo della piattaforma |
+| **[Riferimento SDK di Agent Framework](https://learn.microsoft.com/agent-framework/)** | Documentazione API per `agent-framework` package |
+| **[Foundry Toolkit - Novità](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Note sulla versione dell'estensione e registro delle modifiche |
 
 ### Idee per estendere il tuo agente
 
-- **Aggiungi uno strumento per la data** - Permetti all'agente di includere il contesto "a oggi" nei riassunti
-- **Connettiti a un database degli incidenti** - Estrai dettagli reali degli incidenti tramite una funzione strumento
-- **Aggiungi uno strumento di grounding Bing** - Permetti all'agente di cercare notizie recenti per contesto aggiuntivo
-- **Prova modelli diversi** - Confronta la qualità di output di `gpt-4.1` vs. `gpt-4.1-mini`
-- **Valuta con Foundry** - Usa la funzione Valutazioni per misurare la qualità dell'agente su larga scala
+- **Aggiungi uno strumento per la data** - Consenti all'agente di includere il contesto «alla data di oggi» nei riepiloghi
+- **Connettiti a un database degli incidenti** - Recupera dettagli reali sugli incidenti tramite una funzione strumento
+- **Aggiungi uno strumento di grounding Bing** - Consenti all'agente di cercare notizie recenti per avere ulteriore contesto
+- **Prova modelli diversi** - Confronta `gpt-4.1` vs. `gpt-4.1-mini` qualità dell'output
+- **Valuta con Foundry** - Usa la funzionalità Evaluations per misurare la qualità dell'agente su larga scala
 
-### Per utenti del Percorso B: Aggiorna al deployment cloud
+### Per gli utenti del percorso B: passa alla distribuzione cloud
 
-Quando sei pronto a distribuire sul cloud:
-1. Ottieni una sottoscrizione Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Completa [Modulo 01, Configurazione](01-setup.md#step-2-set-up-based-on-your-access) (crea progetto, distribuisci modello, assegna RBAC)
-3. Aggiorna il tuo `.env` con l'endpoint del progetto Foundry e il nome del deployment del modello
-4. Continua da [Modulo 05 - Deploy su Foundry](05-deploy-to-foundry.md)
+Quando sei pronto a distribuire nel cloud:
+1. Ottieni una sottoscrizione Azure ([azure.microsoft.com/gratuita](https://azure.microsoft.com/free/))
+2. Completa [Modulo 01, configurazione](01-setup.md#step-2-set-up-based-on-your-access) (crea progetto, distribuisci modello, assegna RBAC)
+3. Aggiorna il tuo `.env` con l'endpoint del progetto Foundry e il nome della distribuzione del modello
+4. Continua da [Modulo 05 - Distribuisci in Foundry](05-deploy-to-foundry.md)
 
 ---
 
-## Pulisci le risorse (opzionale)
+## Pulizia delle risorse (facoltativo)
 
 Se vuoi rimuovere le risorse Azure create durante questo workshop:
 
@@ -94,19 +94,19 @@ az group delete --name rg-hosted-agents-workshop --yes --no-wait
 
 ### Opzione 2: Elimina solo l'agente ospitato
 
-1. Apri [ai.azure.com](https://ai.azure.com) → il tuo progetto → **Build** → **Agents**.
-2. Clicca sul tuo agente → clicca **Elimina**.
+1. Apri [ai.azure.com](https://ai.azure.com) → il tuo progetto → **Crea** → **Agenti**.
+2. Fai clic sul tuo agente → fai clic su **Elimina**.
 
-### Opzione 3: Elimina il deployment del modello
+### Opzione 3: Elimina la distribuzione del modello
 
-1. Nella sidebar di Foundry, espandi il tuo progetto → **Models**.
-2. Click destro sul deployment del modello → **Elimina**.
+1. Nella barra laterale di Foundry, espandi il progetto → **Modelli**.
+2. Fai clic con il pulsante destro del mouse sulla distribuzione del modello → **Elimina**.
 
-> **Nota sui costi:** Gli agenti ospitati generano costi solo mentre sono attivi. Se fermi o elimini l'agente, non ci sono costi continui. Il deployment del modello può generare un piccolo costo per la capacità riservata - eliminalo se hai terminato.
+> **Nota sui costi:** Gli agenti ospitati comportano costi solo quando sono in esecuzione. Se interrompi o elimini l'agente, non ci sono costi ricorrenti. La distribuzione del modello può comportare un piccolo costo per la capacità riservata: eliminala se hai finito.
 
 ---
 
-**Precedente:** [06 - Verifica nel Playground](06-verify-in-playground.md) · **Successivo:** [08 - Risoluzione problemi (Riferimento) →](08-troubleshooting.md)
+**Precedente:** [06 - Verifica nel Playground](06-verify-in-playground.md) · **Successivo:** [08 - Risoluzione dei problemi (Riferimento) →](08-troubleshooting.md)
 
 ---
 

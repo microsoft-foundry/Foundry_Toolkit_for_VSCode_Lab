@@ -1,60 +1,60 @@
-# 8. modul - Hibakeresés
+# 8. modul – Hibaelhárítás
 
-Ez a modul a többügynökös munkafolyamatra jellemző gyakori hibákat, javításokat és hibakeresési stratégiákat tárgyalja.
+Ez a modul a többügynökös munkafolyamatra jellemző gyakori hibákat, megoldásokat és hibakeresési stratégiákat tárgyalja.
 
-## Ügynök kimeneti problémák
+## Az ügynök kimenetével kapcsolatos problémák
 
-### A GapAnalyzer azt mondja: „Még mindig nincs meg a megfelelő jelentés”
+### A GapAnalyzer azt írja: „Még mindig nincs meg a megfelelő jelentés”
 
-**Tünet:** A GapAnalyzer válasza azt kéri, hogy illessz be egy „Hiányzó készségeket” és „Tanúsítványi hiányosságokat” tartalmazó egyező jelentést. Ez akkor is előfordul, ha mind az önéletrajzot, mind az állásleírást elküldted.
+**Tünet:** A GapAnalyzer válasza arra kér, hogy illesszen be egy „Hiányzó készségek” és „Tanúsítványbeli hiányosságok” részt tartalmazó megfelelő jelentést. Ez akkor is megtörténik, ha önéletrajzot és álláshirdetést is küldött.
 
-**Oka:** Az állásleírás szövege nem jutott továbbításra a JD Agent felé. A `context_mode="last_agent"` esetén a `resume_executor` az egyetlen végrehajtó, amely valaha látja a felhasználó eredeti üzenetét. Ha a `RESUME_PARSER_INSTRUCTIONS` nem tartalmazza az állásleírás szövegét a kimenetben, a JD Agent-nek nincs feldolgoznivaló állásleírása, a MatchingAgent nem tud illeszkedési pontszámot számolni, és a GapAnalyzer értelmetlen bemenetet kap.
+**Ok:** A JD szövege nem jutott el a JD Agenthez. A `context_mode="last_agent"`, `resume_executor` az egyetlen végrehajtó, amely valaha is látja a felhasználó eredeti üzenetét. Ha a `RESUME_PARSER_INSTRUCTIONS` kimenete nem tartalmazza a JD szövegét, a JD Agentnek nincs feldolgozható JD-je, a MatchingAgent nem tud megfelelőségi pontszámot számítani, a GapAnalyzer pedig értelmetlen bemenetet kap.
 
 **Diagnózis:**
 
-A szerver naplókban keresd a MatchingAgent spant. Ha az tartalmazza:
+A szervernaplókban keresse meg a MatchingAgent span elemét. Ha az alábbi szerepel benne:
 ```
 Cannot compute a numeric fit score because no job description (JD) was provided
 ```
-a továbbítás hiányzik vagy sérült.
+akkor az átadás hiányzik vagy hibás.
 
-**Javítás:** Győződj meg arról, hogy a `main.py`-ban a `RESUME_PARSER_INSTRUCTIONS` tartalmaz egy `[JOB DESCRIPTION PASS-THROUGH]` szakaszt és a szabályt:
+**Megoldás:** Ellenőrizze, hogy a `RESUME_PARSER_INSTRUCTIONS` fájlban, a `main.py` szakasz tartalmaz-e egy `[JOB DESCRIPTION PASS-THROUGH]` részt és a következő szabályt:
 ```
 The [JOB DESCRIPTION PASS-THROUGH] section MUST contain the FULL, UNMODIFIED JD text.
 ```
-Ellenőrizd azt is, hogy a `JOB_DESCRIPTION_INSTRUCTIONS` tartalmaz egy `[PARSED RESUME PASS-THROUGH]` továbbító szabályt:
+Azt is ellenőrizze, hogy a `JOB_DESCRIPTION_INSTRUCTIONS` tartalmaz-e egy `[PARSED RESUME PASS-THROUGH]` továbbítási szabályt:
 ```
 Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.
 ```
-Ha bármelyik utasításblokk sablon a scaffold varázslóból, cseréld ki annak teljes verziójára a [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) fájlból.
+Ha bármelyik utasításblokk csak egy vázlat a scaffold varázslóból, cserélje le a teljes verzióra innen: [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### A MatchingAgent ezt adja vissza: „Nem tudom kiszámítani az illeszkedési pontszámot - nincs megadva állásleírás”
+### A MatchingAgent kimenete: „Nem számítható ki a megfelelőségi pontszám – nincs megadva JD”
 
-Ez ugyanaz az alapvető ok, mint fent. A MatchingAgent megkapta a JD Agent kimenetét, de a `[PARSED RESUME PASS-THROUGH]` szakasz hiányzott vagy üres volt, ezért nem tudta összehasonlítani a két profilt. Ellenőrizd:
-1. A `JOB_DESCRIPTION_INSTRUCTIONS` tartalmazza a továbbító szabályt: `Másold le [PARSED RESUME] szó szerint - a Matching Agent erre támaszkodik lefelé.`
-2. A `MATCHING_AGENT_INSTRUCTIONS` utasítja az ügynököt, hogy keresse a `[JD REQUIREMENTS]` és `[PARSED RESUME PASS-THROUGH]` szakaszokat.
+Ez ugyanaz az alapvető ok, mint fent. A MatchingAgent megkapta a JD Agent kimenetét, de a `[PARSED RESUME PASS-THROUGH]` szakasz hiányzott vagy üres volt, ezért nem tudta összehasonlítani a két profilt. Ellenőrizze, hogy:
+1. `JOB_DESCRIPTION_INSTRUCTIONS` tartalmazza-e az átadási szabályt: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
+2. `MATCHING_AGENT_INSTRUCTIONS` utasítja-e az ügynököt, hogy keresse meg a `[JD REQUIREMENTS]` és a `[PARSED RESUME PASS-THROUGH]` szakaszokat.
 
-Cseréld le mindkét utasításblokkot a teljes verziókra a [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) fájlból.
+Cserélje le mindkét utasításblokkot a teljes verziókra innen: [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
 ### A válasz kétszer jelenik meg
 
-**Tünet:** A GapAnalyzer kimenet (vagy az egész adatfolyam kimenete) kétszer jelenik meg az Agent Inspector válaszában.
+**Tünet:** A GapAnalyzer kimenete (vagy a teljes folyamat kimenete) kétszer jelenik meg az Agent Inspector válaszában.
 
-**Oka:** A `WorkflowBuilder` OR-szemantikát használ a bejövő élekhez - egy lefelé mutató végrehajtó akkor indul el, amint **bármelyik** elődje befejeződik. Ha a `matching_executor`-nek két bejövő éle van (egy a `resume_executor`-tól és egy a `jd_executor`-tól), kétszer indul el: egyszer, amikor a ResumeParser befejeződik, és egyszer, amikor a JD Agent befejeződik. Ekkor a GapAnalyzer is kétszer fut.
+**Ok:** `WorkflowBuilder` az élek esetén VAGY szemantikát használ – egy későbbi végrehajtó azonnal elindul, amint **bármelyik** előd végrehajtása befejeződik. Ha a `matching_executor` két bejövő éllel rendelkezik, (az egyik a(z) `resume_executor` a másik pedig a(z) `jd_executor`)felől érkezik, akkor kétszer fut le: egyszer, amikor a ResumeParser befejeződik, majd ismét, amikor a JD Agent befejeződik. Így a GapAnalyzer is kétszer fut le.
 
-**Javítás:** Biztosítsd, hogy a `WorkflowBuilder` gráf szigorúan szekvenciális adatfolyam legyen fan-in nélkül:
+**Megoldás:** Gondoskodjon arról, hogy a `WorkflowBuilder` gráf szigorúan soros folyamat legyen, elágazások nélkül:
 
 ```python
 workflow_agent = (
     WorkflowBuilder(start_executor=resume_executor, output_executors=[gap_executor])
     .add_edge(resume_executor, jd_executor)
-    .add_edge(jd_executor, matching_executor)    # NEM a resume_executor-tól
+    .add_edge(jd_executor, matching_executor)    # NOT from resume_executor
     .add_edge(matching_executor, gap_executor)
     .build().as_agent()
 )
 ```
 
-Ha találsz egy felesleges `.add_edge(resume_executor, matching_executor)` sort, távolítsd el. A JD Agent kimenetében lévő `[PARSED RESUME PASS-THROUGH]` továbbítás már hozzáférést ad a MatchingAgentnek az önéletrajzhoz.
+Ha van egy oda nem illő `.add_edge(resume_executor, matching_executor)` sor, távolítsa el. A `[PARSED RESUME PASS-THROUGH]` a JD Agent kimenetében már hozzáférést biztosít a MatchingAgent számára az önéletrajzhoz.
 
 ---
 
@@ -62,7 +62,7 @@ Ha találsz egy felesleges `.add_edge(resume_executor, matching_executor)` sort,
 
 ### Hiányzó vagy hibás `.env` értékek
 
-A `.env` fájlnak a `PersonalCareerCopilot/` könyvtárban kell lennie (ugyanazon a szinten, mint a `main.py`):
+A `.env` fájlnak a `PersonalCareerCopilot/` könyvtárban kell lennie (ugyanazon a szinten, mint a(z) `main.py`):
 
 ```
 PersonalCareerCopilot/
@@ -73,55 +73,55 @@ PersonalCareerCopilot/
 └── requirements.txt
 ```
 
-Várt `.env` tartalom:
+Elvárt `.env` tartalom:
 
-**A útvonal - Foundry felhő:**
+**A útvonal – Foundry felhő:**
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-project-name>.services.ai.azure.com/api/projects/<your-project-id>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-**B útvonal - Foundry helyi:**
+**B útvonal – Foundry Local:**
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-> Mindkét útvonal a `FOUNDRY_PROJECT_ENDPOINT` változót használja. Az érték különbözik: a felhő az `https://` Foundry végpontot használja; a helyi a `http://localhost:5273/v1`-et. A pontos modell alias megerősítéséhez futtasd a `foundry model list` parancsot a B útvonalhoz.
+> Mindkét útvonal a(z) `FOUNDRY_PROJECT_ENDPOINT`értéket használja. Az érték eltér: a felhő egy `https://` Foundry-végpontot használ, a helyi verzió pedig egy `http://localhost:5273/v1`értéket használ. Futtassa a(z) `foundry model list` parancsot a B útvonal pontos modellaliasának ellenőrzéséhez.
 
-> **Hogyan találhatod meg a `FOUNDRY_PROJECT_ENDPOINT` értéket:** 
-- Nyisd meg a VS Code-ban a **Foundry Toolkit** oldalsávot → jobb klikk a projekteden → **Copy Project Endpoint**. 
-- Vagy menj az [Azure Portal](https://portal.azure.com) oldalra → a Foundry projektedhez → **Áttekintés** → **Projekt végpont**.
+> **A(z) `FOUNDRY_PROJECT_ENDPOINT`:** 
+- megkeresése **Nyissa meg a** Foundry Toolkit oldalsávját a VS Code-ban → kattintson a jobb gombbal a projektre → **Projektvégpont másolása**. 
+- Vagy lépjen az [Azure Portalra](https://portal.azure.com) → a Foundry-projektjére → **Áttekintés** → **Projektvégpont**.
 
-> **Hogyan találhatod meg az `AZURE_AI_MODEL_DEPLOYMENT_NAME` értékét:** A Foundry Toolkit oldalsávban bontsd ki a projektedet → **Models** → keresd meg a telepített modell nevét (pl. `gpt-4.1-mini`).
+> **A(z) `AZURE_AI_MODEL_DEPLOYMENT_NAME`:** megkeresése **A Foundry Toolkit oldalsávján bontsa ki a projektet →** Modellek (→ keresse meg az üzembe helyezett modell nevét `gpt-4.1-mini`).
 
-### Környezeti változó előnyben részesítése
+### például
 
-A `main.py` használja a `load_dotenv(override=True)`-t, ami azt jelenti:
+`main.py` A környezeti változók elsőbbsége `load_dotenv(override=True)`a(z)
 
-| Prioritás | Forrás | Az mindkettő esetén nyer? |
-|----------|--------|-----------------------|
-| 1 (legmagasabb) | `.env` fájl | Igen |
-| 2 | Shell / konténer környezeti változó | Akkor használja, ha nincs meg a kulcs a `.env`-ben |
+| értéket használja, ami azt jelenti, hogy: | Prioritás | Forrás |
+|----------|--------|------------------------|
+| 1 (Melyik érvényesül, ha mindkettő be van állítva?) | `.env` legmagasabb | fájl |
+| 2 | Igen / Rendszerhéj | konténer környezeti változója `.env` |
 
-Helyi fejlesztésnél ez azt jelenti, hogy a `.env` az igazság forrása (a `.env` szerkesztése azonnal hatással van a futtatásra). Üzemeltetett telepítésben a Foundry a környezeti változókat a konténer szintjén injektálja; mivel a `.env` nem része a telepített képnek ehhez a laborszinthez, az injektált konténerértékeket használja.
+Akkor használatos, ha ugyanaz a kulcs nem szerepel a(z) `.env` Helyi fejlesztés során ez azt jelenti, hogy a(z) (az elsődleges forrás `.env` módosítása azonnal hatással van a futtatásokra). Üzemeltetett környezetben a Foundry környezeti változókat injektál a konténer szintjén; mivel a(z) `.env` nem része az ehhez a laborfeladathoz használt üzembe helyezett lemezképnek, az injektált konténerértékek használatosak.
 
 ---
 
-## Verzió kompatibilitás
+## Verziókompatibilitás
 
-### Csomag verzió mátrix
+### Csomagverziók mátrixa
 
-A többügynökös munkafolyamat konkrét csomagverziókat igényel. A nem egyező verziók futásidejű hibákat okoznak.
+A többügynökös munkafolyamathoz meghatározott csomagverziók szükségesek. Az eltérő verziók futásidejű hibákat okoznak.
 
 | Csomag | Szükséges verzió | Ellenőrző parancs |
-|---------|-----------------|------------------|
-| `agent-framework-foundry` | legfrissebb | `pip show agent-framework-foundry` |
-| `agent-framework-foundry-hosting` | legfrissebb | `pip show agent-framework-foundry-hosting` |
+|---------|-----------------|---------------|
+| `agent-framework-foundry` | latest | `pip show agent-framework-foundry` |
+| `agent-framework-foundry-hosting` | latest | `pip show agent-framework-foundry-hosting` |
 | `mcp` | `<2,>=1.24.0` | `pip show mcp` |
-| `debugpy` | legfrissebb | `pip show debugpy` |
+| `debugpy` | latest | `pip show debugpy` |
 | Python | 3.12+ | `python --version` |
 
 ### Gyakori verzióhibák
@@ -129,24 +129,24 @@ A többügynökös munkafolyamat konkrét csomagverziókat igényel. A nem egyez
 **`ImportError: cannot import name 'WorkflowBuilder' from 'agent_framework'`**
 
 ```powershell
-# Javítás: újratelepíteni az agent-framework-foundry-t
+# Fix: reinstall agent-framework-foundry
 pip install agent-framework-foundry agent-framework-foundry-hosting
 ```
 
 **`AttributeError: module 'mcp.client' has no attribute 'streamable_http'`**
 
 ```powershell
-# Javítás: frissítse az mcp csomagot
+# Fix: upgrade mcp package
 pip install mcp --upgrade
 ```
 
-### Ellenőrizd egyszerre az összes verziót
+### Az összes verzió egyidejű ellenőrzése
 
 ```powershell
 pip list | Select-String "agent-framework|mcp|debugpy"
 ```
 
-Várt kimenet:
+Elvárt kimenet:
 
 ```
 agent-framework-foundry          x.x.x
@@ -157,134 +157,134 @@ mcp                              x.x.x
 
 ---
 
-## Telepítési problémák
+## Üzembe helyezési problémák
 
-### A konténer nem indul el a telepítés után
+### A konténer nem indul el az üzembe helyezés után
 
-1. **Ellenőrizd a konténer naplóit:**
-   - Nyisd meg a **Foundry Toolkit** oldalsávot → bontsd ki a **Hosted Agents (Preview)** → kattints az ügynökre → bontsd ki a verziót → **Container Details** → **Logs**.
-   - Keresd a Python stack trace-eket vagy hiányzó modul hibákat.
+1. **A konténernaplók ellenőrzése:**
+   - Nyissa meg a **Foundry Toolkit** oldalsávját → a projekt alatt kattintson az **Ügynökök** → **Üzemeltetett ügynök** lapra → kattintson az ügynökre. Ellenőrizze az **Állapot** mezőt a(z) **Részletek** lapon, majd nyissa meg a **Játszótér** lapot, és használja a(z) **Naplók** lapot a(z) **Munkamenet részletei** panelen a konténer kimenetének megtekintéséhez.
+   - Keressen Python-veremkivonatokat vagy hiányzó modulokra utaló hibákat.
 
-2. **Gyakori konténer indítási hibák:**
+2. **Gyakori konténerindítási hibák:**
 
-   | Hiba a naplóban | Oka | Javítás |
-   |-----------------|-----|--------|
-   | `ModuleNotFoundError` | Hiányzik csomag a `requirements.txt`-ből | Add hozzá, majd telepítsd újra |
-   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | Nem állították be az `agent.yaml` vagy `.env` környezeti változókat | Frissítsd az `agent.yaml` → `environment_variables` szakaszt (hostolt) vagy a `.env`-et (helyi) |
-   | `azure.identity.CredentialUnavailableError` | Kezelt identitás nincs konfigurálva | A Foundry automatikusan beállítja - győződj meg arról, hogy bővítményen keresztül telepítesz |
-   | `OSError: port 8088 already in use` | A Dockerfile rossz portot exponál vagy portütközés van | Ellenőrizd a `Dockerfile`-ban az `EXPOSE 8088`-at és a `CMD ["python", "main.py"]` parancsot |
-   | A konténer kilép 1-es kóddal | Kezeltlen kivétel a `main()`-ben | Teszteld helyben először ([8. modul](05-test-locally.md)) a telepítés előtt |
+   | Hiba a naplókban | Ok | Megoldás |
+   |--------------|-------|-----|
+   | `ModuleNotFoundError` | `requirements.txt` hiányzik egy csomag | Adja hozzá a csomagot, majd helyezze üzembe újra |
+   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | `agent.yaml` vagy `.env` nincsenek beállítva a környezeti változók | Frissítse a(z) `agent.yaml` → `environment_variables` szakaszt (üzemeltetett) vagy `.env` (helyi) |
+   | `azure.identity.CredentialUnavailableError` | A Managed Identity nincs konfigurálva | A Foundry ezt automatikusan beállítja – ügyeljen arra, hogy a bővítményen keresztül helyezze üzembe |
+   | `OSError: port 8088 already in use` | A Dockerfile rossz portot tesz elérhetővé, vagy portütközés van | Ellenőrizze a(z) `EXPOSE 8088` értékét a Dockerfile-ban, valamint a(z) `CMD ["python", "main.py"]` |
+   | A konténer 1-es kóddal leáll | Kezeletlen kivétel a következőben: `main()` | Először helyben tesztelje ([5. modul](05-test-locally.md)) a hibák üzembe helyezés előtti kiszűréséhez |
 
-3. **Telepítés újra a javítás után:**
-   - `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → válaszd ugyanazt az ügynököt → telepíts egy új verziót.
+3. **Újbóli üzembe helyezés a javítás után:**
+   - `Ctrl+Shift+P` → **Foundry Toolkit: Üzemeltetett ügynök üzembe helyezése** → válassza ki ugyanazt az ügynököt → helyezzen üzembe új verziót.
 
-### A telepítés túl sokáig tart
+### Az üzembe helyezés túl sokáig tart
 
-A többügynökös konténerek lassabban indulnak, mert az indításkor 4 ügynök-példányt hoznak létre. Átlagos indulási idők:
+A többügynökös konténerek indítása tovább tart, mert indításkor 4 ügynökpéldányt hoznak létre. A szokásos indítási idők:
 
-| Fázis | Várt időtartam |
-|--------|---------------|
-| Konténer kép építése | 1-3 perc |
-| Kép feltöltése az ACR-be | 30-60 másodperc |
-| Konténer indítása (egy ügynök) | 15-30 másodperc |
-| Konténer indítása (több ügynök) | 30-120 másodperc |
-| Ügynök elérhető a Playgroundon | 1-2 perc „Started” után |
+| Szakasz | Várható időtartam |
+|-------|------------------|
+| Konténerlemezkép összeállítása | 1–3 perc |
+| Lemezkép feltöltése az ACR-be | 30–60 másodperc |
+| Konténer indítása (egyetlen ügynök) | 15–30 másodperc |
+| Konténer indítása (többügynökös) | 30–120 másodperc |
+| Az ügynök elérhető a Playgroundban | 1–2 perccel az „Started” állapot után |
 
-> Ha az „Pending” állapot 5 percnél tovább fennáll, ellenőrizd a konténer naplóit hibák után.
+> Ha a „Pending” állapot 5 percnél tovább tart, ellenőrizze a konténernaplókat hibák után kutatva.
 
 ---
 
-## RBAC és jogosultsági problémák
+## RBAC- és jogosultsági problémák
 
 ### `403 Forbidden` vagy `AuthorizationFailed`
 
-Szükséged van a **[Foundry User](https://aka.ms/foundry-ext-project-role)** szerepkörre a Foundry projektedben (korábban **Azure AI User** néven, szerepkör azonosító változatlan):
+A Foundry-projekthez rendelkeznie kell a(z) **[Foundry User](https://aka.ms/foundry-ext-project-role)** szerepkörrel (korábbi neve **Azure AI User** – a szerepkör-azonosító nem változott):
 
-1. Menj az [Azure Portal](https://portal.azure.com) oldalra → a Foundry **projekt** erőforrásodhoz.
-2. Kattints az **Access control (IAM)** → **Role assignments** menüpontra.
-3. Keresd meg a neved → ellenőrizd, hogy szerepel-e a **Foundry User** (vagy a régebbi címke szerint **Azure AI User**).
-4. Ha hiányzik: **Hozzáadás** → **Add role assignment** → keresd meg a **Foundry User**-t → rendeld hozzá a fiókodhoz.
+1. Lépjen az [Azure Portalra](https://portal.azure.com) → a Foundry **projekt** erőforrásához.
+2. Kattintson a(z) **Hozzáférés-vezérlés (IAM)** → **Szerepkör-hozzárendelések**.
+3. Keressen rá a nevére → ellenőrizze, hogy a(z) **Foundry User** (vagy a régi megnevezés, a(z) **Azure AI User**) szerepel-e a listán.
+4. Ha hiányzik: **Adja hozzá a következőt:** → **Szerepkör-hozzárendelés hozzáadása** → keressen rá a(z) **Foundry User** értékre → rendelje hozzá a fiókjához.
 
-Részletekért lásd a [RBAC Microsoft Foundry-hoz](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) dokumentációt.
+További részletekért tekintse meg a(z) [RBAC a Microsoft Foundryhoz](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) dokumentációját.
 
-### A modell telepítése nem elérhető
+### A modell üzembe helyezése nem érhető el
 
-Ha az ügynök modellhez kapcsolódó hibákat jelez:
+Ha az ügynök modellel kapcsolatos hibákat jelez:
 
-1. Győződj meg róla, hogy a modell telepítve van: Foundry oldalsáv → bontsd ki a projektet → **Models** → nézd meg, hogy a `gpt-4.1-mini` (vagy a te modell) státusza **Succeeded**.
-2. Ellenőrizd, hogy a telepítés neve egyezik-e: hasonlítsd össze a `.env`-ben (vagy `agent.yaml`-ban) az `AZURE_AI_MODEL_DEPLOYMENT_NAME` értékét a tényleges telepítési névvel a oldalsávban.
-3. Ha a telepítés lejárt (ingyenes szint): telepítsd újra a [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) segítségével (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**).
+1. Ellenőrizze, hogy a modellt üzembe helyezték-e: Foundry oldalsáv → bontsa ki a projektet → **Modellek** → keresse a(z) `gpt-4.1-mini` (elemet vagy az Ön modelljét) a következő állapottal: **Succeeded**.
+2. Ellenőrizze, hogy az üzembe helyezés neve megegyezik-e: hasonlítsa össze a(z) `AZURE_AI_MODEL_DEPLOYMENT_NAME` értéket a következőben: `.env` (vagy `agent.yaml`) a tényleges üzembe helyezési névvel az oldalsávon.
+3. Ha az üzembe helyezés lejárt (ingyenes csomag)esetén: helyezze ismét üzembe innen: [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: A Model Catalog megnyitása**).
 
 ---
 
-## Foundry Local problémák (B útvonal)
+## Foundry Local-problémák (B útvonal)
 
 ### A Foundry Local szolgáltatás nem fut
 
 ```powershell
-# Állapot ellenőrzése
+# Check status
 foundry local status
 
-# Indítsa el a szolgáltatást, ha leállt
+# Start the service if it is stopped
 foundry local start
 ```
 
-| Tünet | Oka | Javítás |
-|--------|-----|--------|
-| Egészségügyi ellenőrzés `503`-at ad vissza | A szolgáltatás nem indult el | Futtasd a `foundry local start` parancsot vagy kattints a **Start**-ra a Foundry Toolkit oldalsávban |
-| Az egészségügyi ellenőrzés időtúllépéses | A modell még töltődik | Várj 30–60 másodpercet az indítás után; a nagyobb modellek tovább töltenek |
-| `/v1/health` végponton `StatusCode: 404` | Rossz port | Az alapértelmezett `5273`. Ellenőrizd a `foundry local status` parancsot a tényleges portról |
-| Erőforrások elégtelenek | A Foundry Localnak kb. 4 GB szabad RAM kell | Zárj be más alkalmazásokat |
-| A modell letöltése meghiúsul | Kevés a lemezterület | A modellek 2–8 GB méretűek. Szabadíts fel helyet, majd futtasd a `foundry model pull <név>` parancsot |
+| Tünet | Ok | Megoldás |
+|---------|-------|-----|
+| Az állapotellenőrzés eredménye: `503` | A szolgáltatás nem indult el | `foundry local start` vagy kattintson a(z) **Indítás** gombra a Foundry Toolkit oldalsávján |
+| Az állapotellenőrzés időtúllépéssel zárul | A modell még töltődik | Indítás után várjon 30–60 másodpercet; a nagyobb modelleknek több időre van szükségük |
+| `StatusCode: 404` a(z) `/v1/health` | Hibás port | Az alapértelmezett érték `5273`. Ellenőrizze a(z) `foundry local status` értékét a tényleges port megállapításához |
+| Nincs elegendő erőforrás | A Foundry Localnak legalább ~4 GB szabad RAM-ra van szüksége | Zárjon be más alkalmazásokat |
+| A modell letöltése sikertelen | Kevés a szabad lemezterület | A modellek mérete 2–8 GB. Szabadítson fel lemezterületet, majd `foundry model pull <name>` |
 
-### Modellnév nem egyezik
+### A modell neve nem egyezik
 
 ```powershell
-# Az letöltött modellek és azok pontos aliasainak listázása
+# List downloaded models and their exact aliases
 foundry model list
 ```
 
-Állítsd be az `AZURE_AI_MODEL_DEPLOYMENT_NAME` értékét a `.env` fájlban pontosan a megadott aliasra (például `phi-4-mini`, nem `Phi-4-mini`).
+Állítsa be a(z) `AZURE_AI_MODEL_DEPLOYMENT_NAME` értékét a(z) `.env` pontosan megadott aliasra (például `phi-4-mini`értékre, ne a(z) `Phi-4-mini`).
 
-### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` helyi futtatáskor (B útvonal)
+### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` helyi futtatás esetén (B útvonal)
 
-A lab `main.py`-ja használja az `os.environ["FOUNDRY_PROJECT_ENDPOINT"]` változót. A Foundry Local ezt a változót a helyi szolgáltatásra kell állítani - **nem** az `AZURE_AI_PROJECT_ENDPOINT`-re. Győződj meg, hogy a `.env` tartalmazza:
+A laborfeladat `main.py` értéke a(z) `os.environ["FOUNDRY_PROJECT_ENDPOINT"]`értéket használja. A Foundry Local esetén ennek a változónak a helyi szolgáltatásra kell mutatnia – **nem pedig a(z)** `AZURE_AI_PROJECT_ENDPOINT`értékre. Ellenőrizze, hogy a(z) `.env` tartalmazza-e a következőt:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-### Az MCP eszköz még mindig kimenő hívást tesz (B útvonal)
+### Az MCP-eszköz továbbra is külső hívást kezdeményez (B útvonal)
 
-Ez várható. A `search_microsoft_learn_for_plan` eszköz a `https://learn.microsoft.com/api/mcp` címen keres tananyagot. **Csak a készségnév lekérdezés** megy ki a hálózatra - az önéletrajz és az állásleírás szövegét teljesen a helyi eszközöd dolgozza fel és nem továbbítja. Ha teljesen offline működés szükséges, adj az eszközhöz egy `try/except` hibakezelőt, amely egy statikus `learn.microsoft.com` URL-t ad vissza, ha a végpont nem elérhető.
+Ez várható. A(z) `search_microsoft_learn_for_plan` eszköz tananyagokat tölt le innen: `https://learn.microsoft.com/api/mcp`. **Csak a készségnév lekérdezése** történik a hálózaton keresztül – az önéletrajz és a JD szövegének feldolgozása teljes egészében az eszközön történik, és az adatok soha nem kerülnek továbbításra. Ha teljesen offline működésre van szükség, adjon hozzá egy `try/except` tartalékmegoldást az eszközhöz, amely statikus `learn.microsoft.com` URL-t ad vissza, ha a végpont nem érhető el.
 
 ---
 
-## Segítségkérés
+## Segítség kérése
 
-Ha elakadtál a fentiek kipróbálása után:
+Ha a fenti megoldások kipróbálása után is elakad:
 
-1. **Nézd meg a szerver naplókat** - A legtöbb hiba Python stack trace-et generál a terminálban. Olvasd el a teljes hibakövetést.
-2. **Keresd meg a hibaüzenetet** - Másold ki a hiba szövegét és keresd a [Microsoft Q&A for Azure AI](https://learn.microsoft.com/answers/tags/azure-ai-services) oldalon.
-3. **Nyiss hibajegyet** - Nyújts be hibajegyet a [műhely tárolóban](https://github.com/ShivamGoyal03/ai-toolkit-hosted-agents-workshop/issues) a következőkkel:
-   - A hibaüzenet vagy képernyőfotó
-   - A csomagverzióid (`pip list | Select-String "agent-framework"`)
-   - A Python verziód (`python --version`)
-   - Helyi probléma vagy telepítés utáni
+1. **Ellenőrizze a szervernaplókat** – A legtöbb hiba Python-veremkivonatot eredményez a terminálban. Olvassa el a teljes veremkivonatot.
+2. **Keressen rá a hibaüzenetre** – Másolja ki a hiba szövegét, és keressen rá itt: [Microsoft Q&A for Foundry Agent Service](https://learn.microsoft.com/answers/tags/1581/foundry-agent-service).
+3. **Jelentsen be egy problémát** – Jelentsen be egy hibát a(z) [workshop adattárában](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) az alábbiakkal együtt:
+   - A hibaüzenet vagy képernyőkép
+   - A csomagverziói (`pip list | Select-String "agent-framework"`)
+   - A Python-verziója (`python --version`)
+   - Hogy a probléma helyben vagy az üzembe helyezés után jelentkezik-e
 
 ---
 
 ### Ellenőrzőpont
 
-- [ ] Tudod, hogyan ellenőrizd és javítsd a `.env` konfigurációs problémákat
-- [ ] Ellenőrizni tudod, hogy a csomagverziók megfelelnek-e a szükséges mátrixnak
-- [ ] Tudod, hogyan nézd meg a konténer naplókat telepítési hibák esetén
-- [ ] Ellenőrizni tudod az RBAC szerepköröket az Azure Portálon
+- [ ] Tudja, hogyan ellenőrizze és javítsa a(z) `.env` konfigurációs problémákat
+- [ ] Ellenőrizni tudja, hogy a csomagverziók megfelelnek-e az előírt mátrixnak
+- [ ] Tudja, hogyan ellenőrizze a konténernaplókat az üzembe helyezési hibák felderítéséhez
+- [ ] Ellenőrizni tudja az RBAC-szerepköröket az Azure Portalon
 
 ---
 
-**Előző:** [07 - Ellenőrzés a Playgroundon](07-verify-in-playground.md) · **Következő:** [09 - Összefoglalás →](09-summary.md) · **Főoldal:** [Lab 02 README](../README.md) · [Műhely főoldal](../../../README.md)
+**Előző:** [07 – Ellenőrzés a Playgroundban](07-verify-in-playground.md) · **Következő:** [09 – Összefoglaló →](09-summary.md) · **Kezdőlap:** [02. labor – README](../README.md) · [A workshop kezdőlapja](../../../README.md)
 
 ---
 

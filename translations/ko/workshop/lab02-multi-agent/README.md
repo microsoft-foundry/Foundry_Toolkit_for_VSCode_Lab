@@ -1,10 +1,10 @@
-# 실습 02 - 다중 에이전트 워크플로우: 이력서 → 직무 적합도 평가기
+# 실습 02 - 멀티 에이전트 워크플로: 이력서 → 직무 적합성 평가기
 
 ## 개요
 
-이 핸즈온 실습에서는 VS Code의 Foundry Toolkit을 사용하여 <strong>워크플로우 중심 다중 에이전트 앱</strong>을 구축하고 Microsoft Foundry Agent Service에 배포합니다.
+이 실습 랩에서는 **워크플로 우선 멀티 에이전트 앱** 을 VS Code의 Foundry Toolkit을 사용해 구축하고 Microsoft Foundry Agent Service에 배포합니다.
 
-**구축할 내용:** 이력서와 직무 설명을 파싱하여 일치도를 평가하고, Microsoft Learn 리소스를 활용한 개인 맞춤 학습 로드맵을 생성하는 이력서 → 직무 적합도 평가기입니다.
+**구축할 내용:** 이력서와 직무 설명을 분석하고, 적합도를 평가하며, Microsoft Learn 리소스를 활용해 맞춤형 학습 로드맵을 만드는 이력서 → 직무 적합성 평가기입니다.
 
 ---
 
@@ -12,11 +12,11 @@
 
 ```mermaid
 flowchart TD
-    A["사용자 입력"] --> B["이력서 파서"]
-    B -->|"[분석된 이력서] + [직무 설명 통과]"| C["직무 설명 에이전트"]
-    C -->|"[직무 요구사항] + [분석된 이력서 통과]"| D["매칭 에이전트"]
-    D -->|적합도 보고서 + 격차| E["격차 분석기 + Microsoft Learn MCP"]
-    E -->|적합도 점수 + 로드맵| F["출력"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -26,16 +26,16 @@ flowchart TD
     style F fill:#4A90D9,color:#fff
 ```
 
-**작동 원리:**
+**작동 방식:**
 1. 사용자가 이력서와 직무 설명을 붙여넣습니다.
-2. <strong>ResumeParser</strong>가 이력서를 파싱하고 JD를 원문 그대로 `[JOB DESCRIPTION PASS-THROUGH]` 섹션에 복사합니다.
-3. <strong>JD Agent</strong>는 패스스루를 통해 구조화된 요구사항을 추출하고, `[PARSED RESUME]`를 `[PARSED RESUME PASS-THROUGH]`로 전달합니다.
-4. <strong>MatchingAgent</strong>가 `[PARSED RESUME PASS-THROUGH]`와 `[JD REQUIREMENTS]`를 비교하여 적합도 점수를 산출합니다.
-5. <strong>GapAnalyzer</strong>는 격차를 실질적인 로드맵으로 전환하고 MCP를 통해 실제 Microsoft Learn 링크를 가져옵니다.
+2. **ResumeParser** 가 이력서를 분석하고 JD를 그대로 `[JOB DESCRIPTION PASS-THROUGH]` 섹션에 복사합니다.
+3. **JD Agent** 가 전달된 내용을 바탕으로 구조화된 요구 사항을 추출한 다음, `[PARSED RESUME]` 로 전달합니다. `[PARSED RESUME PASS-THROUGH]`.
+4. **MatchingAgent** 는 `[PARSED RESUME PASS-THROUGH]` 와 `[JD REQUIREMENTS]` 를 비교해 적합도 점수를 산출합니다.
+5. **GapAnalyzer** 가 격차를 실용적인 로드맵으로 정리하고 MCP를 통해 실제 Microsoft Learn 링크를 가져옵니다.
 
 ---
 
-## 사전 준비 사항
+## 필수 조건
 
 먼저 실습 01을 완료하세요:
 
@@ -43,38 +43,39 @@ flowchart TD
 
 ---
 
-## 1부: 모듈을 순서대로 읽기
+## 파트 1: 모듈을 순서대로 읽기
 
-전체 학습 경로는 다음에서 확인하세요:
+전체 학습 경로는 다음을 참조하세요:
 
-- [실습 2 문서 - 사전 준비](docs/00-prerequisites.md)
+- [실습 2 문서 - 필수 조건](docs/00-prerequisites.md)
 - [실습 2 문서 - 전체 학습 경로](docs/README.md)
 - [PersonalCareerCopilot 실행 가이드](PersonalCareerCopilot/README.md)
 
 ---
 
-## 2부: 워크플로우 구축 및 테스트
+## 파트 2: 워크플로 구축 및 테스트
 
-1. Foundry Toolkit 마법사를 사용하여 워크플로우 기반 프로젝트를 스캐폴딩합니다.
-2. `PersonalCareerCopilot/main.py`에서 프롬프트 블록과 워크플로우 그래프를 복사하여 작업 공간에 붙여넣습니다.
-3. Agent Inspector로 로컬에서 실행하여 네 개의 에이전트와 MCP 도구가 모두 작동하는지 확인합니다.
-4. 로컬 테스트가 통과하면 호스팅 에이전트를 Foundry에 배포합니다.
+1. Foundry Toolkit 마법사를 사용해 워크플로 기반 프로젝트의 골격을 생성합니다.
+2. `PersonalCareerCopilot/main.py`의 프롬프트 블록과 워크플로 그래프를 작업 공간으로 복사합니다.
+3. Agent Inspector로 로컬에서 실행해 네 에이전트와 MCP 도구가 모두 정상인지 확인합니다.
+4. 로컬 테스트를 통과하면 호스팅된 에이전트를 Foundry에 배포합니다.
 
 ---
 
 ## 오케스트레이션 패턴
 
-실습 02에는 기본 **팬아웃 → 팬인 → 순차** 흐름이 포함되며, 문서에는 실험용 대체 오케스트레이션 패턴도 설명되어 있습니다.
+실습 02에서는 **순차 파이프라인**: 을 사용합니다. 각 에이전트의 출력이 다음 에이전트로 전달되고, 워크플로는 마지막 에이전트의 응답을 반환합니다. 이를 가능하게 하는 패턴은 두 가지입니다:
 
-- **가중 합의 기반 팬아웃/팬인**
-- **최종 로드맵 전 리뷰어/비평가 패스**
-- **적합도 점수 및 누락 기술 기준 조건부 라우터**
+- **순차 체인** - `WorkflowBuilder` 은 ResumeParser → JD Agent → MatchingAgent → GapAnalyzer를 연결하며, 각 단계에서 한 번씩 `add_edge()` 호출합니다
+- **콘텐츠 전달** - 각 에이전트는 직전 에이전트의 출력만 확인하므로, ResumeParser와 JD Agent는 후속 에이전트에 필요한 데이터를 이름이 지정된 전달 섹션에 복사합니다
 
-[docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md)를 참조하세요.
+문서에서는 실습에서 팬아웃을 사용하지 않는 이유도 설명합니다/팬인을 사용하지 않는 이유와 다른 에이전트를 추가해 그래프를 확장하는 방법도 설명합니다.
+
+자세한 내용은 [문서/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 
 ---
 
-**이전:** [실습 01 - 단일 에이전트](../lab01-single-agent/README.md) · **목록으로:** [워크숍 홈](../../README.md)
+**이전:** [실습 01 - 단일 에이전트](../lab01-single-agent/README.md) · **돌아가기::** [워크숍 홈](../../README.md)
 
 ---
 

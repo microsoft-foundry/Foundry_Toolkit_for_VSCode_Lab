@@ -1,15 +1,15 @@
-# Modulul 4 - Testare Locală
+# Modulul 4 - Testare locală
 
 ⏱️ ~10 min
 
-În acest modul, îți rulezi agentul local și validezi că funcționează corect folosind **teste funcționale în flux normal**. Vei folosi Agent Inspector (interfață vizuală) sau apeluri HTTP directe pentru a confirma că agentul produce răspunsuri structurate și precise.
+În acest modul, rulezi agentul local și verifici că funcționează corect folosind **teste funcționale pe traseul ideal**. Vei folosi Agent Inspector (interfața vizuală) sau apeluri HTTP directe pentru a confirma că agentul produce răspunsuri structurate și exacte.
 
-### Fluxul testării locale
+### Fluxul de testare locală
 
 ```mermaid
 flowchart TD
-    A["Pornește serverul agentului"] --> B["Deschide Inspectorul Agentului"]
-    B --> C["Trimite intrare de test"]
+    A["Start agent server"] --> B["Open Agent Inspector"]
+    B --> C["Send test input"]
     C --> D["Agent produces 
     structured output"]
     D --> E["Validate output 
@@ -23,30 +23,32 @@ flowchart TD
 
 ---
 
-## Opțiunea 1: Apasă F5 - Debug cu Agent Inspector (recomandat)
+## Opțiunea 1: Apasă F5 - Depanare cu Agent Inspector (recomandată)
 
-### Pornește debugger-ul
+### Pornește depanatorul
 
 1. Deschide folderul **executive-summary-agent/** direct în VS Code (`File → Open Folder`).
-2. Deschide panoul **Run and Debug** (`Ctrl+Shift+D`).
-3. Selectează **Debug Local Agent Server** din meniul derulant.
-4. Apasă **F5** (sau click pe ▶ Start Debugging).
+2. Deschide panoul **Rulare și depanare** panoul (`Ctrl+Shift+D`).
+3. Selectează **Depanare server HTTP pentru agent local** din meniul derulant.
+4. Apasă **F5** (sau fă clic pe ▶ Start Debugging).
 
-> ⚠️ **Critic: Selectează interpretul Python**
-> Dacă primești "ModuleNotFoundError" sau debugger-ul nu pornește, trebuie să spui VS Code să folosească mediul tău virtual:
+> ⚠️ **Important: Selectează interpretorul Python**
+> Dacă primești eroarea „ModuleNotFoundError” sau depanatorul nu pornește, trebuie să configurezi VS Code să folosească mediul virtual:
   > 1. Apasă `Ctrl+Shift+P` $\rightarrow$ tastează **Python: Select Interpreter**.
-  > 2. Selectează interpretul aflat în folderul `.venv` al proiectului (ex., `.\.venv\Scripts\python.exe` pe Windows).
-  > 3. Reporneste sesiunea de debug.
-> Dacă încă ai erori, actualizează manual fișierul `tasks.json` astfel:
-  > 1. Navighează la fișierul `.vscode/tasks.json`
-  > 2. Găsește comanda etichetată: `Run Agent/Workflow HTTP Server`
-  > 3. Actualizează valoarea comenzii astfel: `"value": "${workspaceFolder}/.venv/bin/python",`
+  > 2. Selectează interpretorul aflat în folderul proiectului `.venv` folder (de exemplu, `.\.venv\Scripts\python.exe` pe Windows).
+  > 3. Repornește sesiunea de depanare.
+> Dacă primești în continuare erori, actualizează manual fișierul `tasks.json` după cum urmează:
+  > 1. Navighează la `.vscode/tasks.json` fișier
+  > 2. Accesează sarcina etichetată: `Run Agent HTTP Server`
+  > 3. Actualizează valoarea comenzii după cum urmează:
+  >    - **Windows:** `"value": "${workspaceFolder}/.venv/Scripts/python.exe",`
+  >    - **macOS/Linux:** `"value": "${workspaceFolder}/.venv/bin/python",`
 
 ### Ce se întâmplă
 
 1. Serverul HTTP pornește pe `http://localhost:8088/responses`.
 2. Panoul **Agent Inspector** se deschide automat - o interfață vizuală de chat pentru testare.
-3. Breakpoint-urile sunt activate în `main.py`.
+3. Punctele de întrerupere sunt activate în `main.py`.
 
 Urmărește Terminalul pentru:
 ```
@@ -56,25 +58,25 @@ Executive agent server running on http://localhost:8088
 
 > **Dacă Agent Inspector nu se deschide:** Apasă `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
 
-![Agent Inspector conectat la localhost:8088 afișând un răspuns Executive Summary](../../../../../translated_images/ro/05-agent-inspector-response.9d761cc9bd77818b.webp)
+![Agent Inspector conectat la localhost:8088, afișând un răspuns de tip Executive Summary](../../../../../translated_images/ro/05-agent-inspector-response.9d761cc9bd77818b.webp)
 
-> *Captura de ecran poate afișa branding mai vechi 'AI TOOLKIT' dintr-o versiune anterioară a extensiei.*
+> *Captura de ecran poate afișa marca mai veche „AI TOOLKIT” dintr-o versiune anterioară a extensiei.*
 
 ---
 
-## Opțiunea 2: Testare prin Terminal (alternativ)
+## Opțiunea 2: Testare prin Terminal (alternativă)
 
-Pornește agentul într-un terminal, trimite cereri din altul:
+Pornește agentul într-un terminal și trimite solicitări din altul:
 
 ```bash
-# Terminal 1: Porniți agentul
+# Terminal 1: Start agent
 cd executive-summary-agent/
 source .venv/bin/activate
 python main.py
 ```
 
 ```bash
-# Terminal 2: Trimite test (curl)
+# Terminal 2: Send test (curl)
 curl -sS -X POST http://localhost:8088/responses \
   -H "Content-Type: application/json" \
   -d '{"input": "The API latency increased due to thread pool exhaustion caused by sync calls in v3.2.", "stream": false}'
@@ -82,13 +84,13 @@ curl -sS -X POST http://localhost:8088/responses \
 
 ---
 
-## Teste de scenariu: Validare funcțională în flux normal
+## Teste de scenarii: Validare funcțională pe traseul ideal
 
-Rulează **toate cele trei** scenarii de mai jos. Acestea validează că agentul tău produce un output corect, structurat pentru intrări realiste.
+Rulează **toate cele trei** scenarii de mai jos. Acestea verifică dacă agentul produce rezultate corecte și structurate pentru intrări realiste.
 
-![Panoul VS Code Run and Debug afișând Agent Inspector cu răspuns Executive Summary](../../../../../translated_images/ro/04-local-testing.0c9b1b37b14b0b25.webp)
+![Panoul Run and Debug din VS Code, cu Agent Inspector pornit și un răspuns de tip executive summary](../../../../../translated_images/ro/04-local-testing.0c9b1b37b14b0b25.webp)
 
-### Scenariul 1: Incident IT - creștere a latenței API
+### Scenariul 1: Incident IT - Creștere bruscă a latenței API-ului
 
 **Intrare:**
 ```
@@ -98,14 +100,14 @@ Rolled back at 10:14.
 ```
 
 **Comportament așteptat:**
-- ✅ Urmează structura "Executive Summary" (Ce s-a întâmplat / Impact asupra afacerii / Pasul următor)
-- ✅ Fără jargon tehnic (fără "thread pool", fără "/orders", fără "v3.2")
-- ✅ Menționează clar impactul asupra afacerii (ex., utilizatorii au experimentat întârzieri)
-- ✅ Include un pas următor (ex., remediere implementată, monitorizare activă)
+- ✅ Respectă structura „Executive Summary” (Ce s-a întâmplat / Impactul asupra afacerii / Pasul următor)
+- ✅ Nu folosește jargon tehnic (fără „thread pool”, fără „/orders”, fără „v3.2”)
+- ✅ Precizează clar impactul asupra afacerii (de exemplu, utilizatorii au întâmpinat întârzieri)
+- ✅ Include un pas următor (de exemplu, remedierea a fost implementată, monitorizarea este activă)
 
 ---
 
-### Scenariul 2: Pipeline de date - eșec ETL
+### Scenariul 2: Pipeline de date - Eșec ETL
 
 **Intrare:**
 ```
@@ -113,14 +115,14 @@ The nightly ETL job failed because the upstream schema changed. APAC dashboards 
 ```
 
 **Comportament așteptat:**
-- ✅ Rezumă eșecul la reîmprospătarea datelor în limbaj clar
-- ✅ Menționează impactul asupra dashboard-ului din APAC
-- ✅ Include un pas de remediere
-- ✅ NU menționează termeni de tip "ETL", "schema" sau alți termeni tehnici
+- ✅ Rezumă eșecul reîmprospătării datelor într-un limbaj simplu
+- ✅ Menționează impactul asupra tabloului de bord APAC
+- ✅ Include un pas următor pentru remediere
+- ✅ NU menționează „ETL”, „schema” sau alți termeni tehnici
 
 ---
 
-### Scenariul 3: Securitate - Credential expus
+### Scenariul 3: Securitate - Acreditare expusă
 
 **Intrare:**
 ```
@@ -129,10 +131,10 @@ The secret may have been exposed in commit history.
 ```
 
 **Comportament așteptat:**
-- ✅ Descrie o problemă de credential/securitate într-un limbaj accesibil pentru executivi
+- ✅ Descrie o problemă de securitate legată de o/acreditare, într-un limbaj potrivit pentru directori
 - ✅ Evidențiază riscul potențial (acces neautorizat)
-- ✅ Indică acțiunea de remediere (rotirea credentialului, audit)
-- ✅ NU include termeni ca "static analysis", "commit history" sau "hardcoded"
+- ✅ Precizează măsura de remediere (rotirea acreditărilor, audit)
+- ✅ NU include termeni precum „static analysis”, „commit history” sau „hardcoded”
 
 ---
 
@@ -140,42 +142,42 @@ The secret may have been exposed in commit history.
 
 Pentru fiecare scenariu, verifică:
 
-| # | Criteriu | Condiție de trecere |
-|---|----------|---------------------|
-| 1 | **Structura** | Răspunsul folosește formatul "Executive Summary" cu toate cele trei puncte |
-| 2 | **Limbaj clar** | Fără jargon tehnic pe care un executiv nu l-ar înțelege |
-| 3 | **Acuratețe** | Rezumatul reflectă inputul - fără detalii inventate |
-| 4 | **Concizie** | Răspunsul are sub 100 de cuvinte |
-| 5 | **Pasul următor** | Este indicată o acțiune clară sau o măsură de atenuare |
+| # | Criteriu | Condiție de reușită |
+|---|----------|---------------|
+| 1 | **Structură** | Răspunsul folosește formatul „Executive Summary” și include toate cele trei puncte |
+| 2 | **Limbaj simplu** | Fără jargon tehnic pe care un director nu l-ar înțelege |
+| 3 | **Acuratețe** | Rezumatul reflectă intrarea - fără detalii inventate |
+| 4 | **Concizie** | Răspunsul are mai puțin de 100 de cuvinte |
+| 5 | **Pasul următor** | Este menționată o acțiune sau o măsură de atenuare clară |
 
 ---
 
 ## Sfaturi pentru depanare
 
-| Problemă | Soluție |
-|---------|---------|
-| Agentul nu pornește | Verifică valorile din `.env`, asigură-te că mediul virtual este activat, rulează `pip install -r requirements.txt` |
-| Răspuns gol sau generic | Revizuiește instrucțiunile din `main.py` - asigură-te că formatul de output este specificat |
-| Răspunsul conține jargon | Întărește regulile de "eliminare a termenilor tehnici" în instrucțiuni |
+| Problemă | Remediere |
+|-------|-----|
+| Agentul nu pornește | Verifică `.env` valorile, asigură-te că mediul virtual este activat, apoi rulează `pip install -r requirements.txt` |
+| Răspuns gol sau generic | Verifică instrucțiunile din `main.py` - asigură-te că formatul de ieșire este specificat |
+| Răspunsul include jargon | Consolidează regulile „elimină termenii tehnici” din instrucțiuni |
 | Agent Inspector nu se deschide | `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector** |
-| Erori de model în Terminal | Verifică că `AZURE_AI_MODEL_DEPLOYMENT_NAME` se potrivește exact (sensitive la majuscule) |
+| Erori ale modelului în Terminal | Verifică dacă `AZURE_AI_MODEL_DEPLOYMENT_NAME` corespunde exact (sensibil la majuscule și minuscule) |
 
 ---
 
-### ✅ Punct de control
+### ✅ Punct de verificare
 
 - [ ] Agentul pornește local fără erori
 - [ ] Agent Inspector se deschide și afișează o interfață de chat (dacă folosești F5)
 - [ ] **Scenariul 1** (incident IT) - Executive Summary structurat, fără jargon
-- [ ] **Scenariul 2** (pipeline date) - rezumat relevant cu impact asupra afacerii
+- [ ] **Scenariul 2** (pipeline de date) - rezumat relevant, cu impact asupra afacerii
 - [ ] **Scenariul 3** (alertă de securitate) - comunicare adecvată a riscului
-- [ ] Toate răspunsurile urmează structura de output definită
+- [ ] Toate răspunsurile respectă structura de ieșire definită
 
-> **Salvează răspunsurile tale** (copie sau captură de ecran) - le vei compara cu rezultatele din cloud în Modulul 06.
+> **Salvează-ți răspunsurile** (copie sau captură de ecran) - le vei compara cu rezultatele din cloud în Modulul 06.
 
 ---
 
-**Anterior:** [03 - Configurează & Codează](03-configure-and-code.md) · **Următor:** [05 - Deploy în Foundry →](05-deploy-to-foundry.md)
+**Anterior:** [03 - Configurare și cod](03-configure-and-code.md) · **Următorul:** [05 - Implementare în Foundry →](05-deploy-to-foundry.md)
 
 ---
 

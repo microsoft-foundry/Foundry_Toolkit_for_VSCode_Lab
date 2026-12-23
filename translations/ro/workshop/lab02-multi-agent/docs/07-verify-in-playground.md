@@ -1,60 +1,60 @@
 # Modulul 7 - Verificare în Playground
 
-⏱️ ~10 minute
+⏱️ ~10 min
 
-În acest modul, testezi fluxul de lucru multi-agent implementat în VS Code și în Foundry Portal, confirmând că agentul se comportă la fel ca în testarea locală.
+În acest modul, testezi fluxul de lucru multi-agent implementat în VS Code și Foundry Portal, confirmând că agentul se comportă la fel ca în testarea locală.
 
 ---
 
 ## De ce să testezi din nou după implementare?
 
-Mediul găzduit diferă de mediul local în câteva moduri importante:
+Mediul găzduit diferă de cel local în câteva moduri importante:
 
 | | Local | Găzduit |
 |--|-------|--------|
-| **Identitate** | Autentificarea ta personală (`DefaultAzureCredential`) | Identitate Entra dedicată fiecărui agent (auto-provizionată la momentul implementării) |
-| **Endpoint** | `http://localhost:8088/responses` | URL gestionat de Foundry Agent Service |
-| **Rețea** | Mașina ta → Azure OpenAI + MCP | Rețeaua de bază Azure (latență mai mică) |
+| **Identitate** | Autentificarea ta personală (`DefaultAzureCredential`) | Identitate Entra dedicată pentru fiecare agent (configurată automat la implementare) |
+| **Punct final** | `http://localhost:8088/responses` | URL gestionat de Foundry Agent Service |
+| **Rețea** | Mașina ta → Azure OpenAI + MCP | Rețeaua backbone Azure (latență mai mică) |
 
-O variabilă de mediu configurată greșit, o problemă RBAC sau un apel blocat către MCP ar apărea aici prima dată.
+O variabilă de mediu configurată greșit, o problemă RBAC sau un apel MCP de ieșire blocat se va manifesta mai întâi aici.
 
 ---
 
-## Opțiunea A: Testează în VS Code Playground (recomandat primul)
+## Opțiunea A: Testare în VS Code Playground (recomandat ca prim pas)
 
-### Pasul 1: Navighează la agentul tău găzduit
+### Pasul 1: Navighează la agentul găzduit
 
-1. Apasă pe icoana **Foundry Toolkit** în bara de activități.
-2. Extinde proiectul tău → **Hosted Agents (Preview)** → găsește agentul tău.
+1. Fă clic pe pictograma **Foundry Toolkit** din bara de activități.
+2. Sub **Resursele mele**, fă clic pe **Agenți** sub proiectul tău, selectează fila **Agent găzduit** apoi fă clic pe agentul tău.
 
-![Foundry Toolkit sidebar showing Hosted Agents (Preview) with resume-job-fit-evaluator and its deployed versions](../../../../../translated_images/ro/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Playground-ul agentului găzduit deschis în fila Details, cu Deployment Details afișând starea agentului ca Running](../../../../../translated_images/ro/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Pasul 2: Selectează o versiune
+### Pasul 2: Verifică starea
 
-1. Apasă pe agent pentru a extinde versiunile acestuia.
-2. Apasă pe `v1` → verifică dacă statusul este **activ** (bara laterală poate afișa „Running” sau „Started” – ambele indică aceeași stare de pregătire).
+1. Playground-ul **agentului găzduit** se deschide în fila **Details** .
+2. Verifică dacă **Deployment Details** → **Status** este **activă** (VS Code poate afișa „Running” sau „Started” - ambele indică aceeași stare de pregătire).
 
 ### Pasul 3: Deschide Playground
 
-1. Apasă **Playground** (sau click dreapta pe versiune → **Open in Playground**).
-2. Se deschide o fereastră de chat într-un tab din VS Code.
+1. Fă clic pe fila **Playground** .
+2. Se deschide o fereastră de chat într-o filă VS Code.
 
-### Pasul 4: Rulează testele de fum
+### Pasul 4: Rulează testele de bază
 
-Folosește aceleași 3 teste din [Modulul 5](05-test-locally.md). Scrie fiecare mesaj în caseta de introducere a Playground și apasă **Send** (sau **Enter**).
+Rulează cele trei teste de bază de mai jos - Testul 1 reutilizează promptul din [Modulul 5](05-test-locally.md). Tastează fiecare mesaj în caseta de introducere din Playground și apasă **Trimite** (sau **Enter**).
 
-#### Test 1 - CV complet + JD (flux standard)
+#### Testul 1 - CV complet + JD (flux standard)
 
-Lipește promptul complet de CV + JD din Modulul 5, Testul 1 (Jane Doe + Senior Cloud Engineer la Contoso Ltd).
+Lipește promptul complet pentru CV + JD din Modulul 5, Testul 1 (Jane Doe + Senior Cloud Engineer la Contoso Ltd).
 
-**Așteptat:**
-- Scor de potrivire cu detalii (scală de 100 de puncte)
-- Secțiunea de abilități potrivite
-- Secțiunea de abilități lipsă
-- **O carte de lacune pentru fiecare abilitate lipsă** cu URL-uri Microsoft Learn
-- Plan de învățare cu cronologie
+**Așteptări:**
+- Scor de potrivire cu calculul detaliat (scară de 100 de puncte)
+- Secțiunea Competențe potrivite
+- Secțiunea Competențe lipsă
+- **Un card pentru fiecare competență lipsă** cu URL-uri Microsoft Learn
+- Plan de învățare cu calendar
 
-#### Test 2 - Test scurt rapid (input minimal)
+#### Testul 2 - Test scurt și rapid (date de intrare minime)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**Așteptat:**
+**Așteptări:**
 - Scor de potrivire mai mic (< 40)
-- Evaluare corectă cu traseu de învățare etapizat
-- Mai multe cărți de lacune (AWS, Kubernetes, Terraform, CI/CD, lipsă experiență)
+- Evaluare sinceră cu un parcurs de învățare etapizat
+- Mai multe carduri cu lacune (AWS, Kubernetes, Terraform, CI/CD, lacună de experiență)
 
-#### Test 3 - Candidat cu potrivire ridicată
+#### Testul 3 - Candidat cu potrivire ridicată
 
 ```
 RESUME:
@@ -79,125 +79,125 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**Așteptat:**
+**Așteptări:**
 - Scor de potrivire ridicat (≥ 80)
-- Focus pe pregătirea pentru interviu și rafinare
-- Puține sau fără cărți de lacune
-- Cronologie scurtă focusată pe pregătire
+- Concentrare pe pregătirea pentru interviu și perfecționare
+- Puține sau niciun card cu lacune
+- Calendar scurt, axat pe pregătire
 
 ### Pasul 5: Compară cu rezultatele locale
 
-Deschide notițele sau tabul browserului din Modulul 5 unde ai salvat răspunsurile locale. Pentru fiecare test:
+Deschide notițele sau fila de browser din Modulul 5 în care ai salvat răspunsurile locale. Pentru fiecare test:
 
-- Are răspunsul **aceeași structură** (scor de potrivire, cărți de lacune, plan)?
-- Urmează aceeași **rubrica de punctaj** (detaliu pe 100 de puncte)?
-- Sunt **URL-urile Microsoft Learn** încă prezente în cărțile de lacune?
-- Există **o carte de lacune pentru fiecare abilitate lipsă** (fără trunchiere)?
+- Răspunsul are aceeași **structură** (scor de potrivire, carduri cu lacune, plan de învățare)?
+- Respectă aceeași **grilă de evaluare** (defalcare pe 100 de puncte)?
+- Sunt **URL-urile Microsoft Learn** încă prezente în cardurile cu lacune?
+- Există **un card pentru fiecare competență lipsă** (fără trunchiere?)?
 
-> **Diferențele minore de formulare sunt normale** – modelul este non-determinist. Concentrează-te pe structură, consistența punctajului și utilizarea instrumentelor MCP.
+> **Diferențele minore de formulare sunt normale** - modelul este nedeterminist. Concentrează-te pe structură, consecvența punctajului și utilizarea instrumentului MCP.
 
 ---
 
-## Opțiunea B: Testează în Foundry Portal
+## Opțiunea B: Testare în Foundry Portal
 
-[Foundry Portal](https://ai.azure.com) oferă un playground web util pentru partajare cu colegii sau părțile interesate.
+Foundry Portal [oferă](https://ai.azure.com) un playground web, util pentru partajarea cu colegii sau părțile interesate.
 
 ### Pasul 1: Deschide Foundry Portal
 
 1. Deschide browserul și navighează la [https://ai.azure.com](https://ai.azure.com).
-2. Autentifică-te cu același cont Azure pe care l-ai folosit pe parcursul atelierului.
+2. Conectează-te cu același cont Azure pe care l-ai folosit pe parcursul atelierului.
 
 ### Pasul 2: Navighează la proiectul tău
 
-1. Pe pagina principală, caută **Recent projects** în bara laterală din stânga.
-2. Apasă pe numele proiectului tău (de exemplu, `workshop-agents`).
-3. Dacă nu îl vezi, apasă pe **All projects** și caută-l.
+1. Pe pagina principală, caută **Proiecte recente** în bara laterală din stânga.
+2. Fă clic pe numele proiectului tău (de exemplu, `workshop-agents`).
+3. Dacă nu îl vezi, fă clic pe **Toate proiectele** și caută-l.
 
 ### Pasul 3: Găsește agentul implementat
 
-1. În navigarea din stânga a proiectului, apasă pe **Build** → **Agents** (sau caută secțiunea **Agents**).
-2. Ar trebui să vezi o listă de agenți. Găsește agentul tău implementat (de exemplu, `resume-job-fit-evaluator`).
-3. Apasă pe numele agentului pentru a deschide pagina cu detalii.
+1. În navigarea din stânga a proiectului, fă clic pe **Build** → **Agenți** (sau caută secțiunea **Agenți** .).
+2. Ar trebui să vezi o listă de agenți. Găsește agentul implementat (de exemplu, `PersonalCareerCopilot`).
+3. Fă clic pe numele agentului pentru a deschide pagina cu detaliile acestuia.
 
 ### Pasul 4: Deschide Playground
 
-1. Pe pagina de detalii a agentului, uită-te în bara de instrumente de sus.
-2. Apasă pe **Open in playground** (sau **Try in playground**).
+1. Pagina agentului se deschide în fila **Playground** . Dacă este selectată altă filă, fă clic pe **Playground**.
+2. Verifică dacă selectorul **Version** din dreapta sus afișează versiunea pe care tocmai ai implementat-o.
 3. Se deschide o interfață de chat.
 
-### Pasul 5: Rulează aceleași teste de fum
+### Pasul 5: Rulează aceleași teste de bază
 
-Repetă toate cele 3 teste din secțiunea VS Code Playground de mai sus. Compară fiecare răspuns atât cu rezultatele locale (Modulul 5), cât și cu cele din VS Code Playground (Opțiunea A de mai sus).
+Repetă toate cele 3 teste din secțiunea VS Code Playground de mai sus. Compară fiecare răspuns cu rezultatele locale (Modulul 5) și cu rezultatele din VS Code Playground (Opțiunea A de mai sus).
 
 ---
 
-## Verificarea specifică multi-agent
+## Verificare specifică pentru multi-agent
 
-Dincolo de corectitudinea de bază, verifică aceste comportamente specifice multi-agent:
+Pe lângă corectitudinea de bază, verifică aceste comportamente specifice fluxurilor multi-agent:
 
-### Executarea instrumentelor MCP
+### Executarea instrumentului MCP
 
-| Verificare | Cum se verifică | Condiție de trecere |
+| Verificare | Cum se verifică | Condiție de reușită |
 |-------|---------------|----------------|
-| Apelurile MCP reușite | Cărțile de lacune conțin URL-uri `learn.microsoft.com` | URL-uri reale, nu mesaje de rezervă |
-| Apeluri multiple MCP | Fiecare lacună cu prioritate mare/medie are resurse | Nu doar prima carte de lacune |
-| Funcționarea fallback MCP | Dacă lipsesc URL-uri, verifică pentru text de rezervă | Agentul generează totuși cărți de lacune (cu sau fără URL-uri) |
+| Apelurile MCP reușesc | Cardurile cu lacune conțin `learn.microsoft.com` URL-uri | URL-uri reale, nu mesaje de rezervă |
+| Mai multe apeluri MCP | Fiecare lacună cu prioritate ridicată/sau medie are resurse | Nu doar primul card cu lacune |
+| Funcționează alternativa MCP | Dacă lipsesc URL-urile, verifică dacă apare textul alternativ | Agentul generează în continuare carduri cu lacune (cu sau fără URL-uri) |
 
 ### Coordonarea agenților
 
-| Verificare | Cum se verifică | Condiție de trecere |
+| Verificare | Cum se verifică | Condiție de reușită |
 |-------|---------------|----------------|
-| Toți cei 4 agenți au rulat | Output-ul conține scor de potrivire ȘI cărți de lacune | Scorul vine de la MatchingAgent, cărțile de la GapAnalyzer |
-| Execuție secvențială | Timpul de răspuns este rezonabil (< 2 min) | Dacă > 3 min, verifică erori în jurnalul terminalului |
-| Integritatea fluxului de date | Cărțile de lacune fac referire la abilități din raportul de potrivire | Fără abilități inventate care nu sunt în JD |
+| Au rulat toți cei 4 agenți | Rezultatul conține scorul de potrivire ȘI cardurile cu lacune | Scorul provine de la MatchingAgent, iar cardurile de la GapAnalyzer |
+| Execuție secvențială | Timpul de răspuns este rezonabil (< 2 min) | Dacă durează > 3 min, verifică erorile din jurnalul terminalului |
+| Integritatea fluxului de date | Cardurile cu lacune fac referire la competențe din raportul de potrivire | Nu există competențe inventate care să nu apară în JD |
 
 ---
 
-## Rubrica de validare
+## Grilă de validare
 
-Folosește această rubrică pentru a evalua comportamentul găzduit al fluxului multi-agent:
+Folosește această grilă pentru a evalua comportamentul găzduit al fluxului tău de lucru multi-agent:
 
-| # | Criterii | Condiție de trecere | Trecut? |
+| # | Criteriu | Condiție de reușită | Trecut? |
 |---|----------|---------------|-------|
-| 1 | **Corectitudine funcțională** | Agentul răspunde la CV + JD cu scor de potrivire și analiză a lacunelor | |
-| 2 | **Consistență a scorării** | Scorul de potrivire folosește o scală de 100 de puncte cu detaliu matematic | |
-| 3 | **Completitudinea cărților de lacune** | O carte pentru fiecare abilitate lipsă (fără trunchiere sau combinare) | |
-| 4 | **Integrarea instrumentului MCP** | Cărțile de lacune includ URL-uri reale Microsoft Learn | |
-| 5 | **Consistența structurală** | Structura output-ului este identică între rulările locale și cele găzduite | |
-| 6 | **Timp de răspuns** | Agentul găzduit răspunde în 2 minute pentru evaluarea completă | |
-| 7 | **Fără erori** | Fără erori HTTP 500, timeout-uri sau răspunsuri goale | |
+| 1 | **Corectitudine funcțională** | Agentul răspunde la CV + JD cu un scor de potrivire și o analiză a lacunelor | |
+| 2 | **Consecvența punctajului** | Scorul de potrivire folosește o scară de 100 de puncte, cu calcul detaliat | |
+| 3 | **Completitudinea cardurilor cu lacune** | Un card pentru fiecare competență lipsă (fără trunchiere sau combinare) | |
+| 4 | **Integrarea instrumentului MCP** | Cardurile cu lacune includ URL-uri Microsoft Learn reale | |
+| 5 | **Consecvența structurală** | Structura rezultatului corespunde între execuțiile locale și cele găzduite | |
+| 6 | **Timp de răspuns** | Agentul găzduit răspunde în cel mult 2 minute pentru o evaluare completă | |
+| 7 | **Fără erori** | Fără erori HTTP 500, expirări de timp sau răspunsuri goale | |
 
-> Un „trecut” înseamnă că toate cele 7 criterii sunt îndeplinite pentru toate cele 3 teste de fum într-un singur playground (VS Code sau Portal).
+> „Trecut” înseamnă că toate cele 7 criterii sunt îndeplinite pentru toate cele 3 teste de bază în cel puțin un playground (VS Code sau Portal).
 
 ---
 
-## Depanarea problemelor din playground
+## Depanarea problemelor din Playground
 
 | Simptom | Cauză probabilă | Remediere |
 |---------|-------------|-----|
-| Playground nu se încarcă | Containerul nu este în stare `active` | Revino la [Modulul 6](06-deploy-to-foundry.md), verifică statusul implementării. Așteaptă dacă este `creating` |
-| Agentul returnează răspuns gol | Numele de implementare a modelului diferă | Verifică în `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` dacă se potrivește cu modelul implementat |
-| Agentul returnează mesaj de eroare | Permisiune [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) lipsă | Atribuie rolul **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anterior Azure AI User) la nivel de proiect |
-| Lipsesc URL-uri Microsoft Learn în cărțile de lacune | Traffic MCP outbound blocat sau server MCP indisponibil | Verifică dacă containerul poate accesa `learn.microsoft.com`. Vezi [Modulul 8](08-troubleshooting.md) |
-| Doar 1 carte de lacune (trunchiată) | Instrucțiunile GapAnalyzer lipsesc blocul „CRITICAL” | Revizuiește [Modulul 3, Pasul 2.4](03-configure-agents.md) |
-| Scor de potrivire foarte diferit față de local | Model diferit sau instrucțiuni diferite implementate | Compară variabilele de mediu din `agent.yaml` cu cele din `.env` local. Re-implementați dacă e nevoie |
-| „Agent not found” în Portal | Implementarea încă se propagă sau a eșuat | Așteaptă 2 minute, reîncarcă pagina. Dacă lipsește în continuare, re-implementază din [Modulul 6](06-deploy-to-foundry.md) |
+| Playground nu se încarcă | Containerul nu este în starea `active` corespunzătoare | Revino la [Modulul 6](06-deploy-to-foundry.md), verifică starea implementării. Așteaptă dacă `creating` |
+| Agentul returnează un răspuns gol | Numele implementării modelului nu corespunde | Verifică dacă `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` se potrivește cu modelul implementat |
+| Agentul returnează un mesaj de eroare | [Permisiunea](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) RBAC lipsește | Atribuie rolul **[Foundry User](https://aka.ms/foundry-ext-project-role)** (anterior Azure AI User) la nivelul proiectului |
+| Nu există URL-uri Microsoft Learn în cardurile cu lacune | Traficul de ieșire MCP este blocat sau serverul MCP nu este disponibil | Verifică dacă containerul poate accesa `learn.microsoft.com`. Consultă [Modulul 8](08-troubleshooting.md) |
+| Un singur card cu lacune (trunchiat) | Lipsește blocul „CRITICAL” din instrucțiunile GapAnalyzer | Consultă [Modulul 3, Pasul 2.4](03-configure-agents.md) |
+| Scorul de potrivire diferă foarte mult față de cel local | A fost implementat un model sau un set de instrucțiuni diferit | Compară `agent.yaml` variabilele de mediu cu cele locale `.env`. Reimplementează dacă este necesar |
+| „Agent not found” în Portal | Implementarea încă se propagă sau a eșuat | Așteaptă 2 minute și reîmprospătează pagina. Dacă tot nu apare, reimplementează din [Modulul 6](06-deploy-to-foundry.md) |
 
 ---
 
-### Checkpoint
+### Punct de control
 
-- [ ] Agent testat în VS Code Playground - toate cele 3 teste de fum trecute
-- [ ] Agent testat în Playground-ul [Foundry Portal](https://ai.azure.com) - toate cele 3 teste de fum trecute
-- [ ] Răspunsurile sunt consistent structurale cu testarea locală (scor, cărți de lacune, plan)
-- [ ] URL-uri Microsoft Learn prezente în cărțile de lacune (instrument MCP funcționând în mediul găzduit)
-- [ ] O carte de lacune pentru fiecare abilitate lipsă (fără trunchiere)
-- [ ] Fără erori sau timeout-uri în timpul testării
-- [ ] Rubrica de validare completată (toate cele 7 criterii trecute)
+- [ ] Agentul a fost testat în VS Code Playground - toate cele 3 teste de bază au trecut
+- [ ] Agentul a fost testat în [Foundry Portal](https://ai.azure.com) Playground - toate cele 3 teste de bază au trecut
+- [ ] Răspunsurile sunt consecvente structural cu testarea locală (scor de potrivire, carduri cu lacune, plan de învățare)
+- [ ] URL-urile Microsoft Learn sunt prezente în cardurile cu lacune (Instrumentul MCP funcționează în mediul găzduit)
+- [ ] Un card pentru fiecare competență lipsă (fără trunchiere)
+- [ ] Nu au apărut erori sau expirări de timp în timpul testării
+- [ ] Grila de validare a fost completată (toate cele 7 criterii sunt îndeplinite)
 
 ---
 
-**Anterior:** [06 - Deploy to Foundry](06-deploy-to-foundry.md) · **Următor:** [08 - Depanare →](08-troubleshooting.md)
+**Anterior:** [06 - Implementarea în Foundry](06-deploy-to-foundry.md) · **Următorul:** [08 - Depanare →](08-troubleshooting.md)
 
 ---
 

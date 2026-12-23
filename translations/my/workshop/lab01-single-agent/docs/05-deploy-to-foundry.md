@@ -1,23 +1,23 @@
-# Module 5 - Foundry Agent Service သို့ ထည့်သွင်းခြင်း
+# မော်ဂျူး ၅ - Foundry Agent Service သို့ Deploy လုပ်ခြင်း
 
-⏱️ ~10 မိနစ်
+⏱️ ~၁၀ မိနစ်
 
-> ⚠️ **Path B အသုံးပြုသူများအတွက်:** ဤ module သည် Foundry စာရင်းပေးသွင်းမှု လိုအပ်သည်။ Foundry Local ကို အသုံးပြုနေပါက [Module 07 - အကျဉ်းချုပ်](07-summary.md)သို့ ကျော်ဖြတ်ပါ။ သင်သည် ဒေသဆိုင်ရာ ဖွံ့ဖြိုးတိုးတက်ရေး လုပ်ငန်းစဉ်ကို အောင်မြင်စွာ ပြီးမြောက်ခဲ့ပါပြီ။
+> ⚠️ **Path B အသုံးပြုသူများ:** ဤမော်ဂျူးတွင် Foundry subscription လိုအပ်သည်။ Foundry Local ကို အသုံးပြုနေပါက [မော်ဂျူး ၀၇ - အနှစ်ချုပ်](07-summary.md)သို့ ကျော်သွားပါ။ Local development လုပ်ငန်းစဉ်ကို အောင်မြင်စွာ ပြီးဆုံးခဲ့ပါပြီ!
 
-ဤ module တွင်၊ သင့်ဒေသတွင် စမ်းသပ်ပြီးဖြစ်သော agent ကို Microsoft Foundry မှာ **Hosted Agent** အနေနှင့် တင်သွင်းပါမည်။ ထည့်သွင်းခြင်းသည် container ပုံရိပ် တည်ဆောက်ခြင်း၊ Azure Container Registry သို့ ရုပ်ပုံသွင်းခြင်းနှင့် Foundry ၏ စီမံခန့်ခွဲထားသော အစီအစဉ်တွင် agent ကို စတင် လည်ပတ်စေရန် ဖြစ်သည်။
+ဤမော်ဂျူးတွင် စက်တွင်းစမ်းသပ်ထားသော agent ကို Microsoft Foundry သို့ **လက်ခံဆောင်ရွက်ထားသော Agent**. Deployment ပြုလုပ်ရာတွင် container image တစ်ခု တည်ဆောက်ပြီး Azure Container Registry သို့ ပို့ကာ Foundry ၏ စီမံခန့်ခွဲထားသော အခြေခံအဆောက်အအုံတွင် agent ကို စတင်မည်ဖြစ်သည်။
 
-### ထည့်သွင်းခြင်း လုပ်ငန်းစဉ်
+### Deployment လုပ်ငန်းစဉ်
 
 ```mermaid
 flowchart LR
     A["Dockerfile
-    main.py"] -->|docker တည်ဆောက်မည်| B["Container
+    main.py"] -->|docker build| B["Container
     Image"]
-    B -->|docker နှိပ်မည်| C["Azure Container
+    B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|အေးဂျင့် မှတ်ပုံတင်မည်| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|ကွန်တိနာ စတင်မည်| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -29,107 +29,107 @@ flowchart LR
 
 ---
 
-## မရှိမဖြစ်စစ်ဆေးရန်
+## ကြိုတင်လိုအပ်ချက်များကို စစ်ဆေးခြင်း
 
-ထည့်သွင်းရန် မတိုင်မီ စစ်ဆေးပါ-
+Deployment မလုပ်မီ အောက်ပါတို့ကို စစ်ဆေးပါ-
 
-- [ ] Agent သည် [Module 04](04-test-locally.md) မှ ဒေသဆိုင်ရာ စမ်းသပ်မှု ၃ ခုစလုံး ဖြတ်ကျော်ရမည်
-- [ ] သင်တွင် ပရောဂျက်အဆင့်တွင် **Azure AI User** အခန်းကဏ္ဍ ရှိရမည် ([Module 01, RBAC ခန့်အပ်ခြင်း](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] VS Code တွင် Azure သို့ လက်မှတ်ထိုးထားပြီးဖြစ်ရမည် (အကောင့် အိုင်ကွန်တွင် အသုံးပြုသူအမည်ပြသ)
-
----
-
-## အဆင့် 1: ထည့်သွင်းခြင်း စတင်ခြင်း
-
-### ရွေးချယ်စရာ A: Agent Inspector မှ ပြုလုပ်ခြင်း (အကြံပြု)
-
-Agent Inspector ဖွင့်ထားသည်ဆိုပါက (စမ်းသပ်နေစဉ်):
-1. အပေါ်ညာဘက်ထောင့်ရှိ **Deploy** ခလုတ်ကို နှိပ်ပါ (မိုးတိမ် အိုင်ကွန် ↑)။
-
-### ရွေးချယ်စရာ B: Command Palette မှ ထည့်သွင်းခြင်း
-
-1. `Ctrl+Shift+P` နှိပ် → **Foundry Toolkit: Deploy Hosted Agent** ကို ရွေးချယ်ပါ။
+- [ ] Agent သည် အောက်ပါနေရာမှ local scenario ၃ ခုလုံးကို အောင်မြင်စွာ လုပ်ဆောင်နိုင်သည် [မော်ဂျူး ၀၄](04-test-locally.md)
+- [ ] သင့်တွင် project အဆင့်၌ **Azure AI User** role ရှိသည် ([မော်ဂျူး ၀၁၊ RBAC သတ်မှတ်ခြင်း](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] VS Code တွင် Azure သို့ ဝင်ရောက်ထားသည် (Accounts အိုင်ကွန်တွင် သင့်အမည်ကို ပြထားသည်)
 
 ---
 
-## အဆင့် 2: ထည့်သွင်းခြင်းကို သတ်မှတ်ခြင်း
+## အဆင့် ၁: Deployment ကို စတင်ပါ
 
-ဝစ်ဇာတ်သည် သင့်အား တောင်းဆိုမည်မှာ-
+### ရွေးချယ်မှု A: Agent Inspector မှ Deploy လုပ်ရန် (အကြံပြုထားသည်)
+
+Agent Inspector ကို ဖွင့်ထားပါက (စမ်းသပ်ရာမှ):
+1. ကို နှိပ်ပါ **Deploy** အပေါ်ညာဘက်ထောင့်ရှိ ခလုတ် (cloud အိုင်ကွန် ↑).
+
+### ရွေးချယ်မှု B: Command Palette မှ Deploy လုပ်ရန်
+
+1. နှိပ်ပါ `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
+
+---
+
+## အဆင့် ၂: Deployment ကို ပြင်ဆင်သတ်မှတ်ပါ
+
+Wizard က အောက်ပါတို့ကို မေးမြန်းပါမည်-
 
 ![Project Config](../../../../../translated_images/my/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
-| တောင်းဆိုမှု | ရွေးချယ်မှု |
+| အချက်ပြစာသား | ရွေးချယ်မှု |
 |--------|-----------|
-| **စာရင်းပေးသွင်းမှု** | သင့် Azure Subscription |
-| **ပရောဂျက် သတ်မှတ်ချက်** | သင့် Foundry ပရောဂျက် (ဥပမာ - `workshop-agents`) |
+| **Subscription** | သင့် Azure Subscription |
+| **ပစ်မှတ် project** | သင့် Foundry project (ဥပမာ၊ `workshop-agents`) |
 
-**next** ကို နှိပ်၍ agent ကို သတ်မှတ်ပါ။
+ကို နှိပ်ပါ **နောက်တစ်ဆင့်** သင့် agent ကို ပြင်ဆင်သတ်မှတ်ရန်။
 
 ![Basics config](../../../../../translated_images/my/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| တောင်းဆိုမှု | ရွေးချယ်မှု |
+| အချက်ပြစာသား | ရွေးချယ်မှု |
 |--------|-----------|
-| **ထည့်သွင်းမှု နည်းလမ်း** | Container |
-| **Container registry** | **ပုံမှန် ACR** (Microsoft Foundry သည် သင့်အတွက် တည်ဆောက်၍ စီမံသည်) |
-| **တင်ရန်** | အAgent အသစ် (နာမည်, `executive-summary-agent`) |
+| **Deployment နည်းလမ်း** | Container |
+| **Container registry** | **မူရင်း ACR** (Microsoft Foundry က သင့်အတွက် တစ်ခုကို ဖန်တီးပြီး စီမံခန့်ခွဲပေးမည်) |
+| **Deploy လုပ်မည့်နေရာ** | Agent အသစ် (အမည်၊ `executive-summary-agent`) |
 
-**next** ကို နှိပ်၍ သုံးသပ်ပြီး ထည့်သွင်းပါ။
+ကို နှိပ်ပါ **နောက်တစ်ဆင့်** သင့် agent ကို စစ်ဆေးပြီး Deploy လုပ်ရန်။
 
-![Review and deploy](../../../../../translated_images/my/05-review-deploy.12b449d426bff886.webp)
+![စစ်ဆေးပြီး Deploy လုပ်ရန်](../../../../../translated_images/my/05-review-deploy.12b449d426bff886.webp)
 
-| တောင်းဆိုမှု | ရွေးချယ်မှု |
+| အချက်ပြစာသား | ရွေးချယ်မှု |
 |--------|-----------|
-| **CPU နှင့် မှတ်ဉာဏ်** | **0.25 CPU cores, 0.5 Gi memory** (workshop အတွက် လုံလောက်သည်) |
+| **CPU နှင့် memory** | **CPU core ၀.၅ ခု၊ Gi memory ၁.၀** (မူရင်းတန်ဖိုး - workshop အတွက် လုံလောက်သည်) |
 
 ---
 
-## အဆင့် 3: ထည့်သွင်းပြီး ကြည့်ရှုမည်
+## အဆင့် ၃: Deploy လုပ်ပြီး စောင့်ကြည့်ပါ
 
-1. **Deploy** ကိုနှိပ်ပါ။
-2. **Output** ပန်းကန် (dropdown မှ **Microsoft Foundry** ရွေးပါ) ကိုကြည့်ပါ။
-3. ထည့်သွင်းခြင်းသည် အောက်ပါ အဆင့်များဖြင့် ဆောင်ရွက်သည်။
-   - **Docker build** - Dockerfile မှ container တည်ဆောက်သည်
-   - **Docker push** - ပုံရိပ်ကို ACR သို့ ထုတ်ပို့သည် (ပထမဆုံးထည့်သွင်းရာတွင် 1-3 မိနစ်)
-   - **Agent မှတ်ပုံတင်ခြင်း** - Foundry တွင် hosted agent ဖန်တီးသည်
+1. ကို နှိပ်ပါ **Deploy**.
+2. ကို ကြည့်ရှုပါ **Output** panel (ရွေးချယ်ပါ **Microsoft Foundry** dropdown မှ).
+3. Deployment သည် အောက်ပါအဆင့်များအတိုင်း လုပ်ဆောင်မည်-
+   - **Docker build** - သင့် Dockerfile မှ container ကို တည်ဆောက်သည်
+   - **Docker push** - image ကို ACR သို့ ပို့သည် (ပထမဆုံး deploy လုပ်ရာတွင် ၁–၃ မိနစ်)
+   - **Agent မှတ်ပုံတင်ခြင်း** - Foundry တွင် hosted agent ကို ဖန်တီးသည်
    - **Container စတင်ခြင်း** - system-managed identity ဖြင့် စတင်သည်
 
-4. ပြီးဆုံးသောအခါ အကြောင်းကြားချက်တစ်ခု ထွက်ပေါ်ပါမည်-
-   > **my-agent ကို အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။** `View logs` `Run agent`
+4. ပြီးဆုံးသည့်အခါ အသိပေးချက်တစ်ခု ပေါ်လာမည်-
+   > **executive-summary-agent ကို အောင်မြင်စွာ deploy လုပ်ပြီးပါပြီ.** `View logs` `Run agent`
 
-5. **Run agent** ကိုနှိပ်ပြီး Agent Playground ကို ဖွင့်ပါ။
+5. ကို နှိပ်ပါ **Run agent** Agent Playground ကို ဖွင့်ရန်။
 
-![Deployment success showing Agent Playground with Running status](../../../../../translated_images/my/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![Deployment အောင်မြင်ကြောင်းပြသထားပြီး Agent Playground တွင် Running အခြေအနေကို ပြထားသည်](../../../../../translated_images/my/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
-### ထည့်သွင်းခြင်း အခြေအနေတန်ဖိုးများ
+### Deployment အခြေအနေတန်ဖိုးများ
 
-| အခြေအနေ | အဓိပ္ပါယ် |
+| အခြေအနေ | အဓိပ္ပာယ် |
 |--------|---------|
-| **Running** | Container ပြင်ဆင်ပြီး၊ agent တုံ့ပြန်နေသည် |
-| **Pending** | Container စတင်နေသည် - 30-60 စက္ကန့် စောင့်ပါ |
-| **Failed** | မှတ်တမ်းများ စစ်ဆေးပါ (အောက်တွင် ပြင်ဆင်နည်းရှိသည်) |
+| **လုပ်ဆောင်နေသည်** | Container အသင့်ဖြစ်ပြီး agent က တုံ့ပြန်နေသည် |
+| **ဆိုင်းငံ့နေသည်** | Container စတင်နေသည် - စက္ကန့် ၃၀–၆၀ စောင့်ပါ |
+| **မအောင်မြင်ပါ** | မှတ်တမ်းများကို စစ်ဆေးပါ (အောက်ပါ ပြဿနာဖြေရှင်းနည်းကို ကြည့်ပါ) |
 
 ---
 
-## ပုံမှန်ထည့်သွင်းခြင်း အမှားများ
+## အဖြစ်များသော deployment အမှားများ
 
-| အမှား | အကြောင်းရင်း | ပြင်ဆင်နည်း |
+| အမှား | အရင်းခံအကြောင်းရင်း | ဖြေရှင်းနည်း |
 |-------|-----------|-----|
-| `agents/write` ခွင့်လွှတ် မရရှိမှု | ပရောဂျက်အဆင့်တွင် **Azure AI User** အခန်းကဏ္ဍ မရှိခြင်း | [Module 01, RBAC ခန့်အပ်ခြင်း](01-setup.md#deploy-a-model--assign-rbac) ကိုကြည့်ပါ |
-| Docker မပတ်သွားခြင်း | Docker Desktop မစတင်ခြင်း | Docker Desktop စတင်ပါ → `docker info` ဖြင့် အတည်ပြုပါ |
-| ACR ခွင့်ပြုချက်ပြဿနာ | Managed identity မှ ပုံရိပ်ဆွဲကျွမ်းနိုင်ခြင်း မရှိခြင်း | [Module 08 - ပြဿနာတက်သော အခြေအနေများ](08-troubleshooting.md) ကိုကြည့်ပါ |
+| `agents/write` ခွင့်ပြုချက် ငြင်းပယ်ခံရသည် | မရှိခြင်း **Azure AI User** project အဆင့်ရှိ role | [မော်ဂျူး ၀၁၊ RBAC သတ်မှတ်ခြင်း](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker အလုပ်မလုပ်ပါ | Docker Desktop ကို မစတင်ရသေးပါ | Docker Desktop ကို စတင်ပါ → အတည်ပြုပါ `docker info` |
+| ACR ခွင့်ပြုချက် | Managed identity က image ကို ဆွဲယူ၍မရပါ | ကြည့်ပါ [မော်ဂျူး ၀၈ - ပြဿနာဖြေရှင်းခြင်း](08-troubleshooting.md) |
 
 ---
 
-### ✅ စစ်ဆေးချက်
+### ✅ စစ်ဆေးရန်
 
-- [ ] ထည့်သွင်းခြင်း အမှားမရှိ စတင်ပြီးစီးပြီးပြီ
-- [ ] Agent သည် Foundry ဘေးဖက် sidebar တွင် **Hosted Agents (Preview)** အောက်တွင် ပြထားသည်
-- [ ] Container အခြေအနေသည် **Running** ဟု ပြသည်
-- [ ] Agent Playground tab ကိုဖွင့်ပြီး agent အသေးစိတ်နှင့် endpoint URL ကို ပြပြီးဖြစ်သည်
+- [ ] Deployment ကို အမှားအယွင်းမရှိဘဲ ပြီးစီးခဲ့သည်
+- [ ] Agent ကို အောက်ပါနေရာရှိ **Hosted Agent** တဘ်တွင် တွေ့ရသည်။ သင် **Agents** ကို Foundry Toolkit sidebar ရှိ သင့် project အောက်တွင် နှိပ်သောအခါ
+- [ ] Container အခြေအနေမှာ **လုပ်ဆောင်နေသည်**
+- [ ] Agent Playground တဘ်ကို ဖွင့်ထားပြီး agent အသေးစိတ်နှင့် endpoint URL ကို ပြထားသည်
 
 ---
 
-**ယခင်:** [04 - ဒေသဆိုင်ရာ စမ်းသပ်ခြင်း](04-test-locally.md) · **နောက်တစ်ခု:** [06 - Playground တွင် သက်သေခံခြင်း →](06-verify-in-playground.md)
+**ယခင်:** [၀၄ - Local တွင် စမ်းသပ်ခြင်း](04-test-locally.md) · **နောက်တစ်ခု:** [၀၆ - Playground တွင် အတည်ပြုခြင်း →](06-verify-in-playground.md)
 
 ---
 

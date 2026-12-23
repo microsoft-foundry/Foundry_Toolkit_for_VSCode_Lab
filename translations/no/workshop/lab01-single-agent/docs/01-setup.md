@@ -1,43 +1,43 @@
-# Oppsett: Utvidelse, Prosjekt & Modell
+# Oppsett: Utvidelse, prosjekt og modell
 
 ⏱️ ~15 min
 
-I denne modulen installerer og verifiserer du Foundry Toolkit-utvidelsen, oppretter (eller kobler til) et Foundry-prosjekt, og distribuerer en modell agenten din vil bruke.
+I denne modulen installerer og verifiserer du Foundry Toolkit-utvidelsen, oppretter (eller kobler til) et Foundry-prosjekt og distribuerer en modell som agenten skal bruke.
 
 ## Trinn 1: Installer Foundry Toolkit
 
-**Foundry Toolkit for VS Code** er hovedutvidelsen for denne workshopen. Den tilbyr prosjektopprettelse, modellutrulling, agentskjelett, lokal testing (Agent Inspector) og skyutrulling – alt fra VS Code.
+**Foundry Toolkit for VS Code** er hovedutvidelsen for denne workshopen. Den tilbyr oppretting av prosjekter, modelldistribusjon, agentoppsett, lokal testing (Agent Inspector), og distribusjon til skyen – alt fra VS Code.
 
-1. Åpne VS Code og trykk `Ctrl+Shift+X` for å åpne **Extensions**-panelet.
+1. Åpne VS Code, og trykk deretter `Ctrl+Shift+X` for å åpne **Extensions** -panelet.
 2. Søk etter **Foundry Toolkit**.
 3. Installer **Foundry Toolkit for VS Code** (Utgiver: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
-4. Etter installasjon vises **Foundry Toolkit**-ikonet i aktivitetslinjen (venstre sidepanel).
+4. Etter installasjonen vises **Foundry Toolkit** -ikonet på aktivitetslinjen (i venstre sidefelt).
 
-> *Merk: Aktivitetslinjen kan vise "AI TOOLKIT" i eldre versjoner av utvidelsen. Funksjonaliteten er identisk.*
+> *Merk: I eldre versjoner av utvidelsen kan aktivitetslinjen vise «AI TOOLKIT». Funksjonaliteten er identisk.*
 
-![Foundry Toolkit-ikon i VS Code aktivitetslinje med sidepanel som viser MINE RESSURSER, UTVIKLERTOOLER og Hosted Agents-seksjoner](../../../../../translated_images/no/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![Foundry Toolkit-ikonet er valgt på aktivitetslinjen i VS Code, og sidefeltet viser My Resources (prosjekt med Models, Agents, Tools, Knowledge og Evaluations) og Developer Tools](../../../../../translated_images/no/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## Trinn 2: Sett opp basert på din tilgang
+## Trinn 2: Konfigurer ut fra tilgangen din
 
-> **Velg din vei:** Utvid seksjonen under som passer ditt oppsett. Du trenger bare å fullføre **én** vei.
+> **Velg fremgangsmåte:** Utvid delen nedenfor som passer til oppsettet ditt. Du trenger bare å fullføre **én** fremgangsmåte.
 
 <details>
-<summary><strong>🅰️ Vei A - Azure sky (krever Azure-abonnement)</strong></summary>
+<summary><strong>🅰️ Fremgangsmåte A – Azure-skyen (krever et Azure-abonnement)</strong></summary>
 
 ### Azure CLI
 
 1. Installer fra [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
-2. Verifiser: `az --version` (forvent 2.80.0+).
-3. Logg inn: `az login`
+2. Bekreft: `az --version` (forvent 2.80.0 eller nyere).
+3. Logg på: `az login`
 
-### Autentiseringsvalg
+### Autentiseringsalternativer
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) bruker [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) som prøver flere autentiseringsmetoder i rekkefølge. Velg den som passer ditt miljø:
+Microsoft Agent Framework [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) bruker [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) som prøver flere autentiseringsmetoder i rekkefølge. Velg den som passer miljøet ditt:
 
-#### Alternativ 1: VS Code-kontoer (anbefalt for workshops)
-1. Klikk på **Accounts**-ikonet (person-silhuett) nederst til venstre i VS Code.
+#### Alternativ 1: VS Code-kontoer (anbefales for workshoper)
+1. Klikk på **Accounts** -ikonet (silhuett av en person) nederst til venstre i VS Code.
 2. Velg **Sign in to use Microsoft Foundry** (eller **Sign in with Azure**).
-3. En nettleser åpnes – logg inn med Azure-kontoen som har tilgang til abonnementet ditt.
+3. En nettleser åpnes – logg på med Azure-kontoen som har tilgang til abonnementet ditt.
 4. Gå tilbake til VS Code. Du skal se kontonavnet ditt nederst til venstre.
 
 #### Alternativ 2: Azure CLI
@@ -46,161 +46,161 @@ az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### Alternativ 3: Service Principal (Enterprise/CI)
-For låste miljøer eller CI/CD-pipelines, sett disse miljøvariablene i `.env`-filen din:
+#### Alternativ 3: Tjenestekontohaver (for bedrifter/CI)
+For låste miljøer eller CI/CD-pipelines angir du disse miljøvariablene i `.env` filen:
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **Hvordan `DefaultAzureCredential` fungerer:** Den prøver først miljøvariabler, deretter managed identity, så VS Code-pålogging og til slutt Azure CLI – og bruker den som lykkes først. Se [dokumentasjon om credential chain](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
+> **Slik `DefaultAzureCredential` fungerer det:** Den prøver først miljøvariabler, deretter administrert identitet, så pålogging via VS Code og til slutt Azure CLI – og bruker den første metoden som fungerer. Se [dokumentasjonen for legitimasjonskjeden](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-1. Installer: `winget install microsoft.azd` (Windows) eller se [installasjonsdokumentasjon](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
-2. Verifiser: `azd version`
-3. Logg inn: `azd auth login`
+1. Installer: `winget install microsoft.azd` (Windows) eller se [installasjonsveiledningen](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+2. Bekreft: `azd version`
+3. Logg på: `azd auth login`
 
 ### Docker Desktop (valgfritt)
 
-Docker er kun nødvendig hvis du vil bygge containere lokalt. Foundry-utvidelsen håndterer bygg automatisk under distribusjon.
+Docker trengs bare hvis du vil bygge containere lokalt. Foundry-utvidelsen håndterer byggingen automatisk under distribusjonen.
 
 1. Installer fra [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
-2. Verifiser: `docker info`
+2. Bekreft: `docker info`
 
-### Azure-abonnement & RBAC
+### Azure-abonnement og RBAC
 
-1. Logg inn på [portal.azure.com](https://portal.azure.com).
-2. Naviger til **Subscriptions** og bekreft at minst ett er **Aktivt**.
-3. Merk deg **Subscription ID** – du trenger den i Modul 01.
+1. Logg på på [portal.azure.com](https://portal.azure.com).
+2. Gå til **Subscriptions** og bekreft at minst ett abonnement har statusen **Active**.
+3. Noter deg **Subscription ID** – du trenger den i modul 01.
 
-![Azure Portal Subscriptions-visning med aktivt abonnement og Subscription ID](../../../../../translated_images/no/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Azure Portal-abonnementssiden som viser et aktivt abonnement med Subscription ID](../../../../../translated_images/no/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### RBAC scenariotabell
+#### RBAC-scenariotabell
 
-[Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) distribusjon krever **data action** tillatelser som standard Azure-roller `Owner` og `Contributor` **ikke** inkluderer. Bruk tabellen under for å finne ut hvilke roller du trenger:
+[agent som driftes](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) distribusjon krever **datatilgangsrettigheter** som vanlige Azure-roller `Owner` og `Contributor` har **ikke** med. Bruk tabellen nedenfor for å finne ut hvilke roller du trenger:
 
-| Scenario | Påkrevde roller | Hvor du tildeler dem |
-|----------|-----------------|---------------------|
-| Opprett nytt Foundry-prosjekt | **Azure AI Owner** på Foundry-ressurs | Foundry-ressurs i Azure Portal |
-| Distribuer til eksisterende prosjekt (nye ressurser) | **Azure AI Owner** + **Contributor** på abonnement | Abonnement + Foundry-ressurs |
-| Distribuer til fullstendig konfigurert prosjekt | **Reader** på konto + **Azure AI User** på prosjekt | Konto + Prosjekt i Azure Portal |
-| Kun lokal testing (ingen distribusjon) | **Azure AI User** på prosjekt | Prosjekt i Azure Portal |
+| Scenario | Nødvendige roller | Hvor de skal tilordnes |
+|----------|---------------|----------------------|
+| Opprett et nytt Foundry-prosjekt | **Azure AI Owner** på Foundry-ressursen | Foundry-ressurs i Azure Portal |
+| Distribuer til et eksisterende prosjekt (nye ressurser) | **Azure AI Owner** + **Contributor** på abonnementet | Abonnement + Foundry-ressurs |
+| Distribuer til et ferdig konfigurert prosjekt | **Reader** på kontoen + **Azure AI User** på prosjektet | Konto + prosjekt i Azure Portal |
+| Bare lokal testing (ingen distribusjon) | **Azure AI User** på prosjektet | Prosjekt i Azure Portal |
 
-> **Viktig poeng:** Azure-roller `Owner` og `Contributor` dekker kun *administrasjonstillatelser* (ARM-operasjoner). Du trenger [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (eller høyere) for *data handlinger* som `agents/write` som kreves for å opprette og distribuere agenter.
+> **Viktig:** Azure `Owner` og `Contributor` -roller dekker bare *administrative* tilganger (ARM-operasjoner). Du trenger [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (eller høyere) for *datahandlinger* som `agents/write` som kreves for å opprette og distribuere agenter.
 
 ## Koble til eller opprett et Foundry-prosjekt
 
-![Foundry Toolkit-kommandoer i VS Code Command Palette](../../../../../translated_images/no/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![Foundry Toolkit-kommandoer i kommandopaletten i VS Code](../../../../../translated_images/no/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. Trykk `Ctrl+Shift+P` → skriv **Foundry Toolkit: Create Project** → velg det.
-2. Velg ditt **Azure-abonnement** fra nedtrekksmenyen.
+1. Trykk `Ctrl+Shift+P` → skriv **Foundry Toolkit: Create Project** → velg kommandoen.
+2. Velg **Azure-abonnementet ditt** fra rullegardinmenyen.
 3. Velg eller opprett en **ressursgruppe** (f.eks. `rg-hosted-agents-workshop`).
-4. Velg en **region** som støtter hosted agents: `East US`, `West US 2`, eller `Sweden Central`. Se [regionstilgjengelighet](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+4. Velg en **region** som støtter agenter som driftes: `East US`, `West US 2`, eller `Sweden Central`. Se [tilgjengelige regioner](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 5. Skriv inn et prosjektnavn (f.eks. `workshop-agents`).
-6. Vent 2–5 minutter på provisjonering. En fremdriftsvarsling vises i VS Code.
-7. Når ferdig, vises prosjektet ditt i **Foundry Toolkit** sidepanelet under **MINE RESSURSER**.
+6. Vent 2–5 minutter mens klargjøringen fullføres. Et fremdriftsvarsel vises i VS Code.
+7. Når prosessen er fullført, vises prosjektet i **Foundry Toolkit** -sidefeltet under **My Resources**.
 
-![Foundry Toolkit sidepanel som viser nylig opprettet prosjekt under MINE RESSURSER med modeller og agenter-seksjoner](../../../../../translated_images/no/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![Foundry Toolkit-sidefeltet viser prosjektet under My Resources, med nodene Models og Agents](../../../../../translated_images/no/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## Distribuer en modell & tilordne RBAC
+## Distribuer en modell og tilordne RBAC
 
-Din hosted agent trenger en AI-modell for å generere svar.
+Agenten som driftes, trenger en AI-modell for å generere svar.
 
-#### Modellvalgmatrise
-Avhengig av dine behov kan du velge blant forskjellige modellnivåer:
+#### Matrisen for modellvalg
+Du kan velge mellom ulike modellnivåer ut fra behovene dine:
 
-| Modell | Best for | Kostnad | Notater |
-|--------|----------|---------|---------|
-| `gpt-4.1` | Høykvalitets, nyanserte svar | Høyere | Beste resultater, anbefalt for slutt-testing |
-| `gpt-4.1-mini/gpt-5-mini` | Rask iterasjon, lavere kostnad | Lavere | Godt for workshoputvikling og rask testing |
-| `gpt-4.1-nano` | Lettere oppgaver | Lavest | Mest kostnadseffektiv, men enklere svar |
+| Modell | Best egnet for | Kostnad | Merknader |
+|-------|----------|------|-------|
+| `gpt-4.1` | Svar av høy kvalitet med nyanser | Høyere | Best resultat, anbefales for den endelige testingen |
+| `gpt-4.1-mini/gpt-5-mini` | Rask iterasjon til lavere kostnad | Lavere | God til utvikling og rask testing i workshopen |
+| `gpt-4.1-nano` | Enkle oppgaver | Lavest | Mest kostnadseffektiv, men gir enklere svar |
 
-1. Trykk `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (eller klikk **Model Catalog** i sidepanelet under UTVIKLERTOOLER → Oppdag).
+1. Trykk `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (eller klikk på **Model Catalog** i sidefeltet under **Developer Tools** → **Discover**).
 2. Søk etter **gpt-4.1** i katalogen.
-3. Finn **OpenAI GPT-4.1-mini** (eller `gpt-5-mini` for bedre kvalitet) og klikk **Deploy**.
+3. Finn **OpenAI GPT-4.1-mini** (eller `gpt-5-mini` for bedre kvalitet) og klikk på **Deploy**.
 
-![Modellkatalog som viser gpt-4.1 modeller tilgjengelig for distribusjon til Microsoft Foundry](../../../../../translated_images/no/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Model Catalog viser gpt-4.1-modeller som er tilgjengelige for distribusjon til Microsoft Foundry](../../../../../translated_images/no/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
-4. I distribusjonskonfigurasjonen:
-   - **Navn på distribusjon:** La det stå som standard eller skriv inn et egendefinert navn. **Husk dette navnet.**
-   - **Mål:** Velg **Distribuer til Foundry Toolkit** → velg prosjektet ditt.
-5. Klikk **Deploy** og vent 1–3 minutter.
+4. I konfigurasjonen for distribusjonen:
+   - **Distribusjonsnavn:** Behold standardnavnet eller skriv inn et egendefinert navn. **Husk dette navnet.**
+   - **Mål:** Velg **Deploy to Foundry Toolkit** → velg prosjektet ditt.
+5. Klikk på **Deploy** og vent 1–3 minutter.
 
-> **Anbefaling:** Bruk `gpt-4.1-mini/gpt-5-mini` for workshopen – raskt, rimelig og gir gode resultater.
+> **Anbefaling:** Bruk `gpt-4.1-mini/gpt-5-mini` til workshopen – den er rask, rimelig og gir gode resultater.
 
-### Merk deg verdiene dine
+### Noter verdiene dine
 
-Etter distribusjon, noter disse to verdiene (du trenger dem i Modul 03):
+Noter deg disse to verdiene etter distribusjonen (du trenger dem i modul 03):
 
 | Verdi | Hvor du finner den |
-|-------|--------------------|
-| **Prosjektendepunkt** | Klikk prosjektet ditt i sidepanelet → detaljvisningen viser URL (f.eks. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **Navn på modelldistribusjon** | Utvid prosjekt → **Modeller** → navnet ved siden av distribuert modell (f.eks. `gpt-4.1-mini/gpt-5-mini`) |
+|-------|-----------------|
+| **Prosjektendepunkt** | Klikk på prosjektet i sidefeltet → detaljvisningen viser URL-adressen (f.eks. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **Modellens distribusjonsnavn** | Utvid prosjektet → **Models** → navnet ved siden av den distribuerte modellen (f.eks. `gpt-4.1-mini/gpt-5-mini`) |
 
 ### Tilordne RBAC-rolle
 
-> ⚠️ **Dette er det vanligste steget som blir glemt.** Uten riktig rolle vil distribusjon i Modul 05 feile.
+> ⚠️ **Dette trinnet blir oftest glemt.** Uten riktig rolle vil distribusjonen i modul 05 mislykkes.
 
 #### Hvilken rolle trenger jeg?
-Avhengig av scenariet ditt trenger du følgende rollekomboer:
+Hvilke rollekombinasjoner du trenger, avhenger av scenarioet:
 
-| Scenario | Påkrevde roller | Hvor du tildeler dem |
-|----------|-----------------|---------------------|
-| Opprett nytt Foundry-prosjekt | **Azure AI Owner** på Foundry-ressurs | Foundry-ressurs i Azure Portal |
-| Distribuer til eksisterende prosjekt (nye ressurser) | **Azure AI Owner** + **Contributor** på abonnement | Abonnement + Foundry-ressurs |
-| Distribuer til fullstendig konfigurert prosjekt | **Reader** på konto + **Azure AI User** på prosjekt | Konto + Prosjekt i Azure Portal |
+| Scenario | Nødvendige roller | Hvor de skal tilordnes |
+|----------|---------------|----------------------|
+| Opprett et nytt Foundry-prosjekt | **Azure AI Owner** på Foundry-ressursen | Foundry-ressurs i Azure Portal |
+| Distribuer til et eksisterende prosjekt (nye ressurser) | **Azure AI Owner** + **Contributor** på abonnementet | Abonnement + Foundry-ressurs |
+| Distribuer til et ferdig konfigurert prosjekt | **Reader** på kontoen + **Azure AI User** på prosjektet | Konto + prosjekt i Azure Portal |
 
-**Viktig poeng:** Azure-roller `Owner` og `Contributor` dekker kun *administrasjons* tillatelser. Du trenger **Azure AI User** (eller høyere) for *data handlinger* som `agents/write` som kreves for å opprette og distribuere agenter.
+**Viktig:** Azure `Owner` og `Contributor` -roller dekker bare *administrative* tilganger. Du trenger **Azure AI User** (eller høyere) for *datahandlinger* som `agents/write` kreves for å opprette og distribuere agenter.
 
 1. Åpne [portal.azure.com](https://portal.azure.com).
-2. Søk etter ditt **Foundry-prosjekt** navn → klikk på resultatet med typen **"Foundry Toolkit project"** (IKKE hovedkontoen).
-3. Klikk **Access control (IAM)** i venstremenyen.
-4. Klikk **+ Legg til** → **Legg til rolleoppgave**.
-5. **Rolle-fanen:** Søk etter **Azure AI User**, velg den, klikk **Neste**.
-6. **Medlemmer-fanen:** Velg **Bruker, gruppe, eller tjenesteprinsipp** → klikk **+ Velg medlemmer** → finn og velg deg selv → klikk **Velg**.
-7. Klikk **Gjennomgå + tildel** → **Gjennomgå + tildel** igjen.
-8. **Vent 1–2 minutter** på at det skal tre i kraft.
+2. Søk etter **Foundry-prosjektet** ditt → klikk på treffet av typen **"Foundry Toolkit project"** (IKKE overordnet konto).
+3. Klikk på **Access control (IAM)** i navigasjonsmenyen til venstre.
+4. Klikk på **+ Add** → **Add role assignment**.
+5. **Role-fanen:** Søk etter **Azure AI User**, velg den, og klikk på **Next**.
+6. **Members-fanen:** Velg **User, group, or service principal** → klikk på **+ Select members** → finn og velg deg selv → klikk på **Select**.
+7. Klikk på **Review + assign** → **Review + assign** en gang til.
+8. **Vent 1–2 minutter** mens endringen trer i kraft.
 
-> **Hvorfor denne rollen?** Azure `Owner`/`Contributor` gir bare administrasjonstillatelser. Rollen **Azure AI User** gir data handlingen `agents/write` som trengs for å opprette og distribuere agenter. Se [Foundry RBAC dokumentasjon](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
+> **Hvorfor denne rollen?** Azure `Owner`/`Contributor` gir bare administrative tilganger. Rollen **Azure AI User** gir `agents/write` datatilgangen som trengs for å opprette og distribuere agenter. Se [dokumentasjonen for Foundry RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure Portal Access Control IAM-side som viser tildeling av Azure AI User-rolle](../../../../../translated_images/no/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Azure Portal-siden Access Control IAM som viser tilordning av rollen Azure AI User](../../../../../translated_images/no/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ Vei B - Lokal / gratisnivå (krever ikke Azure-abonnement)</strong></summary>
+<summary><strong>🅱️ Fremgangsmåte B – lokalt / gratisnivå (du trenger ikke Azure-abonnement)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local lar deg kjøre AI-modeller på din egen maskin – ingen sky-konto nødvendig. Du kan få tilgang til Foundry Local-modeller via Foundry Toolkit gjennom modellkatalogen slik:
+Med Foundry Local kan du kjøre AI-modeller på din egen maskin – du trenger ingen skykonto. Du får tilgang til Foundry Local-modeller via Foundry Toolkit gjennom modellkatalogen slik:
 
 1. Gå til Foundry Toolkit-utvidelsen.
-2. I Foundry Toolkit-navigasjonen gå til **Developer Tools** > og velg **Model Catalog**
-3. I det nye vinduet, velg **local** fra navigasjonslinjen.
-4. Scroll ned til **Phi 4 Mini,** og klikk på **legg til-knappen** en popup vil vises som indikerer at modellen lastes ned.
-5. Når modellen er lastet ned, kan du fortsette til neste steg.
+2. Gå til **Developer Tools** > i Foundry Toolkit-navigasjonen, og velg **Model Catalog**
+3. Velg **local** fra navigasjonslinjen i det nye vinduet. 
+4. Rull ned til **Phi 4 Mini,** og klikk på **add-knappen** Et popup-vindu vises og angir at modellen lastes ned.
+5. Når modellen er lastet ned, kan du gå videre til neste trinn.
 
 </details>
 
-### ✅ Sjekkpunkt
+### ✅ Kontrollpunkt
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" viser tilgjengelige kommandoer
-- [ ] Foundry Toolkit-utvidelsen installert og sidepanelet lastes uten feil
-- [ ] VS Code åpner og kjører korrekt
-- [ ] `python --version` viser 3.10+
-- [ ] Foundry Toolkit-ikon synlig i VS Code aktivitetslinje
-- [ ] **Vei A:** `az login` lykkes, abonnementet er aktivt
-- [ ] **Vei B:** Foundry Local kjører (`foundry local status`)
-- [ ] **Vei A:** Foundry-prosjekt synlig i sidepanelet, modell distribuert, Azure AI User-rolle tildelt
-- [ ] **Vei B:** Foundry Local kjører med en modell
-- [ ] Du har notert deg **endepunkt** og **navn på modelldistribusjon**
+- [ ] `Ctrl+Shift+P` → «Foundry Toolkit» viser tilgjengelige kommandoer
+- [ ] Foundry Toolkit-utvidelsen er installert, og sidefeltet åpnes uten feil
+- [ ] VS Code åpnes og kjører som den skal
+- [ ] `python --version` viser 3.12 eller nyere
+- [ ] Foundry Toolkit-ikonet vises på aktivitetslinjen i VS Code
+- [ ] **Fremgangsmåte A:** `az login` lykkes, og abonnementet har statusen Active
+- [ ] **Fremgangsmåte B:** Foundry Local kjører (`foundry local status`)
+- [ ] **Fremgangsmåte A:** Foundry-prosjektet vises i sidefeltet, modellen er distribuert, og rollen Azure AI User er tilordnet
+- [ ] **Fremgangsmåte B:** Foundry Local kjører med en modell
+- [ ] Du har notert **endepunktet** og **modellens distribusjonsnavn**
 
 
 
-**Forrige:** [00 - Forutsetninger](00-prerequisites.md) · **Neste:** [02 - Opprett Hosted Agent →](02-create-hosted-agent.md)
+**Forrige:** [00 – Forutsetninger](00-prerequisites.md) · **Neste:** [02 – Opprett en agent som driftes →](02-create-hosted-agent.md)
 
 ---
 

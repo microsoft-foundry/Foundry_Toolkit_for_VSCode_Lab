@@ -1,68 +1,68 @@
 # โมดูล 8 - การแก้ไขปัญหา
 
-โมดูลนี้ครอบคลุมถึงข้อผิดพลาดทั่วไป, วิธีแก้ไข และกลยุทธ์การดีบั๊กที่เฉพาะเจาะจงสำหรับเวิร์กโฟลว์หลายตัวแทน
+โมดูลนี้ครอบคลุมข้อผิดพลาดที่พบบ่อย วิธีแก้ไข และกลยุทธ์การดีบักที่เกี่ยวข้องกับเวิร์กโฟลว์แบบหลายเอเจนต์โดยเฉพาะ
 
-## ปัญหาผลลัพธ์ของตัวแทน
+## ปัญหาเกี่ยวกับผลลัพธ์ของเอเจนต์
 
 ### GapAnalyzer แจ้งว่า “ฉันยังไม่มีรายงานที่ตรงกัน”
 
-**อาการ:** การตอบกลับของ GapAnalyzer ขอให้คุณวางรายงานที่ตรงกันพร้อม “ทักษะที่ขาด” และ “ช่องว่างการรับรอง” ซึ่งเกิดขึ้นแม้ว่าคุณจะส่งทั้งเรซูเม่และคำบรรยายงานแล้ว
+**อาการ:** คำตอบจาก GapAnalyzer ขอให้คุณวางรายงานที่ตรงกันซึ่งมี “Missing Skills” และ “Certification Gaps” ปัญหานี้เกิดขึ้นแม้ว่าคุณจะส่งทั้งเรซูเม่และรายละเอียดงานแล้วก็ตาม
 
-**สาเหตุ:** ข้อความคำบรรยายงานไม่ได้ถูกส่งต่อไปยัง JD Agent ด้วย `context_mode="last_agent"` `resume_executor` เป็นผู้ประมวลผลเดียวที่เห็นข้อความต้นฉบับของผู้ใช้ ถ้า `RESUME_PARSER_INSTRUCTIONS` ไม่มีข้อความคำบรรยายงานในผลลัพธ์ JD Agent จะไม่มีคำบรรยายให้อ่าน วิเคราะห์ได้ MatchingAgent จึงไม่สามารถคำนวณคะแนนความเหมาะสม และ GapAnalyzer จะได้รับข้อมูลเข้าแบบไม่มีความหมาย
+**สาเหตุ:** ข้อความ JD ไม่ได้ถูกส่งต่อไปยัง JD Agent โดย `context_mode="last_agent"`, `resume_executor` เป็นตัวดำเนินการเพียงตัวเดียวที่เห็นข้อความต้นฉบับของผู้ใช้ หาก `RESUME_PARSER_INSTRUCTIONS` ไม่มีข้อความ JD ในผลลัพธ์ JD Agent ก็จะไม่มี JD ให้แยกวิเคราะห์ MatchingAgent จะคำนวณคะแนนความเหมาะสมไม่ได้ และ GapAnalyzer จะได้รับข้อมูลที่ไม่มีความหมาย
 
-**วิเคราะห์:**
+**การวินิจฉัย:**
 
-ในบันทึกเซิร์ฟเวอร์ ให้ค้นหาช่วง MatchingAgent หากมันมี:
+ค้นหา span ของ MatchingAgent ในบันทึกเซิร์ฟเวอร์ หากมีข้อความต่อไปนี้:
 ```
 Cannot compute a numeric fit score because no job description (JD) was provided
 ```
- การส่งผ่านขาดหายหรือมีปัญหา
+แสดงว่าการส่งต่อข้อมูลขาดหายหรือทำงานผิดพลาด
 
-**แก้ไข:** ยืนยันว่า `RESUME_PARSER_INSTRUCTIONS` ใน `main.py` มีส่วน `[JOB DESCRIPTION PASS-THROUGH]` และกฎ:
+**วิธีแก้ไข:** ตรวจสอบว่า `RESUME_PARSER_INSTRUCTIONS` ใน `main.py` มีส่วน `[JOB DESCRIPTION PASS-THROUGH]` และกฎนี้:
 ```
 The [JOB DESCRIPTION PASS-THROUGH] section MUST contain the FULL, UNMODIFIED JD text.
 ```
- และยืนยันว่า `JOB_DESCRIPTION_INSTRUCTIONS` มีส่วนกฎส่งต่อ `[PARSED RESUME PASS-THROUGH]` ด้วย:
+ตรวจสอบด้วยว่า `JOB_DESCRIPTION_INSTRUCTIONS` มีกฎ `[PARSED RESUME PASS-THROUGH]` สำหรับส่งต่อข้อมูล:
 ```
 Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.
 ```
- ถ้ากลุ่มคำสั่งใดเป็นแบบร่างจากตัวช่วยสร้างโครงร่าง ให้แทนที่ด้วยเวอร์ชันสมบูรณ์จาก [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)
+หากบล็อกคำสั่งใดเป็นเพียงโครงร่างจากตัวช่วยสร้าง scaffold ให้แทนที่ด้วยเวอร์ชันฉบับสมบูรณ์จาก [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### MatchingAgent แสดงข้อความ “ไม่สามารถคำนวณคะแนนความเหมาะสม - ไม่มีคำบรรยายงาน”
+### MatchingAgent แสดงข้อความ “Cannot compute fit score - no JD provided”
 
-นี่คือสาเหตุเดียวกับด้านบน MatchingAgent ได้รับผลลัพธ์จาก JD Agent แต่ส่วน `[PARSED RESUME PASS-THROUGH]` หายไปหรือว่างเปล่า จึงไม่สามารถเปรียบเทียบสองโปรไฟล์ได้ ยืนยัน:
-1. `JOB_DESCRIPTION_INSTRUCTIONS` รวมกฎส่งต่อ: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
-2. `MATCHING_AGENT_INSTRUCTIONS` บอกตัวแทนให้ค้นหาส่วน `[JD REQUIREMENTS]` และ `[PARSED RESUME PASS-THROUGH]`
+สาเหตุหลักเหมือนกับด้านบน MatchingAgent ได้รับผลลัพธ์จาก JD Agent แต่ไม่มีส่วน `[PARSED RESUME PASS-THROUGH]` หรือส่วนนั้นว่างเปล่า จึงเปรียบเทียบโปรไฟล์ทั้งสองไม่ได้ ตรวจสอบว่า:
+1. `JOB_DESCRIPTION_INSTRUCTIONS` มีกฎสำหรับส่งต่อข้อมูล: `Copy [PARSED RESUME] verbatim - the Matching Agent depends on it downstream.`
+2. `MATCHING_AGENT_INSTRUCTIONS` ระบุให้เอเจนต์ค้นหา `[JD REQUIREMENTS]` และส่วน `[PARSED RESUME PASS-THROUGH]` Replace both instruction blocks with the complete versions from
 
-แทนที่กลุ่มคำสั่งทั้งสองด้วยเวอร์ชันสมบูรณ์จาก [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)
+แทนที่บล็อกคำสั่งทั้งสองด้วยเวอร์ชันฉบับสมบูรณ์จาก [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py).
 
-### การตอบกลับปรากฏซ้ำสองครั้ง
+### คำตอบปรากฏซ้ำสองครั้ง
 
-**อาการ:** ผลลัพธ์ GapAnalyzer (หรือผลลัพธ์ของท่อทั้งหมด) ปรากฏซ้ำในคำตอบของ Agent Inspector
+**อาการ:** ผลลัพธ์จาก GapAnalyzer (หรือผลลัพธ์ของไปป์ไลน์ทั้งหมด) ปรากฏซ้ำสองครั้งในคำตอบจาก Agent Inspector
 
-**สาเหตุ:** `WorkflowBuilder` ใช้ตรรกะ OR สำหรับเส้นทางเข้า - ตัวดำเนินการถัดไปจะทำงานทันทีที่ **ผู้ใดผู้หนึ่ง** เสร็จสิ้น หาก `matching_executor` มีทางเข้า 2 ทาง (จาก `resume_executor` กับ `jd_executor`) มันจะทำงานสองครั้ง: ครั้งหนึ่งเมื่อ ResumeParser เสร็จ และอีกครั้งเมื่อ JD Agent เสร็จ GapAnalyzer ก็จะทำงานสองครั้งตามไปด้วย
+**สาเหตุ:** `WorkflowBuilder` ใช้ความหมายแบบ OR สำหรับขอบขาเข้า กล่าวคือ ตัวดำเนินการปลายทางจะเริ่มทำงานทันทีที่ **ตัวก่อนหน้าใด ๆ** ทำงานเสร็จ หาก `matching_executor` มีขอบขาเข้าสองเส้น (เส้นหนึ่งมาจาก `resume_executor` และอีกเส้นมาจาก `jd_executor`)ระบบจะเริ่มทำงานสองครั้ง: ครั้งแรกเมื่อ ResumeParser ทำงานเสร็จ และอีกครั้งเมื่อ JD Agent ทำงานเสร็จ จากนั้น GapAnalyzer ก็จะทำงานสองครั้งเช่นกัน
 
-**แก้ไข:** ให้แน่ใจว่าแผนภูมิ `WorkflowBuilder` เป็นท่อที่ทำงานตามลำดับอย่างเคร่งครัดโดยไม่มีการผสานสายเข้า:
+**วิธีแก้ไข:** ตรวจสอบให้แน่ใจว่า `WorkflowBuilder` กราฟเป็นไปป์ไลน์แบบลำดับต่อเนื่องอย่างเคร่งครัด โดยไม่มี fan-in:
 
 ```python
 workflow_agent = (
     WorkflowBuilder(start_executor=resume_executor, output_executors=[gap_executor])
     .add_edge(resume_executor, jd_executor)
-    .add_edge(jd_executor, matching_executor)    # ไม่ใช่จาก resume_executor
+    .add_edge(jd_executor, matching_executor)    # NOT from resume_executor
     .add_edge(matching_executor, gap_executor)
     .build().as_agent()
 )
 ```
 
-หากมีบรรทัด `.add_edge(resume_executor, matching_executor)` ที่ไม่จำเป็น ให้ลบออก กฎส่งต่อ `[PARSED RESUME PASS-THROUGH]` ในผลลัพธ์ JD Agent ให้ MatchingAgent เข้าถึงเรซูเม่อยู่แล้ว
+หากมีบรรทัด `.add_edge(resume_executor, matching_executor)` ที่เกินมา ให้ลบออก การ `[PARSED RESUME PASS-THROUGH]` ส่งต่อข้อมูลในผลลัพธ์ของ JD Agent ทำให้ MatchingAgent เข้าถึงเรซูเม่ได้อยู่แล้ว
 
 ---
 
-## ปัญหาสภาพแวดล้อมและการตั้งค่า
+## ปัญหาด้านสภาพแวดล้อมและการกำหนดค่า
 
-### ค่าที่ขาดหรือผิดในไฟล์ `.env`
+### ค่า `.env` ที่ขาดหายหรือไม่ถูกต้อง
 
-ไฟล์ `.env` ต้องอยู่ในไดเรกทอรี `PersonalCareerCopilot/` (ระดับเดียวกับ `main.py`):
+ไฟล์ `.env` ต้องอยู่ในไดเรกทอรี `PersonalCareerCopilot/` เดียวกัน (ระดับเดียวกับ `main.py`):
 
 ```
 PersonalCareerCopilot/
@@ -73,7 +73,7 @@ PersonalCareerCopilot/
 └── requirements.txt
 ```
 
-เนื้อหา `.env` ที่คาดหวัง:
+เนื้อหาที่คาดไว้: `.env` เนื้อหา:
 
 **เส้นทาง A - Foundry บนคลาวด์:**
 
@@ -89,34 +89,34 @@ FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-> ทั้งสองเส้นทางใช้ `FOUNDRY_PROJECT_ENDPOINT` แต่ค่าจะแตกต่างกัน: คลาวด์ใช้ endpoint Foundry แบบ `https://` ส่วนท้องถิ่นใช้ `http://localhost:5273/v1` รัน `foundry model list` เพื่อตรวจสอบนามแฝงโมเดลที่ถูกต้องสำหรับเส้นทาง B
+> ทั้งสองเส้นทางใช้ `FOUNDRY_PROJECT_ENDPOINT`ค่าจะแตกต่างกัน: คลาวด์ใช้ปลายทาง `https://` ของ Foundry ส่วนภายในเครื่องใช้ `http://localhost:5273/v1`เรียกใช้ `foundry model list` เพื่อยืนยันชื่อแทนของโมเดลที่แน่นอนสำหรับเส้นทาง B
 
-> **การหา `FOUNDRY_PROJECT_ENDPOINT` ของคุณ:** 
-- เปิดแถบเครื่องมือ **Foundry Toolkit** ใน VS Code → คลิกขวาที่โปรเจกต์ของคุณ → **Copy Project Endpoint** 
-- หรือไปที่ [Azure Portal](https://portal.azure.com) → โปรเจกต์ Foundry ของคุณ → **ภาพรวม** → **Project endpoint**
+> **ค้นหา `FOUNDRY_PROJECT_ENDPOINT`:** 
+- เปิดแถบด้านข้าง **Foundry Toolkit** ใน VS Code → คลิกขวาที่โปรเจกต์ของคุณ → **คัดลอก Project Endpoint**. 
+- หรือไปที่ [Azure Portal](https://portal.azure.com) → โปรเจกต์ Foundry ของคุณ → **ภาพรวม** → **Project endpoint**.
 
-> **การหา `AZURE_AI_MODEL_DEPLOYMENT_NAME` ของคุณ:** ในแถบ Foundry Toolkit ขยายโปรเจกต์ → **Models** → หาชื่อโมเดลที่เผยแพร่ (เช่น `gpt-4.1-mini`)
+> **ค้นหา `AZURE_AI_MODEL_DEPLOYMENT_NAME`:** ในแถบด้านข้าง Foundry Toolkit ให้ขยายโปรเจกต์ของคุณ → **โมเดล** → ค้นหาชื่อโมเดลที่คุณนำไปใช้งาน (เช่น `gpt-4.1-mini`).
 
-### ลำดับความสำคัญของตัวแปร Env
+### ลำดับความสำคัญของตัวแปรสภาพแวดล้อม
 
-`main.py` ใช้ `load_dotenv(override=True)` หมายความว่า:
+`main.py` ใช้ `load_dotenv(override=True)`ซึ่งหมายความว่า:
 
-| ความสำคัญ | แหล่งที่มา | ชนะเมื่อทั้งสองตั้งค่า? |
+| ลำดับความสำคัญ | แหล่งที่มา | ใช้ค่านี้เมื่อกำหนดทั้งสองค่าไว้หรือไม่ |
 |----------|--------|------------------------|
-| 1 (สูงสุด) | ไฟล์ `.env` | ใช่ |
-| 2 | ตัวแปรแวดล้อมใน shell / container | ใช้เมื่อคีย์เดียวกันไม่มีใน `.env` |
+| 1 (สูงสุด) | `.env` ไฟล์ | ใช่ |
+| 2 | เชลล์ / ตัวแปรสภาพแวดล้อมของคอนเทนเนอร์ | ใช้เมื่อไม่มีคีย์เดียวกันใน `.env` |
 
-ในการพัฒนาเครื่องท้องถิ่น `.env` เป็นแหล่งข้อมูลหลัก (แก้ไข `.env` ก็มีผลทันที) ในการใช้งานแบบโฮสต์ Foundry จะฉีดตัวแปรแวดล้อมบนระดับ container; เนื่องจาก `.env` ไม่ได้รวมอยู่ในอิมเมจที่เผยแพร่สำหรับการตั้งค่าห้องทดลองนี้ ค่าที่ฉีดเข้า container จึงถูกใช้งาน
+ในการพัฒนาในเครื่อง วิธีนี้ทำให้ `.env` เป็นแหล่งข้อมูลหลักที่เชื่อถือได้ (การแก้ไข `.env` มีผลกับการเรียกใช้ทันที). ในการนำไปใช้งานบนโฮสต์ Foundry จะกำหนดตัวแปรสภาพแวดล้อมที่ระดับคอนเทนเนอร์ เนื่องจาก `.env` ไม่ได้เป็นส่วนหนึ่งของอิมเมจที่นำไปใช้งานสำหรับการตั้งค่าแล็บนี้ จึงใช้ค่าที่กำหนดในคอนเทนเนอร์
 
 ---
 
 ## ความเข้ากันได้ของเวอร์ชัน
 
-### ตารางเวอร์ชันของแพ็กเกจ
+### ตารางเวอร์ชันแพ็กเกจ
 
-เวิร์กโฟลว์หลายตัวแทนต้องการเวอร์ชันแพ็กเกจเฉพาะ การใช้เวอร์ชันผิดจะทำให้เกิดข้อผิดพลาดขณะรันไทม์
+เวิร์กโฟลว์แบบหลายเอเจนต์ต้องใช้เวอร์ชันแพ็กเกจเฉพาะ หากเวอร์ชันไม่ตรงกันจะทำให้เกิดข้อผิดพลาดขณะรันไทม์
 
-| แพ็กเกจ | เวอร์ชันที่ต้องการ | คำสั่งตรวจสอบ |
+| แพ็กเกจ | เวอร์ชันที่ต้องใช้ | คำสั่งตรวจสอบ |
 |---------|-----------------|---------------|
 | `agent-framework-foundry` | ล่าสุด | `pip show agent-framework-foundry` |
 | `agent-framework-foundry-hosting` | ล่าสุด | `pip show agent-framework-foundry-hosting` |
@@ -124,19 +124,19 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 | `debugpy` | ล่าสุด | `pip show debugpy` |
 | Python | 3.12+ | `python --version` |
 
-### ข้อผิดพลาดเวอร์ชันทั่วไป
+### ข้อผิดพลาดเกี่ยวกับเวอร์ชันที่พบบ่อย
 
 **`ImportError: cannot import name 'WorkflowBuilder' from 'agent_framework'`**
 
 ```powershell
-# แก้ไข: ติดตั้ง agent-framework-foundry ใหม่
+# Fix: reinstall agent-framework-foundry
 pip install agent-framework-foundry agent-framework-foundry-hosting
 ```
 
 **`AttributeError: module 'mcp.client' has no attribute 'streamable_http'`**
 
 ```powershell
-# แก้ไข: อัปเกรดแพ็กเกจ mcp
+# Fix: upgrade mcp package
 pip install mcp --upgrade
 ```
 
@@ -146,7 +146,7 @@ pip install mcp --upgrade
 pip list | Select-String "agent-framework|mcp|debugpy"
 ```
 
-ผลลัพธ์ที่คาดหวัง:
+ผลลัพธ์ที่คาดไว้:
 
 ```
 agent-framework-foundry          x.x.x
@@ -157,134 +157,134 @@ mcp                              x.x.x
 
 ---
 
-## ปัญหาการนำไปใช้
+## ปัญหาการนำไปใช้งาน
 
-### Container ไม่สามารถเริ่มหลังจากนำไปใช้
+### คอนเทนเนอร์เริ่มทำงานไม่สำเร็จหลังการนำไปใช้งาน
 
-1. **ตรวจสอบบันทึก container:**
-   - เปิดแถบเครื่องมือ **Foundry Toolkit** → ขยาย **Hosted Agents (Preview)** → คลิกตัวแทนของคุณ → ขยายเวอร์ชัน → **รายละเอียด container** → **บันทึก**
-   - มองหาสต็อกเทรซ Python หรือข้อผิดพลาดโมดูลที่ขาด
+1. **ตรวจสอบบันทึกของคอนเทนเนอร์:**
+   - เปิดแถบด้านข้าง **Foundry Toolkit** ใต้โปรเจกต์ของคุณ ให้คลิก **Agents** → **แท็บ** Hosted Agent → คลิกเอเจนต์ของคุณ ตรวจสอบ **สถานะ** ในแท็บ **รายละเอียด** จากนั้นเปิดแท็บ **Playground** และใช้แท็บ **บันทึก** ในแผง **รายละเอียดเซสชัน** เพื่อดูผลลัพธ์ของคอนเทนเนอร์
+   - ค้นหาร่องรอยสแตกของ Python หรือข้อผิดพลาดเกี่ยวกับโมดูลที่ขาดหายไป
 
-2. **ความล้มเหลวในการเริ่ม container ที่พบบ่อย:**
+2. **สาเหตุที่พบบ่อยเมื่อคอนเทนเนอร์เริ่มทำงานไม่สำเร็จ:**
 
-   | ข้อผิดพลาดในบันทึก | สาเหตุ | วิธีแก้ |
+   | ข้อผิดพลาดในบันทึก | สาเหตุ | วิธีแก้ไข |
    |--------------|-------|-----|
-   | `ModuleNotFoundError` | ขาดแพ็กเกจใน `requirements.txt` | เพิ่มแพ็กเกจและนำไปใช้ใหม่ |
-   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | ตัวแปร env ใน `agent.yaml` หรือ `.env` ไม่ตั้งค่า | แก้ไขใน `agent.yaml` → ส่วน `environment_variables` (แบบโฮสต์) หรือ `.env` (แบบท้องถิ่น) |
-   | `azure.identity.CredentialUnavailableError` | ยังไม่ได้กำหนด Managed Identity | Foundry ตั้งค่านี้อัตโนมัติ - ตรวจสอบว่าคุณนำไปใช้ผ่านส่วนขยาย |
-   | `OSError: port 8088 already in use` | Dockerfile เปิดพอร์ตผิดหรือปัญหาพอร์ตซ้ำซ้อน | ตรวจสอบ `EXPOSE 8088` ใน Dockerfile และ `CMD ["python", "main.py"]` |
-   | Container ออกด้วยโค้ด 1 | ข้อยกเว้นไม่ถูกจัดการใน `main()` | ทดสอบในเครื่องก่อน ([โมดูล 5](05-test-locally.md)) เพื่อตรวจจับข้อผิดพลาดก่อนนำไปใช้ |
+   | `ModuleNotFoundError` | `requirements.txt` ไม่มีแพ็กเกจ | เพิ่มแพ็กเกจแล้วนำไปใช้งานอีกครั้ง |
+   | `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` | `agent.yaml` หรือ `.env` ไม่ได้ตั้งค่าตัวแปรสภาพแวดล้อม | อัปเดตส่วน `agent.yaml` → `environment_variables` ให้ถูกต้อง (บนโฮสต์) หรือ `.env` (ในเครื่อง) |
+   | `azure.identity.CredentialUnavailableError` | ไม่ได้กำหนดค่า Managed Identity | Foundry ตั้งค่านี้ให้อัตโนมัติ โปรดตรวจสอบว่าคุณกำลังนำไปใช้งานผ่านส่วนขยาย |
+   | `OSError: port 8088 already in use` | Dockerfile ระบุพอร์ตผิดหรือพอร์ตขัดแย้งกัน | ตรวจสอบ `EXPOSE 8088` ใน Dockerfile และ `CMD ["python", "main.py"]` |
+   | คอนเทนเนอร์ปิดทำงานด้วยรหัส 1 | มีข้อยกเว้นที่ไม่ได้จัดการใน `main()` | ทดสอบในเครื่องก่อน ([โมดูล 5](05-test-locally.md)) เพื่อค้นหาข้อผิดพลาดก่อนนำไปใช้งาน |
 
-3. **นำไปใช้ใหม่หลังแก้ไข:**
-   - กด `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → เลือกตัวแทนเดิม → นำไปใช้เวอร์ชันใหม่
+3. **นำไปใช้งานอีกครั้งหลังแก้ไขแล้ว:**
+   - `Ctrl+Shift+P` → **Foundry Toolkit: นำ Hosted Agent ไปใช้งาน** → เลือกเอเจนต์ตัวเดิม → นำเวอร์ชันใหม่ไปใช้งาน
 
-### ใช้เวลานำไปใช้นานเกินไป
+### การนำไปใช้งานใช้เวลานานเกินไป
 
-Container ตัวแทนหลายตัวใช้เวลานานกว่าจะเริ่มเพราะสร้างอินสแตนซ์ตัวแทน 4 ตัวเมื่อเริ่มต้น เวลาปกติ:
+คอนเทนเนอร์แบบหลายเอเจนต์ใช้เวลาเริ่มต้นนานกว่า เพราะสร้างอินสแตนซ์เอเจนต์ 4 ตัวเมื่อเริ่มทำงาน เวลาเริ่มต้นปกติ:
 
-| ขั้นตอน | ระยะเวลาคาดหวัง |
+| ขั้นตอน | ระยะเวลาที่คาดไว้ |
 |-------|------------------|
-| สร้างอิมเมจ container | 1-3 นาที |
-| ส่งอิมเมจไปยัง ACR | 30-60 วินาที |
-| เริ่ม container (ตัวแทนเดี่ยว) | 15-30 วินาที |
-| เริ่ม container (หลายตัวแทน) | 30-120 วินาที |
-| ตัวแทนพร้อมใช้งานใน Playground | 1-2 นาทีหลังจากสถานะ "Started" |
+| สร้างอิมเมจคอนเทนเนอร์ | 1-3 นาที |
+| พุชอิมเมจไปยัง ACR | 30-60 วินาที |
+| เริ่มคอนเทนเนอร์ (เอเจนต์เดียว) | 15-30 วินาที |
+| เริ่มคอนเทนเนอร์ (หลายเอเจนต์) | 30-120 วินาที |
+| เอเจนต์พร้อมใช้งานใน Playground | 1-2 นาทีหลังจากสถานะเป็น "Started" |
 
-> หากสถานะ "Pending" ค้างนานเกิน 5 นาที ให้ตรวจสอบบันทึก container สำหรับข้อผิดพลาด
+> หากสถานะ "Pending" ยังคงอยู่เกิน 5 นาที ให้ตรวจสอบบันทึกของคอนเทนเนอร์ว่ามีข้อผิดพลาดหรือไม่
 
 ---
 
-## ปัญหา RBAC และสิทธิ์อนุญาต
+## ปัญหา RBAC และสิทธิ์การเข้าถึง
 
 ### `403 Forbidden` หรือ `AuthorizationFailed`
 
-คุณต้องมีบทบาท **[Foundry User](https://aka.ms/foundry-ext-project-role)** ในโปรเจกต์ Foundry ของคุณ (ชื่อเดิมคือ **Azure AI User** - รหัสบทบาทไม่เปลี่ยน):
+คุณต้องมีบทบาท **[Foundry User](https://aka.ms/foundry-ext-project-role)** ในโปรเจกต์ Foundry ของคุณ (ก่อนหน้านี้มีชื่อว่า **Azure AI User** โดย ID ของบทบาทยังคงเดิม):
 
-1. ไปที่ [Azure Portal](https://portal.azure.com) → ทรัพยากรโปรเจกต์ Foundry ของคุณ
-2. คลิก **Access control (IAM)** → **Role assignments**
-3. ค้นหาชื่อของคุณ → ยืนยันมี **Foundry User** (หรือป้ายชื่อเก่า **Azure AI User**)
-4. หากหายไป: **เพิ่ม** → **Add role assignment** → ค้นหา **Foundry User** → กำหนดให้บัญชีของคุณ
+1. ไปที่ [Azure Portal](https://portal.azure.com) → ทรัพยากรโปรเจกต์ **Foundry** ของคุณ
+2. คลิก **การควบคุมการเข้าถึง (IAM)** → **การกำหนดบทบาท**.
+3. ค้นหาชื่อของคุณ → ยืนยันว่า **Foundry User** (หรือชื่อเดิม **Azure AI User**) ปรากฏอยู่ในรายการ
+4. หากไม่มี: **เพิ่ม** → **การกำหนดบทบาท** → ค้นหา **Foundry User** → กำหนดให้กับบัญชีของคุณ
 
-ดูเอกสาร [RBAC สำหรับ Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) สำหรับรายละเอียด
+ดูเอกสารประกอบ [RBAC สำหรับ Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) เพื่อดูรายละเอียด
 
-### ไม่สามารถเข้าถึงการนำโมเดลไปใช้
+### ไม่สามารถเข้าถึงการนำโมเดลไปใช้งานได้
 
-หากตัวแทนรายงานข้อผิดพลาดเกี่ยวกับโมเดล:
+หากเอเจนต์แสดงข้อผิดพลาดเกี่ยวกับโมเดล:
 
-1. ตรวจสอบว่าโมเดลถูกนำไปใช้แล้ว: ขยายโปรเจกต์ในแถบ Foundry → **Models** → ตรวจสอบ `gpt-4.1-mini` (หรือโมเดลของคุณ) ว่ามีสถานะ **Succeeded**
-2. ตรวจสอบชื่อการนำไปใช้ตรงกัน: เปรียบเทียบ `AZURE_AI_MODEL_DEPLOYMENT_NAME` ใน `.env` (หรือ `agent.yaml`) กับชื่อจริงในแถบ
-3. หากการนำไปใช้หมดอายุ (ระดับฟรี): นำไปใช้ใหม่จาก [Model Catalog](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog**)
+1. ตรวจสอบว่าได้นำโมเดลไปใช้งานแล้ว: แถบด้านข้าง Foundry → ขยายโปรเจกต์ → **โมเดล** → ตรวจสอบว่ามี `gpt-4.1-mini` (หรือโมเดลของคุณ) ที่มีสถานะ **สำเร็จ**.
+2. ตรวจสอบว่าชื่อการนำไปใช้งานตรงกัน: เปรียบเทียบ `AZURE_AI_MODEL_DEPLOYMENT_NAME` ใน `.env` (หรือ `agent.yaml`) กับชื่อการนำไปใช้งานจริงในแถบด้านข้าง
+3. หากการนำไปใช้งานหมดอายุ (ระดับฟรี): ให้นำไปใช้งานอีกครั้งจาก [แค็ตตาล็อกโมเดล](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) (`Ctrl+Shift+P` → **Foundry Toolkit: เปิดแค็ตตาล็อกโมเดล**).
 
 ---
 
-## ปัญหา Foundry Local (เส้นทาง B)
+## ปัญหาเกี่ยวกับ Foundry Local (เส้นทาง B)
 
 ### บริการ Foundry Local ไม่ทำงาน
 
 ```powershell
-# ตรวจสอบสถานะ
+# Check status
 foundry local status
 
-# เริ่มบริการหากบริการถูกหยุดอยู่
+# Start the service if it is stopped
 foundry local start
 ```
 
-| อาการ | สาเหตุ | วิธีแก้ |
+| อาการ | สาเหตุ | วิธีแก้ไข |
 |---------|-------|-----|
-| ตรวจสอบสุขภาพรีเทิร์น `503` | บริการยังไม่เริ่ม | รัน `foundry local start` หรือคลิก **Start** ในแถบ Foundry Toolkit |
-| ตรวจสอบสุขภาพหมดเวลารอ | โมเดลกำลังโหลด | รอ 30–60 วินาทีหลังเริ่ม; โมเดลใหญ่จะช้ากว่า |
-| `StatusCode: 404` บน `/v1/health` | พอร์ตไม่ถูกต้อง | ค่าเริ่มต้นคือ `5273` ตรวจสอบพอร์ตจริงด้วย `foundry local status` |
-| ทรัพยากรไม่พอ | Foundry Local ต้องการ RAM ว่างประมาณ 4 GB | ปิดแอปอื่น ๆ |
-| ดาวน์โหลดโมเดลล้มเหลว | พื้นที่ดิสก์น้อย | โมเดลมีขนาด 2–8 GB เคลียร์พื้นที่แล้วรัน `foundry model pull <name>` |
+| การตรวจสอบสถานะส่งคืนค่า `503` | ยังไม่ได้เริ่มบริการ | `foundry local start` หรือคลิก **เริ่ม** ในแถบด้านข้าง Foundry Toolkit |
+| การตรวจสอบสถานะหมดเวลา | โมเดลยังโหลดไม่เสร็จ | รอ 30–60 วินาทีหลังเริ่มทำงาน โมเดลขนาดใหญ่จะใช้เวลานานกว่า |
+| `StatusCode: 404` บน `/v1/health` | พอร์ตไม่ถูกต้อง | ค่าเริ่มต้นคือ `5273`. ตรวจสอบ `foundry local status` เพื่อดูพอร์ตจริง |
+| ทรัพยากรไม่เพียงพอ | Foundry Local ต้องมี ~RAM ว่าง 4 GB | ปิดแอปพลิเคชันอื่น |
+| ดาวน์โหลดโมเดลไม่สำเร็จ | พื้นที่ดิสก์เหลือน้อย | โมเดลมีขนาด 2–8 GB เพิ่มพื้นที่ว่าง แล้ว `foundry model pull <name>` |
 
 ### ชื่อโมเดลไม่ตรงกัน
 
 ```powershell
-# แสดงรายการโมเดลที่ดาวน์โหลดและนามแฝงที่แน่นอนของพวกเขา
+# List downloaded models and their exact aliases
 foundry model list
 ```
 
-ตั้งค่า `AZURE_AI_MODEL_DEPLOYMENT_NAME` ใน `.env` เป็นนามแฝงที่แสดงเป๊ะ (เช่น `phi-4-mini` ไม่ใช่ `Phi-4-mini`)
+กำหนด `AZURE_AI_MODEL_DEPLOYMENT_NAME` ใน `.env` ให้ตรงกับชื่อแทนที่แสดงทุกประการ (เช่น `phi-4-mini`, ไม่ใช่ `Phi-4-mini`).
 
-### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` เมื่อรันท้องถิ่น (เส้นทาง B)
+### `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` เมื่อเรียกใช้ในเครื่อง (เส้นทาง B)
 
-`main.py` ของห้องทดลองใช้ `os.environ["FOUNDRY_PROJECT_ENDPOINT"]` Foundry Local ต้องการตัวแปรนี้ชี้ไปยังบริการท้องถิ่น - **ไม่ใช่** `AZURE_AI_PROJECT_ENDPOINT` ตรวจสอบว่า `.env` ของคุณมี:
+แล็บนี้ `main.py` ใช้ `os.environ["FOUNDRY_PROJECT_ENDPOINT"]`. Foundry Local ต้องใช้ตัวแปรนี้เพื่อชี้ไปยังบริการในเครื่อง **ไม่ใช่** `AZURE_AI_PROJECT_ENDPOINT`. ตรวจสอบว่า `.env` มีเนื้อหาดังนี้:
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=http://localhost:5273/v1
 AZURE_AI_MODEL_DEPLOYMENT_NAME=phi-4-mini
 ```
 
-### เครื่องมือ MCP ยังส่งคำขอออก (เส้นทาง B)
+### เครื่องมือ MCP ยังคงเรียกบริการภายนอก (เส้นทาง B)
 
-นี่เป็นเรื่องปกติ เครื่องมือ `search_microsoft_learn_for_plan` ดึงข้อมูลทรัพยากรการเรียนรู้จาก `https://learn.microsoft.com/api/mcp` **มีเพียงการค้นหาชื่อทักษะ** เท่านั้นที่ส่งทางเครือข่าย - ข้อความเรซูเม่และคำบรรยายงานถูกประมวลผลทั้งหมดในอุปกรณ์ของคุณและไม่ถูกส่งออก หากต้องการทำงานแบบออฟไลน์เต็มรูปแบบ ให้เพิ่มการจับข้อผิดพลาด `try/except` ในเครื่องมือเพื่อคืนค่า URL `learn.microsoft.com` คงที่เมื่อไม่สามารถเข้าถึง endpoint ได้
+เป็นพฤติกรรมที่คาดไว้ เครื่องมือ `search_microsoft_learn_for_plan` จะดึงแหล่งข้อมูลการเรียนรู้จาก `https://learn.microsoft.com/api/mcp`. **มีเพียงคำค้นหาชื่อทักษะเท่านั้น** ที่ส่งผ่านเครือข่าย ส่วนข้อความเรซูเม่และ JD จะได้รับการประมวลผลทั้งหมดบนอุปกรณ์ของคุณและไม่ถูกส่งออกไป หากจำเป็นต้องทำงานแบบออฟไลน์อย่างสมบูรณ์ ให้เพิ่มทางเลือก `try/except` สำรองในเครื่องมือ ซึ่งส่งคืน `learn.microsoft.com` URL แบบคงที่เมื่อไม่สามารถเข้าถึงปลายทางได้
 
 ---
 
-## การขอความช่วยเหลือ
+## ขอความช่วยเหลือ
 
-หากคุณติดขัดหลังจากลองแก้ไขด้านบน:
+หากลองวิธีแก้ไขข้างต้นแล้วยังติดปัญหา:
 
-1. **ตรวจสอบบันทึกเซิร์ฟเวอร์** - ข้อผิดพลาดส่วนใหญ่จะแสดงสแตกเทรซ Python ในเทอร์มินัล อ่านรายละเอียดการเรียกซ้ำทั้งหมด
-2. **ค้นหาข้อความผิดพลาด** - คัดลอกข้อความข้อผิดพลาดแล้วค้นหาใน [Microsoft Q&A สำหรับ Azure AI](https://learn.microsoft.com/answers/tags/azure-ai-services)
-3. **เปิดประเด็นใหม่** - แจ้งปัญหาใน [ที่เก็บเวิร์กช็อป](https://github.com/ShivamGoyal03/ai-toolkit-hosted-agents-workshop/issues) พร้อม:
-   - ข้อความข้อผิดพลาดหรือภาพหน้าจอ
+1. **ตรวจสอบบันทึกของเซิร์ฟเวอร์** - ข้อผิดพลาดส่วนใหญ่จะแสดงร่องรอยสแตกของ Python ในเทอร์มินัล อ่าน traceback ทั้งหมด
+2. **ค้นหาข้อความแสดงข้อผิดพลาด** - คัดลอกข้อความข้อผิดพลาดแล้วค้นหาใน [Microsoft Q&A สำหรับ Foundry Agent Service](https://learn.microsoft.com/answers/tags/1581/foundry-agent-service).
+3. **เปิดปัญหาใหม่** - แจ้งปัญหาใน [ที่เก็บโค้ดของเวิร์กช็อป](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) พร้อมข้อมูลต่อไปนี้:
+   - ข้อความแสดงข้อผิดพลาดหรือภาพหน้าจอ
    - เวอร์ชันแพ็กเกจของคุณ (`pip list | Select-String "agent-framework"`)
    - เวอร์ชัน Python ของคุณ (`python --version`)
-   - ระบุว่าปัญหาเป็นในเครื่องหรือหลังนำไปใช้
+   - ปัญหาเกิดในเครื่องหรือหลังการนำไปใช้งาน
 
 ---
 
 ### จุดตรวจสอบ
 
-- [ ] คุณรู้วิธีตรวจสอบและแก้ไขปัญหาการตั้งค่า `.env`
-- [ ] คุณสามารถยืนยันเวอร์ชันแพ็กเกจว่าตรงกับตารางที่ต้องการ
-- [ ] คุณรู้วิธีตรวจสอบบันทึก container สำหรับความล้มเหลวของการนำไปใช้
-- [ ] คุณสามารถยืนยันบทบาท RBAC ใน Azure Portal
+- [ ] คุณทราบวิธีตรวจสอบและแก้ไขปัญหา `.env` เกี่ยวกับการกำหนดค่าแล้ว
+- [ ] คุณตรวจสอบได้ว่าเวอร์ชันแพ็กเกจตรงกับตารางเวอร์ชันที่กำหนด
+- [ ] คุณทราบวิธีตรวจสอบบันทึกของคอนเทนเนอร์เมื่อการนำไปใช้งานล้มเหลว
+- [ ] คุณตรวจสอบบทบาท RBAC ใน Azure Portal ได้
 
 ---
 
-**ก่อนหน้า:** [07 - ตรวจสอบใน Playground](07-verify-in-playground.md) · **ถัดไป:** [09 - สรุป →](09-summary.md) · **หน้าแรก:** [Lab 02 README](../README.md) · [หน้าแรกของเวิร์กช็อป](../../../README.md)
+**ก่อนหน้า:** [07 - ตรวจสอบใน Playground](07-verify-in-playground.md) · **ถัดไป:** [09 - สรุป →](09-summary.md) · **หน้าแรก:** [ไฟล์ README ของ Lab 02](../README.md) · [หน้าแรกของเวิร์กช็อป](../../../README.md)
 
 ---
 

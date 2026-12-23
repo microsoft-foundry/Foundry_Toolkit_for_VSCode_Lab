@@ -1,52 +1,52 @@
-# Modul 7 - Rumusan & Langkah Seterusnya
+# Modul 7 - Ringkasan & Langkah Seterusnya
 
-⏱️ ~5 minit
+⏱️ ~5 min
 
-**Tahniah!** Anda telah membina, menguji, dan (jika pada Laluan A) melancarkan ejen AI yang dihoskan menggunakan Microsoft Foundry dan Foundry Toolkit untuk VS Code.
+**Tahniah!** Anda telah membina, menguji dan (jika dalam Laluan A) melancarkan ejen AI terhos menggunakan Microsoft Foundry dan Foundry Toolkit untuk VS Code.
 
 ---
 
-## Apa yang anda bina
+## Perkara yang anda bina
 
-Ejen **"Terangkan Seolah-olah Saya Eksekutif"** yang:
+Ejen **"Terangkan Seolah-olah Saya Seorang Eksekutif"** yang:
 - Menerima laporan insiden teknikal atau kemas kini operasi melalui HTTP (`POST /responses`)
-- Menterjemahkannya ke dalam rumusan eksekutif bahasa mudah
-- Mengikuti format output yang berstruktur (Apa yang berlaku / Impak perniagaan / Langkah seterusnya)
-- Menolak permintaan di luar topik dan percubaan suntikan arahan
-- Beroperasi sebagai ejen yang dihoskan dalam kontena di Microsoft Foundry Agent Service
+- Menterjemahkannya kepada ringkasan eksekutif dalam bahasa mudah
+- Mengikuti format output berstruktur (Perkara yang berlaku / Kesan terhadap perniagaan / Langkah seterusnya)
+- Menolak permintaan di luar topik dan percubaan suntikan prompt
+- Berjalan sebagai ejen terhos berbekas dalam Microsoft Foundry Agent Service
 
 ---
 
-## Konsep penting yang dipelajari
+## Konsep utama yang dipelajari
 
-| Konsep | Apa yang anda amalkan |
+| Konsep | Perkara yang anda praktikkan |
 |---------|-------------------|
-| **Arkitek Rangka Kerja Ejen** | Saluran `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Kitaran hidup Ejen Di hoskan** | Rangka → Konfigurasi → Uji secara tempatan → Lancar → Sahkan di awan |
-| **Kejuruteraan arahan sistem** | Peranan, audiens, format output, peraturan, batasan keselamatan, dan contoh |
-| **Perbezaan tempatan vs. dihoskan** | Identiti (kredensial peribadi vs. identiti terurus), titik akhir, laluan rangkaian |
-| **Sempadan keselamatan** | Pertahanan suntikan arahan, pematuhan peranan, pengendalian rapi kes tepi |
-| **Aliran kerja Foundry Toolkit** | Penciptaan projek, pelancaran model, rangka ejen, Pemeriksa Ejen, lancar satu klik |
+| **Seni bina Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` saluran paip |
+| **Kitar hayat Ejen Terhos** | Rangka → Konfigurasikan → Uji secara setempat → Sebarkan → Sahkan dalam awan |
+| **Kejuruteraan prompt sistem** | Peranan, khalayak, format output, peraturan, kekangan keselamatan dan contoh |
+| **Perbezaan setempat dengan terhos** | Identiti (kelayakan peribadi berbanding identiti terurus), titik akhir, laluan rangkaian |
+| **Sempadan keselamatan** | Pertahanan terhadap suntikan prompt, pematuhan peranan dan pengendalian kes pinggir secara berhemah |
+| **Aliran kerja Foundry Toolkit** | Penciptaan projek, penggunaan model, rangka ejen, Agent Inspector, penyebaran dengan satu klik |
 
 ---
 
-## Apa yang anda selesaikan
+## Perkara yang telah anda selesaikan
 
 ### Laluan A (Langganan Foundry)
 
-- [x] Menyediakan Foundry Toolkit dan mencipta projek Foundry dengan model yang dilancarkan
-- [x] Merangka ejen yang dihoskan dengan struktur projek auto-dihasilkan
+- [x] Menyediakan Foundry Toolkit dan mencipta projek Foundry dengan model yang telah digunakan
+- [x] Membina rangka ejen terhos dengan struktur projek yang dijana secara automatik
 - [x] Menulis arahan ejen berstruktur dengan peraturan keselamatan
-- [x] Menguji secara tempatan dengan 3 senario fungsian (Pemeriksa Ejen)
-- [x] Melancarkan ke Foundry Agent Service (dalam kontena)
-- [x] Mengesahkan di taman permainan awan dengan 4 ujian kes tepi/keselamatan
+- [x] Menguji secara setempat dengan 3 senario berfungsi (Agent Inspector)
+- [x] Menyebarkan ke Foundry Agent Service (berbekas)
+- [x] Mengesahkan dalam taman permainan awan dengan 4 ujian keselamatan/kes pinggir
 
-### Laluan B (Foundry Tempatan)
+### Laluan B (Foundry Local)
 
-- [x] Menyediakan Foundry Toolkit dengan titik akhir model tempatan
-- [x] Merangka projek ejen yang dihoskan
+- [x] Menyediakan Foundry Toolkit dengan titik akhir model setempat
+- [x] Membina rangka projek ejen terhos
 - [x] Menulis arahan ejen berstruktur dengan peraturan keselamatan
-- [x] Menguji secara tempatan dengan 3 senario fungsian
+- [x] Menguji secara setempat dengan 3 senario berfungsi
 - [x] Mengesahkan tingkah laku ejen tanpa memerlukan sumber awan
 
 ---
@@ -57,28 +57,28 @@ Ejen **"Terangkan Seolah-olah Saya Eksekutif"** yang:
 
 | Sumber | Penerangan |
 |----------|-------------|
-| **[Lab 02 - Orkestrasi Multi-Ejen](../../lab02-multi-agent/docs/README.md)** | Membina aliran kerja 4-ejen (Resume → Penilai Kesesuaian Kerja) dengan corak orkestrasi |
-| **[Tambah alat ke ejen anda](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Sambungkan API, pangkalan data, atau fungsi tersuai melalui Katalog Alat |
-| **[Tambah pengetahuan (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Mentapkan ejen anda dengan dokumen, stor vektor, atau carian Bing |
-| **[Dokumentasi Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Rujukan platform lengkap |
-| **[Rujukan SDK Rangka Kerja Ejen](https://learn.microsoft.com/agent-framework/)** | Dokumen API untuk pakej `agent-framework` |
-| **[Foundry Toolkit - Apa Yang Baru](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Nota pelepasan sambungan dan log perubahan |
+| **[Makmal 02 - Orkestrasi Berbilang Ejen](../../lab02-multi-agent/docs/README.md)** | Bina aliran kerja 4 ejen (Resume → Penilai Kesesuaian Kerja) dengan corak orkestrasi |
+| **[Tambahkan alat pada ejen anda](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Sambungkan API, pangkalan data atau fungsi tersuai melalui Tool Catalog |
+| **[Tambahkan pengetahuan (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Asaskan ejen anda dengan dokumen, stor vektor atau carian Bing |
+| **[Dokumentasi Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Rujukan platform penuh |
+| **[Rujukan SDK Agent Framework](https://learn.microsoft.com/agent-framework/)** | Dokumentasi API untuk `agent-framework` pakej |
+| **[Foundry Toolkit - Apa yang Baharu](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Nota keluaran sambungan dan log perubahan |
 
 ### Idea untuk mengembangkan ejen anda
 
-- **Tambah alat tarikh** - Benarkan ejen memasukkan konteks "sehingga hari ini" dalam rumusan
-- **Sambungkan ke pangkalan data insiden** - Tarik butiran insiden sebenar melalui fungsi alat
-- **Tambah alat mentapkan Bing** - Benarkan ejen mencari berita terkini untuk konteks tambahan
-- **Cuba model berbeza** - Bandingkan kualiti output `gpt-4.1` vs. `gpt-4.1-mini`
-- **Nilai dengan Foundry** - Gunakan ciri Penilaian untuk mengukur kualiti ejen secara skala
+- **Tambahkan alat tarikh** - Benarkan ejen menyertakan konteks "setakat hari ini" dalam ringkasan
+- **Sambungkan ke pangkalan data insiden** - Dapatkan butiran insiden sebenar melalui fungsi alat
+- **Tambahkan alat pembumian Bing** - Benarkan ejen mencari berita terkini untuk konteks tambahan
+- **Cuba model yang berbeza** - Bandingkan `gpt-4.1` dengan `gpt-4.1-mini` kualiti output
+- **Nilai dengan Foundry** - Gunakan ciri Penilaian untuk mengukur kualiti ejen pada skala besar
 
-### Untuk pengguna Laluan B: Tingkatkan ke pelancaran awan
+### Untuk pengguna Laluan B: Naik taraf kepada penyebaran awan
 
-Apabila anda bersedia untuk melancarkan ke awan:
-1. Dapatkan langganan Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Lengkapkan [Modul 01, Persediaan](01-setup.md#step-2-set-up-based-on-your-access) (cipta projek, lancar model, tugaskan RBAC)
-3. Kemas kini `.env` anda dengan titik akhir projek Foundry dan nama pelancaran model
-4. Teruskan dari [Modul 05 - Lancar ke Foundry](05-deploy-to-foundry.md)
+Apabila anda bersedia untuk menyebarkan ke awan:
+1. Dapatkan langganan Azure ([azure.microsoft.com/percuma](https://azure.microsoft.com/free/))
+2. Selesaikan [Modul 01, Persediaan](01-setup.md#step-2-set-up-based-on-your-access) (cipta projek, gunakan model, tetapkan RBAC)
+3. Kemas kini `.env` dengan titik akhir projek Foundry dan nama penggunaan model
+4. Teruskan dari [Modul 05 - Sebarkan ke Foundry](05-deploy-to-foundry.md)
 
 ---
 
@@ -86,27 +86,27 @@ Apabila anda bersedia untuk melancarkan ke awan:
 
 Jika anda ingin mengalih keluar sumber Azure yang dicipta semasa bengkel ini:
 
-### Pilihan 1: Padam kumpulan sumber (membuang semuanya)
+### Pilihan 1: Padamkan kumpulan sumber (mengalih keluar semuanya)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Pilihan 2: Padam hanya ejen yang dihoskan
+### Pilihan 2: Padamkan ejen terhos sahaja
 
-1. Buka [ai.azure.com](https://ai.azure.com) → projek anda → **Build** → **Agents**.
-2. Klik ejen anda → klik **Delete**.
+1. Buka [ai.azure.com](https://ai.azure.com) → projek anda → **Bina** → **Ejen**.
+2. Klik ejen anda → klik **Padam**.
 
-### Pilihan 3: Padam pelancaran model
+### Pilihan 3: Padamkan penggunaan model
 
-1. Dalam bar sisi Foundry, kembangkan projek anda → **Models**.
-2. Klik kanan pelancaran model → **Delete**.
+1. Dalam bar sisi Foundry, kembangkan projek anda → **Model**.
+2. Klik kanan penggunaan model → **Padam**.
 
-> **Nota kos:** Ejen yang dihoskan hanya mengenakan kos apabila beroperasi. Jika anda berhenti atau memadam ejen, tiada caj berterusan. Pelancaran model mungkin mengenakan caj kecil untuk kapasiti berreser; padam jika anda selesai.
+> **Nota kos:** Ejen terhos hanya dikenakan kos semasa berjalan. Jika anda menghentikan atau memadamkan ejen, tiada caj berterusan. Penggunaan model mungkin dikenakan sedikit caj untuk kapasiti terpelihara - padamkannya jika anda sudah selesai.
 
 ---
 
-**Sebelumnya:** [06 - Sahkan di Playground](06-verify-in-playground.md) · **Seterusnya:** [08 - Penyelesaian Masalah (Rujukan) →](08-troubleshooting.md)
+**Sebelumnya:** [06 - Sahkan dalam Playground](06-verify-in-playground.md) · **Seterusnya:** [08 - Penyelesaian masalah (Rujukan) →](08-troubleshooting.md)
 
 ---
 

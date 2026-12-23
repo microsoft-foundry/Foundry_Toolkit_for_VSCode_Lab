@@ -1,37 +1,37 @@
-# Modul 4 - Orchestration Patterns
+# Modul 4 - Vzory orchestrácie
 
 ⏱️ ~10 min
 
-V tomto module preskúmate orchestration patterns používané v Resume Job Fit Evaluator a naučíte sa, ako čítať, upravovať a rozširovať graf pracovného postupu. Pochopenie týchto vzorov je nevyhnutné pre ladenie problémov s tokom údajov a budovanie vlastných [multi-agent workflows](https://learn.microsoft.com/agent-framework/workflows/).
+V tomto module preskúmate vzory orchestrácie používané v Resume Job Fit Evaluator a naučíte sa, ako čítať, upravovať a rozširovať graf workflow. Porozumenie týmto vzorom je nevyhnutné na ladenie problémov s prenosom dát a na tvorbu vlastných [workflow viacerých agentov](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
 ## Vzor 1: Sekvenčný reťazec
 
-Základným vzorom v pracovnom postupe je **sekvenčný reťazec** - výstup každého agenta priamo vstupuje do nasledujúceho.
+Základným vzorom vo workflow je **sekvenčný reťazec** - výstup každého agenta priamo vstupuje do ďalšieho.
 
 ```mermaid
 flowchart LR
-    RP[Analyzátor životopisov] --> JD[Agent pre popis práce]
-    JD --> MA[Agent pre zladenie]
-    MA --> GA[Analyzátor medzier]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-V kóde každý volanie `add_edge()` vytvára jeden krok v reťazci:
+V kóde každý `add_edge()` volanie vytvára jeden krok v reťazci:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # Výstup ResumeParser → JD Agent
-.add_edge(jd_executor, matching_executor)     # Výstup JD Agent → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # Výstup MatchingAgent → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **Prečo sekvenčný, a nie fan-out/fan-in?** `WorkflowBuilder` používa **OR sémantiku** pre prichádzajúce hrany: exekútor nad prúdom spustí akciu hneď, ako dokončí **akýkoľvek** predchodca. Ak by `matching_executor` mal dve prichádzajúce hrany (z obidvoch `resume_executor` a `jd_executor`), spustil by sa dvakrát - raz keď končí ResumeParser a opäť keď končí JD Agent - čo by spôsobilo, že GapAnalyzer by tiež bežal dvakrát a výstup by sa zobrazil dvakrát. Sekvenčný pipeline to úplne eliminuje.
+> **Prečo sekvenčný, nie fan-out/fan-in?** `WorkflowBuilder` používa **OR-semantiku** pre prichádzajúce hrany: následný executor spustí činnosť hneď, ako dokončí **ktorýkoľvek** predchodca. Keby mal `matching_executor` dve prichádzajúce hrany (z `resume_executor` aj z `jd_executor`), spustil by sa dvakrát - raz keď skončí ResumeParser a znova keď skončí JD Agent - spôsobujúc, že GapAnalyzer pobehá tiež dvakrát a výstup by sa objavil dvakrát. Sekvenčná pipeline toto úplne eliminuje.
 
 ## Vzor 2: Prenos obsahu
 
-Pretože `context_mode="last_agent"` znamená, že každý exekútor vidí iba výstup svojho **priamého predchodcu**, agenti v sekvenčnom reťazci musia explicitne prenášať ďalej všetky dáta, ktoré potrebujú agenti nad prúdom.
+Keďže `context_mode="last_agent"` znamená, že každý executor vidí len **výstup priamo predchádzajúceho kroku**, agenti v sekvenčnom reťazci musia explicitne posielať ďalej všetky údaje, ktoré downstream agenti potrebujú.
 
-V tomto pracovnom postupe:
+V tomto workflow:
 - **ResumeParser** skopíruje JD doslovne do `[JOB DESCRIPTION PASS-THROUGH]` (aby ho JD Agent mohol nájsť).
 - **JD Agent** skopíruje `[PARSED RESUME]` doslovne do `[PARSED RESUME PASS-THROUGH]` (aby MatchingAgent mohol porovnať oba profily).
 
@@ -45,36 +45,36 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Každá časť prenosu musí byť skopírovaná **doslovne** - zhrnutie alebo parafrázovanie by prerušilo downstream agenta, ktorý na tom závisí.
+Každú časť prenosu je potrebné skopírovať **doslovne** - zhrnutie alebo parafrázovanie by pokazilo downstream agenta, ktorý na tom závisí.
 
 ---
 
 ## Kompletný graf
 
-Kombinácia sekvenčného reťazca a prenosu obsahu vytvára celý pracovný postup:
+Kombinácia sekvenčného reťazca a vzoru prenášania obsahu vytvára celý workflow:
 
 ```mermaid
 flowchart LR
-    U[Vstup používateľa] --> RP[Parser životopisu]
-    RP --> JD[Agent pracovnej ponuky]
-    JD --> MA[Agent zladenia]
-    MA --> GA[Analýza medzier + MCP]
-    GA --> O[Konečný výstup]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Agent Inspector zobrazuje túto rovnakú štruktúru grafu, keď agent beží lokálne. Pre snímky obrazovky si pozrite [Modul 5 - Testovanie lokálne](05-test-locally.md).
+Agent Inspector zobrazuje túto istú grafovú štruktúru pri lokálnom spustení agenta. Pozrite sa na [Modul 5 - Test lokálne](05-test-locally.md) pre screenshoty.
 
 ---
 
 ## Čítanie kódu WorkflowBuilder
 
-Celá funkcia `create_workflow()` je v [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Tri volania `add_edge()` vytvárajú sekvenčný pipeline:
+Graf workflow je vytváraný v funkcii `main()` v [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Tri volania `add_edge()` vytvárajú sekvenčnú pipeline:
 
 | # | Hrana | Efekt |
 |---|------|--------|
 | 1 | `resume_executor → jd_executor` | JD Agent dostane `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
 | 2 | `jd_executor → matching_executor` | MatchingAgent dostane `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer dostane report zhody + zoznam medzier |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer dostane report o vhodnosti + zoznam medzier |
 
 ---
 
@@ -82,26 +82,26 @@ Celá funkcia `create_workflow()` je v [`PersonalCareerCopilot/main.py`](../../.
 
 ### Pridanie nového agenta
 
-Ak chcete pridať piateho agenta (napr. **InterviewPrepAgent** po GapAnalyzer):
+Ak chcete pridať piateho agenta (napr. **InterviewPrepAgent** za GapAnalyzer):
 
 1. Definujte konštantu `INTERVIEW_PREP_INSTRUCTIONS`.
-2. Vytvorte objekty `Agent` + `AgentExecutor` (rovnaký vzor ako pri existujúcich štyroch).
+2. Vytvorte objekty `Agent` + `AgentExecutor` (rovnaký vzor ako existujúce štyri).
 3. Pridajte `.add_edge(gap_executor, interview_exec)` v `WorkflowBuilder`.
 4. Aktualizujte `output_executors=[interview_exec]`.
 
-> **Dôležité:** `start_executor` je jediný agent, ktorý prijíma surový vstup používateľa. Všetci ostatní agenti dostávajú výstup zo svojej nadprúdom hrany.
+> **Dôležité:** `start_executor` je jediný agent, ktorý dostáva surový vstup od používateľa. Všetci ostatní agenti dostávajú výstup zo svojho upstream kroku.
 
 ---
 
 ## Bežné chyby v grafe
 
-| Chyba | Príznak | Riešenie |
+| Chyba | Príznak | Oprava |
 |---------|---------|-----|
-| Chýbajúca hrana k `output_executors` | Agent beží, ale výstup je prázdny | Uistite sa, že existuje cesta zo `start_executor` ku každému agentovi v `output_executors` |
-| Cirkulárna závislosť | Nekonečná slučka alebo timeout | Skontrolujte, že žiadny agent sa nevracia späť na upstream agenta |
-| Agent v `output_executors` bez prichádzajúcej hrany | Prázdny výstup | Pridajte aspoň jednu hranu pomocou `add_edge(source, that_agent)` |
-| Viac `output_executors` bez fan-in | Výstup obsahuje iba odpoveď jedného agenta | Použite jedného výstupného agenta, ktorý agreguje, alebo akceptujte viacero výstupov |
-| Chýbajúci `start_executor` | `ValueError` pri zostavovaní | Vždy špecifikujte `start_executor` v `WorkflowBuilder()` |
+| Chýbajúca hrana ku `output_executors` | Agent beží, ale výstup je prázdny | Uistite sa, že existuje cesta z `start_executor` ku každému agentovi v `output_executors` |
+| Cirkulárna závislosť | Nekonečná slučka alebo timeout | Skontrolujte, že žiadny agent neodzrkadľuje spätnú hranu do upstream agenta |
+| Agent v `output_executors` bez prichádzajúcej hrany | Prázdny výstup | Pridajte aspoň jednu hranu `add_edge(source, that_agent)` |
+| Viacero `output_executors` bez fan-in | Výstup obsahuje len odpoveď jedného agenta | Použite jediného výstupného agenta, ktorý agreguje, alebo akceptujte viacero výstupov |
+| Chýbajúci `start_executor` | `ValueError` počas buildovania | Vždy špecifikujte `start_executor` v `WorkflowBuilder()` |
 
 ---
 
@@ -109,10 +109,10 @@ Ak chcete pridať piateho agenta (napr. **InterviewPrepAgent** po GapAnalyzer):
 
 ### Použitie Agent Inspector
 
-1. Spustite agenta lokálne pomocou F5.
+1. Spustite agenta lokálne klávesou F5.
 2. Otvorte Agent Inspector (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
-3. Pošlite testovaciu správu.
-4. V paneli s odpoveďou Inspectora vyhľadajte **uvoľňovaný výstup (streaming output)** - zobrazuje príspevok každého agenta po poradí.
+3. Odoslite testovaciu správu.
+4. V odpovednom paneli Inspectora hľadajte **streaming output** - zobrazuje príspevok každého agenta za sebou.
 
 
 ### Použitie logovania
@@ -123,11 +123,11 @@ Pridajte logovanie do `main.py` na sledovanie toku dát:
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# V main(), po zostavení pracovného postupu:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-Serverové logy zobrazujú poradie vykonávania agentov a volania MCP nástrojov:
+Záznamy servera zobrazujú poradie vykonávania agenta a volania MCP nástrojov:
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -142,17 +142,17 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ---
 
-### Kontrolný bod
+### Kontrolný zoznam
 
-- [ ] Dokážete identifikovať dva orchestration patterns v pracovnom postupe: sekvenčný reťazec a prenos obsahu
+- [ ] Viete identifikovať dva vzory orchestrácie vo workflow: sekvenčný reťazec a prenos obsahu
 - [ ] Rozumiete, prečo `context_mode="last_agent"` vyžaduje explicitný prenos dát medzi agentmi
-- [ ] Dokážete čítať kód `WorkflowBuilder` a spojiť každé volanie `add_edge()` s vizuálnym grafom
+- [ ] Viete čítať kód `WorkflowBuilder` a priradiť každé volanie `add_edge()` k vizuálnemu grafu
 - [ ] Viete, ako pridať nového agenta na koniec pipeline
-- [ ] Dokážete identifikovať bežné chyby v grafe a ich príznaky
+- [ ] Viete identifikovať bežné chyby v grafe a ich príznaky
 
 ---
 
-**Predchádzajúci:** [03 - Konfigurácia agentov a prostredia](03-configure-agents.md) · **Nasledujúci:** [05 - Testovanie lokálne →](05-test-locally.md)
+**Predchádzajúce:** [03 - Configure Agents & Environment](03-configure-agents.md) · **Ďalšie:** [05 - Test Locally →](05-test-locally.md)
 
 ---
 

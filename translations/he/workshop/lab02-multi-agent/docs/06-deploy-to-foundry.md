@@ -1,50 +1,50 @@
-# מודול 6 - פריסה לשירות Foundry Agent
+# מודול 6 - פריסה ל-Foundry Agent Service
 
 ⏱️ ~10 דקות
 
-במודול זה תפרוס את זרימת העבודה המרובה סוכנים שנבדקה מקומית ל-[Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) כסוכן **מאוחסן**. תהליך הפריסה בונה תמונת מכולת Docker, דוחף אותה ל-[Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro), ויוצר גרסת סוכן מאוחסן ב-[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+במודול הזה תפרסו את זרימת העבודה מרובת-הסוכנים שבדקתם מקומית אל [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) בתור **Hosted Agent**. תהליך הפריסה בונה תמונת Docker, דוחף אותה אל [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)ויוצר גרסה של סוכן מתארח ב- [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **הבדל מרכזי מהמעבדה 01:** תהליך הפריסה זהה. Foundry מתייחס לזרימת העבודה המרובה סוכנים כסוכן מאוחסן יחיד - המורכבות היא בתוך המכולה, אך ממשק הפריסה הוא אותו נקודת קצה `/responses`.
+> **ההבדל העיקרי לעומת Lab 01:** תהליך הפריסה זהה. Foundry מתייחסת לזרימת העבודה מרובת-הסוכנים שלכם כאל סוכן מתארח יחיד — המורכבות נמצאת בתוך הקונטיינר, אך ממשק הפריסה זהה `/responses` נקודת קצה.
 
 ### צינור הפריסה
 
 ```mermaid
 flowchart LR
-    A[VS Code: סוכן מתארח לפריסה] --> B[בניית Docker ודווש אל ACR]
-    B --> C[Foundry Agent Service: יצירת גרסת סוכן מתארח]
-    C --> D[מכולת סוכן מתארח מתחילה ב-Foundry]
-    D --> E[WorkflowBuilder מריץ 4 סוכנים ברצף בתוך המכולה]
-    E --> F[הסוכן מגיב לבקשות /responses]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## בדיקת דרישות מוקדמות
 
-לפני הפריסה, אמת שכל הפריטים הבאים:
+לפני הפריסה, ודאו שכל הפריטים הבאים מתקיימים:
 
-1. **הסוכן עבר בהצלחה בדיקות מקומיות:**
-   - השלמת את כל 3 הבדיקות ב-[מודול 5](05-test-locally.md) וזרימת העבודה הפיקה פלט מלא עם כרטיסיות פער וקישורי Microsoft Learn.
+1. **הסוכן עובר בדיקות עשן מקומיות:**
+   - השלמתם את שתי בדיקות העשן ב- [מודול 5](05-test-locally.md) וזרימת העבודה הפיקה פלט מלא עם כרטיסי פערים וכתובות URL של Microsoft Learn.
 
-2. **יש לך את תפקיד [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (כדי לפרוס, דרוש לפחות **Foundry Project Manager** ברמת הפרויקט):
+2. **יש לכם את התפקיד [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) כדי לפרוס, דרוש לכם לפחות התפקיד** (Foundry Project Manager **ברמת הפרויקט** הערה):
 
-   > **הערה:** תפקידי ה-RBAC של Foundry שונו לאחרונה בשמות - **Foundry User**, **Foundry Owner**, ו-**Foundry Project Manager** נקראו בעבר Azure AI User, Azure AI Owner, ו-Azure AI Project Manager. מזהי התפקיד וההרשאות לא השתנו.
+   > **שמות תפקידי RBAC של Foundry שונו לאחרונה — התפקידים:** Foundry User **Foundry Owner**, **ו-**, Foundry Project Manager **נקראו בעבר Azure AI User, Azure AI Owner ו-Azure AI Project Manager. מזהי התפקידים וההרשאות לא השתנו.** ודאו זאת ב-
 
-   - אמת ב-[Azure Portal](https://portal.azure.com) → משאבי הפרויקט Foundry שלך → **Access control (IAM)** → **Role assignments** → וודא שהתפקיד **Foundry User** (או גבוה יותר) רשום לחשבון שלך.
+   - Azure Portal [→ במשאב הפרויקט של Foundry שלכם →](https://portal.azure.com) פרויקט **→** בקרת גישה **IAM (הקצאות תפקידים)** → **→ ודאו שהתפקיד** Foundry User **או תפקיד בכיר יותר** (מופיע עבור החשבון שלכם.) אתם מחוברים ל-Azure ב-VS Code
 
-3. **אתה מחובר ל-Azure ב-VS Code:**
-   - בדוק את סמל החשבונות בפינה השמאלית התחתונה של VS Code. שם החשבון שלך צריך להיות גלוי.
+3. **בדקו את סמל החשבונות בפינה השמאלית התחתונה של VS Code. שם החשבון שלכם אמור להופיע.:**
+   - מכיל את הערכים הנכונים
 
-4. **`agent.yaml` מכיל ערכים נכונים:**
-   - פתח את `PersonalCareerCopilot/agent.yaml` ואמת:
+4. **`agent.yaml` פתחו את:**
+   - ובדקו: `PersonalCareerCopilot/agent.yaml` הוא
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - הערך `FOUNDRY_PROJECT_ENDPOINT` **לא** נמצא כאן - Foundry מכניס אותו בזמן ריצה. רק `AZURE_AI_MODEL_DEPLOYMENT_NAME` צריך להיות מוגדר.
+   - `FOUNDRY_PROJECT_ENDPOINT` לא **מופיע כאן — Foundry מזריקה אותו בזמן הריצה. יש להצהיר רק על** . `AZURE_AI_MODEL_DEPLOYMENT_NAME` מכיל את הגרסאות הנכונות
 
-5. **`requirements.txt` כולל גרסאות נכונות:**
+5. **`requirements.txt` שלב 1: התחלת הפריסה:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ flowchart LR
 
 ---
 
-## שלב 1: התחלת הפריסה
+## אפשרות א׳: פריסה מ-Agent Inspector
 
-### אפשרות א: פריסה מ-Agent Inspector (מומלץ)
+### מומלץ (אם הסוכן פועל באמצעות F5 ו-Agent Inspector פתוח:)
 
-אם הסוכן פועל באמצעות F5 כאשר Agent Inspector פתוח:
+הביטו בפינה
 
-1. הביט בפינה הימנית העליונה של לוח Agent Inspector.
-2. לחץ על כפתור **Deploy** (סמל ענן עם חץ למעלה ↑).
-3. אשף הפריסה ייפתח.
+1. הימנית העליונה **של החלונית Agent Inspector.** לחצו על הלחצן
+2. פריסה **סמל הענן עם חץ כלפי מעלה ↑** אשף הפריסה ייפתח. (הפינה הימנית העליונה של Agent Inspector ובה הלחצן Deploy).
+3. סמל ענן
 
-![הפינה הימנית העליונה של Agent Inspector עם כפתור Deploy (סמל ענן)](../../../../../translated_images/he/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![אפשרות ב׳: פריסה מ-Command Palette (לחצו על)](../../../../../translated_images/he/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### אפשרות ב: פריסה מ-Command Palette
+### כדי לפתוח את
 
-1. לחץ `Ctrl+Shift+P` לפתיחת **Command Palette**.
-2. הקלד: **Foundry Toolkit: Deploy Hosted Agent** ובחר.
-3. אשף הפריסה ייפתח.
+1. Command Palette `Ctrl+Shift+P` הקלידו: **Foundry Toolkit: Deploy Hosted Agent**.
+2. ובחרו באפשרות הזאת. **אשף הפריסה ייפתח.** שלב 2: הגדרת הפריסה
+3. 2.1 בחירת פרויקט היעד
 
 ---
 
-## שלב 2: קונפיגורציית הפריסה
+## תפריט נפתח מציג את פרויקטי Foundry שלכם.
 
-### 2.1 בחר בפרויקט היעד
+### בחרו את הפרויקט שבו השתמשתם לאורך הסדנה
 
-1. תפריט נפתח מציג את פרויקטי Foundry שלך.
-2. בחר בפרויקט שבו השתמשת במהלך הסדנא (למשל, `workshop-agents`).
+1. לדוגמה,
+2. 2.2 בחירת קובץ סוכן הקונטיינר (תתבקשו לבחור את נקודת הכניסה של הסוכן. `workshop-agents`).
 
-### 2.2 בחר בקובץ סוכן המכולה
+### נווטו אל
 
-1. תתבקש לבחור את נקודת הכניסה של הסוכן.
-2. נווט ל-`workshop/lab02-multi-agent/PersonalCareerCopilot/` ובחר **`main.py`**.
+1. ובחרו ב-
+2. 2.3 הגדרת משאבים `workshop/lab02-multi-agent/PersonalCareerCopilot/` הגדרה **`main.py`**.
 
-### 2.3 קבע משאבים
+### ערך מומלץ
 
-| הגדרה | ערך מומלץ | הערות |
+| הערות | שיטת פריסה | Container |
 |---------|------------------|-------|
-| **שיטת פריסה** | **מכולה** (מומלץ) או **קוד** | מכולה בונה תמונת Docker; קוד מעלה מקור כ-ZIP (בתצוגה מוקדמת) |
-| **רישום מכולות** | **ACR ברירת מחדל** | Foundry יוצר ומנהל אחד עבורך |
-| **CPU** | `0.25` | ברירת מחדל. זרימות עבודה מרובות סוכנים אינן זקוקות ליותר CPU מכיוון שהקריאות למודל חסומות בקלט/פלט |
-| **זיכרון** | `0.5Gi` | ברירת מחדל. הגדל ל-`1Gi` אם מוסיפים כלים לעיבוד נתונים כבדים |
+| **מומלץ** | **או** (Code) Container בונה תמונת Docker; Code מעלה את קוד המקור כקובץ ZIP **תצוגה מקדימה** | Container Registry (ACR ברירת מחדל) |
+| **Foundry יוצרת ומנהלת אחד עבורכם** | **מעבד** | ברירת מחדל. זרימות עבודה מרובות-סוכנים אינן זקוקות לעוד מעבד, כי הקריאות למודל הן מוגבלות קלט/פלט |
+| **מוגבל קלט/פלט** | `0.5` | זיכרון/ברירת מחדל. הגדילו את הכמות אם תוסיפו כלי עיבוד נתונים גדולים |
+| **שלב 3: אישור ופריסה** | `1.0Gi` | האשף מציג סיכום של הפריסה. |
 
 ---
 
-## שלב 3: אשר ופרוס
+## בדקו את הסיכום ולחצו על
 
-1. האשף מציג סיכום פריסה.
-2. בדוק ולחץ על **Confirm and Deploy**.
-3. צפה בהתקדמות ב-VS Code.
+1. אישור ופריסה
+2. עקבו אחר ההתקדמות ב-VS Code. **מה קורה במהלך הפריסה**.
+3. צפו בחלונית
 
-### מה קורה במהלך הפריסה
+### Output
 
-צפה בפאנל **Output** של VS Code (בחר בתפריט הנפתח "Microsoft Foundry"):
+ובחרו בתפריט הנפתח "Microsoft Foundry" **בניית Docker** - בניית הקונטיינר מתוך (דחיפת Docker):
 
-1. **בניית Docker** - בונה את המכולה מתוך `Dockerfile`
+1. **- דחיפת התמונה אל ACR** 1–3 דקות בפריסה הראשונה `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ flowchart LR
    Successfully built abc123def456
    ```
 
-2. **דחיפת Docker** - דוחף את התמונה ל-ACR (1-3 דקות בפריסה ראשונה).
+2. **רישום הסוכן** - Foundry יוצרת סוכן מתארח באמצעות (מטא-נתונים. שם הסוכן הוא).
 
-3. **רישום סוכן** - Foundry יוצר סוכן מאוחסן באמצעות המטא-דאטה ב-`agent.yaml`. שם הסוכן הוא `resume-job-fit-evaluator`.
+3. **הפעלת הקונטיינר** - הקונטיינר מופעל בתשתית המנוהלת של Foundry, עם זהות המנוהלת על ידי המערכת. `agent.yaml` הפריסה הראשונה איטית יותר `PersonalCareerCopilot`.
 
-4. **הפעלה של המכולה** - המכולה מתחילה בתשתית מנוהלת של Foundry עם זהות מנוהלת מערכתית.
+4. **דחיפות Docker מעלות את כל השכבות** . בפריסות הבאות נעשה שימוש חוזר בשכבות שבמטמון, ולכן הן מהירות יותר.
 
-> **הפריסה הראשונה איטית יותר** (Docker דוחף את כל השכבות). פריסות הבאות משתמשות בשכבות מאוחסנות ומאיצות את התהליך.
+> **הערות ייחודיות לריבוי סוכנים** (כל ארבעת הסוכנים נמצאים בתוך קונטיינר אחד)Foundry רואה סוכן מתארח יחיד. גרף WorkflowBuilder פועל באופן פנימי.
 
-### הערות ספציפיות לריבוי סוכנים
+### קריאות MCP יוצאות החוצה
 
-- **כל ארבעת הסוכנים נמצאים במכולה אחת.** Foundry רואה סוכן מאוחסן יחיד. גרף WorkflowBuilder פועל בתוך המכולה.
-- **קריאות MCP יוצאות החוצה.** המכולה צריכה גישה לאינטרנט כדי להגיע ל-`https://learn.microsoft.com/api/mcp`. תשתית Foundry מספקת זאת כברירת מחדל.
-- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry יוצר אוטומטית זהות Entra ייעודית לכל סוכן מאוחסן בזמן הפריסה. בסביבה המאוחסנת, `DefaultAzureCredential` מזהה אוטומטית את הזהות של הסוכן - אין צורך בקונפיגורציית זהות מנוהלת ידנית.
+- **הקונטיינר זקוק לגישה לאינטרנט כדי להגיע אל.** . תשתית Foundry המנוהלת מספקת גישה כזאת כברירת מחדל.
+- **זהות מנוהלת.** Foundry יוצרת באופן אוטומטי `https://learn.microsoft.com/api/mcp`זהות Entra ייעודית לכל סוכן
+- **[עבור כל סוכן מתארח בעת הפריסה. בסביבה המתארחת,](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** נפתר אוטומטית לזהות של הסוכן הזה — אין צורך להגדיר זהות מנוהלת באופן ידני. **שלב 4: אימות מצב הפריסה** פתחו את סרגל הצד של `DefaultAzureCredential` Foundry Toolkit
 
 ---
 
-## שלב 4: אמת את מצב הפריסה
+## לחצו על סמל Foundry Toolkit בסרגל הפעילויות
 
-1. פתח את סרגל הצד של **Microsoft Foundry** (לחץ על סמל Foundry בסרגל הפעילות).
-2. הרחב את **Hosted Agents (Preview)** תחת הפרויקט שלך.
-3. מצא את **resume-job-fit-evaluator** (או שם הסוכן שלך).
-4. לחץ על שם הסוכן → הרחב גרסאות (למשל, `v1`).
-5. לחץ על הגרסה → בדוק **פרטי מכולה** → **סטטוס**:
+1. תחת הפרויקט שלכם, ב- **המשאבים שלי** לחצו על (סוכנים).
+2. ואז בחרו בכרטיסייה **Hosted Agent**, . **לחצו על**, PersonalCareerCopilot **או על שם הסוכן שלכם** סביבת הניסוי של
+3. הסוכן המתארח **נפתחת בכרטיסייה** (פרטים).
+4. . בדקו את **פרטי הפריסה** מצב **סביבת הניסוי של הסוכן המתארח פתוחה בכרטיסייה Details, ו-Deployment Details מציגים את מצב הסוכן כ-Running** מצב **משמעות** → **פעיל**:
 
-![סרגל הצד Foundry מציג סוכנים מאוחסנים כשהגרסה והסטטוס פתוחים](../../../../../translated_images/he/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![הסוכן פועל ומוכן לקבל בקשות](../../../../../translated_images/he/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| סטטוס | משמעות |
+| יוצר | הקונטיינר מופעל |
 |--------|---------|
-| **active** | הסוכן פועל ומוכן לקבל בקשות |
-| **creating** | המכולה מתחילה לפעול (המתן 30–60 שניות) |
-| **failed** | המכולה נכשלה בהפעלה (בדוק לוגים - ראו למטה) |
+| **המתינו 30–60 שניות** | נכשל |
+| **הקונטיינר לא הצליח לעלות** | בדקו את היומנים — ראו להלן (הערה) |
+| **בכרטיסייה** | Details (עשויות להופיע תוויות כמו "Running" או "Started", בעוד שמצב ה-API הבסיסי הוא) |
 
-> **הערה:** סרגל הצד של VS Code עשוי להציג תוויות כמו "Running" או "Started" בעוד שהסטטוס ב-API הוא `active`/`creating`. כל תצוגה מייצגת את אותו מצב.
+> **. שתי התצוגות מציינות אותו מצב.:** ההפעלה של ריבוי סוכנים נמשכת זמן רב יותר **מהפעלה של סוכן יחיד, מכיוון שהקונטיינר יוצר 4 מופעים של סוכנים בעת ההפעלה.** המתנה של עד 2 דקות היא תקינה. `active`/`creating`שגיאות פריסה נפוצות ופתרונות
 
-> **הפעלה של ריבוי סוכנים אורכת יותר זמן** מאשר סוכן יחיד כי המכולה יוצרת 4 מופעי סוכנים בהפעלה. `creating` עד 2 דקות הוא נורמלי.
+> **שגיאה 1: ההרשאה נדחתה -** פתרון `creating` הקצו את התפקיד
 
 ---
 
-## שגיאות נפוצות בפריסה ופתרונן
+## Foundry User
 
-### שגיאה 1: Permission denied - `agents/write`
+### שנקרא בעבר `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**תיקון:** השב את תפקיד **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (שנקרא קודם **Azure AI User**) ברמת **הפרויקט**. ראה [מודול 8 - פתרון תקלות](08-troubleshooting.md) להוראות מפורטות.
+**Azure AI User:** ברמת ה- **[פרויקט](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** . ראו (מודול 8 - פתרון בעיות **לקבלת הוראות מפורטות.**) שגיאה 2: Docker לא פועל **פתרון** הפעילו את Docker Desktop. [המתינו להודעה "Docker Desktop is running".](08-troubleshooting.md) אמתו:
 
-### שגיאה 2: Docker לא פועל
+### Windows
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**תיקון:**
-1. הפעל את Docker Desktop.
-2. המתן להודעה "Docker Desktop is running".
-3. אמת: `docker info`
-4. **ב-Windows:** ודא ש-WSL 2 מאופשר בהגדרות Docker Desktop.
-5. נסה שוב.
+**ודאו שהקצה האחורי של WSL 2 מופעל בהגדרות Docker Desktop.:**
+1. נסו שוב.
+2. שגיאה 3: pip install נכשל במהלך בניית Docker
+3. פתרון `docker info`
+4. **ודאו ש-:** תואם:
+5. אם הבנייה עדיין נכשלת, ייתכן שרשת Docker חוסמת את PyPI. בדקו את
 
-### שגיאה 3: התקנת pip נכשלת במהלך בניית Docker
+### הגדרות ה-proxy.
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**תיקון:** אמת ש-`requirements.txt` תואם ל:
+**שגיאה 4: כלי MCP נכשל בסוכן המתארח:** אם Gap Analyzer מפסיק ליצור כתובות URL של Microsoft Learn לאחר הפריסה: `requirements.txt` סיבת השורש
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-אם הבנייה עדיין נכשלה, ייתכן שרשת ה-Docker שלך חוסמת את PyPI. בדוק ב-`docker info` הגדרות פרוקסי.
+מדיניות הרשת עשויה לחסום HTTPS יוצא מהקונטיינר. `docker info` פתרון
 
-### שגיאה 4: כלי MCP נכשל בסוכן המאוחסן
+### בדרך כלל, זו אינה בעיה בתצורת ברירת המחדל של Foundry.
 
-אם מגיש הפער (Gap Analyzer) מפסיק להפיק קישורי Microsoft Learn לאחר הפריסה:
+אם הבעיה מתרחשת, בדקו אם הרשת הווירטואלית של פרויקט Foundry כוללת NSG שחוסם HTTPS יוצא.
 
-**סיבת שורש:** מדיניות רשת עלולה לחסום HTTPS יוצא מהמכולה.
+**לכלי MCP יש כתובות URL חלופיות מובנות, ולכן הסוכן עדיין יפיק פלט:** ללא כתובות URL פעילות
 
-**תיקון:**
-1. בדרך כלל זה לא בעיה בקונפיגורציית Foundry ברירת מחדל.
-2. אם זה קורה, בדוק אם לרשת הוירטואלית של פרויקט Foundry יש NSG החוסם HTTPS יוצא.
-3. לכלי MCP יש כתובות מגירה מפותחות, ולכן הסוכן עדיין יפיק פלט (ללא קישורים חיים).
-
----
-
-### נקודות ביקורת
-
-- [ ] פקודת הפריסה הושלמה ללא שגיאות ב-VS Code
-- [ ] הסוכן מופיע תחת **Hosted Agents (Preview)** בסרגל הצד של Foundry
-- [ ] שם הסוכן הוא `resume-job-fit-evaluator` (או השם שבחרת)
-- [ ] סטטוס המכולה מציג **Started** או **Running**
-- [ ] (אם היו שגיאות) זיהית את השגיאה, יישמת את התיקון ופרסת בהצלחה מחדש
+**נקודת ביקורת:**
+1. פקודת הפריסה הסתיימה ללא שגיאות ב-VS Code
+2. הסוכן מופיע בכרטיסייה
+3. Hosted Agent (כשלוחצים על).
 
 ---
 
-**הקודם:** [05 - בדיקה מקומית](05-test-locally.md) · **הבא:** [07 - אמת ב-Playground →](07-verify-in-playground.md)
+### Agents
+
+- [ ] תחת הפרויקט שלכם בסרגל הצד של Foundry Toolkit
+- [ ] שם הסוכן הוא **או השם שבחרתם** מצב הקונטיינר מציג **Started** או
+- [ ] Running `PersonalCareerCopilot` (אם הופיעו שגיאות)
+- [ ] זיהיתם את השגיאה, יישמתם את התיקון ופרסתם מחדש בהצלחה **הקודם** 05 - בדיקה מקומית **הבא**
+- [ ] (07 - אימות ב-Playground →) הפריסה ל-Foundry Agent Service הסתיימה בהצלחה
+
+---
+
+**10 דקות:** [במודול הזה תפרסו את זרימת העבודה מרובת-הסוכנים שנבדקה מקומית אל](05-test-locally.md) · **Microsoft Foundry:** [בתור](07-verify-in-playground.md)
 
 ---
 

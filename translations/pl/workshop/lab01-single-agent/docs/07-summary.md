@@ -1,90 +1,90 @@
-# Moduł 7 - Podsumowanie i dalsze kroki
+# Moduł 7 — podsumowanie i dalsze kroki
 
 ⏱️ ~5 min
 
-**Gratulacje!** Zbudowałeś, przetestowałeś i (jeśli na Ścieżce A) wdrożyłeś hostowanego agenta AI korzystając z Microsoft Foundry i Foundry Toolkit dla VS Code.
+**Gratulacje!** Zbudowano, przetestowano i (jeśli korzystasz ze ścieżki A) wdrożono hostowanego agenta AI przy użyciu Microsoft Foundry i Foundry Toolkit dla VS Code.
 
 ---
 
-## Co zbudowałeś
+## Co zostało zbudowane
 
-Agenta **„Wyjaśnij jak dla dyrektora”** który:
-- Otrzymuje techniczne raporty incydentów lub aktualizacje operacyjne przez HTTP (`POST /responses`)
-- Tłumaczy je na zrozumiałe podsumowania dla zarządu
-- Stosuje ustrukturyzowany format wyjściowy (Co się stało / Wpływ na biznes / Następny krok)
-- Odrzuca zapytania niezwiązane z tematem oraz próby wstrzyknięcia poleceń
-- Działa jako konteneryzowany hostowany agent w Microsoft Foundry Agent Service
+Agenta **"Wyjaśnij jak członkowi zarządu"** który:
+- Odbiera przez HTTP techniczne raporty o incydentach lub aktualizacje operacyjne (`POST /responses`)
+- Przekształca je w zrozumiałe dla wszystkich podsumowania dla kadry kierowniczej
+- Korzysta z ustrukturyzowanego formatu odpowiedzi (Co się wydarzyło / Wpływ na działalność / Następny krok)
+- Odrzuca prośby niezwiązane z tematem i próby wstrzyknięcia promptu
+- Działa jako skonteneryzowany hostowany agent w Microsoft Foundry Agent Service
 
 ---
 
-## Kluczowe pojęcia, które poznałeś
+## Poznane kluczowe zagadnienia
 
-| Pojęcie | Czego się nauczyłeś |
+| Zagadnienie | Co przećwiczono |
 |---------|-------------------|
-| **Architektura Agent Framework** | Potok `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Cykl życia hostowanego agenta** | Scaffold → Konfiguracja → Test lokalny → Wdrożenie → Weryfikacja w chmurze |
-| **Inżynieria promptów systemowych** | Rola, odbiorcy, format wyjścia, zasady, ograniczenia bezpieczeństwa, przykłady |
-| **Różnice lokalne vs. hostowane** | Tożsamość (poświadczenia osobiste vs. tożsamość zarządzana), punkt końcowy, ścieżka sieciowa |
-| **Granice bezpieczeństwa** | Obrona przed wstrzyknięciem promptów, przestrzeganie roli, łagodne obsługiwanie przypadków granicznych |
-| **Praca z Foundry Toolkit** | Tworzenie projektu, wdrażanie modelu, scaffoldowanie agenta, Agent Inspector, wdrożenie jednym kliknięciem |
+| **Architektura Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` potok |
+| **Cykl życia hostowanego agenta** | Szkielet → Konfiguracja → Testy lokalne → Wdrożenie → Weryfikacja w chmurze |
+| **Projektowanie promptów systemowych** | Rola, odbiorcy, format odpowiedzi, reguły, ograniczenia bezpieczeństwa i przykłady |
+| **Różnice między środowiskiem lokalnym a hostowanym** | Tożsamość (poświadczenie osobiste a tożsamość zarządzana), punkt końcowy, ścieżka sieciowa |
+| **Granice bezpieczeństwa** | Ochrona przed wstrzyknięciem promptu, przestrzeganie przypisanej roli, prawidłowa obsługa sytuacji brzegowych |
+| **Przepływ pracy w Foundry Toolkit** | Tworzenie projektu, wdrażanie modelu, tworzenie szkieletu agenta, Agent Inspector, wdrażanie jednym kliknięciem |
 
 ---
 
-## Co ukończyłeś
+## Co zostało wykonane
 
-### Ścieżka A (subskrypcja Foundry)
+### Ścieżka A (Subskrypcja Foundry)
 
 - [x] Skonfigurowano Foundry Toolkit i utworzono projekt Foundry z wdrożonym modelem
-- [x] Scaffoldowano hostowanego agenta ze strukturą projektu wygenerowaną automatycznie
-- [x] Napisano ustrukturyzowane instrukcje agenta z zasadami bezpieczeństwa
-- [x] Przetestowano lokalnie z 3 scenariuszami funkcyjnymi (Agent Inspector)
-- [x] Wdrożono do Foundry Agent Service (konteneryzowany)
-- [x] Zweryfikowano w chmurowym playground z 4 testami przypadków granicznych/bezpieczeństwa
+- [x] Utworzono szkielet hostowanego agenta z automatycznie wygenerowaną strukturą projektu
+- [x] Napisano ustrukturyzowane instrukcje dla agenta z regułami bezpieczeństwa
+- [x] Przetestowano lokalnie 3 scenariusze funkcjonalne (Agent Inspector)
+- [x] Wdrożono w Foundry Agent Service (w postaci kontenera)
+- [x] Zweryfikowano w chmurowym środowisku testowym za pomocą 4 testów/bezpieczeństwa dla sytuacji brzegowych
 
 ### Ścieżka B (Foundry Local)
 
 - [x] Skonfigurowano Foundry Toolkit z lokalnym punktem końcowym modelu
-- [x] Scaffoldowano projekt hostowanego agenta
-- [x] Napisano ustrukturyzowane instrukcje agenta z zasadami bezpieczeństwa
-- [x] Przetestowano lokalnie z 3 scenariuszami funkcyjnymi
-- [x] Zweryfikowano zachowanie agenta bez potrzeby zasobów chmurowych
+- [x] Utworzono szkielet projektu hostowanego agenta
+- [x] Napisano ustrukturyzowane instrukcje dla agenta z regułami bezpieczeństwa
+- [x] Przetestowano lokalnie 3 scenariusze funkcjonalne
+- [x] Zweryfikowano działanie agenta bez potrzeby korzystania z zasobów chmurowych
 
 ---
 
-## Kolejne kroki
+## Dalsze kroki
 
 ### Kontynuuj naukę
 
-| Źródło | Opis |
+| Zasób | Opis |
 |----------|-------------|
-| **[Lab 02 - Multi-Agent Orchestration](../../lab02-multi-agent/docs/README.md)** | Zbuduj przepływ pracy z 4 agentami (Resume → Job Fit Evaluator) z wzorcami orkiestracji |
-| **[Dodaj narzędzia do swojego agenta](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Podłącz API, bazy danych lub funkcje niestandardowe przez Tool Catalog |
-| **[Dodaj wiedzę (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Uzbroj agenta w dokumenty, magazyny wektorowe lub wyszukiwarkę Bing |
-| **[Dokumentacja Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Pełna referencja platformy |
-| **[Agent Framework SDK reference](https://learn.microsoft.com/agent-framework/)** | Dokumentacja API pakietu `agent-framework` |
-| **[Foundry Toolkit - Co nowego](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Notatki o wydaniu rozszerzenia i changelog |
+| **[Laboratorium 02 — Orkiestracja wielu agentów](../../lab02-multi-agent/docs/README.md)** | Zbuduj przepływ pracy z 4 agentami (Ocena dopasowania CV do oferty pracy) z wykorzystaniem wzorców orkiestracji |
+| **[Dodaj narzędzia do agenta](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Połącz interfejsy API, bazy danych lub niestandardowe funkcje za pomocą katalogu narzędzi |
+| **[Dodaj wiedzę (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Oprzyj działanie agenta na dokumentach, bazach wektorowych lub wyszukiwarce Bing |
+| **[Dokumentacja Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Pełna dokumentacja platformy |
+| **[Dokumentacja SDK Agent Framework](https://learn.microsoft.com/agent-framework/)** | Dokumentacja API dla pakietu `agent-framework` pakietu |
+| **[Foundry Toolkit — co nowego](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Informacje o wydaniach rozszerzenia i dziennik zmian |
 
-### Pomysły na rozszerzenie twojego agenta
+### Pomysły na rozwinięcie agenta
 
-- **Dodaj narzędzie daty** - Pozwól agentowi uwzględniać kontekst "na dziś" w podsumowaniach
-- **Podłącz do bazy incydentów** - Pobieraj prawdziwe dane incydentów przez funkcję narzędzia
-- **Dodaj narzędzie podstawienia Bing** - Pozwól agentowi wyszukiwać najnowsze wiadomości dla dodatkowego kontekstu
-- **Wypróbuj różne modele** - Porównaj jakość wyjścia `gpt-4.1` vs. `gpt-4.1-mini`
-- **Oceń z Foundry** - Użyj funkcji Ewaluacji do mierzenia jakości agenta na dużą skalę
+- **Dodaj narzędzie do obsługi daty** — pozwól agentowi uwzględniać w podsumowaniach kontekst „na dziś”
+- **Połącz z bazą danych incydentów** — pobieraj rzeczywiste szczegóły incydentów za pomocą funkcji narzędzia
+- **Dodaj narzędzie wyszukiwania Bing** — pozwól agentowi wyszukiwać najnowsze wiadomości, aby uzyskać dodatkowy kontekst
+- **Wypróbuj różne modele** — porównaj `gpt-4.1` z `gpt-4.1-mini` jakość odpowiedzi
+- **Przeprowadź ewaluację za pomocą Foundry** — użyj funkcji ewaluacji, aby mierzyć jakość agenta na dużą skalę
 
-### Dla użytkowników Ścieżki B: Aktualizacja do wdrożenia w chmurze
+### Dla użytkowników ścieżki B: przejście na wdrożenie w chmurze
 
-Kiedy będziesz gotowy do wdrożenia w chmurze:
-1. Uzyskaj subskrypcję Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Ukończ [Moduł 01, Konfiguracja](01-setup.md#step-2-set-up-based-on-your-access) (utwórz projekt, wdroż model, przypisz RBAC)
-3. Zaktualizuj swój `.env` z punktem końcowym projektu Foundry i nazwą wdrożenia modelu
-4. Kontynuuj od [Moduł 05 - Wdrożenie do Foundry](05-deploy-to-foundry.md)
+Gdy będziesz gotowy do wdrożenia w chmurze:
+1. Uzyskaj subskrypcję Azure ([azure.microsoft.com/bezpłatna](https://azure.microsoft.com/free/))
+2. Ukończ [Moduł 01 — Konfiguracja](01-setup.md#step-2-set-up-based-on-your-access) (utwórz projekt, wdróż model, przypisz role RBAC)
+3. Zaktualizuj swój `.env` przy użyciu punktu końcowego projektu Foundry i nazwy wdrożenia modelu
+4. Kontynuuj od [Moduł 05 — Wdrażanie w Foundry](05-deploy-to-foundry.md)
 
 ---
 
-## Czyszczenie zasobów (opcjonalne)
+## Usuwanie zasobów (opcjonalne)
 
-Jeśli chcesz usunąć zasoby Azure utworzone podczas tego warsztatu:
+Aby usunąć zasoby Azure utworzone podczas tych warsztatów:
 
 ### Opcja 1: Usuń grupę zasobów (usuwa wszystko)
 
@@ -94,19 +94,19 @@ az group delete --name rg-hosted-agents-workshop --yes --no-wait
 
 ### Opcja 2: Usuń tylko hostowanego agenta
 
-1. Otwórz [ai.azure.com](https://ai.azure.com) → swój projekt → **Build** → **Agents**.
+1. Otwórz [ai.azure.com](https://ai.azure.com) → swój projekt → **Kompiluj** → **Agenci**.
 2. Kliknij swojego agenta → kliknij **Usuń**.
 
 ### Opcja 3: Usuń wdrożenie modelu
 
-1. W panelu Foundry rozwiń swój projekt → **Models**.
+1. Na pasku bocznym Foundry rozwiń swój projekt → **Modele**.
 2. Kliknij prawym przyciskiem wdrożenie modelu → **Usuń**.
 
-> **Uwaga dotycząca kosztów:** Hostowani agenci generują koszty tylko podczas działania. Jeśli zatrzymasz lub usuniesz agenta, nie będzie dalszych opłat. Wdrożenie modelu może generować niewielką opłatę za zarezerwowaną pojemność - usuń je jeśli skończyłeś.
+> **Informacja o kosztach:** Hostowane agenty generują koszty tylko wtedy, gdy działają. Po zatrzymaniu lub usunięciu agenta nie są naliczane dalsze opłaty. Wdrożenie modelu może generować niewielkie koszty za zarezerwowaną pojemność — usuń je, jeśli nie jest już potrzebne.
 
 ---
 
-**Poprzedni:** [06 - Weryfikacja w Playground](06-verify-in-playground.md) · **Następny:** [08 - Rozwiązywanie problemów (referencja) →](08-troubleshooting.md)
+**Poprzednia:** [06 — Weryfikacja w środowisku testowym](06-verify-in-playground.md) · **Następna:** [08 — Rozwiązywanie problemów (Materiały źródłowe) →](08-troubleshooting.md)
 
 ---
 

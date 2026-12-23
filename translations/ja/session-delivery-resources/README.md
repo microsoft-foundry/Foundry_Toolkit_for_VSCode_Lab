@@ -1,204 +1,204 @@
-# このセッションの配信方法
+# このセッションの実施方法
 
-セッションの配信ありがとうございます！
+このセッションを実施していただきありがとうございます!
 
-ワークショップを配信する前に、以下をお願いします：
+ワークショップを実施する前に、以下を行ってください：
 
-1. このドキュメントおよび含まれるすべてのリソースを全文お読みください。
-2. セッション配信の録画とワークショップのエンドツーエンドのウォークスルーを視聴してください。
-3. 両方のハンズオンラボをイベント前に <strong>少なくとも一度</strong> 自分のマシンでエンドツーエンドで実施してください。
-4. Microsoft Foundry プロジェクト、モデル展開、およびクォータを検証してください。
-5. わからないことがあれば、メンテナーに連絡してください。
+1. このドキュメントと、含まれているすべてのリソースを最後までお読みください。
+2. セッション実施の録画と、ワークショップ全体の手順を最初から最後まで説明する動画をご覧ください。
+3. 2つのハンズオンラボを、ご自身のマシンで最初から最後まで実施してください **少なくとも1回** イベント前に。
+4. Microsoft Foundry プロジェクト、モデルのデプロイ、クォータを確認してください。
+5. 不明な点があれば、メンテナーにお問い合わせください。
 
 ---
 
-## ファイル概要
+## ファイルの概要
 
-| リソース                       | リンク                                                                             | 説明                                                                                |
+| リソース                      | リンク                                                                             | 説明                                                                                |
 |-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| ワークショップのスライドデッキ   | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | プレゼンテーションスライド（発表者ノートおよび埋め込みデモビデオ含む）                   |
-| セッション配信録画             | _メンテナーから提供予定_                                                               | ワークショップのイントロおよびスライドのウォークスルー録画                              |
-| ワークショップエンドツーエンド録画 | _メンテナーから提供予定_                                                               | 両方のラボを学習者視点で継続的に実施した録画                                           |
-| ワークショップドキュメント       | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | ソースリポジトリ、ラボのREADME、段階的なモジュール                                       |
-| ラボ01 - シングルエージェント      | [Lab 01](../workshop/lab01-single-agent/README.md)                               | ハンズオンラボ：*Explain Like I'm an Executive* ホスト型エージェントの構築、テスト、展開   |
-| ラボ02 - マルチエージェントワークフロー | [Lab 02](../workshop/lab02-multi-agent/README.md)                                | ハンズオンラボ：4エージェントの *Resume to Job Fit Evaluator* ワークフローの構築         |
-| デモ1：エグゼクティブエージェント   | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                                              | ラボ01デモ：技術用語を経営陣向け要約に翻訳                                               |
-| デモ2：Resume to Job Fit Evaluator | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | ラボ02デモ：履歴書適合度を評価し推奨を生成する4エージェントワークフロー               |
+| ワークショップのスライド資料           | [ワークショップ資料](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | 発表者ノートと埋め込みデモ動画を含む、このワークショップのプレゼンテーションスライド        |
+| セッション実施の録画    | _メンテナーから提供予定_                                               | ワークショップの導入とスライド解説の録画                                              |
+| ワークショップ全体の録画 | _メンテナーから提供予定_                                               | 受講者の視点から見た両方のラボの最初から最後までの録画                              |
+| ワークショップのドキュメント        | [リポジトリ](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | ソースリポジトリ、ラボの README、ステップごとのモジュール                                       |
+| ラボ 01 - シングルエージェント         | [ラボ 01](../workshop/lab01-single-agent/README.md)                               | ハンズオンラボ：構築、テスト、デプロイする <em>経営幹部向けに説明する</em> ホスト型エージェント     |
+| ラボ 02 - マルチエージェントワークフロー | [ラボ 02](../workshop/lab02-multi-agent/README.md)                                | 4つのエージェントで構成されるものを構築するハンズオンラボ： <em>履歴書と求人の適合度評価</em> ワークフロー                     |
+| デモ 1：経営幹部向けエージェント             | [Lab01 エージェント](../../../workshop/lab01-single-agent/agent)                                              | ラボ 01 のデモ：技術用語を経営幹部向けの要約に変換                          |
+| デモ 2：履歴書と求人の適合度評価 | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | ラボ 02 のデモ：履歴書と求人の適合度を評価し、推奨事項を生成する4エージェントのワークフロー     |
 
-> **トレーナー向けメモ：** スライドデッキおよびビデオリンクは録画公開後に追加予定です。それまでの間は最新の資産についてはメンテナーに問い合わせてください（[Contacts](#連絡先)参照）。
+> **トレーナー向けの注意:** 録画が公開されたら、スライド資料と動画のリンクを追加します。それまでは、最新の資料についてメンテナーに連絡してください (を参照 [連絡先](#contacts)) してください。
 
 ---
 
-## 開始方法
+## はじめに
 
-このワークショップでは、開発者が VS Code から **Microsoft Foundry Toolkit** 拡張機能を使って、**Microsoft Foundry Agent Service** に **Hosted Agents** としてAIエージェントを構築、テスト、展開する方法を学びます。
+このワークショップでは、開発者が AI エージェントを構築、テスト、デプロイする方法を学びます。デプロイ先は **Microsoft Foundry Agent Service** の <strong>ホスト型エージェント</strong> で、すべて VS Code から行います。使用するのは **Microsoft Foundry Toolkit** 拡張機能です。
 
-ワークショップはスライド、**2つのライブデモ**、および **2つのハンズオンラボ** に分かれています。
+このワークショップはいくつかのセクションで構成されており、スライド、 **ライブデモ2件**, と **ハンズオンラボ2件**.
 
-### タイムスケジュール
+### 所要時間
 
-#### フル配信（約2時間）
+#### 全体の実施 (約2時間)
 
-| 時間             | 内容                                                                |
+| 時間            | 説明                                                          |
 |-----------------|----------------------------------------------------------------------|
-| 0:00 - 10:00    | イントロ：Hosted Agents、Foundry Agent Service、ツールキットの説明         |
-| 10:00 - 20:00   | デモ：エグゼクティブエージェントのエンドツーエンド実演                    |
-| 20:00 - 60:00   | ラボ01 - シングルエージェント（ビルド、ローカルテスト、展開、プレイグラウンド） |
-| 60:00 - 110:00  | ラボ02 - マルチエージェントワークフロー（Resume to Job Fit Evaluator）    |
-| 110:00 - 120:00 | まとめ、Q&A、継続学習リソースの案内                                     |
+| 0:00 - 10:00    | 導入：ホスト型エージェント、Foundry Agent Service、Toolkit         |
+| 10:00 - 20:00   | デモ：経営幹部向けエージェントを最初から最後まで実演                                     |
+| 20:00 - 60:00   | ラボ 01 - シングルエージェント (構築、ローカルでのテスト、デプロイ、プレイグラウンド)     |
+| 60:00 - 110:00  | ラボ 02 - マルチエージェントワークフロー (履歴書と求人の適合度評価)         |
+| 110:00 - 120:00 | まとめ、Q&A、継続学習のためのリソース                       |
 
-#### 短縮配信（約75分）
+#### 短縮版の実施 (約75分)
 
-| 時間           | 内容                                                          |
+| 時間          | 説明                                                  |
 |---------------|--------------------------------------------------------------|
-| 0:00 - 10:00  | イントロおよび概要                                           |
-| 10:00 - 20:00 | デモ：エグゼクティブエージェント                            |
-| 20:00 - 70:00 | ラボ01のみ（ラボ02は自習を案内）                             |
-| 70:00 - 75:00 | まとめとQ&A                                                  |
+| 0:00 - 10:00  | 導入と概要                                           |
+| 10:00 - 20:00 | デモ：経営幹部向けエージェント                                        |
+| 20:00 - 70:00 | ラボ 01 のみ (ラボ 02 は自分のペースで進めるよう参加者に案内)        |
+| 70:00 - 75:00 | まとめとQ&A                                              |
 
-### 事前準備
+### 準備
 
 | リソース                       | リンク                                                                                          | 説明                                       |
 |--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
-| ワークショップドキュメント       | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | ワークショップのドキュメントとソース                 |
-| ラボ01 手順書                  | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | ハンズオンラボ：シングルホストエージェント           |
-| ラボ02 手順書                  | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | ハンズオンラボ：マルチエージェントワークフロー       |
-| 必要条件チェックリスト          | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | 必要なツール、アカウント、Azureアクセス               |
-| Hosted agents クイックスタート（azd） | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | `azd` を使ったホスト型エージェント展開の公式クイックスタート |
-| Hosted agents 対応リージョン      | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | ホスト型エージェントの対応リージョン（プレビュー）     |
+| ワークショップのドキュメント         | [リポジトリ](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | ワークショップのドキュメントとソース                 |
+| ラボ 01 の手順            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | ハンズオンラボ：シングルホスト型エージェント                 |
+| ラボ 02 の手順            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | ハンズオンラボ：マルチエージェントワークフロー                |
+| 前提条件チェックリスト        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | 必要なツール、アカウント、Azure アクセス        |
+| ホスト型エージェントのクイックスタート (azd) | [学習](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | ホスト型エージェントをデプロイするための公式クイックスタート `azd` |
+| ホスト型エージェントの利用可能なリージョン | [学習](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | ホスト型エージェントがサポートされるリージョン (プレビュー)     |
 
-### トレーナーの必須条件
+### トレーナーの前提条件
 
-配信前に以下を確認してください：
+実施する前に、以下を準備してください：
 
-- リソース作成権限（オーナーまたはリソースグループにおけるコントリビューター権限）を持つ<strong>Azureサブスクリプション</strong>。
-- [ホスト型エージェントをサポートするリージョン](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)にある<strong>Microsoft Foundry プロジェクト</strong>へのアクセス。
-- Foundry プロジェクトで **gpt-4.1**（または **gpt-4.1-mini**）のクォータを保有。
-- 以下のツールをインストール済み：
+- 以下を持つ **Azure サブスクリプション** リソースを作成する権限がある (リソースグループの所有者または共同作成者).
+- 以下へのアクセス権 **Microsoft Foundry プロジェクト** 次の [ホスト型エージェントをサポートするリージョン](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- 次のモデルのクォータ **gpt-4.1** (または **gpt-4.1-mini**) が Foundry プロジェクトにあること。
+- 以下のツールがインストールされていること：
   - [Visual Studio Code](https://code.visualstudio.com/)
   - [Microsoft Foundry Toolkit 拡張機能](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
-  - [Azure Developer CLI（`azd`）](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/)（任意）
-  - Python 3.10 以上
+  - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
+  - [Docker Desktop](https://www.docker.com/) (任意)
+  - Python 3.12 以降
 
-配信前に必ず [Hosted agents クイックスタート（azd）](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) を一度実施して、問題なく動作する Foundry プロジェクト、モデル展開、Azure Container Registry を持っておくようにしてください。学習者が詰まった場合に参照用となります。
+次を実行してください： [ホスト型エージェントのクイックスタート `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) 実施前に少なくとも1回。この手順を済ませておけば、受講者が行き詰まったときに参照できる、動作確認済みの Foundry プロジェクト、モデルのデプロイ、Azure Container Registry が手元にあります。
 
 ---
 
-## スライドウォークスルー
+## スライドの解説
 
-スライドの流れはラボと同じです。各セクションの推奨説明ポイント：
+資料はラボと同じ流れで構成されています。各セクションで話す内容の提案：
 
-| セクション                  | 重要メッセージ                                                                                           |
-|-----------------------------|----------------------------------------------------------------------------------------------------------|
-| タイトルとアジェンダ        | ポータルを切り替えずに *VS Code から Foundry* への流れとしてワークショップを位置づける。                  |
-| なぜHosted Agentsか？       | マネージドランタイム、ACRベースの展開、OpenAI互換の `/responses` API 、Foundryプロジェクトにスコープ。    |
-| アーキテクチャ図            | [READMEアーキテクチャ](../README.md#architecture)を説明：スキャフォールド、Inspector、ACR、Agent Service。|
-| ホスト型エージェントの構成   | `agent.yaml`、`Dockerfile`、`main.py`、`requirements.txt` の役割を説明。                                   |
-| ライブデモ：エグゼクティブエージェント | VS Code に切り替えて [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) のデモをエンドツーエンドで実演（[Demo 1](#デモ-1：エグゼクティブエージェント)参照）。           |
-| ライブデモ：Resume to Job Fit Evaluator | VS Code に切り替えて [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) の4エージェントデモを実行（[Demo 2](#デモ-2：resume-to-job-fit-evaluator)参照）。  |
-| ラボ01説明                  | 学習者に作業を渡す。[`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md)を案内。 |
-| マルチエージェントパターン   | 逐次実行、同時実行、ハンドオフの説明。ラボ02開始前にプレビュー。                                  |
-| ラボ02説明                  | 学習者に作業を渡す。[`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md)を案内。 |
-| まとめとリソース            | [Additional resources](#追加リソース) セクションから継続学習のリンクを案内。                      |
+| セクション                     | 主なメッセージ                                                                                                  |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------|
+| タイトルとアジェンダ            | ワークショップの全体像を、 *VS Code から Foundry へ* ポータルを切り替える必要がない流れとして説明します。                                |
+| ホスト型エージェントを使う理由          | マネージドランタイム、ACR ベースのデプロイ、OpenAI 互換 `/responses` API、Foundry プロジェクトに限定        |
+| アーキテクチャ図        | 次の内容を説明します： [README のアーキテクチャ](../README.md#architecture)：スキャフォールド、Inspector、ACR、Agent Service。   |
+| ホスト型エージェントの構造   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - 各ファイルの役割。                              |
+| ライブデモ：経営幹部向けエージェント  | VS Code に切り替え、 [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) デモを最初から最後まで実行します (を参照 [デモ 1](#demo-1-executive-agent)). |
+| ライブデモ：履歴書と求人の適合度評価 | VS Code に切り替え、 [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) 4エージェントのデモ (を参照 [デモ 2](#demo-2-resume-to-job-fit-evaluator)). |
+| ラボ 01 の概要                | 受講者に引き継ぎます。次の項目を案内してください： [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| マルチエージェントのパターン        | 逐次、並行、ハンドオフ。ラボ 02 開始前に概要を紹介します。                                           |
+| ラボ 02 の概要                | 受講者に引き継ぎます。次の項目を案内してください： [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| まとめとリソース       | 継続学習のためのリンクは、次の [追加リソース](#additional-resources) セクションにあります。                      |
 
 ---
 
 ## デモ
 
-配信には2つのライブデモが含まれます。各10分程度を割り当ててください。
+実施内容にはライブデモが2件含まれます。それぞれに10分を割り当ててください。
 
-| デモ | ラボ | ファイル | 内容説明 |
+| デモ | ラボ | ファイル | 紹介する内容 |
 |------|-----|-------|--------------|
-| エグゼクティブエージェント | ラボ01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | シングルホスト型エージェント；専門用語を経営陣向け要約に変換 |
-| Resume to Job Fit Evaluator | ラボ02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4エージェントオーケストレーション；履歴書適合度スコアと推奨を生成 |
+| 経営幹部向けエージェント | ラボ 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | シングルホスト型エージェント。技術用語を経営幹部向けの要約に変換 |
+| 履歴書と求人の適合度評価 | ラボ 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | 4エージェントのオーケストレーション。履歴書と求人の適合度を評価し、推奨事項を生成 |
 
-### デモ 1：エグゼクティブエージェント
+### デモ 1：経営幹部向けエージェント
 
-[`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) にある単独エージェント。ラボ01の前に10分間のデモとして使用。
+スタンドアロンエージェント： [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). ラボ 01 の前に10分間のデモとして使用してください。
 
-1. [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) を開き、エージェント定義（システムプロンプト、モデル、フレームワーク）を説明。
-2. `F5` を押して **Agent Inspector** をローカルで起動。
-3. [README](../README.md#see-it-in-action) のサンプルプロンプトを貼り付けて、経営陣向け要約レスポンスを表示。
-4. [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) と [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) を表示して展開成果物を説明。
-5. 展開の流れ（Dockerビルド、ACRプッシュ、ホスト型エージェント作成）を完了待たずに実演。
+1. 開く [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) エージェント定義を確認します (システムプロンプト、モデル、フレームワーク).
+2. `F5` を押して、ローカルで **Agent Inspector** を起動します。
+3. 次のサンプルプロンプトを貼り付けます： [README](../README.md#see-it-in-action) そして経営幹部向けの要約が返されることを示します。
+4. 次を表示します： [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) と [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) デプロイ成果物を説明するために。
+5. デプロイの流れを実演します (Docker ビルド、ACR へのプッシュ、ホスト型エージェントの作成) 完了を待たずに。
 
-### デモ 2：Resume to Job Fit Evaluator
+### デモ 2：履歴書と求人の適合度評価
 
-[`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) にある4エージェントワークフロー。ラボ02の前に10分間のデモに使用。
+4エージェントのワークフロー： [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). ラボ 02 の前に10分間のデモとして使用してください。
 
-1. [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) を開き、4つのエージェントが逐次オーケストレーションでどのように連携しているか説明。
-2. `F5` を押してマルチエージェントワークフローの **Agent Inspector** を起動。
-3. インスペクターチャットに短い求人説明文とサンプル履歴書を貼り付け。
-4. 4エージェントのパイプライン（履歴書解析、求人要件抽出、適合度スコアリング、推奨文作成）を説明。
-5. 各サブエージェントの出力が次のエージェントのコンテキストになる流れを示し、ハンドオフパターンを強調。
-6. [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) を示して、デモ1のシングルエージェント版と比較。
-
----
-
-## 配信のヒント
-
-- **早めに期待値を設定しましょう。** Hosted agents はプレビュー段階のため、リージョン制限やクォータを最初に説明し、ラボ途中で驚かせないようにします。
-- **まず必須条件のタスクを実行させましょう。** 両ラボには `Validate prerequisites` の VS Code タスクが付属しているので、コードを書く前に参加者に実行させます。
-- **Agent Inspector を常に見える状態にしておきましょう。** 多くの「なるほど」体験は、ローカルの `/responses` ラウンドトリップが点灯するときに起こります。
-- **バックアップ用のプロジェクトを用意しましょう。** 学習者の Foundry プロジェクトがクォータ上限に達した場合、展開ステップで部屋を止めないために、事前用意済みプロジェクトを共有します。
-- **参加者をペアにしましょう。** ラボ02（マルチエージェント）は、オーケストレーションについてパートナーと話し合えると格段に容易になります。
-- **ドキュメントのモジュールをチェックポイントとして使いましょう。** 各ラボの `docs/` フォルダーは番号付き8モジュールに分かれており、自然な休憩ポイントになります。
-- **共有ラボマシンでベースDockerイメージを事前プルしておき、レジストリのレートリミットを回避しましょう。**
+1. 開く [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) 4つのエージェントが逐次オーケストレーションでどのように連携するかを示します。
+2. `F5` を押して、マルチエージェント ワークフロー用の **Agent Inspector** を起動します。
+3. Inspector のチャットに、短い求人情報と履歴書のサンプルを貼り付けます。
+4. 4エージェントのパイプラインを順に説明します：履歴書パーサー、求人要件抽出器、適合度スコアラー、推奨事項の作成エージェント。
+5. 各サブエージェントの出力が次のエージェントのコンテキストになる仕組みを示し、ハンドオフのパターンを強調します。
+6. 次を表示します： [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) デモ 1 のシングルエージェント版と比較するため。
 
 ---
 
-## 配信中のトラブルシューティング
+## 実施のヒント
 
-| 症状                                         | 最初に試すこと                                                                                       |
-|----------------------------------------------|----------------------------------------------------------------------------------------------------|
-| Agent Inspectorが接続できない                 | ポート`8088`が空いていること、`Run Lab01 HTTP Server` / `Run Lab02 HTTP Server` タスクが実行中か確認。   |
-| デバッガーがアタッチできない                   | ポート `5679` が空いているか確認。`debugpy` がすでにバインド済の場合、VS Code を再起動。            |
-| `azd up` が認証エラーで失敗                    | `az login` と `azd auth login` を実行し、正しいテナントが選択されていることを確認。                |
-| ACRプッシュで展開が止まる                      | Docker Desktop が起動中か、ユーザーがレジストリで `AcrPush` 権限を持つか確認。                    |
-| モデルが404 / deployment-not-foundエラーを返す | `agent.yaml` のモデル展開名が Foundry プロジェクトの展開名と一致しているか確認。                    |
-| `Provisioning` に詰まったホスト型エージェント         | プロジェクトのリージョンが[ホスト型エージェントをサポートしている](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)ことと、クォータが利用可能であることを確認してください。 |
-| Playgroundが401を返す                       | VS CodeのアクティビティバーからFoundry拡張機能を再認証してください。                                     |
+- **早めに期待値を設定する.** ホスト型エージェントはプレビュー段階です。参加者がラボの途中で戸惑わないよう、リージョンの制限とクォータを最初に説明してください。
+- **最初に前提条件のタスクを実行する.** 両方のラボには `Validate prerequisites` VS Code タスクが含まれています。コードを書く前に参加者に実行してもらってください。
+- **Agent Inspector を表示したままにする.** 多くの「なるほど」という瞬間は、ローカルの `/responses` ラウンドトリップが動くのを学習者が目にしたときに生まれます。
+- **バックアップ用のプロジェクトを用意する.** 受講者の Foundry プロジェクトがクォータ制限に達した場合、全員の進行を止めるのではなく、デプロイ手順用に事前構成済みのプロジェクトを共有してください。
+- **参加者同士でペアを組ませる.** ラボ 02 の (マルチエージェント部分は、) パートナーとオーケストレーションについて話し合えると、取り組みやすくなります。
+- **ドキュメントの各モジュールを区切りとして使う.** 各ラボの `docs/` フォルダーは番号付きのモジュールに分かれています。自然な中断ポイントとして活用してください。
+- **ベースの Docker イメージを事前にプルする** 共有ラボマシンで実施し、レジストリのレート制限を回避してください。
 
-より詳しいガイダンスについては、全てのラボにそれぞれ`08-troubleshooting.md`ドキュメントが付属しています。受講者に案内してください：
+---
 
-- ラボ01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
-- ラボ02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
+## 実施中のトラブルシューティング
+
+| 症状                                      | 最初に試すこと                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Agent Inspector が接続できない               | ポート `8088` が空いていて、 `Run Agent HTTP Server` タスクが実行中であることを確認してください。               |
+| デバッガーがアタッチできない                     | ポート `5679` が空いていることを確認してください。もし `debugpy` がすでにバインドされている場合は、VS Code を再起動してください。                           |
+| `azd up` 認証エラーで失敗する               | を実行し、 `az login` と `azd auth login`を確認して、正しいテナントが選択されていることを確かめてください。                              |
+| ACR へのプッシュ中にデプロイが停止する                 | Docker Desktop が実行中で、ユーザーがレジストリの `AcrPush` を持っていることを確認してください。                              |
+| モデルが 404 を返す / deployment-not-found     | のモデルデプロイ名は、 `agent.yaml` Foundry プロジェクト内のデプロイ名と一致している必要があります。              |
+| ホスト型エージェントが次の状態で停止する `Provisioning`         | プロジェクトのリージョンが [ホスト型エージェントをサポートしていること](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) と、クォータが利用可能であることを確認してください。 |
+| プレイグラウンドが 401 を返す                       | VS Code のアクティビティバーから Foundry 拡張機能に再認証してください。                                     |
+
+詳しいガイダンスについては、各ラボにそれぞれ `08-troubleshooting.md` のドキュメントがあります。受講者にはそちらを案内してください：
+
+- ラボ 01： [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
+- ラボ 02： [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
 ## このセッションのカスタマイズ
 
-ワークショップは受講者に合わせて適宜調整してください。よくあるバリエーションは以下の通りです：
+対象者に合わせてワークショップを変更してかまいません。よくある変更例：
 
-- **バックエンド向け受講者:** `agent.yaml`、Docker、ACRに時間を多めに割き、playgroundのデモを縮小します。
-- **シチズン・デベロッパー向け:** Foundry拡張機能のUIでのスキャフォールディングに留め、CLIの手順を減らします。
-- **60分の単一トラック枠:** 導入、デモ、ラボ01のみを実施します。
-- **ワークショップのみ（スライドなし）形式:** 両方のラボのREADMEを開き、それらを主なスクリプトとして使用します。
+- **バックエンド開発者向け:** 次の内容に時間を多く割きます： `agent.yaml`、Docker、ACR。プレイグラウンドのデモは短縮します。
+- **市民開発者向け:** スキャフォールディングには Foundry 拡張機能の UI を使い、CLI の手順を減らします。
+- **60分の単一トラック枠:** 導入、デモ、ラボ 01 のみを実施します。
+- **ワークショップ専用 (スライドなし) 形式:** 両方のラボのREADMEを開き、主な進行台本として使用してください。
 
-ラボを拡張する場合は、他のトレーナーにも役立つようPRで変更を共有してください。
+ラボを拡張する場合は、ほかのトレーナーにも役立つよう、変更内容をPRでぜひコントリビュートしてください。
 
 ---
 
 ## 追加リソース
 
-- [Microsoft Foundryドキュメント](https://learn.microsoft.com/azure/ai-foundry/)
-- [ホスト型エージェント概要](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [クイックスタート：初めてのホスト型エージェントをデプロイ（`azd`）](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [ホスト型エージェントをデプロイする方法](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Microsoft Agent Framework](https://github.com/microsoft/agents)
-- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [Microsoft Foundry のドキュメント](https://learn.microsoft.com/azure/ai-foundry/)
+- [ホステッドエージェントの概要](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [クイックスタート：最初のホステッドエージェントをデプロイする (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [ホステッドエージェントをデプロイする (手順)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [Visual Studio Code 用 Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## 連絡先
 
-このセッションの提供に関して質問がある場合は、[ワークショップリポジトリ](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues)にイシューを開き、メンテナにタグを付けてください。
+このセッションの実施について質問がある場合は、 [ワークショップのリポジトリ](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) に issue を作成し、メンテナーにタグ付けしてください。
 
 | 役割                | 名前           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|
-| メンテナ / 連絡先  | Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
+| メンテナー / 連絡先| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 
 ---
 

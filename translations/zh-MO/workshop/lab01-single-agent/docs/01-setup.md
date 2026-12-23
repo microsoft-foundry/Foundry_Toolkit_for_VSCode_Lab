@@ -1,44 +1,44 @@
-# 設置：擴充功能、專案與模型
+# 設定：擴充功能、專案及模型
 
-⏱️ 約15分鐘
+⏱️ ~15 分鐘
 
-在此模組中，您將安裝並驗證 Foundry Toolkit 擴充功能，建立（或連接到）Foundry 專案，並部署您的代理將使用的模型。
+在本模組中，您會安裝並驗證 Foundry Toolkit 擴充功能、建立 (或連接至) Foundry 專案，並部署代理程式將使用的模型。
 
 ## 步驟 1：安裝 Foundry Toolkit
 
-**Foundry Toolkit for VS Code** 是本工作坊的主要擴充功能。它提供專案建立、模型部署、代理架構、區域測試（Agent Inspector）以及雲端部署——全部在 VS Code 裡完成。
+**適用於 VS Code 的 Foundry Toolkit** 是本工作坊的主要擴充功能。它提供專案建立、模型部署、代理程式架構建立、本機測試 (Agent Inspector)以及雲端部署功能，全部均可在 VS Code 中使用。
 
-1. 開啟 VS Code，然後按 `Ctrl+Shift+X` 開啟 **Extensions** 面板。
-2. 搜尋 **Foundry Toolkit**。
-3. 安裝 **Foundry Toolkit for VS Code**（發行者：Microsoft，ID：`ms-windows-ai-studio.windows-ai-studio`）。
-4. 安裝完成後，**Foundry Toolkit** 圖示會出現在活動列（左側邊欄）。
+1. 開啟 VS Code，然後按 `Ctrl+Shift+X` 以開啟 <strong>擴充功能</strong> 面板。
+2. 搜尋 **Foundry Toolkit**.
+3. 安裝 **適用於 VS Code 的 Foundry Toolkit** (發佈者：Microsoft，ID： `ms-windows-ai-studio.windows-ai-studio`).
+4. 安裝後， **Foundry Toolkit** 圖示會出現在活動列 (左側邊欄).
 
-> *注意：活動列在較舊的擴充版本中可能顯示為「AI TOOLKIT」。功能相同。*
+> *注意：在較舊版本的擴充功能中，活動列可能會顯示「AI TOOLKIT」。功能完全相同.*
 
-![Foundry Toolkit icon in VS Code Activity Bar with sidebar showing MY RESOURCES, DEVELOPER TOOLS, and Hosted Agents sections](../../../../../translated_images/zh-MO/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![在 VS Code 活動列中選取 Foundry Toolkit 圖示，側邊欄顯示「我的資源」 (專案，當中包含模型、代理程式、工具、知識及評估) 以及開發人員工具](../../../../../translated_images/zh-MO/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## 步驟 2：根據您的權限設定
+## 步驟 2：根據您的存取權設定
 
-> **請選擇您的路徑：** 展開符合您設定的下面章節。您只需完成 <strong>其中一條</strong> 路徑。
+> **選擇您的途徑:** 展開下方符合您設定的部分。您只需完成 <strong>一個</strong> 途徑。
 
 <details>
-<summary><strong>🅰️ 路徑 A - Azure 雲端（需 Azure 訂閱）</strong></summary>
+<summary><strong>🅰️ 途徑 A - Azure 雲端 (需要 Azure 訂用帳戶)</strong></summary>
 
 ### Azure CLI
 
-1. 從 [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli) 安裝。
-2. 驗證：`az --version`（預期版本 2.80.0+）。
-3. 登入：`az login`
+1. 從以下位置安裝 [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. 驗證： `az --version` (預期為 2.80.0 或更新版本).
+3. 登入： `az login`
 
-### 認證選項
+### 驗證選項
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) 使用 [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview)，依序嘗試多種認證方法。請選擇適合您環境的方法：
+Microsoft Agent Framework [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) 會使用 [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) 並按順序嘗試多種驗證方法。請選擇最適合您環境的方法：
 
-#### 選項 1：VS Code 帳號（工作坊推薦）
-1. 點選 VS Code 左下角的 **Accounts** 圖示（人像剪影）。
-2. 選擇 **Sign in to use Microsoft Foundry**（或 **Sign in with Azure**）。
-3. 會開啟瀏覽器 —— 使用有存取訂閱權限的 Azure 帳號登入。
-4. 回到 VS Code，您應該會在左下角看到您的帳號名稱。
+#### 選項 1：VS Code 帳戶 (建議用於工作坊)
+1. 按一下 <strong>帳戶</strong> 圖示 (人像剪影) （位於 VS Code 左下角）。
+2. 選取 **登入以使用 Microsoft Foundry** (或 **使用 Azure 登入**).
+3. 瀏覽器會開啟，請使用可存取您訂用帳戶的 Azure 帳戶登入。
+4. 返回 VS Code。您應會在左下角看到您的帳戶名稱。
 
 #### 選項 2：Azure CLI
 ```bash
@@ -46,161 +46,161 @@ az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### 選項 3：服務主體（企業/CI）
-對於嚴格控管的環境或 CI/CD 管線，在您的 `.env` 檔案中設定這些環境變數：
+#### 選項 3：服務主體 (企業/CI)
+對於受限制的環境或 CI/CD 管道，請在您的 `.env` 檔案中設定以下環境變數：
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **`DefaultAzureCredential` 運作方式：** 它會先嘗試環境變數，接著是管理身分識別，再來是 VS Code 登入，最後是 Azure CLI，並使用第一個成功的認證。請參閱[認證鏈文件](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview)。
+> **運作 `DefaultAzureCredential` 方式:** 系統會先嘗試環境變數，然後是受控識別、VS Code 登入，最後是 Azure CLI，並使用最先成功的方法。請參閱 [認證鏈文件](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-1. 安裝：`winget install microsoft.azd`（Windows）或參閱[安裝文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)。
-2. 驗證：`azd version`
-3. 登入：`azd auth login`
+1. 安裝： `winget install microsoft.azd` (Windows) 或參閱 [安裝文件](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+2. 驗證： `azd version`
+3. 登入： `azd auth login`
 
-### Docker Desktop（可選）
+### Docker Desktop (選用)
 
-Docker 僅在您想在本機構建容器時需要。Foundry 擴充會在部署時自動處理建置。
+只有在您想要於本機建置容器時才需要 Docker。Foundry 擴充功能會在部署期間自動處理建置。
 
-1. 由 [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) 安裝。
-2. 驗證：`docker info`
+1. 從以下位置安裝 [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+2. 驗證： `docker info`
 
-### Azure 訂閱與 RBAC
+### Azure 訂用帳戶及 RBAC
 
-1. 登入 [portal.azure.com](https://portal.azure.com)。
-2. 導航至 **Subscriptions**，確認至少一個訂閱為 **Active**。
-3. 記錄您的 **Subscription ID** —— 您在模組 01 中會需要使用。
+1. 登入 [portal.azure.com](https://portal.azure.com).
+2. 前往 <strong>訂用帳戶</strong> 並確認至少有一個訂用帳戶處於 <strong>使用中</strong>.
+3. 記下您的 **訂用帳戶 ID** 您在模組 01 會需要此 ID。
 
-![Azure Portal Subscriptions blade showing an active subscription with Subscription ID](../../../../../translated_images/zh-MO/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Azure 入口網站的「訂用帳戶」頁面，顯示一個使用中的訂用帳戶及其訂用帳戶 ID](../../../../../translated_images/zh-MO/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### RBAC 場景表
+#### RBAC 情境表
 
-[Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) 部署需要包含 <strong>資料操作</strong> 權限，但標準的 Azure `Owner` 和 `Contributor` 角色<strong>不包含</strong>此類權限。請使用下表判斷您需要的角色：
+[代管代理程式](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) 部署需要 <strong>資料動作</strong> 這些權限不包含於標準 Azure `Owner` 及 `Contributor` 角色中 <strong>不</strong> 包括。請使用下表判斷您需要哪些角色：
 
-| 場景 | 所需角色 | 指定位置 |
+| 情境 | 所需角色 | 指派位置 |
 |----------|---------------|----------------------|
-| 建立新的 Foundry 專案 | Foundry 資源上的 **Azure AI Owner** | Azure 入口網站中的 Foundry 資源 |
-| 部署到現有專案（新資源） | 訂閱上的 **Azure AI Owner** + **Contributor** | 訂閱 + Foundry 資源 |
-| 部署到完全配置的專案 | 帳戶上的 **Reader** + 專案上的 **Azure AI User** | Azure 入口網站中的帳戶 + 專案 |
-| 只在本地測試（不部署） | 專案上的 **Azure AI User** | Azure 入口網站中的專案 |
+| 建立新的 Foundry 專案 | **Azure AI Owner** 於 Foundry 資源上 | Azure 入口網站中的 Foundry 資源 |
+| 部署至現有專案 (新資源) | **Azure AI Owner** + **Contributor** 於訂用帳戶上 | 訂用帳戶及 Foundry 資源 |
+| 部署至已完全設定的專案 | **Reader** 於帳戶上 + **Azure AI User** 於專案上 | Azure 入口網站中的帳戶及專案 |
+| 僅限本機測試 (不部署) | **Azure AI User** 於專案上 | Azure 入口網站中的專案 |
 
-> **要點：** Azure 的 `Owner` 和 `Contributor` 角色僅包含 <em>管理</em> 權限（ARM 操作）。您需要 [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles)（或更高權限）以取得 `agents/write` 等 <em>資料操作</em> 權限，這是建立和部署代理所需。
+> **重點:** Azure `Owner` 及 `Contributor` 角色只涵蓋 <em>管理</em> 權限 (ARM 作業)。您需要 [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (或更高權限) 以執行 <em>資料動作</em> 例如 `agents/write` 這是建立及部署代理程式所必需的。
 
 ## 連接或建立 Foundry 專案
 
-![Foundry Toolkit commands in the VS Code Command Palette](../../../../../translated_images/zh-MO/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![VS Code 命令選擇區中的 Foundry Toolkit 命令](../../../../../translated_images/zh-MO/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Create Project** → 選擇它。
-2. 從下拉選單選擇您的 **Azure 訂閱**。
-3. 選擇或建立一個 <strong>資源群組</strong>（例如：`rg-hosted-agents-workshop`）。
-4. 選擇支援托管代理的 <strong>區域</strong>：`East US`、`West US 2` 或 `Sweden Central`。參見[區域可用性](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)。
-5. 輸入專案名稱（例如：`workshop-agents`）。
-6. 等待 2–5 分鐘進行配置。VS Code 中會出現進度通知。
-7. 完成後，您的專案會在 **Foundry Toolkit** 側邊欄的 **MY RESOURCES** 下顯示。
+1. 按 `Ctrl+Shift+P` → 輸入 **Foundry Toolkit: Create Project** → 選取該項目。
+2. 選取您的 **Azure 訂用帳戶** （從下拉式清單中）。
+3. 選取或建立 <strong>資源群組</strong> (例如， `rg-hosted-agents-workshop`).
+4. 選取 <strong>區域</strong> 支援代管代理程式的區域： `East US`, `West US 2`或 `Sweden Central`。請參閱 [區域可用性](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+5. 輸入專案名稱 (例如， `workshop-agents`).
+6. 等待 2–5 分鐘以完成佈建。VS Code 會顯示進度通知。
+7. 完成後，您的專案會出現在 **Foundry Toolkit** 側邊欄的 <strong>我的資源</strong>.
 
-![Foundry Toolkit sidebar showing newly created project under MY RESOURCES with Models and Agents sections](../../../../../translated_images/zh-MO/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![Foundry Toolkit 側邊欄顯示「我的資源」下的專案，以及其模型和代理程式節點](../../../../../translated_images/zh-MO/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## 部署模型與指派 RBAC
+## 部署模型及指派 RBAC
 
-您的托管代理需要一個 AI 模型來生成回應。
+您的代管代理程式需要 AI 模型來產生回應。
 
-#### 模型選擇矩陣
-根據您的需求，可以選擇不同層級的模型：
+#### 模型選擇比較表
+您可按需要從不同模型級別中選擇：
 
-| 模型 | 適用範圍 | 成本 | 備註 |
+| 模型 | 最適合用途 | 成本 | 備註 |
 |-------|----------|------|-------|
-| `gpt-4.1` | 高品質、細緻回應 | 較高 | 最佳效果，建議用於最終測試 |
-| `gpt-4.1-mini/gpt-5-mini` | 快速迭代、成本較低 | 較低 | 適合工作坊開發和快速測試 |
-| `gpt-4.1-nano` | 輕量任務 | 最低 | 最省成本，但回應較簡單 |
+| `gpt-4.1` | 高質素、細膩的回應 | 較高 | 效果最佳，建議用於最後測試 |
+| `gpt-4.1-mini/gpt-5-mini` | 快速反覆測試，成本較低 | 較低 | 適合工作坊開發及快速測試 |
+| `gpt-4.1-nano` | 輕量工作 | 最低 | 最具成本效益，但回應較簡單 |
 
-1. 按 `Ctrl+Shift+P` → 選擇 **Foundry Toolkit: Open Model Catalog**（或在側邊欄的 DEVELOPER TOOLS 下點擊 **Model Catalog** → Discover）。
-2. 在目錄中搜尋 **gpt-4.1**。
-3. 找到 **OpenAI GPT-4.1-mini**（或品質較佳的 `gpt-5-mini`），點擊 **Deploy**。
+1. 按 `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (或按一下側邊欄中 <strong>模型目錄</strong> 下的 <strong>開發人員工具</strong> → <strong>探索</strong>).
+2. 搜尋 **gpt-4.1** 目錄中的模型。
+3. 找到 **OpenAI GPT-4.1-mini** (或 `gpt-5-mini` 以獲得更佳品質) 然後按一下 <strong>部署</strong>.
 
-![Model Catalog showing gpt-4.1 models available for deployment to Microsoft Foundry](../../../../../translated_images/zh-MO/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![模型目錄顯示可部署至 Microsoft Foundry 的 gpt-4.1 模型](../../../../../translated_images/zh-MO/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
 4. 在部署設定中：
-   - **部署名稱：** 保留預設或輸入自訂名稱。**請記住此名稱。**
-   - **目標：** 選擇 **Deploy to Foundry Toolkit** → 選擇您的專案。
-5. 點擊 **Deploy** 並等待 1–3 分鐘。
+   - **部署名稱:** 保留預設名稱，或輸入自訂名稱。 **請記下此名稱.**
+   - **目標:** 選取 **部署至 Foundry Toolkit** → 選擇您的專案。
+5. 按一下 <strong>部署</strong> 並等待 1–3 分鐘。
 
-> **建議：** 工作坊使用 `gpt-4.1-mini/gpt-5-mini` —— 快速、經濟，且產出良好。
+> **建議:** 在本工作坊使用 `gpt-4.1-mini/gpt-5-mini` ：速度快、價格實惠，而且效果良好。
 
-### 記錄您的數值
+### 記下您的值
 
-部署完成後，請記下以下兩個數值（模組 03 會用到）：
+部署後，記下以下兩個值 (您在模組 03 會需要這些值):
 
-| 數值 | 取得位置 |
+| 值 | 查找位置 |
 |-------|-----------------|
-| <strong>專案端點</strong> | 在側邊欄點選您的專案 → 詳細視圖顯示 URL（例如 `https://<account>.services.ai.azure.com/api/projects/<project>`） |
-| <strong>模型部署名稱</strong> | 展開專案 → **Models** → 部署模型旁的名稱（例如 `gpt-4.1-mini/gpt-5-mini`） |
+| <strong>專案端點</strong> | 按一下側邊欄中的專案 → 詳細資料檢視會顯示 URL (例如， `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| <strong>模型部署名稱</strong> | 展開專案 → <strong>模型</strong> → 已部署模型旁邊的名稱 (例如， `gpt-4.1-mini/gpt-5-mini`) |
 
 ### 指派 RBAC 角色
 
-> ⚠️ **此為最常被遺漏的步驟。** 沒有正確角色，模組 05 的部署將會失敗。
+> ⚠️ **這是最常被漏掉的步驟.** 若沒有正確的角色，模組 05 中的部署將會失敗。
 
 #### 我需要哪個角色？
-根據您的場景，需要以下角色組合：
+根據您的情境，您需要以下角色組合：
 
-| 場景 | 所需角色 | 指定位置 |
+| 情境 | 所需角色 | 指派位置 |
 |----------|---------------|----------------------|
-| 建立新的 Foundry 專案 | Foundry 資源上的 **Azure AI Owner** | Azure 入口網站中的 Foundry 資源 |
-| 部署到現有專案（新資源） | 訂閱上的 **Azure AI Owner** + **Contributor** | 訂閱 + Foundry 資源 |
-| 部署到完全配置的專案 | 帳戶上的 **Reader** + 專案上的 **Azure AI User** | Azure 入口網站中的帳戶 + 專案 |
+| 建立新的 Foundry 專案 | **Azure AI Owner** 於 Foundry 資源上 | Azure 入口網站中的 Foundry 資源 |
+| 部署至現有專案 (新資源) | **Azure AI Owner** + **Contributor** 於訂用帳戶上 | 訂用帳戶及 Foundry 資源 |
+| 部署至已完全設定的專案 | **Reader** 於帳戶上 + **Azure AI User** 於專案上 | Azure 入口網站中的帳戶及專案 |
 
-**要點：** Azure 的 `Owner` 和 `Contributor` 角色僅包含 <em>管理</em> 權限。您需要 **Azure AI User**（或更高）以取得建立與部署代理所需的 `agents/write` <em>資料操作</em> 權限。
+**重點:** Azure `Owner` 及 `Contributor` 角色只涵蓋 <em>管理</em> 權限。您需要 **Azure AI User** (或更高權限) 以執行 <em>資料動作</em> 例如 `agents/write` 建立及部署代理程式所必需的權限。
 
-1. 開啟 [portal.azure.com](https://portal.azure.com)。
-2. 搜尋您的 **Foundry 專案** 名稱 → 點擊列為 **"Foundry Toolkit project"** 類型的結果（非父帳戶）。
-3. 在左側導航點擊 **Access control (IAM)**。
-4. 點擊 **+ 新增** → <strong>新增角色指派</strong>。
-5. <strong>角色</strong> 標籤：搜尋 **Azure AI User**，選擇它，點擊 <strong>下一步</strong>。
-6. <strong>成員</strong> 標籤：選擇 **使用者、群組或服務主體** → 點擊 **+ 選取成員** → 找到並選擇您自己 → 點擊 <strong>選取</strong>。
-7. 點擊 **檢閱 + 指派** → 再次點擊 **檢閱 + 指派**。
-8. **等待 1–2 分鐘** 以完成權限傳播。
+1. 開啟 [portal.azure.com](https://portal.azure.com).
+2. 搜尋您的 **Foundry 專案** 名稱 → 按一下類型為 **"Foundry Toolkit 專案"** (的結果，而非上層帳戶).
+3. 按一下 **存取控制 (IAM)** （位於左側導覽列）。
+4. 按一下 **+ 新增** → <strong>新增角色指派</strong>.
+5. **角色索引標籤:** 搜尋 **Azure AI User**, 選取該角色，然後按一下 <strong>下一步</strong>.
+6. **成員索引標籤:** 選取 **使用者、群組或服務主體** → 按一下 **+ 選取成員** → 找到並選取您自己 → 按一下 <strong>選取</strong>.
+7. 按一下 **檢閱 + 指派** → **再次按一下「檢閱 + 指派」** 。
+8. **等待 1–2 分鐘** 讓變更生效。
 
-> **為什麼選此角色？** Azure 的 `Owner`/`Contributor` 只授予管理權限。**Azure AI User** 角色授予建立及部署代理所需的 `agents/write` 資料操作。詳見[Foundry RBAC 文件](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles)。
+> **為何需要此角色?** Azure `Owner`/`Contributor` 只會授予管理權限。 **Azure AI User** 角色會授予 `agents/write` 建立及部署代理程式所需的資料動作權限。請參閱 [Foundry RBAC 文件](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure Portal Access Control IAM page showing Azure AI User role assignment](../../../../../translated_images/zh-MO/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Azure 入口網站的存取控制 IAM 頁面，顯示 Azure AI User 角色指派](../../../../../translated_images/zh-MO/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ 路徑 B - 本地 / 免費層（不需 Azure 訂閱）</strong></summary>
+<summary><strong>🅱️ 途徑 B - 本機 / 免費級別 (不需要 Azure 訂用帳戶)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local 讓您可以在自己的機器上運行 AI 模型——不需雲端帳號。您可以透過 Foundry Toolkit 的模型目錄存取 Foundry Local 模型，步驟如下：
+Foundry Local 可讓您在自己的電腦上執行 AI 模型，無需雲端帳戶。您可以透過模型目錄，使用 Foundry Toolkit 存取 Foundry Local 模型，步驟如下：
 
 1. 前往 Foundry Toolkit 擴充功能。
-2. 在 Foundry Toolkit 導航中，前往 **Developer Tools** > 選取 **Model Catalog**
-3. 在新視窗中，從導航列選擇 **local**。
-4. 向下捲動至 **Phi 4 Mini，** 點擊 <strong>新增按鈕</strong>，會跳出提示表示模型正在下載中。
-5. 模型下載完成後，即可進行下一步。
+2. 在 Foundry Toolkit 導覽中前往 <strong>開發人員工具</strong> > 並選取 <strong>模型目錄</strong>
+3. 在新視窗中，選取 <strong>本機</strong> （位於導覽列）。 
+4. 向下捲動至 **Phi 4 Mini,** 並按一下 <strong>新增按鈕</strong> 隨即會彈出訊息，表示正在下載模型。
+5. 模型下載完成後，您便可繼續下一步。
 
 </details>
 
 ### ✅ 檢查點
 
 
-- [ ] 按 `Ctrl+Shift+P` → 輸入 "Foundry Toolkit" 顯示可用命令
-- [ ] Foundry Toolkit 擴充已安裝且側邊欄無錯誤載入
-- [ ] VS Code 正常開啟並運作
-- [ ] 執行 `python --version` 顯示 3.10+
+- [ ] `Ctrl+Shift+P` → 「Foundry Toolkit」顯示可用命令
+- [ ] Foundry Toolkit 擴充功能已安裝，且側邊欄載入時沒有錯誤
+- [ ] VS Code 可正常開啟及執行
+- [ ] `python --version` 顯示 3.12 或更新版本
 - [ ] VS Code 活動列中可見 Foundry Toolkit 圖示
-- [ ] **路徑 A：** `az login` 成功，訂閱為啟用狀態
-- [ ] **路徑 B：** Foundry Local 正在執行（`foundry local status`）
-- [ ] **路徑 A：** Foundry 專案出現在側邊欄，模型已部署，已指派 Azure AI User 角色
-- [ ] **路徑 B：** Foundry Local 運行並有模型
-- [ ] 已記錄您的 <strong>端點</strong> 與 <strong>模型部署名稱</strong>
+- [ ] **途徑 A:** `az login` 成功，且訂用帳戶處於使用中
+- [ ] **途徑 B:** Foundry Local 正在執行 (`foundry local status`)
+- [ ] **途徑 A:** 側邊欄中可見 Foundry 專案，模型已部署，並已指派 Azure AI User 角色
+- [ ] **途徑 B:** Foundry Local 正在執行模型
+- [ ] 您已記下 <strong>端點</strong> 及 <strong>模型部署名稱</strong>
 
 
 
-**上一步：** [00 - 先決條件](00-prerequisites.md) · **下一步：** [02 - 建立托管代理 →](02-create-hosted-agent.md)
+**上一頁:** [00 - 先決條件](00-prerequisites.md) · **下一頁:** [02 - 建立代管代理程式 →](02-create-hosted-agent.md)
 
 ---
 

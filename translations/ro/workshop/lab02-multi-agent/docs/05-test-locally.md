@@ -1,63 +1,64 @@
-# Modulul 5 - Testare Locală
+# Modulul 5 - Testare locală
 
 ⏱️ ~15 min
 
-În acest modul, vei rula fluxul de lucru multi-agent local, îl vei testa cu Agent Inspector și vei verifica că toți cei patru agenți și instrumentul MCP funcționează corect înainte de implementare.
+În acest modul, vei rula local fluxul de lucru cu mai mulți agenți, îl vei testa cu Agent Inspector și vei verifica dacă toți cei patru agenți și instrumentul MCP funcționează corect înainte de implementare.
 
 ---
 
-## Pasul 1: Pornește serverul agentului
+## Pasul 1: Pornește serverul agenților
 
-### Opțiunea A: Folosind task-ul VS Code (recomandat)
+### Opțiunea A: Folosind sarcina din VS Code (recomandat)
 
 1. Deschide `workshop/lab02-multi-agent/PersonalCareerCopilot/` ca folder în VS Code.
 2. Apasă `Ctrl+Shift+P` → tastează **Tasks: Run Task** → selectează **Run Agent HTTP Server**.
-3. Task-ul pornește serverul cu debugpy atașat pe portul `5679` și agentul pe portul `8088`.
-4. Așteaptă ca în output să apară:
+3. Sarcina pornește serverul cu debugpy atașat la portul `5679` și agentul la portul `8088`.
+4. Așteaptă ca în rezultat să apară mesajul de pornire, urmat de mesajul propriu al serverului care indică faptul că este gata (între acestea pot apărea alte linii de jurnal):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### Opțiunea B: Folosind F5 (mod debug)
+### Opțiunea B: Folosind F5 (modul de depanare)
 
 1. Apasă `F5` → selectează **Debug Local Agent HTTP Server**.
-2. Serverul pornește cu suport complet pentru breakpoint-uri - util pentru inspectarea răspunsurilor MCP sau a output-ului agenților.
+2. Serverul pornește cu suport complet pentru puncte de întrerupere – util pentru inspectarea răspunsurilor MCP sau a rezultatelor agenților.
 
 ---
 
 ## Pasul 2: Deschide Agent Inspector
 
 1. Apasă `Ctrl+Shift+P` → tastează **Foundry Toolkit: Open Agent Inspector**.
-2. Agent Inspector se deschide ca un panou în VS Code conectat la `http://localhost:8088`.
-3. Ar trebui să vezi interfața agentului gata să primească mesaje.
+2. Agent Inspector se deschide ca panou VS Code conectat la `http://localhost:8088`.
+3. Ar trebui să vezi interfața agentului, gata să primească mesaje.
 
-![Agent Inspector deschis și gata - Playground afișează promptul de bun venit](../../../../../translated_images/ro/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector deschis și gata – Playground afișează mesajul de întâmpinare](../../../../../translated_images/ro/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Dacă Agent Inspector nu se deschide:** Asigură-te că serverul este complet pornit (vei vedea în log mesajul "Server running"). Dacă portul 5679 este ocupat, vezi [Modulul 8 - Depanare](08-troubleshooting.md).
+> **Dacă Agent Inspector nu se deschide:** Asigură-te că serverul a pornit complet (vei vedea `Running on http://0.0.0.0:8088` log). Dacă portul 5679 este ocupat, consultă [Modulul 8 - Depanare](08-troubleshooting.md).
 
 ---
 
 ## Pasul 2b: (Opțional) Deschide Workflow Visualizer
 
-Foundry Toolkit include un **Workflow Visualizer** în timp real care arată cum interacționează agenții pe măsură ce graful se execută. Este deosebit de util pentru depanarea multi-agent.
+Foundry Toolkit include un instrument de vizualizare a fluxului de lucru în timp real, numit **Workflow Visualizer** care arată cum interacționează agenții pe măsură ce graful se execută. Este deosebit de util pentru depanarea fluxurilor de lucru cu mai mulți agenți.
 
 1. Apasă `Ctrl+Shift+P` → tastează **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Se deschide o filă nouă în VS Code care afișează graficul de execuție live.
-3. Pe măsură ce trimiți mesaje în Agent Inspector, visualizer-ul se actualizează automat - nodurile verzi indică agenți finalizați, iar marginile animate arată fluxul de date între ei.
+2. Se deschide o filă nouă în VS Code, care afișează graful de execuție în timp real.
+3. Pe măsură ce trimiți mesaje în Agent Inspector, vizualizatorul se actualizează automat – nodurile verzi indică agenții care au terminat, iar muchiile animate arată datele care circulă între ei.
 
-> **Conflict de port:** Dacă portul visualizer-ului este deja folosit, îl poți schimba în VS Code Settings → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Conflict de porturi:** Dacă portul vizualizatorului este deja utilizat, schimbă-l în Setări VS Code → **Extensii** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
 
 ---
 
-## Pasul 3: Rulează teste rapide
+## Pasul 3: Rulează testele smoke
 
-Rulează aceste trei teste în ordine. Fiecare testează progresiv mai mult din fluxul de lucru.
+Rulează aceste două teste în ordine. Fiecare testează progresiv o parte mai amplă a fluxului de lucru.
 
-### Test 1: CV de bază + descriere job
+### Testul 1: CV de bază + descrierea postului
 
-Li-pește următorul în Agent Inspector:
+Lipește următorul text în Agent Inspector:
 
 ```
 Resume:
@@ -75,33 +76,33 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Structura așteptată a răspunsului:**
+**Structura așteptată a rezultatului:**
 
-Răspunsul ar trebui să conțină output-ul tuturor celor patru agenți în ordine:
+Răspunsul ar trebui să conțină rezultatele tuturor celor patru agenți, în ordine:
 
-1. **Output Parser CV** - Două secțiuni etichetate: `[PARSED RESUME]` (profil candidat cu competențe grupate) și `[JOB DESCRIPTION PASS-THROUGH]` (text JD exact care alimentează Agentul JD)
-2. **Output Agent JD** - Cerințe structurate cu abilitățile obligatorii și preferate separate
-3. **Output Agent Matching** - Scor de potrivire (0-100) cu detaliere, competențe potrivite, competențe lipsă, lacune
-4. **Output Gap Analyzer** - Carduri individuale pentru fiecare competență lipsă, fiecare cu URL-uri Microsoft Learn
+1. **Rezultatul Resume Parser** - Două secțiuni etichetate: `[PARSED RESUME]` (profilul candidatului cu competențele grupate) și `[JOB DESCRIPTION PASS-THROUGH]` (textul exact al JD, care este transmis către JD Agent)
+2. **Rezultatul JD Agent** - Cerințe structurate, cu competențele obligatorii separate de cele preferate
+3. **Rezultatul Matching Agent** - Scorul de potrivire (0-100) cu detalierea acestuia, competențele potrivite, competențele lipsă și lacunele
+4. **Rezultatul Gap Analyzer** - Carduri individuale pentru fiecare competență lipsă, fiecare cu URL-uri Microsoft Learn
 
-![Agent Inspector afișând răspuns complet cu scor de potrivire, carduri lacune și URL-uri Microsoft Learn](../../../../../translated_images/ro/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector afișând răspunsul complet, cu scorul de potrivire, cardurile pentru lacune și URL-urile Microsoft Learn](../../../../../translated_images/ro/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Panoul de răspuns Agent Inspector arătând resurse de învățare cu link-uri Microsoft Learn](../../../../../translated_images/ro/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Panoul de răspuns Agent Inspector afișând resurse de învățare cu linkuri Microsoft Learn](../../../../../translated_images/ro/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### Ce să verifici în Test 1
+### Ce trebuie verificat în Testul 1
 
-| Verificare | Așteptat | Trecut? |
+| Verificare | Rezultat așteptat | Trecut? |
 |-------|----------|-------|
-| Răspunsul conține scor de potrivire | Număr între 0-100 cu detaliere | |
-| Sunt listate competențele potrivite | Python, CI/CD (parțial), etc. | |
-| Sunt listate competențele lipsă | Azure, Kubernetes, Terraform, etc. | |
-| Există carduri pentru fiecare competență lipsă | Un card per competență | |
-| Sunt prezente URL-uri Microsoft Learn | Link-uri reale `learn.microsoft.com` | |
-| Fără mesaje de eroare în răspuns | Output curat și structurat | |
+| Răspunsul conține un scor de potrivire | Un număr între 0 și 100, cu detalierea scorului | |
+| Competențele potrivite sunt enumerate | Python, CI/CD (parțial), etc. | |
+| Competențele lipsă sunt enumerate | Azure, Kubernetes, Terraform etc. | |
+| Există carduri pentru fiecare competență lipsă | Un card pentru fiecare competență | |
+| Sunt incluse URL-uri Microsoft Learn | Linkuri `learn.microsoft.com` reale | |
+| Nu există mesaje de eroare în răspuns | Rezultat structurat și clar | |
 
-### Test 2: Caz limită - candidat cu potrivire mare
+### Testul 2: Caz-limită – candidat cu potrivire ridicată
 
-Li-pește un CV care se potrivește foarte bine cu JD pentru a verifica cum gestionează GapAnalyzer scenariile cu potrivire mare:
+Lipește un CV care se potrivește îndeaproape cu JD-ul pentru a verifica dacă GapAnalyzer gestionează scenariile cu potrivire ridicată:
 
 ```
 Resume:
@@ -121,39 +122,39 @@ Certifications: Azure Solutions Architect Expert preferred.
 ```
 
 **Comportament așteptat:**
-- Scorul de potrivire ar trebui să fie **80+** (cele mai multe competențe se potrivesc)
-- Cardurile lacunelor ar trebui să fie axate pe rafinare/pregătire pentru interviu, nu pe învățare de bază
-- Instrucțiunile GapAnalyzer spun: "Dacă fit >= 80, se concentrează pe rafinare/pregătire pentru interviu"
+- Scorul de potrivire ar trebui să fie **80+** (majoritatea competențelor corespund)
+- Cardurile pentru lacune ar trebui să se concentreze pe perfecționare/și pregătirea pentru interviu, nu pe învățarea noțiunilor fundamentale
+- Instrucțiunile GapAnalyzer precizează: „Dacă scorul de potrivire >= 80, concentrează-te pe perfecționare/și pregătirea pentru interviu”
 
 ---
 
 ## Pasul 4: Testează cu propriile date (opțional)
 
-Încearcă să li-pești propriul CV și o descriere reală de job. Acest lucru ajută la verificare:
+Încearcă să lipești propriul CV și o descriere reală a postului. Astfel poți verifica dacă:
 
 - Agenții gestionează diferite formate de CV (cronologic, funcțional, hibrid)
-- Agentul JD gestionează diferite stiluri de JD (puncte, paragrafe, structurat)
-- Instrumentul MCP returnează resurse relevante pentru competențele reale
-- Cardurile lacunelor sunt personalizate pentru background-ul tău specific
+- JD Agent gestionează diferite stiluri de JD (liste cu marcatori, paragrafe, structură formală)
+- Instrumentul MCP returnează resurse relevante pentru competențe reale
+- Cardurile pentru lacune sunt personalizate în funcție de experiența ta
 
-> **Confidențialitate - Calea A (Foundry cloud):** Textul CV și JD este trimis către implementarea ta Azure OpenAI pentru inferență. Nu este înregistrat sau stocat de infrastructura workshop-ului. Folosește nume fictive (ex: "Jane Doe") dacă preferi.
+> **Confidențialitate - Calea A (Foundry cloud):** Textul CV-ului și al JD-ului este trimis către implementarea ta Azure OpenAI pentru inferență. Nu este înregistrat și nici stocat de infrastructura atelierului. Folosește nume fictive (de exemplu, „Jane Doe”) dacă preferi.
 >
-> **Confidențialitate - Calea B (Foundry Local):** Toate cele patru inferențe de agent rulează complet pe dispozitivul tău. Textul CV și descrierea de job **nu părăsesc niciodată mașina ta**. Singura apelare externă este instrumentul MCP care aduce resurse de la `https://learn.microsoft.com/api/mcp`; acea interogare conține doar numele competenței, nu datele tale personale.
+> **Confidențialitate - Calea B (Foundry Local):** Toate cele patru inferențe ale agenților se execută integral pe dispozitivul tău. Textul CV-ului și al descrierii postului **nu părăsește niciodată dispozitivul tău**. Singurul apel extern este cel al instrumentului MCP, care preia resurse de la `https://learn.microsoft.com/api/mcp`; interogarea conține doar numele competenței, nu datele tale personale.
 
 ---
 
-### Punct de control
+### Punct de verificare
 
-- [ ] Server pornit cu succes pe portul `8088` (log-ul afișează "Server running")
-- [ ] Agent Inspector deschis și conectat la agent
-- [ ] Test 1: Răspuns complet cu scor de potrivire, competențe potrivite/lipsite, carduri lacune și URL-uri Microsoft Learn
-- [ ] Test 2: Candidat cu potrivire mare obține scor 80+ cu recomandări axate pe rafinare
-- [ ] Toate cardurile lacunelor prezente (unul per competență lipsă, fără trunchiere)
-- [ ] Fără erori sau stack trace în terminalul serverului
+- [ ] Serverul a pornit cu succes pe portul `8088` (jurnalul afișează `Running on http://0.0.0.0:8088`)
+- [ ] Agent Inspector s-a deschis și s-a conectat la agent
+- [ ] Testul 1: Răspuns complet cu scorul de potrivire, competențele potrivite/și cele lipsă, cardurile pentru lacune și URL-urile Microsoft Learn
+- [ ] Testul 2: Candidatul cu potrivire ridicată obține un scor de cel puțin 80, cu recomandări axate pe perfecționare
+- [ ] Toate cardurile pentru lacune sunt prezente (unul pentru fiecare competență lipsă, fără trunchiere)
+- [ ] Nu există erori sau urme de stivă în terminalul serverului
 
 ---
 
-**Anterior:** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **Următor:** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
+**Anterior:** [04 - Modele de orchestrare](04-orchestration-patterns.md) · **Următorul:** [06 - Implementare în Foundry →](06-deploy-to-foundry.md)
 
 ---
 

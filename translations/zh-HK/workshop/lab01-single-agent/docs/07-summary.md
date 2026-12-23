@@ -1,112 +1,112 @@
-# 模組 7 - 總結與後續步驟
+# 模組 7 - 摘要及下一步
 
-⏱️ 約 5 分鐘
+⏱️ ~約 5 分鐘
 
-**恭喜！** 你已使用 Microsoft Foundry 及 Foundry Toolkit for VS Code 建立、測試並（如果走路徑 A）部署了一個託管的 AI 代理。
-
----
-
-## 你建立的內容
-
-一個 **「用執行長容易理解的方式解釋」** 代理，能夠：
-- 透過 HTTP (`POST /responses`) 接收技術事件報告或運維更新
-- 將它們轉換成淺顯易懂的執行摘要
-- 遵循結構化的輸出格式（發生了什麼 / 商業影響 / 下一步）
-- 拒絕偏離主題的請求及提示注入攻擊
-- 以容器化方式在 Microsoft Foundry Agent Service 中運行
+**恭喜!** 你已建置並測試， (如果你選擇路徑 A，則已) 使用 Microsoft Foundry 和適用於 VS Code 的 Foundry Toolkit 部署託管 AI 代理程式。
 
 ---
 
-## 你學到的關鍵概念
+## 你建置的項目
 
-| 概念 | 你練習的項目 |
+一個 **"「像向高層主管解釋一樣」"** 代理程式會：
+- 透過 HTTP 接收技術事故報告或營運更新 (`POST /responses`)
+- 將內容轉換成淺白易明的高層主管摘要
+- 遵循結構化的輸出格式 (發生了甚麼事 / 業務影響 / 下一步)
+- 拒絕離題要求及提示注入嘗試
+- 以容器化的託管代理程式形式在 Microsoft Foundry Agent Service 中執行
+
+---
+
+## 學到的主要概念
+
+| 概念 | 你練習的內容 |
 |---------|-------------------|
-| <strong>代理框架架構</strong> | `FoundryChatClient` → `Agent` → `ResponsesHostServer` 流程 |
-| <strong>託管代理生命週期</strong> | 搭建骨架 → 配置 → 本機測試 → 部署 → 雲端驗證 |
-| <strong>系統提示工程</strong> | 角色、受眾、輸出格式、規則、安全限制及示例 |
-| <strong>本機與託管差異</strong> | 身份（個人認證 vs. 托管身份）、端點、網路路徑 |
-| <strong>安全邊界</strong> | 抵禦提示注入、角色遵守、優雅處理邊緣案例 |
-| **Foundry Toolkit 流程** | 專案建立、模型部署、代理骨架建立、代理檢查器、一鍵部署 |
+| **Agent Framework 架構** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` 管道 |
+| <strong>託管代理程式生命週期</strong> | 建立骨架 → 設定 → 本機測試 → 部署 → 雲端驗證 |
+| <strong>系統提示工程</strong> | 角色、受眾、輸出格式、規則、安全限制及範例 |
+| <strong>本機與託管環境的差異</strong> | 身分識別 (個人認證與受控識別)、端點、網絡路徑 |
+| <strong>安全界限</strong> | 提示注入防禦、遵守角色要求，以及妥善處理特殊情況 |
+| **Foundry Toolkit 工作流程** | 建立專案、部署模型、建立代理程式骨架、使用 Agent Inspector、一鍵部署 |
 
 ---
 
-## 你完成的工作
+## 你已完成的內容
 
-### 路徑 A（Foundry 訂閱）
+### 路徑 A (Foundry 訂閱)
 
-- [x] 設定 Foundry Toolkit 並建立一個有部署模型的 Foundry 專案
-- [x] 搭建了自動生成專案結構的託管代理骨架
-- [x] 撰寫有安全規則的結構化代理指令
-- [x] 使用 3 個功能場景在本機測試（代理檢查器）
-- [x] 部署至 Foundry Agent Service（容器化）
-- [x] 在雲端遊樂場用 4 個邊緣/安全測試驗證
+- [x] 設定 Foundry Toolkit，並建立已部署模型的 Foundry 專案
+- [x] 建立託管代理程式骨架，並自動產生專案結構
+- [x] 編寫包含安全規則的結構化代理程式指示
+- [x] 使用 3 個功能情境進行本機測試 (Agent Inspector)
+- [x] 部署至 Foundry Agent Service (容器化)
+- [x] 在雲端 Playground 中使用 4 項特殊情況/安全測試進行驗證
 
-### 路徑 B（Foundry Local）
+### 路徑 B (Foundry Local)
 
-- [x] 設定 Foundry Toolkit 並使用本機模型端點
-- [x] 搭建託管代理專案骨架
-- [x] 撰寫有安全規則的結構化代理指令
-- [x] 使用 3 個功能場景在本機測試
-- [x] 驗證代理行為且不需雲端資源
+- [x] 設定 Foundry Toolkit，並連接本機模型端點
+- [x] 建立託管代理程式專案骨架
+- [x] 編寫包含安全規則的結構化代理程式指示
+- [x] 使用 3 個功能情境進行本機測試
+- [x] 無需雲端資源即可驗證代理程式行為
 
 ---
 
-## 後續步驟
+## 下一步
 
 ### 繼續學習
 
 | 資源 | 說明 |
 |----------|-------------|
-| **[Lab 02 - 多代理協調](../../lab02-multi-agent/docs/README.md)** | 建立一個 4 代理的工作流程（履歷 → 職務適配評估器）並運用協調模式 |
-| **[為你的代理添加工具](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | 透過工具目錄連接 API、資料庫或自訂函式 |
-| **[添加知識 (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | 以文件、向量庫或 Bing 搜尋紮根你的代理 |
-| **[Microsoft Foundry 文件](https://learn.microsoft.com/azure/foundry/)** | 完整平台參考 |
-| **[代理框架 SDK 參考](https://learn.microsoft.com/agent-framework/)** | `agent-framework` 套件的 API 文件 |
-| **[Foundry Toolkit - 新功能](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 擴充功能發行說明及變更紀錄 |
+| **[實驗 02 - 多代理程式協調](../../lab02-multi-agent/docs/README.md)** | 建置包含 4 個代理程式的工作流程 (履歷 → 職位匹配評估器) 並運用協調模式 |
+| **[為代理程式新增工具](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | 透過 Tool Catalog 連接 API、資料庫或自訂函式 |
+| **[新增知識 (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | 以文件、向量儲存或 Bing 搜尋為代理程式提供依據 |
+| **[Microsoft Foundry 文件](https://learn.microsoft.com/azure/foundry/)** | 完整平台參考資料 |
+| **[Agent Framework SDK 參考資料](https://learn.microsoft.com/agent-framework/)** | API 文件，涵蓋 `agent-framework` 套件 |
+| **[Foundry Toolkit - 最新資訊](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | 擴充功能版本資訊及變更記錄 |
 
-### 擴展你的代理的想法
+### 擴充代理程式的構思
 
-- <strong>新增日期工具</strong> - 讓代理在摘要中包含「截至今日」的時間背景
-- <strong>連接至事件資料庫</strong> - 透過工具函式提取真實事件細節
-- **新增 Bing 紮根工具** - 讓代理查詢近期新聞以獲得額外脈絡
-- <strong>嘗試不同模型</strong> - 比較 `gpt-4.1` 與 `gpt-4.1-mini` 的輸出品質
-- **用 Foundry 評估** - 利用評估功能於大規模評量代理品質
+- <strong>新增日期工具</strong> - 讓代理程式在摘要中加入「截至今日」的背景資訊
+- <strong>連接事故資料庫</strong> - 透過工具函式擷取真實事故詳情
+- **新增 Bing 資訊查證工具** - 讓代理程式查找近期新聞，補充背景資訊
+- <strong>嘗試使用不同模型</strong> - 比較 `gpt-4.1` 與 `gpt-4.1-mini` 的輸出品質
+- **使用 Foundry 進行評估** - 使用 Evaluations 功能大規模衡量代理程式的品質
 
-### 給路徑 B 使用者：升級到雲端部署
+### 路徑 B 使用者：升級至雲端部署
 
-當你準備好部署到雲端時：
-1. 取得 Azure 訂閱 ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. 完成 [模組 01，設定](01-setup.md#step-2-set-up-based-on-your-access)（建立專案、部署模型、指派 RBAC）
-3. 更新你的 `.env` 檔案，加入 Foundry 專案端點及模型部署名稱
-4. 從 [模組 05 - 部署到 Foundry](05-deploy-to-foundry.md) 繼續
+準備好部署至雲端時：
+1. 取得 Azure 訂閱 ([azure.microsoft.com/免費](https://azure.microsoft.com/free/))
+2. 完成 [模組 01，設定](01-setup.md#step-2-set-up-based-on-your-access) (建立專案、部署模型、指派 RBAC)
+3. 更新你的 `.env` 並填入 Foundry 專案端點及模型部署名稱
+4. 接續完成 [模組 05 - 部署至 Foundry](05-deploy-to-foundry.md)
 
 ---
 
-## 清理資源（選擇性）
+## 清理資源 (選擇性)
 
-如果你想移除工作坊過程中建立的 Azure 資源：
+如要移除在本工作坊期間建立的 Azure 資源：
 
-### 選項 1：刪除資源群組（會刪除所有內容）
+### 選項 1：刪除資源群組 (移除所有項目)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### 選項 2：僅刪除託管代理
+### 選項 2：只刪除託管代理程式
 
-1. 開啟 [ai.azure.com](https://ai.azure.com) → 你的專案 → <strong>建置</strong> → <strong>代理</strong>。
-2. 點擊你的代理 → 點擊 <strong>刪除</strong>。
+1. 開啟 [ai.azure.com](https://ai.azure.com) → 你的專案 → <strong>建置</strong> → <strong>代理程式</strong>.
+2. 按一下你的代理程式 → 按一下 <strong>刪除</strong>.
 
 ### 選項 3：刪除模型部署
 
-1. 在 Foundry 側欄，展開你的專案 → <strong>模型</strong>。
-2. 右鍵點擊模型部署 → <strong>刪除</strong>。
+1. 在 Foundry 側邊欄展開你的專案 → <strong>模型</strong>.
+2. 在模型部署上按一下滑鼠右鍵 → <strong>刪除</strong>.
 
-> **費用說明：** 託管代理只在運行時計費。若停止或刪除代理，則不會持續產生費用。模型部署可能會因保留容量而產生少量費用 - 若不再使用請刪除。
+> **費用提示:** 託管代理程式只會在執行時產生費用。停止或刪除代理程式後，便不會再有持續費用。模型部署可能會因預留容量而產生少量費用；如果不再使用，請將其刪除。
 
 ---
 
-**上一節：** [06 - 在遊樂場驗證](06-verify-in-playground.md) · **下一節：** [08 - 疑難排解（參考）→](08-troubleshooting.md)
+**上一頁:** [06 - 在 Playground 中驗證](06-verify-in-playground.md) · **下一頁:** [08 - 疑難排解 (參考資料) →](08-troubleshooting.md)
 
 ---
 

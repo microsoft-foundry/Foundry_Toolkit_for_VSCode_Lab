@@ -1,60 +1,60 @@
-# Moodul 7 - Kontrollimine mänguväljal
+# Moodul 7 – kontrollimine Playgroundis
 
-⏱️ ~10 minutit
+⏱️ ~10 min
 
-Selles moodulis testite oma juurutatud mitmeagendi töövoogu VS Code'is ja Foundry portaalis, kinnitades, et agent käitub samamoodi kui kohalikus testimises.
+Selles moodulis testite juurutatud mitmeagendilist töövoogu VS Code'is ja Foundry portaalis, kinnitades, et agent käitub samamoodi nagu kohalikul testimisel.
 
 ---
 
-## Miks testida uuesti pärast juurutamist?
+## Miks pärast juurutamist uuesti testida?
 
-Majutatud keskkond erineb kohalikust mõnes olulises aspektis:
+Hostitud keskkond erineb kohalikust mõnel olulisel viisil:
 
-| | Kohalik | Majutatud |
+| | Kohalik | Hostitud |
 |--|-------|--------|
-| **Identiteet** | Teie isiklik sisselogimine (`DefaultAzureCredential`) | Põhine agentide-põhine Entra identiteet (juurutamisel automaatselt loodud) |
-| **Lõpp-punkt** | `http://localhost:8088/responses` | Foundry agentide teenuse hallatav URL |
-| **Võrk** | Teie arvuti → Azure OpenAI + MCP | Azure selgroog (madalam latentsus) |
+| **Identiteet** | Teie isiklik sisselogimine (`DefaultAzureCredential`) | Iga agendi jaoks eraldi Entra identiteet (juurutamise ajal automaatselt ette valmistatud) |
+| **Lõpp-punkt** | `http://localhost:8088/responses` | Foundry Agent Service'i hallatav URL |
+| **Võrk** | Teie arvuti → Azure OpenAI + MCP | Azure'i magistraalvõrk (väiksem latentsus) |
 
-Valesti konfigureeritud keskkonnamuutuja, RBAC probleem või blokeeritud MCP väljaminev kõne ilmneb siin esimesena.
+Valesti seadistatud keskkonnamuutuja, RBAC-probleem või blokeeritud MCP väljaminev kõne ilmneks siin esimesena.
 
 ---
 
-## Valik A: Testi VS Code Playgroundis (soovitatav esmalt)
+## Valik A: testimine VS Code Playgroundis (esmalt soovitatav)
 
-### Samm 1: Mine oma majutatud agendi juurde
+### 1. samm: liikuge hostitud agendi juurde
 
-1. Klõpsa tegevusribal **Foundry Toolkit** ikooni.
-2. Ava oma projekt → **Majutatud agendid (eelvaade)** → leia oma agent.
+1. Klõpsake **Foundry Toolkit** ikooni tegevusribal.
+2. jaotises **Minu ressursid**, klõpsake **Agendid** oma projekti all valige **Hostitud agent** vahekaart ja klõpsake seejärel oma agenti.
 
-![Foundry Toolkit külgriba, mis kuvab Majutatud agente (eelvaade) koos resume-job-fit-evaluator ja selle juurutatud versioonidega](../../../../../translated_images/et/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Hostitud agendi mänguväljak on avatud vahekaardil Details ning jaotises Deployment Details on agendi olek Running](../../../../../translated_images/et/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Samm 2: Vali versioon
+### 2. samm: kontrollige olekut
 
-1. Klõpsa agendil, et näha selle versioone.
-2. Klõpsa `v1` → kontrolli, et olek on **aktiivne** (külgribal võib näha "Running" või "Started" – mõlemad näitavad sama valmisoleku olekut).
+1. Hostitud agendi mänguväljak **avaneb vahekaardil** Details **vahekaardil** .
+2. Veenduge, et **Deployment Details** → **jaotises oleks olek** on **aktiivne** (VS Code võib kuvada „Running” või „Started” – mõlemad tähistavad sama valmisolekuolekut).
 
-### Samm 3: Ava Playground
+### 3. samm: avage Playground
 
-1. Klõpsa **Playground** (või parema hiireklõpsuga versioonil → **Ava playgroundis**).
-2. Avaneb vestlusaken VS Code vahekaardil.
+1. Klõpsake vahekaarti **Playground** .
+2. VS Code'i vahekaardil avaneb vestlusaken.
 
-### Samm 4: Käivita oma sissõõmutestid
+### 4. samm: käivitage suitsutestid
 
-Kasuta samu 3 testi nagu [Moodulis 5](05-test-locally.md). Sisesta iga sõnum Playgroundi sisendkasti ja vajuta **Saada** (või **Enter**).
+Käivitage allpool kolm suitsutesti – testis 1 kasutatakse uuesti viipa moodulist [Moodul 5](05-test-locally.md). Sisestage iga sõnum Playgroundi sisestusväljale ja vajutage **Saada** (või **Enter**).
 
-#### Test 1 - Täielik CV + töö kirjeldus (standardvoog)
+#### Test 1 – täielik CV + ametikirjeldus (standardvoog)
 
-Kleebi Moodul 5, Test 1 täielik CV + töö kirjeldus prompt (Jane Doe + Senior Cloud Engineer aadressil Contoso Ltd).
+Kleepige mooduli 5 testi 1 täieliku CV + ametikirjelduse viip (Jane Doe + Senior Cloud Engineer ettevõttes Contoso Ltd).
 
-**Oodatud:**
-- Sobivuspunktid koos jaotusega (100-punktilisel skaalal)
-- Sobitatud oskuste sektsioon
-- Puuduvate oskuste sektsioon
-- **Iga puuduva oskuse kohta üks puudujääk-kaart** Microsoft Learn URLidega
-- Õppeteek koos ajajoonega
+**Oodatav tulemus:**
+- Sobivusskoor koos arvutuskäiguga (100-punktine skaala)
+- Sobitatud oskuste jaotis
+- Puuduvate oskuste jaotis
+- **Üks lüngakaart iga puuduva oskuse kohta** Microsoft Learn URL-idega
+- Õpiteekond ajakavaga
 
-#### Test 2 - Kiire lühike test (minimaalne sisend)
+#### Test 2 – kiire lühike test (minimaalne sisend)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**Oodatud:**
-- Madalam sobivuspunkt (< 40)
-- Aus hinnang koos samm-sammult õppeteekonnaga
-- Mitmed puudujääk-kaardid (AWS, Kubernetes, Terraform, CI/CD, kogemuse puudujääk)
+**Oodatav tulemus:**
+- Madalam sobivusskoor (< 40)
+- Aus hinnang koos etapiviisilise õpiteekonnaga
+- Mitu lüngakaarti (AWS, Kubernetes, Terraform, CI/CD, kogemuste puudujääk)
 
-#### Test 3 - Väga sobiv kandidaat
+#### Test 3 – väga sobiv kandidaat
 
 ```
 RESUME:
@@ -79,125 +79,125 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**Oodatud:**
-- Kõrge sobivuspunkt (≥ 80)
-- Fookus intervjuuks ettevalmistusel ja lihvimisel
-- Vähe või puuduvad puudujääk-kaardid
-- Lühike ettevalmistusajajoon
+**Oodatav tulemus:**
+- Kõrge sobivusskoor (≥ 80)
+- Keskendu intervjuuks valmisolekule ja viimistle oskusi
+- Vähe lüngakaarte või pole neid üldse
+- Lühike ettevalmistusele keskenduv ajakava
 
-### Samm 5: Võrdle kohalike tulemustega
+### 5. samm: võrrelge kohalike tulemustega
 
-Ava oma märkmed või brauseri vahekaart Moodul 5-st, kuhu salvestasid kohalikud vastused. Iga testi puhul:
+Avage märkmed või brauseri vahekaart moodulist 5, kuhu salvestasite kohalikud vastused. Kontrollige iga testi puhul järgmist:
 
-- Kas vastusel on **sama struktuur** (sobivuspunkt, puudujääk-kaardid, teekond)?
-- Kas kasutatakse **sama hindamisskeemi** (100-punktiline jaotus)?
-- Kas puudujääk-kaartidel on endiselt **Microsoft Learn URLid** olemas?
-- Kas on **üks puudujääk-kaart iga puuduva oskuse kohta** (pole kärbitud)?
+- Kas vastusel on **sama struktuur** (sobivusskoor, lüngakaardid, teekond)?
+- Kas järgitakse **sama hindamisskaalat** (100-punktiline jaotus)?
+- Kas **Microsoft Learn URL-id** on lüngakaartidel endiselt olemas?
+- Kas on **üks lüngakaart iga puuduva oskuse kohta** (ja see pole kärbitud)?
 
-> **Väikesed sõnastuse erinevused on normaalsed** – mudel pole deterministlik. Keskendu struktuurile, hindamise järjepidevusele ja MCP tööriista kasutamisele.
-
----
-
-## Valik B: Testi Foundry Portaalis
-
-[Foundry Portaal](https://ai.azure.com) pakub veebipõhist mänguvälja, mis sobib hästi meeskonnaliikmetele või huvigruppidele jagamiseks.
-
-### Samm 1: Ava Foundry Portaal
-
-1. Ava oma brauser ja mine aadressile [https://ai.azure.com](https://ai.azure.com).
-2. Logi sisse sama Azure kontoga, mida oled kogu töötoa vältel kasutanud.
-
-### Samm 2: Navigeeri oma projekti juurde
-
-1. Avalehel otsi vasakult külgribalt **Hiljutised projektid**.
-2. Klõpsa oma projekti nimele (nt `workshop-agents`).
-3. Kui seda ei näe, klõpsa **Kõik projektid** ja otsi.
-
-### Samm 3: Leia oma juurutatud agent
-
-1. Projekti vasaku navigatsiooni alt klõpsa **Ehita** → **Agendid** (või otsi sektsioonist **Agendid**).
-2. Näed ahelat agentidest. Leia oma juurutatud agent (nt `resume-job-fit-evaluator`).
-3. Klõpsa agendi nimele, et avada detailvaade.
-
-### Samm 4: Ava Playground
-
-1. Agendi detailvaates vaata ülemist tööriistariba.
-2. Klõpsa **Ava mänguväljal** (või **Proovi mänguväljal**).
-3. Avaneb vestluse liides.
-
-### Samm 5: Käivita samad sissõõmutestid
-
-Korda kõiki 3 testi, mis on kirjeldatud VS Code Playground sektsioonis ülespoole. Võrdle iga vastust nii kohalikus (Moodul 5) kui VS Code Playground (Valik A) tulemustega.
+> **Väikesed sõnastuserinevused on tavalised** – mudel pole deterministlik. Keskenduge struktuurile, skoorimise järjepidevusele ja MCP-tööriistade kasutamisele.
 
 ---
 
-## Mitmeagendi spetsiifiline kontrollimine
+## Valik B: testimine Foundry portaalis
 
-Lisaks põhikorrektsele toimimisele kontrolli järgmisi mitmeagendi spetsiifilisi käitumisi:
+Portaal [Foundry portaal](https://ai.azure.com) pakub veebipõhist mänguväljakut, mis on kasulik meeskonnakaaslaste või sidusrühmadega jagamiseks.
 
-### MCP tööriista kasutamine
+### 1. samm: avage Foundry portaal
 
-| Kontroll | Kuidas kontrollida | Läbitungimise tingimus |
+1. Avage brauser ja minge aadressile [https://ai.azure.com](https://ai.azure.com).
+2. Logige sisse sama Azure'i kontoga, mida olete kogu töötoa jooksul kasutanud.
+
+### 2. samm: liikuge oma projekti juurde
+
+1. Avalehel otsige **Viimatised projektid** vasakult külgribalt.
+2. Klõpsake oma projekti nimel (nt `workshop-agents`).
+3. Kui te seda ei näe, klõpsake valikul **Kõik projektid** ja otsige seda.
+
+### 3. samm: leidke juurutatud agent
+
+1. Klõpsake projekti vasakpoolses navigeerimismenüüs **Koosta** → **Agendid** (või otsige jaotist **Agendid** jaotisest).
+2. Peaksite nägema agentide loendit. Leidke juurutatud agent (nt `PersonalCareerCopilot`).
+3. Klõpsake agendi nimel, et avada selle üksikasjade leht.
+
+### 4. samm: avage Playground
+
+1. Agendi leht avaneb vahekaardil **Playground** . Kui valitud on mõni muu vahekaart, klõpsake **Playground**.
+2. Kontrollige, et **Versioon** valija paremas ülanurgas kuvaks äsja juurutatud versiooni.
+3. Avaneb vestlusliides.
+
+### 5. samm: käivitage samad suitsutestid
+
+Korrake kõiki kolme ülaltoodud VS Code Playgroundi jaotise testi. Võrrelge iga vastust nii kohalike tulemustega (Moodul 5) kui ka VS Code Playgroundi tulemustega (eespool valikus A).
+
+---
+
+## Mitmeagendilise lahenduse spetsiifiline kontrollimine
+
+Lisaks põhifunktsionaalsuse õigsusele kontrollige järgmisi mitmeagendilise lahenduse spetsiifilisi käitumisi:
+
+### MCP-tööriistade käivitamine
+
+| Kontroll | Kuidas kontrollida | Läbimise tingimus |
 |-------|---------------|----------------|
-| MCP päringud õnnestuvad | Puudujääk-kaardid sisaldavad `learn.microsoft.com` URL-e | Tõelised URLid, mitte varuplaanisõnumid |
-| Mitmed MCP päringud | Igal Suur/Keskmise prioriteediga puudujääk-kaardil on ressursid | Mitte ainult esimesel puudujääk-kaardil |
-| MCP varutekst töötab | Kui URLid puuduvad, kontrolli varuteksti olemasolu | Agent toodab ikkagi puudujääk-kaarte (kas URLidega või ilma) |
+| MCP-kutsed õnnestuvad | Lüngakaardid sisaldavad `learn.microsoft.com` URL-e | Päris URL-id, mitte varuteated |
+| Mitu MCP-kutset | Igal suure/ja keskmise prioriteediga lüngal on ressursid | Mitte ainult esimesel lüngakaardil |
+| MCP varumehhanism töötab | Kui URL-id puuduvad, kontrollige varuteksti olemasolu | Agent loob endiselt lüngakaarte (URL-idega või ilma) |
 
 ### Agentide koordineerimine
 
-| Kontroll | Kuidas kontrollida | Läbitungimise tingimus |
+| Kontroll | Kuidas kontrollida | Läbimise tingimus |
 |-------|---------------|----------------|
-| Kõik 4 agenti töötasid | Väljund sisaldab sobivuspunkti JA puudujääk-kaarte | Punkti annab MatchingAgent, kaardid GapAnalyzer |
-| Järjestikune täitmine | Vastuse aeg on mõistlik (< 2 min) | Kui > 3 min, kontrolli terminalilogi vigade suhtes |
-| Andmete järjepidevus | Puudujääk-kaardid viitavad oskustele sobitusaruandes | Ei tohi olla hallutsineeritud oskusi, mida pole töökuulutuses |
+| Kõik 4 agenti käivitusid | Väljund sisaldab sobivusskoori JA lüngakaarte | Skoor pärineb MatchingAgentilt, kaardid GapAnalyzerilt |
+| Järjestikune käivitamine | Reaktsiooniaeg on mõistlik (< 2 min) | Kui > 3 min, kontrollige terminalilogist vigu |
+| Andmevoo terviklus | Lüngakaardid viitavad sobivusaruandes toodud oskustele | Välja pole mõeldud oskusi, mida ametikirjelduses pole |
 
 ---
 
-## Kontrollimise hindamisskeem
+## Valideerimise hindamisskaala
 
-Kasuta seda skeemi, et hinnata oma mitmeagendi töövoo majutatud käitumist:
+Kasutage seda hindamisskaalat mitmeagendilise töövoo hostitud käitumise hindamiseks:
 
-| # | Kriteerium | Läbitungimise tingimus | Läbitud? |
+| # | Kriteeriumid | Läbimise tingimus | Läbitud? |
 |---|----------|---------------|-------|
-| 1 | **Funktsionaalne korrektsus** | Agent vastab CV + töökuulutusele sobivuspunkti ja puudujääkide analüüsiga | |
-| 2 | **Hindamise järjepidevus** | Sobivuspunkt arvutatakse 100-punktilisel skaalal jaotusega | |
-| 3 | **Puudujääk-kaartide täielikkus** | Üks kaart iga puuduva oskuse kohta (pole kärbitud ega kombineeritud) | |
-| 4 | **MCP tööriista integratsioon** | Puudujääk-kaardid sisaldavad reaalseid Microsoft Learn URL-e | |
-| 5 | **Struktuuri järjepidevus** | Väljundi struktuur on kohapeal ja majutatud töö jooksutuse vahel ühtlane | |
-| 6 | **Vastuse aeg** | Majutatud agent vastab täisanalüüsile 2 minuti jooksul | |
-| 7 | **Vigu pole** | Puuduvad HTTP 500 vead, ajapiirangud või tühjad vastused | |
+| 1 | **Funktsionaalne õigsus** | Agent vastab CV-le + ametikirjeldusele sobivusskoori ja lünkade analüüsiga | |
+| 2 | **Skoorimise järjepidevus** | Sobivusskoor kasutab 100-punktist skaalat koos arvutuskäiguga | |
+| 3 | **Lüngakaartide täielikkus** | Üks kaart iga puuduva oskuse kohta (pole kärbitud ega ühendatud) | |
+| 4 | **MCP-tööriista integreerimine** | Lüngakaardid sisaldavad päris Microsoft Learn URL-e | |
+| 5 | **Struktuuri järjepidevus** | Väljundi struktuur on kohaliku ja hostitud käivituse puhul sama | |
+| 6 | **Reaktsiooniaeg** | Hostitud agent vastab täielikule hindamisele 2 minuti jooksul | |
+| 7 | **Vigu pole** | Pole HTTP 500 vigu, aegumisi ega tühje vastuseid | |
 
-> "Läbitungimine" tähendab, et kõik 7 kriteeriumi on täidetud kõigi 3 sissõõmutesti puhul vähemalt ühes mänguväljas (VS Code või Portaal).
+> „Läbitud” tähendab, et kõik 7 kriteeriumi on täidetud kõigi 3 suitsutesti puhul vähemalt ühes mänguväljakus (VS Code'is või portaalis).
 
 ---
 
-## Mänguväljaga seotud probleemide lahendamine
+## Mänguväljaku probleemide tõrkeotsing
 
-| Süntoom | Võimalik põhjus | Lahendus |
+| Sümptom | Tõenäoline põhjus | Lahendus |
 |---------|-------------|-----|
-| Playground ei laadi | Konteiner pole `aktiivses` olekus | Minge tagasi [Moodul 6](06-deploy-to-foundry.md), kontrollige juurutuse olekut. Oodake, kui olek on `loomas` |
-| Agent tagastab tühja vastuse | Mudeli juurutusnimi ei klapi | Kontrollige `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` vastavust juurutatud mudeliga |
-| Agent tagastab veateate | Puudub [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) luba | Määrake **[Foundry kasutaja](https://aka.ms/foundry-ext-project-role)** (varem Azure AI kasutaja) projekti ulatuses |
-| Puuduvad Microsoft Learn URLid puudujääk-kaartides | MCP väljaminev käsk on blokeeritud või MCP server ei ole saadaval | Kontrollige, kas konteiner pääseb `learn.microsoft.com`-ile ligi. Vt [Moodul 8](08-troubleshooting.md) |
-| Ainult 1 puudujääk-kaart (kärbitud) | GapAnalyzer käsustik puudub "KRIITILINE" plokk | Vaadake üle [Moodul 3, samm 2.4](03-configure-agents.md) |
-| Sobivuspunkt on kohalikust väga erinev | Juurutatud on erinev mudel või käsud | Võrrelge `agent.yaml` keskkonnamuutujaid kohalikus `.env` failis. Vajadusel juurutage uuesti |
-| "Agenti ei leitud" portaalis | Juurutus alles levib või ebaõnnestus | Oodake 2 minutit, värskendage. Kui agent on endiselt puudu, juurutage uuesti [Moodulist 6](06-deploy-to-foundry.md) |
+| Playground ei laadi | Konteineri olek ei ole `active` olek | Minge tagasi [Moodul 6](06-deploy-to-foundry.md), kontrollige juurutamise olekut. Oodake, kui `creating` |
+| Agent tagastab tühja vastuse | Mudeli juurutuse nime mittevastavus | Kontrollige, kas `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` vastab teie juurutatud mudelile |
+| Agent tagastab veateate | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) õigus puudub | Määrake roll **[Foundry User](https://aka.ms/foundry-ext-project-role)** (varem Azure AI User) projekti tasemel |
+| Lüngakaartidel pole Microsoft Learn URL-e | MCP väljaminev liiklus on blokeeritud või MCP-server pole saadaval | Kontrollige, kas konteiner pääseb juurde `learn.microsoft.com`. Vaadake [Moodul 8](08-troubleshooting.md) |
+| Ainult 1 lüngakaart (kärbitud) | GapAnalyzeri juhistest puudub plokk „CRITICAL” | Vaadake üle [Moodul 3, samm 2.4](03-configure-agents.md) |
+| Sobivusskoor erineb kohalikust tulemusest väga palju | Juurutatud on teine mudel või teistsugused juhised | Võrrelge `agent.yaml` keskkonnamuutujaid kohalikega `.env`. Vajaduse korral juurutage uuesti |
+| Portaalis kuvatakse „Agent not found” | Juurutamine on veel levimas või ebaõnnestus | Oodake 2 minutit ja värskendage. Kui agenti ikka ei leita, juurutage uuesti moodulist [Moodul 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Kontrollpunkt
 
-- [ ] Testitud agent VS Code Playgroundis – kõik 3 sissõõmutesti läbitud
-- [ ] Testitud agent [Foundry Portaalis](https://ai.azure.com) Playgroundis – kõik 3 sissõõmutesti läbitud
-- [ ] Vastused on struktuurilt kooskõlas kohalike testidega (sobivuspunkt, puudujääk-kaardid, teekond)
-- [ ] Puudujääk-kaartidel on Microsoft Learn URLid (MCP tööriist töötab majutatud keskkonnas)
-- [ ] Üks puudujääk-kaart iga puuduva oskuse kohta (pole kärbitud)
-- [ ] Testimise ajal ei esinenud vigu ega ajapiiranguid
-- [ ] Täidetud kontrollimise hindamisskeem (kõik 7 kriteeriumi läbitud)
+- [ ] Testisin agenti VS Code Playgroundis – kõik 3 suitsutesti läbitud
+- [ ] Testisin agenti [Foundry portaalis](https://ai.azure.com) Playgroundis – kõik 3 suitsutesti läbitud
+- [ ] Vastused on struktuurilt kohaliku testimisega kooskõlas (sobivusskoor, lüngakaardid, teekond)
+- [ ] Lüngakaartidel on Microsoft Learn URL-id (MCP-tööriist töötab hostitud keskkonnas)
+- [ ] Üks lüngakaart iga puuduva oskuse kohta (kärpimata)
+- [ ] Testimise ajal ei esinenud vigu ega aegumisi
+- [ ] Valideerimise hindamisskaala täidetud (kõik 7 kriteeriumi läbitud)
 
 ---
 
-**Eelmine:** [06 - Deploy to Foundry](06-deploy-to-foundry.md) · **Järgmine:** [08 - Probleemide lahendamine →](08-troubleshooting.md)
+**Eelmine:** [06 – juurutamine Foundrysse](06-deploy-to-foundry.md) · **Järgmine:** [08 – tõrkeotsing →](08-troubleshooting.md)
 
 ---
 

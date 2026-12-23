@@ -1,10 +1,10 @@
-# Laboratórium 02 - Viacagentný pracovný tok: Zhodnotenie životopisu → vhodnosť na pracovnú pozíciu
+# Laboratórium 02 - Viacagentový pracovný postup: Hodnotiteľ zhody životopisu a pracovnej pozície
 
 ## Prehľad
 
-V tomto praktickom laboratóriu vytvoríte **multi-agentnú aplikáciu orientovanú na pracovný tok** pomocou Foundry Toolkit vo VS Code a nasadíte ju do služby Microsoft Foundry Agent.
+V tomto praktickom laboratóriu si vybudujete **viacagentovú aplikáciu založenú na pracovnom postupe** pomocou Foundry Toolkit vo VS Code a nasadíte ju do Microsoft Foundry Agent Service.
 
-**Čo vybudujete:** Zhodnotenie životopisu → vhodnosť na pracovnú pozíciu, ktoré analyzuje životopis a popis pracovnej pozície, vyhodnotí zhody a vytvorí personalizovaný plán učenia pomocou zdrojov Microsoft Learn.
+**Čo vytvoríte:** hodnotiteľ zhody životopisu a pracovnej pozície, ktorý rozoberie životopis a popis práce, ohodnotí zhodu a vytvorí personalizovanú vzdelávaciu cestu pomocou zdrojov Microsoft Learn.
 
 ---
 
@@ -12,11 +12,11 @@ V tomto praktickom laboratóriu vytvoríte **multi-agentnú aplikáciu orientova
 
 ```mermaid
 flowchart TD
-    A["Vstup používateľa"] --> B["Parser životopisu"]
-    B -->|"[PARSOVANÝ ŽIVOTOPIS] + [PREDAJ POPISU PRÁCE]"| C["Agent pre popis práce"]
-    C -->|"[POŽIADAVKY POPISU PRÁCE] + [PREDAJ PARSOVANÉHO ŽIVOTOPISU]"| D["Shodovací agent"]
-    D -->|report zhody + medzery| E["Analytik medzier + Microsoft Learn MCP"]
-    E -->|skóre zhody + cesta rozvoja| F["Výstup"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -27,11 +27,11 @@ flowchart TD
 ```
 
 **Ako to funguje:**
-1. Používateľ vloží životopis a popis pracovnej pozície.
-2. **ResumeParser** spracuje životopis a skopíruje popis pracovnej pozície doslovne do sekcie `[JOB DESCRIPTION PASS-THROUGH]`.
-3. **JD Agent** extrahuje štruktúrované požiadavky z tejto sekcie, potom posiela `[PARSED RESUME]` dopredu ako `[PARSED RESUME PASS-THROUGH]`.
-4. **MatchingAgent** porovnáva `[PARSED RESUME PASS-THROUGH]` s `[JD REQUIREMENTS]` a vytvorí skóre zhody.
-5. **GapAnalyzer** premieňa medzery na praktický plán a získava reálne odkazy Microsoft Learn cez MCP.
+1. Používateľ vloží životopis a popis práce.
+2. **ResumeParser** rozoberie životopis a presne skopíruje popis práce do sekcie `[JOB DESCRIPTION PASS-THROUGH]`.
+3. **JD Agent** extrahuje štruktúrované požiadavky z prechodu, potom posiela `[PARSED RESUME]` ďalej ako `[PARSED RESUME PASS-THROUGH]`.
+4. **MatchingAgent** porovnáva `[PARSED RESUME PASS-THROUGH]` s `[JD REQUIREMENTS]` a vytvára skóre zhody.
+5. **GapAnalyzer** premení medzery na praktickú cestovnú mapu a vyhľadáva reálne odkazy Microsoft Learn cez MCP.
 
 ---
 
@@ -39,42 +39,43 @@ flowchart TD
 
 Najprv dokončite Laboratórium 01:
 
-- [Laboratórium 01 - Jediný agent](../lab01-single-agent/README.md)
+- [Laboratórium 01 - Jeden agent](../lab01-single-agent/README.md)
 
 ---
 
 ## Časť 1: Prečítajte si moduly v poradí
 
-Kompletnú vzdelávaciu cestu nájdete v:
+Kompletnú vzdelávaciu cestu nájdete na:
 
-- [Dokumentácia Laboratória 2 - Predpoklady](docs/00-prerequisites.md)
-- [Dokumentácia Laboratória 2 - Kompletná vzdelávacia cesta](docs/README.md)
-- [Príručka na spustenie PersonalCareerCopilot](PersonalCareerCopilot/README.md)
-
----
-
-## Časť 2: Vybudujte a otestujte pracovný tok
-
-1. Použite sprievodcu Foundry Toolkit na vytvorenie projektu založeného na pracovnom toku.
-2. Skopírujte bloky výziev a graf pracovného toku zo súboru `PersonalCareerCopilot/main.py` do svojho pracovného priestoru.
-3. Spustite lokálne pomocou Agent Inspector a overte všetkých štyroch agentov plus nástroj MCP.
-4. Po úspešnom lokálnom teste nasadte hostovaného agenta do Foundry.
+- [Dokumentácia k Lab 2 - Predpoklady](docs/00-prerequisites.md)
+- [Dokumentácia k Lab 2 - Kompletná vzdelávacia cesta](docs/README.md)
+- [Sprievodca spustením PersonalCareerCopilot](PersonalCareerCopilot/README.md)
 
 ---
 
-## Vzory orchesterácie
+## Časť 2: Vytvorte a otestujte pracovný postup
 
-Laboratórium 02 obsahuje predvolený **fan-out → fan-in → sekvenčný** tok a dokumentácia popisuje aj alternatívne vzory orchesterácie na experimentovanie.
+1. Použite sprievodcu Foundry Toolkit na vytvorenie štruktúry projektu založeného na pracovnom postupe.
+2. Skopírujte bloky výziev a graf pracovného postupu z `PersonalCareerCopilot/main.py` do svojho pracovného priestoru.
+3. Spustite lokálne s Agent Inspector a overte všetkých štyroch agentov a nástroj MCP.
+4. Nasadte hostovaného agenta do Foundry po úspešnom lokálnom testovaní.
 
-- **Fan-out/Fan-in s váženým konsenzom**
-- **Prechod cez recenzenta/kritika pred finálnym plánom**
-- **Podmienený router** založený na skóre zhody a chýbajúcich zručnostiach
+---
+
+## Vzory orchestrácie
+
+Laboratórium 02 používa **sekvenčný procesný riadok**: výstup každého agenta slúži ako vstup pre ďalšieho a pracovný postup vracia odpoveď posledného agenta. Tento proces umožňujú dva vzory:
+
+- **Sekvenčný reťazec** - `WorkflowBuilder` prepája ResumeParser → JD Agent → MatchingAgent → GapAnalyzer s jedným volaním `add_edge()` pre každý krok
+- **Odovzdávanie obsahu** - pretože každý agent vidí iba výstup svojho priameho predchodcu, ResumeParser a JD Agent kopírujú dáta potrebné pre ďalších agentov do označených sekcií na prechod
+
+Dokumentácia tiež vysvetľuje, prečo laboratórium nepoužíva fan-out/fan-in a ako rozšíriť graf o ďalšieho agenta.
 
 Pozrite si [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 
 ---
 
-**Predchádzajúce:** [Laboratórium 01 - Jediný agent](../lab01-single-agent/README.md) · **Späť na:** [Domovská stránka workshopu](../../README.md)
+**Predchádzajúce:** [Laboratórium 01 - Jeden agent](../lab01-single-agent/README.md) · **Späť na:** [Domovská stránka workshopu](../../README.md)
 
 ---
 

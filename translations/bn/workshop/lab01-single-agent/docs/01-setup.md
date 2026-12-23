@@ -1,206 +1,206 @@
-# সেটআপ: এক্সটেনশন, প্রকল্প ও মডেল
+# সেটআপ: এক্সটেনশন, প্রজেক্ট ও মডেল
 
 ⏱️ ~১৫ মিনিট
 
-এই মডিউলে, আপনি Foundry Toolkit এক্সটেনশন ইন্সটল ও যাচাই করবেন, একটি Foundry প্রকল্প তৈরি (অথবা সংযুক্ত) করবেন, এবং আপনার এজেন্ট ব্যবহারের জন্য একটি মডেল ডিপ্লয় করবেন।
+এই মডিউলে আপনি Foundry Toolkit এক্সটেনশন ইনস্টল ও যাচাই করবেন, তৈরি করবেন (অথবা সংযোগ করবেন) একটি Foundry প্রজেক্টের সঙ্গে, এবং আপনার এজেন্ট যে মডেলটি ব্যবহার করবে তা স্থাপন করবেন।
 
-## ধাপ ১: Foundry Toolkit ইন্সটল করা
+## ধাপ ১: Foundry Toolkit ইনস্টল করুন
 
-**Foundry Toolkit for VS Code** হল এই কর্মশালার প্রধান এক্সটেনশন। এটি প্রকল্প তৈরি, মডেল ডিপ্লয়মেন্ট, এজেন্ট স্ক্যাফোল্ডিং, লোকাল টেস্টিং (Agent Inspector) এবং ক্লাউড ডিপ্লয়মেন্ট সরবরাহ করে — সবই VS Code থেকে।
+**VS Code-এর জন্য Foundry Toolkit** এই কর্মশালার প্রধান এক্সটেনশন। এটি প্রজেক্ট তৈরি, মডেল স্থাপন, এজেন্টের কাঠামো তৈরি, স্থানীয় পরীক্ষা (Agent Inspector), এবং ক্লাউডে স্থাপনের সুবিধা দেয়—সবই VS Code থেকে।
 
-১. VS Code খুলুন তারপর `Ctrl+Shift+X` প্রেস করে **Extensions** প্যানেল খুলুন।
-২. **Foundry Toolkit** অনুসন্ধান করুন।
-৩. **Foundry Toolkit for VS Code** (প্রকাশক: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`) ইন্সটল করুন।
-৪. ইন্সটলেশনের পর, **Foundry Toolkit** আইকন Activity Bar (বাম সাইডবার) তে প্রদর্শিত হবে।
+1. VS Code খুলুন, তারপর চাপুন `Ctrl+Shift+X` খোলার জন্য **Extensions** প্যানেল।
+2. অনুসন্ধান করুন **Foundry Toolkit**.
+3. ইনস্টল করুন **VS Code-এর জন্য Foundry Toolkit** (প্রকাশক: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
+4. ইনস্টল করার পর, **Foundry Toolkit** আইকনটি Activity Bar-এ দেখা যাবে (বাম পাশের সাইডবারে).
 
-> *نوٹ: পুরনো এক্সটেনশন সংস্করণে Activity Bar এ "AI TOOLKIT" দেখাতে পারে। কার্যকারিতা একই।*
+> *দ্রষ্টব্য: এক্সটেনশনের পুরোনো সংস্করণে Activity Bar-এ "AI TOOLKIT" দেখা যেতে পারে। কার্যকারিতা একই.*
 
-![Foundry Toolkit আইকন VS Code Activity Bar-এ যেখানে সাইডবারে MY RESOURCES, DEVELOPER TOOLS, এবং Hosted Agents অংশ দেখাচ্ছে](../../../../../translated_images/bn/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![VS Code-এর Activity Bar-এ নির্বাচিত Foundry Toolkit আইকন, যেখানে সাইডবারে My Resources দেখা যাচ্ছে (প্রজেক্ট, যেখানে Models, Agents, Tools, Knowledge এবং Evaluations রয়েছে) এবং Developer Tools](../../../../../translated_images/bn/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## ধাপ ২: আপনার অ্যাক্সেস অনুযায়ী সেটআপ করুন
+## ধাপ ২: আপনার অ্যাক্সেস অনুযায়ী সেটআপ করুন
 
-> **আপনার পথ নির্বাচন করুন:** আপনার সেটআপ অনুযায়ী নিচের বিভাগটি খুলুন। আপনাকে কেবল **একটি** পথ সম্পন্ন করতে হবে।
+> **আপনার পথ বেছে নিন:** নিচে আপনার সেটআপের সঙ্গে মেলে এমন বিভাগটি প্রসারিত করুন। আপনাকে কেবল সম্পন্ন করতে হবে **একটি** পথ।
 
 <details>
-<summary><strong>🅰️ পথ এ - Azure ক্লাউড (Azure সাবস্ক্রিপশন প্রয়োজন)</strong></summary>
+<summary><strong>🅰️ পথ A — Azure ক্লাউড (Azure সাবস্ক্রিপশন প্রয়োজন)</strong></summary>
 
 ### Azure CLI
 
-১. [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli) থেকে ইন্সটল করুন।
-২. যাচাই করুন: `az --version` (২.৮০.০+ আশা করুন)।
-৩. সাইন ইন করুন: `az login`
+1. ইনস্টল করুন [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. যাচাই করুন: `az --version` (2.80.0+ প্রত্যাশিত).
+3. সাইন ইন করুন: `az login`
 
-### প্রমাণীকরণের অপশনসমূহ
+### প্রমাণীকরণের বিকল্প
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) ব্যবহার করে যা বিভিন্ন প্রমাণীকরণের পদ্ধতি ধারাবাহিকভাবে চেষ্টা করে। আপনার পরিবেশের জন্য উপযুক্ত পদ্ধতি বেছে নিন:
+এটি [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) ব্যবহার করে [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) যা ক্রমানুসারে একাধিক প্রমাণীকরণ পদ্ধতি চেষ্টা করে। আপনার পরিবেশের সঙ্গে মানানসইটি বেছে নিন:
 
-#### অপশন ১: VS Code একাউন্ট (কর্মশালার জন্য সুপারিশকৃত)
-১. VS Code এর বাম নিচের কোণে **Accounts** আইকনে (ব্যক্তির সিলুয়েট) ক্লিক করুন।
-২. **Microsoft Foundry ব্যবহার করতে সাইন ইন করুন** (অথবা **Azure দিয়ে সাইন ইন করুন**) নির্বাচন করুন।
-৩. ব্রাউজার খুলবে - আপনার Azure সাবস্ক্রিপশন অ্যাক্সেসপত্রযুক্ত অ্যাকাউন্ট দিয়ে সাইন ইন করুন।
-৪. VS Code এ ফিরে আসুন। বাম নিচে আপনার অ্যাকাউন্ট নাম দেখাবে।
+#### বিকল্প ১: VS Code অ্যাকাউন্ট (কর্মশালার জন্য সুপারিশকৃত)
+1. ক্লিক করুন **Accounts** আইকনে (ব্যক্তির অবয়ব) VS Code-এর নিচের-বাম কোণে।
+2. নির্বাচন করুন **Microsoft Foundry ব্যবহার করতে সাইন ইন করুন** (অথবা **Azure দিয়ে সাইন ইন করুন**).
+3. একটি ব্রাউজার খুলবে—আপনার সাবস্ক্রিপশনে অ্যাক্সেস আছে এমন Azure অ্যাকাউন্ট দিয়ে সাইন ইন করুন।
+4. VS Code-এ ফিরে আসুন। নিচের-বাম কোণে আপনার অ্যাকাউন্টের নাম দেখা উচিত।
 
-#### অপশন ২: Azure CLI
+#### বিকল্প ২: Azure CLI
 ```bash
 az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### অপশন ৩: সার্ভিস প্রিন্সিপাল (এন্টারপ্রাইজ/CI)
-লকড-ডাউন পরিবেশ বা CI/CD পাইপলাইনের জন্য, আপনার `.env` ফাইলে নিচের পরিবেশ ভেরিয়েবলগুলো সেট করুন:
+#### বিকল্প ৩: সার্ভিস প্রিন্সিপাল (এন্টারপ্রাইজ/CI)
+সীমাবদ্ধ পরিবেশ বা CI/CD পাইপলাইনের জন্য, আপনার `.env` ফাইলে এই পরিবেশ ভেরিয়েবলগুলো সেট করুন:
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **DefaultAzureCredential কাজের পদ্ধতি:** প্রথমে পরিবেশ ভেরিয়েবলগুলি চেষ্টা করে, তারপর ম্যানেজড আইডেন্টিটি, তারপর VS Code সাইন-ইন, তারপর Azure CLI - এবং যেটি প্রথম সফল হয় সেটি ব্যবহার করে। দেখুন [ক্রেডেনশিয়াল চেইন ডকুমেন্টেশন](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview)।
+> **কীভাবে `DefaultAzureCredential` কাজ করে:** এটি প্রথমে পরিবেশ ভেরিয়েবল, তারপর ম্যানেজড আইডেন্টিটি, এরপর VS Code সাইন-ইন, তারপর Azure CLI চেষ্টা করে—এবং যেটি প্রথমে সফল হয় সেটিই ব্যবহার করে। দেখুন [ক্রেডেনশিয়াল চেইন ডকুমেন্টেশন](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-১. ইন্সটল করুন: `winget install microsoft.azd` (Windows) অথবা দেখুন [ইন্সটল ডকস](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)।
-২. যাচাই করুন: `azd version`
-৩. সাইন ইন করুন: `azd auth login`
+1. ইনস্টল করুন: `winget install microsoft.azd` (Windows) অথবা দেখুন [ইনস্টলেশন নির্দেশিকা](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+2. যাচাই করুন: `azd version`
+3. সাইন ইন করুন: `azd auth login`
 
 ### Docker Desktop (ঐচ্ছিক)
 
-লোকাল কনটেইনার তৈরি করতে চাইলে Docker দরকার। Foundry এক্সটেনশন ডিপ্লয়মেন্টের সময় বিল্ডগুলি স্বয়ংক্রিয়ভাবে পরিচালনা করে।
+Docker শুধু তখনই প্রয়োজন, যদি আপনি স্থানীয়ভাবে কনটেইনার তৈরি করতে চান। স্থাপনের সময় Foundry এক্সটেনশন স্বয়ংক্রিয়ভাবে বিল্ড পরিচালনা করে।
 
-১. [docs.docker.com/get-docker](https://docs.docker.com/get-docker/) থেকে ইন্সটল করুন।
-২. যাচাই করুন: `docker info`
+1. ইনস্টল করুন [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+2. যাচাই করুন: `docker info`
 
-### Azure সাবস্ক্রিপশন এবং RBAC
+### Azure সাবস্ক্রিপশন ও RBAC
 
-১. [portal.azure.com](https://portal.azure.com) এ সাইন ইন করুন।
-২. **Subscriptions** এ যান এবং কমপক্ষে একটি **Active** আছে কিনা নিশ্চিত করুন।
-৩. আপনার **Subscription ID** নোট করুন — মডিউল ০১ এ দরকার হবে।
+1. এখানে সাইন ইন করুন [portal.azure.com](https://portal.azure.com).
+2. এখানে যান **Subscriptions** এবং নিশ্চিত করুন অন্তত একটি **Active**.
+3. আপনার **Subscription ID** লিখে রাখুন—মডিউল 01-এ এটি লাগবে।
 
-![Azure Portal Subscriptions পাতা যেখানে একটি সক্রিয় সাবস্ক্রিপশনের ID দেখাচ্ছে](../../../../../translated_images/bn/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Azure Portal-এর Subscriptions প্যানেলে Subscription ID-সহ একটি সক্রিয় সাবস্ক্রিপশন দেখা যাচ্ছে](../../../../../translated_images/bn/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
-#### RBAC পরিস্থিতি টেবিল
+#### RBAC পরিস্থিতির সারণি
 
-[Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) ডিপ্লয়মেন্টের জন্য **data action** অনুমতি প্রয়োজন যা সাধারণ Azure `Owner` এবং `Contributor` ভূমিকা রাখে না। আপনি কোন কোন ভূমিকা প্রয়োজন তা নিচের টেবিল থেকে নির্ধারণ করুন:
+[হোস্টেড এজেন্ট](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) স্থাপনের জন্য প্রয়োজন **ডেটা অ্যাকশন** সাধারণ Azure `Owner` এবং `Contributor` রোলগুলোতে থাকা **নেই** অনুমতি। কোন রোলগুলো প্রয়োজন তা নির্ধারণ করতে নিচের সারণি ব্যবহার করুন:
 
-| পরিস্থিতি | প্রয়োজনীয় ভূমিকা | কোথায় নিয়োগ করবেন |
+| পরিস্থিতি | প্রয়োজনীয় রোল | কোথায় বরাদ্দ করবেন |
 |----------|---------------|----------------------|
-| নতুন Foundry প্রকল্প তৈরি | Foundry রিসোর্সে **Azure AI Owner** | Azure পোর্টালের Foundry রিসোর্সে |
-| বিদ্যমান প্রকল্পে ডিপ্লয় (নতুন রিসোর্স) | সাবস্ক্রিপশনে **Azure AI Owner** + **Contributor** | সাবস্ক্রিপশন + Foundry রিসোর্স |
-| সম্পূর্ণ কনফিগারড প্রকল্পে ডিপ্লয় | অ্যাকাউন্টে **Reader** + প্রকল্পে **Azure AI User** | Azure পোর্টালের অ্যাকাউন্ট + প্রকল্প |
-| শুধু লোকাল টেস্টিং (কোনো ডিপ্লয়মেন্ট নয়) | প্রকল্পে **Azure AI User** | Azure পোর্টালের প্রকল্পে |
+| নতুন Foundry প্রজেক্ট তৈরি | **Azure AI Owner** Foundry রিসোর্সে | Azure Portal-এর Foundry রিসোর্স |
+| বিদ্যমান প্রজেক্টে স্থাপন (নতুন রিসোর্স) | **Azure AI Owner** + **Contributor** সাবস্ক্রিপশনে | সাবস্ক্রিপশন + Foundry রিসোর্স |
+| সম্পূর্ণ কনফিগার করা প্রজেক্টে স্থাপন | **Reader** অ্যাকাউন্টে + **Azure AI User** প্রজেক্টে | Azure Portal-এ অ্যাকাউন্ট + প্রজেক্ট |
+| শুধু স্থানীয় পরীক্ষা (স্থাপন নয়) | **Azure AI User** প্রজেক্টে | Azure Portal-এ প্রজেক্ট |
 
-> **প্রধান কথা:** Azure `Owner` এবং `Contributor` ভূমিকা শুধুমাত্র *ম্যানেজমেন্ট* অনুমতি দেয় (ARM অপারেশন)। *ডেটা আন্দোলনের* জন্য যেমন `agents/write` - যা এজেন্ট তৈরি ও ডিপ্লয়ের জন্য প্রয়োজন - সেই জন্য দরকার [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) বা উচ্চতর ভূমিকা।
+> **মূল কথা:** Azure `Owner` এবং `Contributor` রোলগুলো শুধু *ম্যানেজমেন্ট* অনুমতি দেয় (ARM অপারেশন)এর জন্য। আপনার প্রয়োজন [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (অথবা তার উচ্চতর রোল) এর *ডেটা অ্যাকশনের জন্য* যেমন `agents/write` যা এজেন্ট তৈরি ও স্থাপনের জন্য প্রয়োজন।
 
-## Foundry প্রকল্প সংযুক্ত বা তৈরি করুন
+## Foundry প্রজেক্টে সংযোগ করুন বা তৈরি করুন
 
-![Foundry Toolkit কমান্ডসমূহ VS Code Command Palette এ](../../../../../translated_images/bn/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![VS Code Command Palette-এ Foundry Toolkit কমান্ডগুলো](../../../../../translated_images/bn/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-১. `Ctrl+Shift+P` প্রেস করুন → **Foundry Toolkit: Create Project** টাইপ করুন → নির্বাচন করুন।
-২. ড্রপডাউন থেকে আপনার **Azure সাবস্ক্রিপশন** নির্বাচন করুন।
-৩. একটি **resource group** নির্বাচন বা তৈরি করুন (যেমন, `rg-hosted-agents-workshop`)।
-৪. এমন একটি **region** নির্বাচন করুন যা হোস্টেড এজেন্ট সাপোর্ট করে: `East US`, `West US 2`, অথবা `Sweden Central`। দেখুন [এলাকা প্রাপ্যতা](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability)।
-৫. একটি প্রকল্প নাম লিখুন (যেমন, `workshop-agents`)।
-৬. প্রোভিশনিং এর জন্য ২–৫ মিনিট অপেক্ষা করুন। VS Code এ একটি প্রগতি বিজ্ঞপ্তি প্রদর্শিত হবে।
-৭. শেষ হলে, আপনার প্রকল্প **Foundry Toolkit** সাইডবারে **MY RESOURCES** এর অধীনে প্রদর্শিত হবে।
+1. চাপুন `Ctrl+Shift+P` → টাইপ করুন **Foundry Toolkit: Create Project** → এটি নির্বাচন করুন।
+2. আপনার **Azure সাবস্ক্রিপশন** ড্রপডাউন থেকে নির্বাচন করুন।
+3. একটি নির্বাচন করুন বা তৈরি করুন **রিসোর্স গ্রুপ** (যেমন, `rg-hosted-agents-workshop`).
+4. একটি নির্বাচন করুন **অঞ্চল** যেখানে হোস্টেড এজেন্ট সমর্থিত: `East US`, `West US 2`, অথবা `Sweden Central`. দেখুন [অঞ্চলভিত্তিক প্রাপ্যতা](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+5. একটি প্রজেক্টের নাম লিখুন (যেমন, `workshop-agents`).
+6. প্রভিশনিংয়ের জন্য ২–৫ মিনিট অপেক্ষা করুন। VS Code-এ অগ্রগতির বিজ্ঞপ্তি দেখা যাবে।
+7. সম্পন্ন হলে, আপনার প্রজেক্টটি দেখা যাবে **Foundry Toolkit** সাইডবারের **My Resources-এর অধীনে**.
 
-![Foundry Toolkit সাইডবার যেখানে নতুন তৈরি প্রকল্প MY RESOURCES এর অধীনে মডেল ও এজেন্ট অংশ সহ দেখাচ্ছে](../../../../../translated_images/bn/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![Foundry Toolkit সাইডবারে My Resources-এর অধীনে প্রজেক্ট এবং তার Models ও Agents নোড দেখা যাচ্ছে](../../../../../translated_images/bn/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## একটি মডেল ডিপ্লয় ও RBAC নির্ধারণ করুন
+## একটি মডেল স্থাপন করুন ও RBAC বরাদ্দ করুন
 
-আপনার হোস্টেড এজেন্টের উত্তর উৎপাদনের জন্য একটি এআই মডেল প্রয়োজন।
+আপনার হোস্টেড এজেন্টের উত্তর তৈরি করতে একটি AI মডেল প্রয়োজন।
 
-#### মডেল নির্বাচন ম্যাট্রিক্স
-আপনার প্রয়োজন অনুযায়ী, বিভিন্ন মডেল স্তর থেকে নির্বাচন করুন:
+#### মডেল নির্বাচনের সারণি
+আপনার প্রয়োজন অনুযায়ী আপনি বিভিন্ন স্তরের মডেল বেছে নিতে পারেন:
 
-| মডেল | শ্রেষ্ঠ | খরচ | টীকা |
+| মডেল | সবচেয়ে উপযোগী | খরচ | মন্তব্য |
 |-------|----------|------|-------|
-| `gpt-4.1` | উচ্চমানের, সূক্ষ্ম উত্তর | উচ্চতর | সেরা ফলাফল, চূড়ান্ত পরীক্ষার জন্য সুপারিশকৃত |
-| `gpt-4.1-mini/gpt-5-mini` | দ্রুত পুনরাবৃত্তি, কম খরচ | কম | কর্মশালা উন্নয়ন ও দ্রুত পরীক্ষার জন্য ভালো |
-| `gpt-4.1-nano` | হালকা কাজের জন্য | সবচেয়ে কম | সর্বাধিক সাশ্রয়ী, তবে সহজ প্রতিক্রিয়া |
+| `gpt-4.1` | উচ্চমানের, সূক্ষ্মভাবে বিবেচিত উত্তর | বেশি | সেরা ফলাফল, চূড়ান্ত পরীক্ষার জন্য সুপারিশকৃত |
+| `gpt-4.1-mini/gpt-5-mini` | দ্রুত পুনরাবৃত্তি, কম খরচ | কম | কর্মশালার উন্নয়ন ও দ্রুত পরীক্ষার জন্য ভালো |
+| `gpt-4.1-nano` | হালকা কাজ | সর্বনিম্ন | সবচেয়ে সাশ্রয়ী, তবে উত্তর তুলনামূলক সরল |
 
-১. `Ctrl+Shift+P` প্রেস করুন → **Foundry Toolkit: Open Model Catalog** (অথবা সাইডবারে DEVELOPER TOOLS এর অধীনে **Model Catalog** ক্লিক করুন → Discover)।
-২. ক্যাটালগে **gpt-4.1** অনুসন্ধান করুন।
-৩. **OpenAI GPT-4.1-mini** (বা উন্নত গুণমানের জন্য `gpt-5-mini`) খুঁজে বের করুন এবং **Deploy** ক্লিক করুন।
+1. চাপুন `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (অথবা সাইডবারে ক্লিক করুন **Model Catalog** এর অধীনে **Developer Tools** → **আবিষ্কার করুন**).
+2. অনুসন্ধান করুন **gpt-4.1** ক্যাটালগে।
+3. খুঁজুন **OpenAI GPT-4.1-mini** (অথবা `gpt-5-mini` উন্নত মানের জন্য) এবং ক্লিক করুন **Deploy**.
 
-![মডেল ক্যাটালগ যেখানে gpt-4.1 মডেলগুলি Microsoft Foundry-তে ডিপ্লয়ের জন্য উপলব্ধ](../../../../../translated_images/bn/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Model Catalog-এ Microsoft Foundry-তে স্থাপনের জন্য gpt-4.1 মডেলগুলো উপলভ্য দেখা যাচ্ছে](../../../../../translated_images/bn/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
-৪. ডিপ্লয়মেন্ট কনফিগারেশনে:
-   - **Deployment নাম:** ডিফল্ট থাকবে অথবা আপনি কাস্টম নাম দিতে পারেন। **এই নাম মনে রাখবেন।**
-   - **লক্ষ্য:** নির্বাচিত করুন **Deploy to Foundry Toolkit** → আপনার প্রকল্প নির্বাচন করুন।
-৫. **Deploy** ক্লিক করুন এবং ১–৩ মিনিট অপেক্ষা করুন।
+4. স্থাপনের কনফিগারেশনে:
+   - **স্থাপনার নাম:** ডিফল্ট নামটি রাখুন অথবা নিজের পছন্দের নাম লিখুন। **এই নামটি মনে রাখুন.**
+   - **টার্গেট:** নির্বাচন করুন **Foundry Toolkit-এ স্থাপন করুন** → আপনার প্রজেক্ট বেছে নিন।
+5. ক্লিক করুন **Deploy** এবং ১–৩ মিনিট অপেক্ষা করুন।
 
-> **প্রস্তাবনা:** কর্মশালার জন্য `gpt-4.1-mini/gpt-5-mini` ব্যবহার করুন - দ্রুত, সাশ্রয়ী এবং ভাল ফলাফল দেয়।
+> **সুপারিশ:** ব্যবহার করুন `gpt-4.1-mini/gpt-5-mini` কর্মশালার জন্য—দ্রুত, সাশ্রয়ী, এবং ভালো ফল দেয়।
 
-### আপনার মানগুলি নোট করুন
+### আপনার মানগুলো লিখে রাখুন
 
-ডিপ্লয়মেন্টের পর, এই দুইটি মান নোট করুন (মডিউল ০৩ এ দরকার):
+স্থাপনের পরে এই দুটি মান লিখে রাখুন (মডিউল 03-এ এগুলো লাগবে):
 
 | মান | কোথায় পাবেন |
 |-------|-----------------|
-| **প্রকল্প এন্ডপয়েন্ট** | সাইডবারে আপনার প্রকল্প ক্লিক করুন → বিস্তারিত ভিউতে URL দেখাবে (যেমন `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **মডেল ডিপ্লয়মেন্ট নাম** | প্রকল্প সম্প্রসারণ করুন → **Models** → আপনার ডিপ্লয়কৃত মডেলের পাশে নাম (যেমন `gpt-4.1-mini/gpt-5-mini`) |
+| **প্রজেক্ট এন্ডপয়েন্ট** | সাইডবারে আপনার প্রজেক্টে ক্লিক করুন → বিস্তারিত দৃশ্যে URL দেখা যাবে (যেমন, `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **মডেল স্থাপনার নাম** | প্রজেক্ট প্রসারিত করুন → **Models** → স্থাপিত মডেলের পাশের নামটি (যেমন, `gpt-4.1-mini/gpt-5-mini`) |
 
-### RBAC ভূমিকা নিয়োগ করুন
+### RBAC রোল বরাদ্দ করুন
 
-> ⚠️ **এটা সবচেয়ে সাধারণ ভুল হয় এমন ধাপ।** সঠিক ভূমিকা ছাড়া মডিউল ০৫ এ ডিপ্লয় ব্যর্থ হবে।
+> ⚠️ **এই ধাপটিই সবচেয়ে বেশি বাদ পড়ে.** সঠিক রোল না থাকলে, মডিউল 05-এ স্থাপন ব্যর্থ হবে।
 
-#### কোন ভূমিকা দরকার?
-আপনার পরিস্থিতির উপর নির্ভর করে, নিচের ভূমিকা সমন্বয়গুলি প্রয়োজন:
+#### আমার কোন রোলটি প্রয়োজন?
+আপনার পরিস্থিতির ওপর নির্ভর করে, নিম্নলিখিত রোলগুলোর সমন্বয় প্রয়োজন:
 
-| পরিস্থিতি | প্রয়োজনীয় ভূমিকা | কোথায় নিয়োগ করবেন |
+| পরিস্থিতি | প্রয়োজনীয় রোল | কোথায় বরাদ্দ করবেন |
 |----------|---------------|----------------------|
-| নতুন Foundry প্রকল্প তৈরি | Foundry রিসোর্সে **Azure AI Owner** | Azure পোর্টালে Foundry রিসোর্স |
-| বিদ্যমান প্রকল্পে ডিপ্লয় (নতুন রিসোর্স) | সাবস্ক্রিপশনে **Azure AI Owner** + **Contributor** | সাবস্ক্রিপশন + Foundry রিসোর্স |
-| সম্পূর্ণ কনফিগারড প্রকল্পে ডিপ্লয় | অ্যাকাউন্টে **Reader** + প্রকল্পে **Azure AI User** | Azure পোর্টালের অ্যাকাউন্ট + প্রকল্প |
+| নতুন Foundry প্রজেক্ট তৈরি | **Azure AI Owner** Foundry রিসোর্সে | Azure Portal-এর Foundry রিসোর্স |
+| বিদ্যমান প্রজেক্টে স্থাপন (নতুন রিসোর্স) | **Azure AI Owner** + **Contributor** সাবস্ক্রিপশনে | সাবস্ক্রিপশন + Foundry রিসোর্স |
+| সম্পূর্ণ কনফিগার করা প্রজেক্টে স্থাপন | **Reader** অ্যাকাউন্টে + **Azure AI User** প্রজেক্টে | Azure Portal-এ অ্যাকাউন্ট + প্রজেক্ট |
 
-**প্রধান কথা:** Azure `Owner` এবং `Contributor` ভূমিকা শুধুমাত্র *ম্যানেজমেন্ট* অনুমতি দেয়। *ডেটা আন্দোলনের* জন্য যেমন `agents/write` যা এজেন্ট তৈরি ও ডিপ্লয়ের জন্য দরকার, সেই জন্য **Azure AI User** (অথবা উচ্চতর) প্রয়োজন।
+**মূল কথা:** Azure `Owner` এবং `Contributor` রোলগুলো শুধু *ম্যানেজমেন্ট* অনুমতি দেয়। আপনার প্রয়োজন **Azure AI User** (অথবা তার উচ্চতর রোল) এর *ডেটা অ্যাকশনের জন্য* যেমন `agents/write` এজেন্ট তৈরি ও স্থাপনের জন্য প্রয়োজনীয়।
 
-১. [portal.azure.com](https://portal.azure.com) খুলুন।
-২. আপনার **Foundry প্রকল্প** নাম অনুসন্ধান করুন → ধরনের ফলাফল **"Foundry Toolkit project"** ক্লিক করুন (অ্যাকাউন্ট নয়)।
-৩. বাম নেভিগেশনে **Access control (IAM)** ক্লিক করুন।
-৪. **+ Add** ক্লিক করুন → **Add role assignment** নির্বাচন করুন।
-৫. **Role ট্যাব:** **Azure AI User** খুঁজুন, নির্বাচন করুন, **Next** ক্লিক করুন।
-৬. **Members ট্যাব:** নির্বাচন করুন **User, group, or service principal** → **+ Select members** → নিজেকে খুঁজে নির্বাচন করুন → **Select** ক্লিক করুন।
-৭. **Review + assign** ক্লিক করুন → পুনরায় **Review + assign** ক্লিক করুন।
-৮. প্রচারের জন্য **১–২ মিনিট অপেক্ষা করুন**।
+1. খুলুন [portal.azure.com](https://portal.azure.com).
+2. আপনার **Foundry প্রজেক্টের** নাম অনুসন্ধান করুন → ফলাফলে এই ধরনের আইটেমে ক্লিক করুন **"Foundry Toolkit project"** (মূল অ্যাকাউন্টটি নয়).
+3. ক্লিক করুন **Access control (IAM)** বাম পাশের নেভিগেশনে।
+4. ক্লিক করুন **+ Add** → **Add role assignment**.
+5. **Role ট্যাব:** অনুসন্ধান করুন **Azure AI User**, এটি নির্বাচন করুন, ক্লিক করুন **Next**.
+6. **Members ট্যাব:** নির্বাচন করুন **User, group, or service principal** → ক্লিক করুন **+ Select members** → নিজেকে খুঁজে নির্বাচন করুন → ক্লিক করুন **Select**.
+7. ক্লিক করুন **Review + assign** → **Review + assign** আবার।
+8. **১–২ মিনিট অপেক্ষা করুন** পরিবর্তন কার্যকর হওয়ার জন্য।
 
-> **কেন এই ভূমিকা?** Azure `Owner`/`Contributor` কেবলমাত্র ম্যানেজমেন্ট অনুমতি দেয়। **Azure AI User** ভূমিকা দেয় `agents/write` ডেটা অ্যাকশন যা এজেন্ট তৈরি ও ডিপ্লয় করতে দরকার। দেখুন [Foundry RBAC ডকুমেন্টেশন](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles)।
+> **এই রোলটি কেন?** Azure `Owner`/`Contributor` শুধু ম্যানেজমেন্ট অনুমতি দেয়। **Azure AI User** রোলটি দেয় `agents/write` এজেন্ট তৈরি ও স্থাপনের জন্য প্রয়োজনীয় ডেটা অ্যাকশন। দেখুন [Foundry RBAC ডকুমেন্টেশন](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure Portal Access Control IAM পাতা দেখাচ্ছে Azure AI User রোল অ্যাসাইনমেন্ট](../../../../../translated_images/bn/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Azure Portal-এর Access Control IAM পৃষ্ঠায় Azure AI User রোল বরাদ্দ দেখা যাচ্ছে](../../../../../translated_images/bn/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ পথ বি - লোকাল / ফ্রি-টিয়ার (কোনো Azure সাবস্ক্রিপশন প্রয়োজন নেই)</strong></summary>
+<summary><strong>🅱️ পথ B — স্থানীয় / বিনামূল্যের স্তর (Azure সাবস্ক্রিপশন লাগবে না)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local আপনাকে নিজের মেশিনে AI মডেল চালানোর সুবিধা দেয় — কোনো ক্লাউড অ্যাকাউন্ট প্রয়োজন নেই। আপনি Foundry Toolkit ব্যবহার করে মডেল ক্যাটালগ থেকে Foundry Local মডেলগুলো অ্যাক্সেস করতে পারেন এইভাবে:
+Foundry Local-এ আপনি নিজের মেশিনে AI মডেল চালাতে পারেন—ক্লাউড অ্যাকাউন্টের প্রয়োজন নেই। নিচের ধাপগুলো অনুসরণ করে Model Catalog-এর মাধ্যমে Foundry Toolkit-এ Foundry Local-এর মডেল ব্যবহার করতে পারবেন:
 
-১. Foundry Toolkit এক্সটেনশনে যান।
-২. Foundry Toolkit নেভিগেশনে **Developer Tools** > **Model Catalog** নির্বাচন করুন।
-৩. নতুন উইন্ডোতে, নেভিগেশন বারে থেকে **local** নির্বাচন করুন।
-৪. **Phi 4 Mini** তে স্ক্রল করুন, এবং **add button** ক্লিক করুন; একটি পপ-আপ আসবে যা মডেল ডাউনলোড হচ্ছে বলবে।
-৫. মডেল ডাউনলোড সম্পন্ন হলে, আপনি পরবর্তী ধাপে যেতে পারবেন।
+1. Foundry Toolkit এক্সটেনশনে যান।
+2. Foundry Toolkit নেভিগেশনে যান **Developer Tools** > এবং নির্বাচন করুন **Model Catalog**
+3. নতুন উইন্ডোতে নির্বাচন করুন **local** নেভিগেশন বার থেকে। 
+4. নিচে স্ক্রল করে যান **Phi 4 Mini,** এবং ক্লিক করুন **add button** একটি পপ-আপে জানানো হবে যে মডেলটি ডাউনলোড হচ্ছে।
+5. মডেলটি ডাউনলোড হয়ে গেলে, আপনি পরবর্তী ধাপে যেতে পারবেন।
 
 </details>
 
-### ✅ চেকপয়েন্ট
+### ✅ যাচাই
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" উপলব্ধ কমান্ড দেখাচ্ছে
-- [ ] Foundry Toolkit এক্সটেনশন ইন্সটল হয়েছে এবং সাইডবারে কোনো ত্রুটি ছাড়াই লোড হচ্ছে
-- [ ] VS Code খুলে সঠিকভাবে চলছে
-- [ ] `python --version` দেখাচ্ছে ৩.১০+
-- [ ] Foundry Toolkit আইকন VS Code Activity Bar-এ দৃশ্যমান
-- [ ] **পথ এ:** `az login` সফল হয়েছে, সাবস্ক্রিপশন সক্রিয়
-- [ ] **পথ বি:** Foundry Local চলছে (`foundry local status`)
-- [ ] **পথ এ:** Foundry প্রকল্প সাইডবারে দৃশ্যমান, মডেল ডিপ্লয় হয়েছে, Azure AI User ভূমিকা দেওয়া হয়েছে
-- [ ] **পথ বি:** Foundry Local মডেল সঙ্গে চলছে
-- [ ] আপনি আপনার **এন্ডপয়েন্ট** এবং **মডেল ডিপ্লয়মেন্ট নাম** নোট করেছেন
+- [ ] `Ctrl+Shift+P` → "Foundry Toolkit"-এ উপলভ্য কমান্ডগুলো দেখা যাচ্ছে
+- [ ] Foundry Toolkit এক্সটেনশন ইনস্টল করা হয়েছে এবং সাইডবার ত্রুটি ছাড়াই লোড হচ্ছে
+- [ ] VS Code খুলছে এবং সঠিকভাবে চলছে
+- [ ] `python --version` 3.12+ দেখাচ্ছে
+- [ ] VS Code Activity Bar-এ Foundry Toolkit আইকন দেখা যাচ্ছে
+- [ ] **পথ A:** `az login` সফল হয়েছে, সাবস্ক্রিপশন Active
+- [ ] **পথ B:** Foundry Local চলছে (`foundry local status`)
+- [ ] **পথ A:** সাইডবারে Foundry প্রজেক্ট দেখা যাচ্ছে, মডেল স্থাপন করা হয়েছে, Azure AI User রোল বরাদ্দ হয়েছে
+- [ ] **পথ B:** একটি মডেলসহ Foundry Local চলছে
+- [ ] আপনি লিখে রেখেছেন **এন্ডপয়েন্ট** এবং **মডেল স্থাপনার নাম**
 
 
 
-**পূর্ববর্তী:** [00 - পূর্বশর্তাদি](00-prerequisites.md) · **পরবর্তী:** [02 - হোস্টেড এজেন্ট তৈরি →](02-create-hosted-agent.md)
+**পূর্ববর্তী:** [00 - পূর্বশর্ত](00-prerequisites.md) · **পরবর্তী:** [02 - হোস্টেড এজেন্ট তৈরি করুন →](02-create-hosted-agent.md)
 
 ---
 

@@ -1,58 +1,58 @@
-# Modül 7 - Playground'da Doğrulama
+# Modül 7 - Playground'da doğrulama
 
 ⏱️ ~10 dk
 
-Bu modülde, dağıtılan çok ajanlı iş akışınızı VS Code ve Foundry Portal'da test ederek, ajanın yerel testle aynı şekilde davrandığını doğrularsınız.
+Bu modülde, dağıtılmış çok aracılı iş akışınızı VS Code ve Foundry Portal'da test ederek aracının yerel testlerdekiyle aynı şekilde davrandığını doğrulayacaksınız.
 
 ---
 
-## Dağıttıktan sonra neden tekrar test edilmeli?
+## Dağıtımdan sonra neden yeniden test etmeli?
 
-Barındırılan ortam, yerelden birkaç önemli şekilde farklıdır:
+Barındırılan ortam, yerel ortamdan birkaç önemli açıdan farklıdır:
 
 | | Yerel | Barındırılan |
 |--|-------|--------|
-| **Kimlik** | Kişisel oturum açma (`DefaultAzureCredential`) | Dağıtım sırasında otomatik sağlanan her ajan için özel Entra kimliği |
-| **Uç Nokta** | `http://localhost:8088/responses` | Foundry Ajan Hizmeti tarafından yönetilen URL |
-| **Ağ** | Makineniz → Azure OpenAI + MCP | Azure omurgası (daha düşük gecikme) |
+| **Kimlik** | Kişisel oturum açma bilgileriniz (`DefaultAzureCredential`) | Her aracı için ayrılmış Entra kimliği (dağıtım sırasında otomatik olarak sağlanır) |
+| **Uç nokta** | `http://localhost:8088/responses` | Foundry Agent Service tarafından yönetilen URL |
+| **Ağ** | Bilgisayarınız → Azure OpenAI + MCP | Azure omurgası (daha düşük gecikme) |
 
-Yanlış yapılandırılmış bir ortam değişkeni, RBAC sorunu veya engellenen MCP çıkış çağrısı burada ilk olarak ortaya çıkar.
+Yanlış yapılandırılmış bir ortam değişkeni, RBAC sorunu veya engellenmiş bir MCP giden bağlantısı ilk olarak burada ortaya çıkar.
 
 ---
 
-## Seçenek A: VS Code Playground'da Test Etme (ilk önerilen)
+## Seçenek A: VS Code Playground'da test edin (önce bunu yapmanız önerilir)
 
-### 1. Adım: Barındırılan ajanınıza gidin
+### 1. Adım: Barındırılan aracınıza gidin
 
-1. Aktivite Çubuğunda **Foundry Toolkit** simgesine tıklayın.
-2. Projenizi genişletin → **Hosted Agents (Önizleme)** → ajanınızı bulun.
+1. Şuna tıklayın: **Foundry Toolkit** Etkinlik Çubuğu'ndaki simge.
+2. Şunun altında **Kaynaklarım**, şuna tıklayın: **Agents** projenizin altında, **Barındırılan Aracı** sekmesini seçin, ardından aracınıza tıklayın.
 
-![Foundry Toolkit kenar çubuğu, Hosted Agents (Önizleme) gösteriyor; resume-job-fit-evaluator ve dağıtılan sürümleri](../../../../../translated_images/tr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Details sekmesinde açık olan, Deployment Details bölümünde aracının durumu Running olarak gösterilen barındırılan aracı playground'u](../../../../../translated_images/tr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### 2. Adım: Bir sürüm seçin
+### 2. Adım: Durumu kontrol edin
 
-1. Ajana tıklayarak sürümlerini genişletin.
-2. `v1` üzerine tıklayın → durumun **aktif** olduğunu doğrulayın (kenar çubuğu "Çalışıyor" veya "Başlatıldı" gösterebilir - her ikisi de aynı hazır durumu belirtir).
+1. Şu **barındırılan aracı playground'u** şu sekmede açılır: **Details** sekmesi.
+2. Şunu doğrulayın: **Deployment Details** → **Status** değerinin **etkin** (olduğunu. VS Code'da "Running" veya "Started" görüntülenebilir; ikisi de aynı hazır durumu belirtir.).
 
 ### 3. Adım: Playground'u açın
 
-1. **Playground**'a tıklayın (veya sürüme sağ tıklayıp **Playground'da Aç** seçin).
-2. Bir sohbet penceresi VS Code sekmesinde açılır.
+1. Şuna tıklayın: **Playground** sekmesi.
+2. Bir VS Code sekmesinde sohbet penceresi açılır.
 
 ### 4. Adım: Duman testlerinizi çalıştırın
 
-[Modül 5](05-test-locally.md)'ten aynı 3 testi kullanın. Her mesajı Playground giriş kutusuna yazın ve **Gönder** (veya **Enter**) tuşuna basın.
+Aşağıdaki üç duman testini çalıştırın. Test 1'de, şu bölümdeki istemi yeniden kullanın: [Modül 5](05-test-locally.md). Her iletiyi Playground giriş kutusuna yazın ve **Send** (veya **Enter**).
 
-#### Test 1 - Tam özgeçmiş + İş Tanımı (standart akış)
+#### Test 1 - Tam özgeçmiş + iş tanımı (standart akış)
 
-Modül 5, Test 1'den tam özgeçmiş + İş Tanımı komutunu yapıştırın (Jane Doe + Contoso Ltd’de Kıdemli Bulut Mühendisi).
+Modül 5, Test 1'deki tam özgeçmiş + iş tanımı istemini yapıştırın (Jane Doe + Contoso Ltd'de Kıdemli Bulut Mühendisi).
 
-**Beklenen:**
-- Uygunluk puanı ve detaylı hesaplama (100 puan ölçeğinde)
+**Beklenen::**
+- puan dökümüyle birlikte uygunluk puanı (100 puanlık ölçek)
 - Eşleşen Beceriler bölümü
 - Eksik Beceriler bölümü
-- **Her eksik beceri için bir boşluk kartı** ve Microsoft Learn URL’leriyle
-- Zaman çizelgesi içeren öğrenme yolu
+- **Her eksik beceri için bir boşluk kartı** Microsoft Learn URL'leriyle birlikte
+- Zaman çizelgesi içeren öğrenme yol haritası
 
 #### Test 2 - Hızlı kısa test (minimum girdi)
 
@@ -62,12 +62,12 @@ RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experien
 JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years needed.
 ```
 
-**Beklenen:**
+**Beklenen::**
 - Daha düşük uygunluk puanı (< 40)
-- Aşamalı öğrenme yolu ile dürüst değerlendirme
-- Birden fazla boşluk kartı (AWS, Kubernetes, Terraform, CI/CD, deneyim boşluğu)
+- Aşamalı öğrenme yoluyla dürüst bir değerlendirme
+- Birden fazla boşluk kartı (AWS, Kubernetes, Terraform, CI/CD, deneyim açığı)
 
-#### Test 3 - Yüksek uygunluklu aday
+#### Test 3 - Yüksek uyumlu aday
 
 ```
 RESUME:
@@ -79,125 +79,125 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 5+ years experience. AZ-305 preferred.
 ```
 
-**Beklenen:**
+**Beklenen::**
 - Yüksek uygunluk puanı (≥ 80)
-- Mülakat hazırlığı ve cilalamaya odaklanma
-- Çok az veya hiç boşluk kartı yok
-- Hazırlığa odaklanmış kısa zaman çizelgesi
+- Mülakata hazırlanmaya ve becerileri geliştirmeye odaklanma
+- Az sayıda veya hiç boşluk kartı olmaması
+- Hazırlığa odaklanan kısa bir zaman çizelgesi
 
 ### 5. Adım: Yerel sonuçlarla karşılaştırın
 
-Modül 5’te kaydettiğiniz yerel yanıtlar için notlarınızı veya tarayıcı sekmenizi açın. Her test için:
+Yerel yanıtları kaydettiğiniz Modül 5 notlarınızı veya tarayıcı sekmesini açın. Her test için:
 
-- Yanıtın **aynı yapıya** sahip olup olmadığını kontrol edin (uygunluk puanı, boşluk kartları, öğrenme yolu)
-- **Aynı puanlama ölçütünü** kullanıyor mu (100 puan üzerinden detaylı)
-- Boşluk kartlarında **Microsoft Learn URL'leri** hala var mı?
-- Eksik beceri başına **bir boşluk kartı** var mı (kesilmiş veya eksik değil)?
+- Yanıtta **aynı yapı** ((uygunluk puanı, boşluk kartları, yol haritası) var mı?)?
+- Yanıt **aynı puanlama ölçütünü** ((100 puanlık döküm) izliyor mu?)?
+- Boşluk kartlarında hâlâ **Microsoft Learn URL'leri** var mı?
+- Her eksik beceri için **bir boşluk kartı** (ve kartlar kısaltılmamış mı?)?
 
-> **Küçük ifade farkları normaldir** - model deterministik değildir. Yapıya, puanlamanın tutarlılığına ve MCP araç kullanımına odaklanın.
+> **Küçük ifade farklılıkları normaldir** - model deterministik değildir. Yapıya, puanlama tutarlılığına ve MCP araçlarının kullanımına odaklanın.
 
 ---
 
-## Seçenek B: Foundry Portal'da Test Etme
+## Seçenek B: Foundry Portal'da test edin
 
-[Foundry Portal](https://ai.azure.com) ekip arkadaşları veya paydaşlarla paylaşım için faydalı web tabanlı bir playground sağlar.
+Şu [Foundry Portal](https://ai.azure.com) ekip arkadaşlarınızla veya paydaşlarla paylaşmaya uygun, web tabanlı bir playground sunar.
 
 ### 1. Adım: Foundry Portal'ı açın
 
-1. Tarayıcınızı açın ve [https://ai.azure.com](https://ai.azure.com) adresine gidin.
-2. Atölye boyunca kullandığınız aynı Azure hesabıyla oturum açın.
+1. Tarayıcınızı açın ve şu adrese gidin: [https://ai.azure.com](https://ai.azure.com).
+2. Atölye boyunca kullandığınız Azure hesabıyla oturum açın.
 
 ### 2. Adım: Projenize gidin
 
-1. Ana sayfada, sol kenar çubuğundaki **Son projeler** bölümünü bulun.
-2. Proje adınıza tıklayın (örneğin, `workshop-agents`).
-3. Görmüyorsanız, **Tüm projeler**'e tıklayıp arama yapın.
+1. Ana sayfada, **Son projeler** bölümünü sol kenar çubuğunda bulun.
+2. Proje adınıza tıklayın (ör. `workshop-agents`).
+3. Görmüyorsanız, şuna tıklayın: **Tüm projeler** ve projenizi arayın.
 
-### 3. Adım: Dağıtılan ajanınızı bulun
+### 3. Adım: Dağıtılmış aracınızı bulun
 
-1. Projenin sol navigasyonunda **Build** → **Agents**'a tıklayın (veya **Agents** bölümünü arayın).
-2. Ajan listesini görmelisiniz. Dağıttığınız ajanı bulun (örneğin, `resume-job-fit-evaluator`).
-3. Ajan adına tıklayarak detay sayfasını açın.
+1. Projenin sol gezinme menüsünde şuna tıklayın: **Build** → **Agents** (veya şu **Agents** bölümünü bulun).
+2. Bir aracı listesi görmeniz gerekir. Dağıtılmış aracınızı bulun (ör. `PersonalCareerCopilot`).
+3. Ayrıntı sayfasını açmak için aracının adına tıklayın.
 
 ### 4. Adım: Playground'u açın
 
-1. Ajan detay sayfasında, üst araç çubuğuna bakın.
-2. **Playground'da aç** (veya **Playground'da dene**) seçeneğine tıklayın.
+1. Aracı sayfası şu sekmede açılır: **Playground** sekmesi. Başka bir sekme seçiliyse şuna tıklayın: **Playground**.
+2. Şunu kontrol edin: **Version** seçicisi, sağ üstte az önce dağıttığınız sürümü gösteriyor.
 3. Bir sohbet arayüzü açılır.
 
 ### 5. Adım: Aynı duman testlerini çalıştırın
 
-Yukarıdaki VS Code Playground bölümündeki tüm 3 testi tekrar edin. Her yanıtı hem yerel sonuçlar (Modül 5) hem de VS Code Playground sonuçları (Yukarıdaki Seçenek A) ile karşılaştırın.
+Yukarıdaki VS Code Playground bölümündeki üç testin tamamını tekrarlayın. Her yanıtı hem yerel sonuçlarla (Modül 5) hem de VS Code Playground sonuçlarıyla (yukarıdaki Seçenek A).
 
 ---
 
-## Çok ajanlı özel doğrulama
+## Çok aracılı iş akışına özgü doğrulama
 
-Temel doğrulamanın ötesinde, bu çok ajanlı özel davranışları doğrulayın:
+Temel doğruluğun ötesinde, çok aracılı iş akışına özgü şu davranışları doğrulayın:
 
-### MCP araç yürütmesi
+### MCP aracı yürütme
 
-| Kontrol | Nasıl doğrulanır | Geçme koşulu |
+| Kontrol edilecekler | Nasıl doğrulanır | Başarı koşulu |
 |-------|---------------|----------------|
-| MCP çağrıları başarılı | Boşluk kartlarındaki URL'ler `learn.microsoft.com` | Gerçek URL’ler, yedek mesajlar değil |
-| Birden çok MCP çağrısı | Her Yüksek/Orta öncelikli boşluk kaynaklara sahip | Sadece ilk boşluk kartı değil |
-| MCP yedekleme çalışıyor | URL’ler eksikse, yedek metin var mı kontrol et | Ajan hala boşluk kartları üretiyor (URL olsun veya olmasın) |
+| MCP çağrıları başarılı | Boşluk kartları URL içeriyor `learn.microsoft.com` URL'ler | Gerçek URL'ler; yedek mesajlar değil |
+| Birden çok MCP çağrısı | Her Yüksek/veya Orta öncelikli boşlukta kaynak bulunuyor | Yalnızca ilk boşluk kartında değil |
+| MCP yedek davranışı çalışıyor | URL'ler yoksa yedek metin olup olmadığını kontrol edin | Aracı yine de boşluk kartları oluşturuyor (URL olsun veya olmasın) |
 
-### Ajan koordinasyonu
+### Aracı koordinasyonu
 
-| Kontrol | Nasıl doğrulanır | Geçme koşulu |
+| Kontrol edilecekler | Nasıl doğrulanır | Başarı koşulu |
 |-------|---------------|----------------|
-| 4 ajan da çalıştı | Çıktı uygunluk puanı VE boşluk kartları içeriyor | Puan MatchingAgent'tan, kartlar GapAnalyzer'dan gelir |
-| Sıralı yürütme | Yanıt süresi makul (< 2 dk) | > 3 dk ise terminal günlüklerinde hata kontrolü yapın |
-| Veri akışı bütünlüğü | Boşluk kartları, eşleştirme raporundaki becerilere referans veriyor | İlan dışı beceriler (halüsinasyon) yok |
+| 4 aracının tümü çalıştı | Çıktı hem uygunluk puanını HEM de boşluk kartlarını içeriyor | Puan MatchingAgent'tan, kartlar GapAnalyzer'dan geliyor |
+| Sıralı yürütme | Yanıt süresi makul (< 2 dk) | Eğer > 3 dk ise terminal günlüğünde hata olup olmadığını kontrol edin |
+| Veri akışı bütünlüğü | Boşluk kartları, eşleşme raporundaki becerilere atıfta bulunuyor | İş tanımında bulunmayan, uydurulmuş beceriler yok |
 
 ---
 
 ## Doğrulama ölçütleri
 
-Çok ajanlı iş akışınızın barındırılan davranışını değerlendirmek için bu ölçütleri kullanın:
+Çok aracılı iş akışınızın barındırılan ortamdaki davranışını değerlendirmek için bu ölçütleri kullanın:
 
-| # | Kriter | Geçme koşulu | Geçti mi? |
+| # | Ölçütler | Başarı koşulu | Başarılı mı? |
 |---|----------|---------------|-------|
-| 1 | **Fonksiyonel doğruluk** | Ajan, özgeçmiş + iş tanımına uygunluk puanı ve boşluk analizli yanıt verir | |
-| 2 | **Puanlama tutarlılığı** | Uygunluk puanı 100 puan ölçeğiyle ve detaylı hesaplamayla verilir | |
-| 3 | **Boşluk kartlarının tamlığı** | Eksik beceri başına bir kart (kesilmiş ya da birleştirilmiş değil) | |
-| 4 | **MCP araç entegrasyonu** | Boşluk kartlarında gerçek Microsoft Learn URL’leri bulunur | |
-| 5 | **Yapısal tutarlılık** | Çıktı yapısı yerel ve barındırılan çalışmada uyumludur | |
-| 6 | **Yanıt süresi** | Barındırılan ajan tam değerlendirme için 2 dakika içinde yanıt verir | |
+| 1 | **İşlevsel doğruluk** | Aracı, özgeçmiş + iş tanımı için uygunluk puanı ve boşluk analiziyle yanıt veriyor | |
+| 2 | **Puanlama tutarlılığı** | Uygunluk puanı, puan dökümüyle birlikte 100 puanlık ölçeği kullanıyor | |
+| 3 | **Boşluk kartlarının eksiksizliği** | Her eksik beceri için bir kart (kısaltılmamış veya birleştirilmemiş) | |
+| 4 | **MCP aracı entegrasyonu** | Boşluk kartları gerçek Microsoft Learn URL'leri içeriyor | |
+| 5 | **Yapısal tutarlılık** | Yerel ve barındırılan çalıştırmaların çıktı yapısı eşleşiyor | |
+| 6 | **Yanıt süresi** | Barındırılan aracı, tam değerlendirmeyi 2 dakika içinde yanıtlıyor | |
 | 7 | **Hata yok** | HTTP 500 hatası, zaman aşımı veya boş yanıt yok | |
 
-> "Geçme" demek, 3 duman testinin tamamında en az bir playground (VS Code veya Portal) için tüm 7 kriterin sağlanması demektir.
+> "Başarılı" sayılması için, en az bir playground'da yapılan 3 duman testinin tümünde 7 ölçütün tamamının karşılanması gerekir (VS Code veya Portal).
 
 ---
 
-## Playground sorun giderme
+## Playground sorunlarını giderme
 
-| Belirti | Muhtemel sebep | Çözüm |
+| Belirti | Olası neden | Çözüm |
 |---------|-------------|-----|
-| Playground yüklenmiyor | Container `aktif` durumda değil | [Modül 6](06-deploy-to-foundry.md)'ya dönün, dağıtım durumunu kontrol edin. `creating` ise bekleyin |
-| Ajan boş yanıt veriyor | Model dağıtım adı uyuşmuyor | `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` dağıtılan modelinizle eşleşmeli |
-| Ajan hata mesajı dönüyor | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) izni eksik | Proje kapsamına **[Foundry Kullanıcısı](https://aka.ms/foundry-ext-project-role)** rolünü atayın (önceki Azure AI Kullanıcısı) |
-| Boşluk kartlarında Microsoft Learn URL'si yok | MCP çıkış engellenmiş veya MCP sunucusu kullanılamıyor | Container’ın `learn.microsoft.com` erişimi olup olmadığını kontrol edin. Bakınız [Modül 8](08-troubleshooting.md) |
-| Sadece 1 boşluk kartı var (kesilmiş) | GapAnalyzer talimatlarında "CRITICAL" bloğu eksik | [Modül 3, 2.4 Adım](03-configure-agents.md)'i inceleyin |
-| Uygunluk puanı yerel ile çok farklı | Farklı model veya talimat dağıtıldı | `agent.yaml` ortam değişkenlerini yerel `.env` ile karşılaştırın. Gerekirse yeniden dağıtım yapın |
-| Portalda "Ajan bulunamadı" | Dağıtım henüz tamamlanmadı veya başarısız oldu | 2 dakika bekleyip yenileyin. Hala yoksa [Modül 6](06-deploy-to-foundry.md)'den yeniden dağıtın |
+| Playground yüklenmiyor | Kapsayıcı şu `active` state | durumunda değil [Modül 6](06-deploy-to-foundry.md), dağıtım durumunu doğrulayın. Eğer `creating` |
+| Aracı boş yanıt veriyor | Model dağıtım adı uyuşmazlığı | Şunu kontrol edin: `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` dağıtılan modelinizle eşleşiyor |
+| Aracı hata mesajı veriyor | [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) izni eksik | Şu rolü atayın: **[Foundry User](https://aka.ms/foundry-ext-project-role)** (önceki adı Azure AI User) proje kapsamında |
+| Boşluk kartlarında Microsoft Learn URL'leri yok | MCP giden bağlantısı engellenmiş veya MCP sunucusu kullanılamıyor | Kapsayıcının şu adrese erişip erişemediğini kontrol edin: `learn.microsoft.com`. Bkz. [Modül 8](08-troubleshooting.md) |
+| Yalnızca 1 boşluk kartı (kısaltılmış) | GapAnalyzer yönergelerinde "CRITICAL" bloğu eksik | Şunu gözden geçirin: [Modül 3, 2.4. Adım](03-configure-agents.md) |
+| Uygunluk puanı yerel sonuçtan çok farklı | Farklı bir model veya yönerge dağıtılmış | Karşılaştırın: `agent.yaml` ortam değişkenlerini yerel değerlerle `.env`. Gerekirse yeniden dağıtın |
+| Portal'da "Agent not found" hatası | Dağıtım hâlâ yayılıyor veya başarısız oldu | 2 dakika bekleyin ve yenileyin. Hâlâ görünmüyorsa şuradan yeniden dağıtın: [Modül 6](06-deploy-to-foundry.md) |
 
 ---
 
-### Kontrol Noktası
+### Kontrol noktası
 
-- [ ] VS Code Playground'da ajan test edildi - 3 duman testinin tamamı geçerli
-- [ ] [Foundry Portal](https://ai.azure.com) Playground'da ajan test edildi - 3 duman testi geçti
-- [ ] Yanıtlar yerel testle yapısal olarak tutarlı (uygunluk puanı, boşluk kartları, öğrenme yolu)
-- [ ] Boşluk kartlarında Microsoft Learn URL’leri mevcut (barındırılan ortamda MCP aracı çalışıyor)
-- [ ] Her eksik beceri için bir boşluk kartı (kesilme yok)
+- [ ] Aracı VS Code Playground'da test edildi - 3 duman testinin tümü başarılı
+- [ ] Aracı şu ortamda test edildi: [Foundry Portal](https://ai.azure.com) Playground - 3 duman testinin tümü başarılı
+- [ ] Yanıtların yapısı yerel testlerle tutarlı (uygunluk puanı, boşluk kartları, yol haritası)
+- [ ] Boşluk kartlarında Microsoft Learn URL'leri mevcut (MCP aracı barındırılan ortamda çalışıyor)
+- [ ] Her eksik beceri için bir boşluk kartı (kısaltma yok)
 - [ ] Test sırasında hata veya zaman aşımı olmadı
-- [ ] Doğrulama ölçütleri tamamlandı (tüm 7 kriter geçti)
+- [ ] Doğrulama ölçütleri tamamlandı (7 ölçütün tümü başarılı)
 
 ---
 
-**Önceki:** [06 - Foundry'ye Dağıtım](06-deploy-to-foundry.md) · **Sonraki:** [08 - Sorun Giderme →](08-troubleshooting.md)
+**Önceki:** [06 - Foundry'ye dağıtım](06-deploy-to-foundry.md) · **Sonraki:** [08 - Sorun giderme →](08-troubleshooting.md)
 
 ---
 

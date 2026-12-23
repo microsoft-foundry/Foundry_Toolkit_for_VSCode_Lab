@@ -2,7 +2,7 @@
 
 ⏱️ ~15 min
 
-V tomto module spustíte pracovný postup viacerých agentov lokálne, otestujete ho pomocou Agent Inspector a overíte, že všetci štyria agenti a nástroj MCP fungujú správne pred nasadením.
+V tomto module spustíte multi-agentný workflow lokálne, otestujete ho pomocou Agent Inspector a overíte, že všetky štyri agenty a nástroj MCP fungujú správne pred nasadením.
 
 ---
 
@@ -10,54 +10,55 @@ V tomto module spustíte pracovný postup viacerých agentov lokálne, otestujet
 
 ### Možnosť A: Použitie úlohy vo VS Code (odporúčané)
 
-1. Otvorte `workshop/lab02-multi-agent/PersonalCareerCopilot/` ako svoju VS Code zložku.
+1. Otvorte `workshop/lab02-multi-agent/PersonalCareerCopilot/` ako váš priečinok vo VS Code.
 2. Stlačte `Ctrl+Shift+P` → napíšte **Tasks: Run Task** → vyberte **Run Agent HTTP Server**.
-3. Úloha spustí server s pripojeným debugpy na porte `5679` a agenta na porte `8088`.
-4. Počkajte, kým sa v konzole nezobrazí:
+3. Úloha spustí server s debugpy pripojeným na port `5679` a agenta na port `8088`.
+4. Počkajte, kým sa vo výstupe zobrazí uvítacia správa nasledovaná správou o tom, že server je pripravený (medzitým sa zobrazia iné riadky protokolu):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
 ### Možnosť B: Použitie F5 (režim ladenia)
 
 1. Stlačte `F5` → vyberte **Debug Local Agent HTTP Server**.
-2. Server sa spustí s plnou podporou breakpointov - užitočné pre kontrolu odpovedí MCP alebo výstupov agenta.
+2. Server sa spustí s plnou podporou breakpointov - užitočné na kontrolu odpovedí MCP alebo výstupov agenta.
 
 ---
 
 ## Krok 2: Otvorte Agent Inspector
 
 1. Stlačte `Ctrl+Shift+P` → napíšte **Foundry Toolkit: Open Agent Inspector**.
-2. Agent Inspector sa otvorí ako panel vo VS Code pripojený na `http://localhost:8088`.
-3. Mali by ste vidieť rozhranie agenta pripravené prijímať správy.
+2. Agent Inspector sa otvorí ako panel vo VS Code pripojený k `http://localhost:8088`.
+3. Mali by ste vidieť rozhranie agenta pripravené na prijímanie správ.
 
-![Agent Inspector otvorený a pripravený - Hrádza zobrazuje uvítaciu výzvu](../../../../../translated_images/sk/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector otvorený a pripravený - Playground zobrazuje uvítacie výzvu](../../../../../translated_images/sk/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Ak sa Agent Inspector neotvorí:** Uistite sa, že server je úplne spustený (vidíte log "Server running"). Ak je port 5679 obsadený, pozrite [Modul 8 - Riešenie problémov](08-troubleshooting.md).
+> **Ak Agent Inspector neotvorí:** Uistite sa, že server je úplne spustený (vidíte `Running on http://0.0.0.0:8088` log). Ak je port 5679 obsadený, pozrite si [Modul 8 - Riešenie problémov](08-troubleshooting.md).
 
 ---
 
-## Krok 2b: (Voliteľné) Otvorte Workflow Visualizer
+## Krok 2b: (Voliteľné) Otvorte vizualizér pracovného postupu
 
-Foundry Toolkit obsahuje real-time **Workflow Visualizer**, ktorý zobrazuje, ako agenti vzájomne komunikujú počas behu grafu. Toto je obzvlášť užitočné pri ladení viacerých agentov.
+Foundry Toolkit obsahuje vizualizér pracovného postupu v reálnom čase (**Workflow Visualizer**), ktorý zobrazuje, ako agenti interagujú počas vykonávania grafu. To je obzvlášť užitočné pri ladění viacerých agentov.
 
 1. Stlačte `Ctrl+Shift+P` → napíšte **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Otvorí sa nová karta VS Code so zobrazením živého vykonávacieho grafu.
-3. Pri odosielaní správ v Agent Inspector sa visualizer automaticky aktualizuje - zelené uzly označujú dokončených agentov a animované hrany zobrazujú tok dát medzi nimi.
+2. Otvorí sa nová karta vo VS Code so živým vykonávacím grafom.
+3. Pri odosielaní správ v Agent Inspector sa vizualizér automaticky aktualizuje - zelené uzly označujú dokončených agentov a animované hrany ukazujú tok dát medzi nimi.
 
-> **Konflikt portov:** Ak je port visualizéra už obsadený, zmente ho v nastaveniach VS Code → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Konflikt portov:** Ak je port vizualizéra už používaný, zmente ho vo VS Code Nastaveniach → **Rozšírenia** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
 
 ---
 
-## Krok 3: Spustite základné testy
+## Krok 3: Spustite rýchle testy
 
-Spustite tieto tri testy v poradí. Každý test kontroluje postupne viac pracovného toku.
+Spustite tieto dva testy v poradí. Každý test postupne preveruje viac pracovného postupu.
 
 ### Test 1: Základný životopis + popis práce
 
-Vložte nasledujúci text do Agent Inspector:
+Vložte nasledovné do Agent Inspector:
 
 ```
 Resume:
@@ -77,31 +78,31 @@ Certifications: Azure Solutions Architect Expert preferred.
 
 **Očakávaná štruktúra výstupu:**
 
-Odpoveď by mala obsahovať výstup všetkých štyroch agentov v poradí:
+Odpoveď by mala obsahovať výstupy všetkých štyroch agentov postupne:
 
-1. **Výstup Resume Parséra** - Dve označené časti: `[PARSED RESUME]` (profil kandidáta so zoskupenými zručnosťami) a `[JOB DESCRIPTION PASS-THROUGH]` (doslovný text JD, ktorý je vstupom pre JD agenta)
-2. **Výstup JD Agenta** - Štruktúrované požiadavky s oddelenými povinnými a preferovanými zručnosťami
-3. **Výstup Matching Agenta** - Skóre zhody (0-100) s rozpisom, zladené zručnosti, chýbajúce zručnosti, medzery
-4. **Výstup Gap Analyzéra** - Jednotlivé karty medzier pre každú chýbajúcu zručnosť, každá s URL na Microsoft Learn
+1. **Výstup Resume Parser** - Dve označené časti: `[PARSED RESUME]` (profil kandidáta so zoskupenými zručnosťami) a `[JOB DESCRIPTION PASS-THROUGH]` (doslovný text JD, ktorý sa posiela agentovi JD)
+2. **Výstup JD Agenta** - Štruktúrované požiadavky s rozdelením povinných a preferovaných zručností
+3. **Výstup Matching Agenta** - Hodnotenie zhody (0-100) s rozpisom, zhoda zručností, chýbajúce zručnosti, medzery
+4. **Výstup Gap Analyzéra** - Jednotlivé karty medzier pre každú chýbajúcu zručnosť, každá s odkazmi na Microsoft Learn
 
-![Agent Inspector zobrazuje kompletnú odpoveď so skóre zhody, kartami medzier a URL na Microsoft Learn](../../../../../translated_images/sk/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector zobrazuje kompletnú odpoveď s hodnotením zhody, kartami medzier a odkazmi na Microsoft Learn](../../../../../translated_images/sk/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Panel odpovede Agent Inspectora zobrazuje vzdelávacie zdroje s odkazmi Microsoft Learn](../../../../../translated_images/sk/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Panel odpovede Agent Inspector zobrazuje zdroje učenia s odkazmi na Microsoft Learn](../../../../../translated_images/sk/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
 ### Čo overiť v teste 1
 
-| Skontrolovať | Očakávané | Prešlo? |
-|-------|----------|-------|
-| Odpoveď obsahuje skóre zhody | Číslo medzi 0-100 s rozpisom | |
-| Zladené zručnosti sú uvedené | Python, CI/CD (čiastočne), atď. | |
-| Chýbajúce zručnosti sú uvedené | Azure, Kubernetes, Terraform, atď. | |
-| Karty medzier existujú pre každú chýbajúcu zručnosť | Jedna karta na zručnosť | |
-| URL na Microsoft Learn sú prítomné | Skutočné odkazy z `learn.microsoft.com` | |
-| Žiadne chybové správy v odpovedi | Čistý štruktúrovaný výstup | |
+| Skontrolovať | Očakávané | Prešiel? |
+|------------|-----------|---------|
+| Odpoveď obsahuje hodnotenie zhody | Číslo medzi 0-100 s rozpisom | |
+| Sú uvedené zhodné zručnosti | Python, CI/CD (čiastočne), atď. | |
+| Sú uvedené chýbajúce zručnosti | Azure, Kubernetes, Terraform, atď. | |
+| Existujú karty medzier pre každú chýbajúcu zručnosť | Jedna karta na zručnosť | |
+| Sú prítomné URL na Microsoft Learn | Skutočné odkazy `learn.microsoft.com` | |
+| Žiadne chybové hlásenia v odpovedi | Čistý štruktúrovaný výstup | |
 
-### Test 2: Krajné prípady - kandidát s vysokou zhode
+### Test 2: Hraničný prípad - kandidát s vysokou zhodou
 
-Vložte životopis, ktorý úzko zodpovedá JD, aby ste overili, že GapAnalyzer zvláda scenáre vysokej zhody:
+Vložte životopis, ktorý úzko zodpovedá JD, aby ste overili, že GapAnalyzer zvláda situácie s vysokou zhodou:
 
 ```
 Resume:
@@ -121,39 +122,39 @@ Certifications: Azure Solutions Architect Expert preferred.
 ```
 
 **Očakávané správanie:**
-- Skóre zhody by malo byť **80+** (väčšina zručností sa zhoduje)
-- Karty medzier by mali byť zamerané na dolaďovanie/prípravu na pohovor namiesto základného učenia
-- Pokyny GapAnalyzéra hovoria: "Ak je zhoda >= 80, zamerajte sa na dolaďovanie/prípravu na pohovor"
+- Hodnotenie zhody by malo byť **80+** (väčšina zručností sedí)
+- Karty medzier by sa mali sústrediť na doladenie/pripravenosť na pohovor namiesto základného učenia
+- Inštrukcie GapAnlyzera hovoria: "Ak je zhoda >= 80, zamerať sa na doladenie/pripravenosť na pohovor"
 
 ---
 
-## Krok 4: Otestujte s vlastnými údajmi (voliteľné)
+## Krok 4: Otestujte svoje vlastné dáta (voliteľné)
 
-Skúste vložiť svoj vlastný životopis a skutočný popis práce. Pomáha to overiť:
+Skúste vložiť svoj vlastný životopis a reálny popis práce. Pomáha to overiť:
 
-- Agentky zvládajú rôzne formáty životopisov (chronologický, funkčný, hybridný)
-- JD Agent zvláda rôzne štýly JD (odrážky, odseky, štruktúrované)
-- Nástroj MCP vracia relevantné zdroje pre skutočné zručnosti
-- Karty medzier sú personalizované podľa vašej špecifickej histórie
+- Agentom vyhovujú rôzne formáty životopisov (chronologický, funkčný, hybridný)
+- Agent JD spracováva rôzne štýly JD (odrážky, odseky, štruktúrované)
+- Nástroj MCP vracia relevantné zdroje pre reálne zručnosti
+- Karty s medzerami sú personalizované podľa vášho konkrétneho pozadia
 
-> **Súkromie - cesta A (Foundry cloud):** Text životopisu a JD sa odosiela do vášho Azure OpenAI nasadenia na inferenciu. Nie je zaznamenávaný ani ukladaný infraštruktúrou workshopu. Použite náhradné mená (napr. "Jane Doe"), ak chcete.
+> **Súkromie - Cesta A (Foundry cloud):** Životopis a text JD sa posielajú do vašej Azure OpenAI nasadenia na inferenciu. Neuchovávajú sa ani nelogujú sa infraštruktúrou workshopu. Ak chcete, použite náhradné mená (napr. "Jane Doe").
 >
-> **Súkromie - cesta B (Foundry Local):** Všetky štyri inferencie agentov bežia úplne na vašom zariadení. Váš životopis a popis práce **nikdy neopúšťajú váš počítač**. Jediný odchádzajúci hovor je nástroj MCP, ktorý získava zdroje z `https://learn.microsoft.com/api/mcp`; táto otázka obsahuje iba názov zručnosti, nie vaše osobné údaje.
+> **Súkromie - Cesta B (Foundry Local):** Všetky štyri inferencie agenta bežia úplne na vašom zariadení. Váš životopis a text popisu práce **nikdy neopúšťajú váš počítač**. Jediný odchádzajúci dotaz je MCP nástroj, ktorý získava zdroje z `https://learn.microsoft.com/api/mcp`; tento dotaz obsahuje len názov zručnosti, nie vaše osobné údaje.
 
 ---
 
 ### Kontrolný bod
 
-- [ ] Server bol úspešne spustený na porte `8088` (log ukazuje "Server running")
-- [ ] Agent Inspector bol otvorený a pripojený k agentovi
-- [ ] Test 1: Kompletná odpoveď so skóre zhody, zladenými/chýbajúcimi zručnosťami, kartami medzier a URL na Microsoft Learn
-- [ ] Test 2: Kandidát s vysokou zhodou dostane skóre 80+ s odporúčaniami zameranými na dolaďovanie
-- [ ] Všetky karty medzier sú prítomné (jedna na každú chýbajúcu zručnosť, bez skrátenia)
+- [ ] Server bol úspešne spustený na porte `8088` (v logu sa zobrazuje `Running on http://0.0.0.0:8088`)
+- [ ] Otvorený a pripojený Agent Inspector k agentovi
+- [ ] Test 1: Kompletná odpoveď so skóre zhody, zladenými/chýbajúcimi zručnosťami, kartami s medzerami a URL-ami Microsoft Learn
+- [ ] Test 2: Kandidát s vysokou zhody dostáva skóre 80+ s odporúčaniami zameranými na poľštinu
+- [ ] Všetky karty s medzerami sú prítomné (jedna na každú chýbajúcu zručnosť, bez orezania)
 - [ ] Žiadne chyby alebo stack trace v termináli servera
 
 ---
 
-**Predchádzajúce:** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **Nasledujúce:** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
+**Predchádzajúce:** [04 - Orchestration Patterns](04-orchestration-patterns.md) · **Ďalšie:** [06 - Deploy to Foundry →](06-deploy-to-foundry.md)
 
 ---
 

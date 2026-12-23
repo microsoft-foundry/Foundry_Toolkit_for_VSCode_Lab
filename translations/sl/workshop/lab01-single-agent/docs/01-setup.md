@@ -1,44 +1,44 @@
-# Nastavitev: Razširitev, Projekt in Model
+# Nastavitev: razširitev, projekt in model
 
 ⏱️ ~15 min
 
-V tem modulu namestite in preverite razširitev Foundry Toolkit, ustvarite (ali se povežete na) Foundry projekt in uvedete model, ki ga bo uporabljal vaš agent.
+V tem modulu namestite in preverite razširitev Foundry Toolkit, ustvarite (ali se povežete z) projektom Foundry in uvedete model, ki ga bo uporabljal vaš agent.
 
-## 1. korak: Namestite Foundry Toolkit
+## 1. korak: Namestitev Foundry Toolkit
 
-**Foundry Toolkit za VS Code** je glavna razširitev za to delavnico. Omogoča ustvarjanje projektov, uvajanje modelov, gradnjo agentov, lokalno testiranje (Agent Inspector) in uvajanje v oblak - vse iz VS Code.
+**Foundry Toolkit za VS Code** je glavna razširitev za to delavnico. Omogoča ustvarjanje projektov, uvajanje modelov, pripravo ogrodja agentov, lokalno testiranje (Agent Inspector)in uvajanje v oblak – vse iz VS Code.
 
-1. Odprite VS Code in pritisnite `Ctrl+Shift+X` za odprtje panela **Extensions**.
+1. Odprite VS Code in pritisnite `Ctrl+Shift+X` za odprtje **podokna z** .
 2. Poiščite **Foundry Toolkit**.
-3. Namestite **Foundry Toolkit for VS Code** (Izdajatelj: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
-4. Po namestitvi se ikona **Foundry Toolkit** prikaže v Activity Barju (levi stranski meni).
+3. Namestite **Foundry Toolkit za VS Code** (Založnik: Microsoft, ID: `ms-windows-ai-studio.windows-ai-studio`).
+4. Po namestitvi se **Foundry Toolkit** ikona prikaže v vrstici dejavnosti (leva stranska vrstica).
 
-> *Opomba: Activity Bar lahko v starejših verzijah razširitve prikaže "AI TOOLKIT". Funkcionalnost je enaka.*
+> *Opomba: V starejših različicah razširitve je lahko v vrstici dejavnosti prikazano »AI TOOLKIT«. Funkcionalnost je enaka.*
 
-![Ikona Foundry Toolkit v Activity Bar ju VS Code z nastavitvami stranskega menija, ki prikazuje MY RESOURCES, DEVELOPER TOOLS in Hosted Agents sekcije](../../../../../translated_images/sl/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![Izbrana ikona Foundry Toolkit v vrstici dejavnosti VS Code, stranska vrstica pa prikazuje My Resources (projekt z razdelki Models, Agents, Tools, Knowledge in Evaluations) ter Developer Tools](../../../../../translated_images/sl/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
 ## 2. korak: Nastavitev glede na vaš dostop
 
-> **Izberite svojo pot:** Razširite spodnji odsek, ki ustreza vaši nastavitvi. Potrebno je dokončati le **eno** pot.
+> **Izberite svojo pot:** Razširite spodnji razdelek, ki ustreza vaši nastavitvi. Dokončati morate samo **eno** pot.
 
 <details>
-<summary><strong>🅰️ Pot A - Azure oblak (zahteva Azure naročnino)</strong></summary>
+<summary><strong>🅰️ Pot A – Azure v oblaku (zahteva naročnino Azure)</strong></summary>
 
 ### Azure CLI
 
-1. Namestite s spletne strani [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
-2. Preverite: `az --version` (pričakujte 2.80.0+).
+1. Namestite z [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. Preverite: `az --version` (pričakujte različico 2.80.0 ali novejšo).
 3. Prijavite se: `az login`
 
 ### Možnosti preverjanja pristnosti
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) uporablja [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview), ki poskuša več metod preverjanja pristnosti po vrsti. Izberite tisto, ki ustreza vašemu okolju:
+Ogrodje [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) uporablja [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) ki poizkusi več načinov preverjanja pristnosti po vrsti. Izberite tistega, ki ustreza vašemu okolju:
 
-#### Možnost 1: VS Code računi (priporočeno za delavnice)
-1. Kliknite na ikono **Accounts** (silhueta osebe) v spodnjem levem kotu VS Code.
+#### Možnost 1: Računi VS Code (priporočeno za delavnice)
+1. Kliknite ikono **Accounts** (Računi) (silhueto osebe) v spodnjem levem kotu VS Code.
 2. Izberite **Sign in to use Microsoft Foundry** (ali **Sign in with Azure**).
-3. Odpre se brskalnik - prijavite se z Azure računom, ki ima dostop do vaše naročnine.
-4. Vrnite se v VS Code. V spodnjem levem kotu bi morali videti ime svojega računa.
+3. Odpre se brskalnik – prijavite se z računom Azure, ki ima dostop do vaše naročnine.
+4. Vrnite se v VS Code. V spodnjem levem kotu bi moralo biti prikazano ime vašega računa.
 
 #### Možnost 2: Azure CLI
 ```bash
@@ -46,161 +46,161 @@ az login
 az account set --subscription "<your-subscription-id>"
 ```
 
-#### Možnost 3: Service Principal (podjetja/CI)
-Za zaprte okolje ali CI/CD pipeline nastavite naslednje spremenljivke v vaši `.env` datoteki:
+#### Možnost 3: Glavni službeni račun (za podjetja/in CI)
+V okoljih z omejenim dostopom ali za CI/in cevovode CD v datoteki nastavite te spremenljivke okolja: `.env` datoteka:
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **Kako deluje `DefaultAzureCredential`:** Najprej poskuša spremenljivke okolja, nato upravljano identiteto, prijavo v VS Code, nato Azure CLI - uporabi tisto, ki uspe prva. Več na [credential chain docs](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
+> **Kako `DefaultAzureCredential` deluje:** Najprej poskusi uporabiti spremenljivke okolja, nato upravljano identiteto, prijavo v VS Code in nazadnje Azure CLI – uporabi prvi način, ki uspe. Oglejte si [dokumentacijo o verigi poverilnic](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-1. Namestite: `winget install microsoft.azd` (Windows) ali glejte [navodila za namestitev](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+1. Namestitev: `winget install microsoft.azd` (Windows) ali glejte [navodila za namestitev](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
 2. Preverite: `azd version`
 3. Prijavite se: `azd auth login`
 
-### Docker Desktop (opcijsko)
+### Docker Desktop (izbirno)
 
-Docker je potreben le, če želite graditi kontejnere lokalno. Razširitev Foundry samodejno upravlja gradnje med uvajanjem.
+Docker potrebujete samo, če želite vsebnike graditi lokalno. Razširitev Foundry samodejno poskrbi za gradnjo med uvajanjem.
 
-1. Namestite s [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+1. Namestite z [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
 2. Preverite: `docker info`
 
-### Azure naročnina in RBAC
+### Naročnina Azure in RBAC
 
 1. Prijavite se na [portal.azure.com](https://portal.azure.com).
-2. Pojdite na **Subscriptions** in potrdite, da je vsaj ena **Aktivna**.
-3. Zabeležite svojo **Subscription ID** - potrebovali jo boste v Modulu 01.
+2. Pomaknite se do **Subscriptions** in preverite, ali je vsaj ena naročnina **Active**.
+3. Zapišite si **ID naročnine** – potrebovali ga boste v modulu 01.
 
-![Prikaz strani Azure Portal Subscriptions z aktivno naročnino in Subscription ID](../../../../../translated_images/sl/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![Stran Subscriptions na portalu Azure, ki prikazuje aktivno naročnino z njenim ID-jem](../../../../../translated_images/sl/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
 #### Tabela scenarijev RBAC
 
-Za uvajanje [Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) potrebujete dovoljenja za **ukrepe nad podatki**, ki jih standardne Azure vloge `Owner` in `Contributor` **nimajo**. Uporabite spodnjo tabelo za določitev, katere vloge potrebujete:
+[Uvedeni agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) zahteva dovoljenja za **podatkovna dejanja** ki jih običajne vloge Azure `Owner` in `Contributor` ne **vključujejo. V spodnji tabeli preverite, katere vloge potrebujete:** za
 
 | Scenarij | Zahtevane vloge | Kje jih dodeliti |
-|----------|-----------------|------------------|
-| Ustvarite nov Foundry projekt | **Azure AI Owner** na Foundry virov | Foundry vir v Azure portalu |
-| Uvajanje v obstoječ projekt (novi viri) | **Azure AI Owner** + **Contributor** na naročnini | Naročnina + Foundry vir |
-| Uvajanje v popolnoma nastavljen projekt | **Reader** na računu + **Azure AI User** na projektu | Račun + Projekt v Azure portalu |
-| Samo lokalno testiranje (brez uvajanja) | **Azure AI User** na projektu | Projekt v Azure portalu |
+|----------|---------------|----------------------|
+| Ustvarjanje novega projekta Foundry | **Azure AI Owner** za vir Foundry | Vir Foundry na portalu Azure |
+| Uvajanje v obstoječi projekt (novi viri) | **Azure AI Owner** + **Contributor** za naročnino | Naročnina in vir Foundry |
+| Uvajanje v popolnoma konfiguriran projekt | **Reader** za račun in **Azure AI User** za projekt | Račun in projekt na portalu Azure |
+| Samo lokalno testiranje (brez uvajanja) | **Azure AI User** za projekt | Projekt na portalu Azure |
 
-> **Pomembno:** Azure vloge `Owner` in `Contributor` pokrivajo le *upravljavske* pravice (ARM operacije). Za *ukrepe nad podatki* kot `agents/write`, potrebujete [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (ali višjo) vlogo, da ustvarite in uvajate agente.
+> **Ključna točka:** Vlogi Azure `Owner` in `Contributor` pokrivata samo *upravljavska* dovoljenja (za operacije ARM). Za [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (ali višjo vlogo) pa potrebujete *podatkovna dejanja* na primer `agents/write` ki je potrebna za ustvarjanje in uvajanje agentov.
 
-## Povežite se ali ustvarite Foundry projekt
+## Povežite se z obstoječim projektom Foundry ali ustvarite novega
 
-![Ukazi Foundry Toolkit v Command Palette v VS Code](../../../../../translated_images/sl/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![Ukazi Foundry Toolkit v ukazni paleti VS Code](../../../../../translated_images/sl/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. Pritisnite `Ctrl+Shift+P` → vtipkajte **Foundry Toolkit: Create Project** → izberite.
-2. Izberite svojo **Azure naročnino** iz spustnega seznama.
-3. Izberite ali ustvarite **resource group** (npr. `rg-hosted-agents-workshop`).
-4. Izberite **regijo**, ki podpira hosted agente: `East US`, `West US 2` ali `Sweden Central`. Glejte [dostopnost regij](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+1. Pritisnite `Ctrl+Shift+P` → vnesite **Foundry Toolkit: Create Project** → izberite ukaz.
+2. Izberite svojo **naročnino Azure** na spustnem seznamu.
+3. Izberite ali ustvarite **skupino virov** (npr. `rg-hosted-agents-workshop`).
+4. Izberite **regijo** ki podpira gostovane agente: `East US`, `West US 2`, ali `Sweden Central`. Oglejte si [razpoložljivost regij](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 5. Vnesite ime projekta (npr. `workshop-agents`).
-6. Počakajte 2–5 minut za pripravo. Pojavi se obvestilo o poteku v VS Code.
-7. Ko je končano, se vaš projekt prikaže v stranskem meniju **Foundry Toolkit** pod **MY RESOURCES**.
+6. Počakajte 2–5 minut, da se zagotavljanje dokonča. V VS Code se prikaže obvestilo o napredku.
+7. Ko je projekt pripravljen, se prikaže v stranski vrstici **Foundry Toolkit** pod razdelkom **My Resources**.
 
-![Stranski meni Foundry Toolkit z novo ustvarjenim projektom pod MY RESOURCES, s sekcijama Models in Agents](../../../../../translated_images/sl/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![Stranska vrstica Foundry Toolkit, ki prikazuje projekt pod My Resources z vozlišči Models in Agents](../../../../../translated_images/sl/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
 ## Uvedite model in dodelite RBAC
 
-Vaš hosted agent potrebuje AI model za ustvarjanje odgovorov.
+Gostovani agent za ustvarjanje odgovorov potrebuje model umetne inteligence.
 
-#### Matrika izbire modela
-Glede na vaše potrebe lahko izberete med različnimi razredi modelov:
+#### Matrika za izbiro modela
+Glede na svoje potrebe lahko izbirate med različnimi ravnmi modelov:
 
-| Model | Najbolj primeren za | Stroški | Opombe |
-|-------|-------------------|---------|--------|
-| `gpt-4.1` | Visokokakovostni, nijansirani odgovori | Višji | Najboljši rezultati, priporočeno za končno testiranje |
-| `gpt-4.1-mini/gpt-5-mini` | Hitro iteriranje, nižji stroški | Nižji | Primerno za razvoj na delavnici in hitro testiranje |
-| `gpt-4.1-nano` | Lahke naloge | Najnižji | Najbolj stroškovno učinkovito, vendar preprostejši odgovori |
+| Model | Najprimernejši za | Stroški | Opombe |
+|-------|----------|------|-------|
+| `gpt-4.1` | Kakovostne, niansirane odgovore | Višji | Najboljši rezultati, priporočeno za končno testiranje |
+| `gpt-4.1-mini/gpt-5-mini` | Hitro ponavljanje z nižjimi stroški | Nižji | Primerno za razvoj v okviru delavnice in hitro testiranje |
+| `gpt-4.1-nano` | Preprosta opravila | Najnižji | Najstroškovno učinkovitejši, vendar daje preprostejše odgovore |
 
-1. Pritisnite `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (ali kliknite **Model Catalog** v stranskem meniju pod DEVELOPER TOOLS → Discover).
+1. Pritisnite `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (ali kliknite **Model Catalog** v stranski vrstici pod **Developer Tools** → **Discover**).
 2. Poiščite **gpt-4.1** v katalogu.
-3. Najdite **OpenAI GPT-4.1-mini** (ali `gpt-5-mini` za boljšo kakovost) in kliknite **Deploy**.
+3. Poiščite **OpenAI GPT-4.1-mini** (ali `gpt-5-mini` za boljšo kakovost) in kliknite **Deploy**.
 
-![Model Catalog prikazuje modele gpt-4.1, ki so na voljo za uvajanje v Microsoft Foundry](../../../../../translated_images/sl/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![Katalog modelov z modeli gpt-4.1, ki so na voljo za uvedbo v Microsoft Foundry](../../../../../translated_images/sl/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
-4. V nastavitvah uvajanja:
-   - **Ime uvajanja:** Pustite privzeto ali vnesite lastno ime. **Zapomnite si to ime.**
-   - **Cilj:** Izberite **Deploy to Foundry Toolkit** → izberite vaš projekt.
+4. V konfiguraciji uvedbe:
+   - **Ime uvedbe:** Ohranite privzeto ime ali vnesite ime po meri. **Zapomnite si to ime.**
+   - **Cilj:** Izberite **Deploy to Foundry Toolkit** → izberite svoj projekt.
 5. Kliknite **Deploy** in počakajte 1–3 minute.
 
-> **Priporočilo:** Za delavnico uporabite `gpt-4.1-mini/gpt-5-mini` - hitro, ugodno in z dobrimi rezultati.
+> **Priporočilo:** Uporabite `gpt-4.1-mini/gpt-5-mini` za delavnico – je hiter, cenovno ugoden in daje dobre rezultate.
 
-### Zabeležite svoje vrednosti
+### Zapišite si vrednosti
 
-Po uvajanju si zabeležite ti dve vrednosti (potrebovali ju boste v Modulu 03):
+Po uvedbi si zapišite ti dve vrednosti (potrebovali ju boste v modulu 03):
 
-| Vrednost | Kje jo najti |
-|---------|-------------|
-| **Končna točka projekta** | Kliknite vaš projekt v stranskem meniju → prikazan je URL (npr. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **Ime uvajajenga modela** | Razširite projekt → **Models** → ime poleg uvajanega modela (npr. `gpt-4.1-mini/gpt-5-mini`) |
+| Vrednost | Kje jo najdete |
+|-------|-----------------|
+| **Končna točka projekta** | Kliknite svoj projekt v stranski vrstici → v pogledu podrobnosti je prikazan URL (npr. `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **Ime uvedenega modela** | Razširite projekt → **Models** → ime ob uvedenem modelu (npr. `gpt-4.1-mini/gpt-5-mini`) |
 
-### Dodelite RBAC vlogo
+### Dodelite vlogo RBAC
 
-> ⚠️ **To je najbolj pogosto prezrta naloga.** Brez pravilne vloge bo uvajanje v Modulu 05 spodletelo.
+> ⚠️ **Ta korak se najpogosteje spregleda.** Brez ustrezne vloge bo uvajanje v modulu 05 spodletelo.
 
 #### Katero vlogo potrebujem?
-Glede na vaš scenarij potrebuje naslednje kombinacije vlog:
+Glede na scenarij potrebujete naslednje kombinacije vlog:
 
 | Scenarij | Zahtevane vloge | Kje jih dodeliti |
-|----------|-----------------|------------------|
-| Ustvarite nov Foundry projekt | **Azure AI Owner** na Foundry virov | Foundry vir v Azure portalu |
-| Uvajanje v obstoječ projekt (novi viri) | **Azure AI Owner** + **Contributor** na naročnini | Naročnina + Foundry vir |
-| Uvajanje v popolnoma nastavljen projekt | **Reader** na računu + **Azure AI User** na projektu | Račun + Projekt v Azure portalu |
+|----------|---------------|----------------------|
+| Ustvarjanje novega projekta Foundry | **Azure AI Owner** za vir Foundry | Vir Foundry na portalu Azure |
+| Uvajanje v obstoječi projekt (novi viri) | **Azure AI Owner** + **Contributor** za naročnino | Naročnina in vir Foundry |
+| Uvajanje v popolnoma konfiguriran projekt | **Reader** za račun in **Azure AI User** za projekt | Račun in projekt na portalu Azure |
 
-**Pomembno:** Azure vloge `Owner` in `Contributor` pokrivajo le *upravljavske* pravice. Za *ukrepe nad podatki* kot `agents/write` potrebujete **Azure AI User** (ali višjo) vlogo.
+**Ključna točka:** Vlogi Azure `Owner` in `Contributor` pokrivata samo *upravljavska* dovoljenja. Potrebujete **Azure AI User** (ali višjo vlogo) za *podatkovna dejanja* kot je `agents/write` potrebna za ustvarjanje in uvajanje agentov.
 
 1. Odprite [portal.azure.com](https://portal.azure.com).
-2. Poiščite ime svojega **Foundry projekta** → kliknite rezultat tipa **"Foundry Toolkit project"** (NE glavni račun).
-3. Kliknite **Access control (IAM)** v levem meniju.
+2. Poiščite svoj **projekt Foundry** in kliknite rezultat vrste **"Foundry Toolkit project"** (NE nadrejenega računa).
+3. Kliknite **Access control (IAM)** v levem podoknu za krmarjenje.
 4. Kliknite **+ Add** → **Add role assignment**.
-5. **Zavihek vloga:** Poiščite **Azure AI User**, izberite jo, kliknite **Next**.
-6. **Zavihek člani:** Izberite **User, group, or service principal** → kliknite **+ Select members** → poiščite in izberite sebe → kliknite **Select**.
-7. Kliknite **Review + assign** → ponovno **Review + assign**.
-8. **Počakajte 1–2 minuti** za uveljavitev sprememb.
+5. **zavihek Role:** Poiščite **Azure AI User**, ga izberite in kliknite **Next**.
+6. **zavihek Members:** Izberite **User, group, or service principal** → kliknite **+ Select members** → poiščite in izberite sebe → kliknite **Select**.
+7. Kliknite **Review + assign** → **Review + assign** še enkrat.
+8. **Počakajte 1–2 minuti** na uveljavitev sprememb.
 
-> **Zakaj ta vloga?** Azure `Owner`/`Contributor` omogočata le upravljavske pravice. Vloga **Azure AI User** omogoča `agents/write` ukrepe nad podatki, potrebne za ustvarjanje in uvajanje agentov. Več na [Foundry RBAC docs](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
+> **Zakaj ta vloga?** Vlogi Azure `Owner`/`Contributor` dodelita samo upravljavska dovoljenja. Vloga **Azure AI User** dodeli `agents/write` podatkovno dejanje, potrebno za ustvarjanje in uvajanje agentov. Oglejte si [dokumentacijo RBAC za Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Stran Access Control IAM v Azure Portal, ki prikazuje dodelitev vloge Azure AI User](../../../../../translated_images/sl/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![Stran Access Control (IAM) na portalu Azure s prikazano dodelitvijo vloge Azure AI User](../../../../../translated_images/sl/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ Pot B - Lokalno / brezplačni nivo (ni potrebna Azure naročnina)</strong></summary>
+<summary><strong>🅱️ Pot B – Lokalno / brezplačna raven (naročnina Azure ni potrebna)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local vam omogoča poganjanje AI modelov na vašem računalniku - brez računa v oblaku. Do modelov Foundry Local lahko dostopate preko Foundry Toolkit, kot sledi:
+Foundry Local omogoča izvajanje modelov umetne inteligence v vašem računalniku – brez računa v oblaku. Do modelov Foundry Local lahko dostopate prek Foundry Toolkit, in sicer prek kataloga modelov:
 
-1. Pojdite na razširitev Foundry Toolkit.
-2. V navigaciji Foundry Toolkit pojdite na **Developer Tools** > izberite **Model Catalog**.
-3. V novem oknu izberite **local** v navigacijski vrstici.
-4. Pomaknite se navzdol do **Phi 4 Mini,** in kliknite **gumb za dodajanje**; pojavi se pojavitev, ki kaže, da se model prenaša.
-5. Ko je model prenesen, nadaljujte na naslednji korak.
+1. Odprite razširitev Foundry Toolkit.
+2. V podoknu za krmarjenje Foundry Toolkit pojdite na **Developer Tools** > in izberite **Model Catalog**
+3. V novem oknu izberite **local** v vrstici za krmarjenje. 
+4. Pomaknite se navzdol do **Phi 4 Mini,** in kliknite **gumb za dodajanje** prikaže se pojavno okno z obvestilom, da se model prenaša.
+5. Ko se model prenese, lahko nadaljujete z naslednjim korakom.
 
 </details>
 
 ### ✅ Kontrolna točka
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" prikazuje razpoložljive ukaze
-- [ ] Foundry Toolkit razširitev nameščena in stranski meni se naloži brez napak
+- [ ] `Ctrl+Shift+P` → »Foundry Toolkit« prikazuje razpoložljive ukaze
+- [ ] Razširitev Foundry Toolkit je nameščena, stranska vrstica pa se naloži brez napak
 - [ ] VS Code se odpre in deluje pravilno
-- [ ] `python --version` prikazuje 3.10+
-- [ ] Ikona Foundry Toolkit vidna v Activity Barju VS Code
-- [ ] **Pot A:** `az login` uspe, naročnina je aktivna
-- [ ] **Pot B:** Foundry Local teče (`foundry local status`)
-- [ ] **Pot A:** Foundry projekt viden v stranskem meniju, model uveden, dodeljena vloga Azure AI User
-- [ ] **Pot B:** Foundry Local teče z modelom
-- [ ] Zabeležili ste svoj **endpoint** in **ime uvajenega modela**
+- [ ] `python --version` prikazuje različico 3.12 ali novejšo
+- [ ] Ikona Foundry Toolkit je vidna v vrstici dejavnosti VS Code
+- [ ] **Pot A:** `az login` uspešna, naročnina je aktivna
+- [ ] **Pot B:** Foundry Local se izvaja (`foundry local status`)
+- [ ] **Pot A:** Projekt Foundry je viden v stranski vrstici, model je uveden, vloga Azure AI User pa je dodeljena
+- [ ] **Pot B:** Foundry Local se izvaja z modelom
+- [ ] Zapisali ste si **končno točko** in **ime uvedenega modela**
 
 
 
-**Prejšnji:** [00 - Predpogoji](00-prerequisites.md) · **Naslednji:** [02 - Ustvarite Hosted Agent →](02-create-hosted-agent.md)
+**Nazaj:** [00 – Predpogoji](00-prerequisites.md) · **Naprej:** [02 – Ustvarjanje gostovanega agenta →](02-create-hosted-agent.md)
 
 ---
 

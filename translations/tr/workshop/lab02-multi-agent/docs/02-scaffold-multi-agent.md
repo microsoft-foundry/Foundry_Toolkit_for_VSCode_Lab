@@ -1,71 +1,71 @@
-# Modül 2 - Çok Ajanlı Projenin İskeletini Kurma
+# Modül 2 - Çok Ajanlı Projenin İskeletini Oluşturma
 
-⏱️ ~5 dakika
+⏱️ ~5 dk
 
-Bu modülde, [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) kullanarak **çok ajanlı bir projenin iskeletini kurarsınız**. Sihirbaz, `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env` ve VS Code hata ayıklama yapılandırmasını oluşturur - böylece Modül 3'te 4-ajandan oluşan iş akışını kurmaya odaklanabilirsiniz.
+Bu modülde, [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) kullanarak **çok ajanlı bir projenin iskeletini oluşturursunuz**. Sihirbaz şunları oluşturur: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`ve VS Code hata ayıklama yapılandırması; böylece Modül 3'teki 4 ajanlı iş akışını birbirine bağlamaya odaklanabilirsiniz.
 
-> **Ana kavram:** İskelet, tek bir ajan içeren çalışan bir taslak yapıdır. Yer tutucu mantığı, Modül 3'te `WorkflowBuilder` grafiği ile değiştirirsiniz. Standart kodu sıfırdan yazmazsınız.
+> **Temel kavram:** İskelet, tek ajan içeren çalışan bir başlangıç yapısıdır. Yer tutucu mantığını `WorkflowBuilder` Modül 3'teki grafikle değiştirirsiniz. Kalıp kodu sıfırdan yazmanız gerekmez.
 
-> **Referans uygulama:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) tam çalışan bir örnektir. İlerlerken kendi çalışmanızla karşılaştırmak için kullanabilirsiniz.
+> **Başvuru uygulaması:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) tam çalışan bir örnektir. İlerledikçe çalışmanızı bununla karşılaştırın.
 
-### İskelet Sihirbazı Akışı
+### İskelet oluşturma sihirbazı akışı
 
 ```mermaid
 flowchart LR
-    A[Command Palette: Yeni Barındırılan Ajan Oluştur] --> B[Dil: Python]
-    B --> C[API Type: Yanıt API'si]
-    C --> D[Template: İş Akışları]
-    D --> E[Model Seç]
-    E --> F[Çalışma Alanı Klasörü ve Ajan Adı]
-    F --> G[Oluşturulan Proje]
+    A[Command Palette: Create New Hosted Agent] --> B[Language: Python]
+    B --> C[API Type: Response API]
+    C --> D[Template: Workflows]
+    D --> E[Select Model]
+    E --> F[Workspace Folder and Agent Name]
+    F --> G[Generated Project]
 ```
 
 ---
 
-## Adım 1: Create Hosted Agent sihirbazını açın
+## 1. Adım: Create Hosted Agent sihirbazını açın
 
-1. **Komut Paleti**'ni açmak için `Ctrl+Shift+P` tuşlarına basın.
-2. Yazın: **Foundry Toolkit: Create a New Hosted Agent** ve seçin.
-3. Sihirbaz, **Agent Details** sekmesinde açılır.
+1. Açmak için `Ctrl+Shift+P` tuşuna basarak **Komut Paleti'ni**.
+2. Şunu yazın: **Foundry Toolkit: Create new Hosted Agent** ve seçin.
+3. Sihirbaz, **Ajan Ayrıntıları** sekmesinde açılır.
 
-> **Alternatif:** Aktivite Çubuğunda **Foundry Toolkit** simgesine tıklayın → **Hosted Agents** yanındaki **+** simgesine tıklayın → **Create New Hosted Agent**.
-
----
-
-## Adım 2: Ayarları seçin
-
-![Sample'dan Create Hosted Agent - Workflows şablonunun seçili olduğu Agent Details sekmesi](../../../../../translated_images/tr/02-scaffold-wizard-details.af4798708b4a87f4.webp)
-
-1. Sol menü/ayarlar bölümünde aşağıdakileri seçin:
-
-| Menü | Seçim | Notlar |
-|--------|-----------|-------|
-| **Dil** | Python | C# (.NET) da destekleniyor |
-| **Çerçeve (Framework)** | Agent Framework | `Agent`, `AgentExecutor`, `WorkflowBuilder` sağlar |
-| **API tipi** | Response API | `POST /responses` - platform tarafından yönetilen geçmiş, akış desteği |
-| **Şablon** | **Workflows** | İstekleri sırayla birden fazla ajan üzerinden işler |
-
-2. Seçiminizi yaptıktan sonra **Next** tuşuna basın
-
-![Sample'dan Create Hosted Agent - PersonalCareerCopilot'un klasör adı olarak gösterildiği Create sekmesi](../../../../../translated_images/tr/02-scaffold-wizard-create.ae0c285c309698ba.webp)
-
-3. Sonraki pencerede aşağıdakileri seçin:
-
-| Menü | Seçim | Notlar |
-|--------|-----------|-------|
-| **Çalışma alanı klasörü** | Hedef klasöre göz atın | Örnek: bu depoda `workshop/lab02-multi-agent/` |
-| **Ajan adı** | `PersonalCareerCopilot` | Bu, proje dizini adı olur |
-| **Model Dağıtımı** | Dağıttığınız modeli seçin | Örnek: Lab 01'den `gpt-4.1-mini` |
-
-4. Projeyi iskeletlemek için **Create** tuşuna basın. VS Code dosyaları oluşturur ve klasörü açar.
-
-> **İpucu:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) çok ajanlı geliştirme için hız ve kaliteyi iyi dengeler.
+> **Alternatif olarak:** Etkinlik Çubuğu'ndaki **Foundry Toolkit** simgesine tıklayın → **+** simgesinin yanındaki **Barındırılan Ajanlar'a** → **Yeni Barındırılan Ajan Oluştur'a tıklayın**.
 
 ---
 
-## Adım 3: Oluşturulan projeyi inceleyin
+## 2. Adım: Ayarları seçin
 
-İskelet oluşturduktan sonra, Gezginde (`Ctrl+Shift+E`) şu dosyaları gördüğünüzü doğrulayın:
+![Örnekten Barındırılan Ajan Oluştur - İş Akışları şablonunun seçili olduğu Ajan Ayrıntıları sekmesi](../../../../../translated_images/tr/02-scaffold-wizard-details.af4798708b4a87f4.webp)
+
+1. Soldaki gezinme/seçenekleri bölümünde şunları seçin:
+
+| Menü | Seçim | Notlar |
+|--------|-----------|-------|
+| **Dil** | Python | C# (.NET) de desteklenir |
+| **Çerçeve** | Agent Framework | Şunları sağlar: `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **API türü** | Yanıt API'si | `POST /responses` - platform tarafından yönetilen geçmiş ve akış desteği |
+| **Şablon** | **İş Akışları** | İstekleri birden fazla ajan üzerinden sırayla işler |
+
+2. Seçtikten sonra **İleri'ye**
+
+![Örnekten Barındırılan Ajan Oluştur - klasör adı PersonalCareerCopilot olarak gösterilen Oluştur sekmesi](../../../../../translated_images/tr/02-scaffold-wizard-create.ae0c285c309698ba.webp)
+
+3. Sonraki pencerede şunları seçin:
+
+| Menü | Seçim | Notlar |
+|--------|-----------|-------|
+| **Çalışma alanı klasörü** | Hedef klasöre göz atın | örneğin, `workshop/lab02-multi-agent/` bu depoda |
+| **Ajan adı** | `PersonalCareerCopilot` | Bu, proje dizininin adı olur |
+| **Model Dağıtımı** | Dağıtılan modelinizi seçin | örneğin, `gpt-4.1-mini` Lab 01'den |
+
+4. Projeyi oluşturmak için **Oluştur'a** tıklayın. VS Code dosyaları oluşturur ve klasörü açar.
+
+> **İpucu:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) çok ajanlı geliştirme için hız ve kalite arasında iyi bir denge sağlar.
+
+---
+
+## 3. Adım: Oluşturulan projeyi inceleyin
+
+İskelet oluşturma tamamlandıktan sonra Gezgin'de şu dosyaların bulunduğunu doğrulayın (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,33 +81,33 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-> **Önemli:** Bu iskeletlenen klasörü doğrudan VS Code'da açın ki `.vscode/launch.json` ve `tasks.json` F5 hata ayıklama için doğru şekilde uygulansın.
+> **Önemli:** Oluşturulan bu klasörü doğrudan VS Code'da açın; böylece `.vscode/launch.json` ve `tasks.json` F5 ile hata ayıklama için doğru şekilde uygulanır.
 
-### Önemli dosyalar açıklandı
+### Önemli dosyalar açıklaması
 
 | Dosya | Amaç |
 |------|---------|
-| `agent.yaml` | `kind: hosted` beyan eder, ortam değişkenlerini eşler, `/responses` protokolünü tanımlar |
-| `main.py` | Taslak: tek bir `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Modül 3'te 4 ajan + `WorkflowBuilder` ile değiştirilir |
-| `Dockerfile` | `python:3.12-slim`, `requirements.txt` yükler, 8088 portunu açar, `python main.py` çalıştırır |
+| `agent.yaml` | Şunları bildirir: `kind: hosted`, ortam değişkenlerini eşler ve `/responses` protokolünü tanımlar |
+| `main.py` | Başlangıç yapısı: bir `FoundryChatClient` → `Agent` → `ResponsesHostServer`. Bunu Modül 3'te 4 ajan ve `WorkflowBuilder` ile değiştirirsiniz |
+| `Dockerfile` | `python:3.12-slim`kurar `requirements.txt`8088 numaralı bağlantı noktasını açığa çıkarır ve çalıştırır `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
-> **Referans:** Tam içerik için [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ve [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) dosyalarına bakın.
+> **Başvuru:** Bkz. [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ve [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) oluşturulan içeriğin tamamı için.
 
 ---
 
-### ✅ Kontrol Noktası
+### ✅ Kontrol noktası
 
-- [ ] İskelet sihirbazı tamamlandı - yeni proje klasörü Gezginde görünüyor
-- [ ] Tüm beklenen dosyalar mevcut: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
-- [ ] `agent.yaml` `kind: hosted` ve `protocol: responses` gösteriyor
-- [ ] `main.py` `Agent`, `FoundryChatClient`, `ResponsesHostServer` ithal ediyor
-- [ ] İskeletlenen klasör VS Code çalışma alanı kökü olarak açık
-- [ ] `main.py`'nin bir taslak olduğunu anlıyorsunuz - `WorkflowBuilder` Modül 3'te ekleniyor
+- [ ] Sihirbazla iskelet oluşturma tamamlandı - yeni proje klasörü Gezgin'de görünüyor
+- [ ] Beklenen tüm dosyalar mevcut: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
+- [ ] `agent.yaml` şunu gösterir: `kind: hosted` ve `protocol: responses`
+- [ ] `main.py` içe aktarır `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] İskeletin oluşturulduğu klasör, VS Code çalışma alanının kök dizini olarak açık
+- [ ] Şunu anlıyorsunuz: `main.py` bir başlangıç yapısıdır - `WorkflowBuilder` Modül 3'te eklenir
 
 ---
 
-**Önceki:** [01 - Çok Ajanlı Mimarini Anlama](01-understand-multi-agent.md) · **Sonraki:** [03 - Ajanları & Ortamı Yapılandırma →](03-configure-agents.md)
+**Önceki:** [01 - Çok Ajanlı Mimarinin Temellerini Anlama](01-understand-multi-agent.md) · **Sonraki:** [03 - Ajanları ve Ortamı Yapılandırma →](03-configure-agents.md)
 
 ---
 

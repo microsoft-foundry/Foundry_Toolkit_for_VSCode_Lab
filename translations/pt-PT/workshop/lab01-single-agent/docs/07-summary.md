@@ -1,53 +1,53 @@
-# Módulo 7 - Resumo & Próximos Passos
+# Módulo 7 - Resumo e próximos passos
 
 ⏱️ ~5 min
 
-**Parabéns!** Construiu, testou e (se seguiu o Caminho A) implementou um agente de IA alojado usando o Microsoft Foundry e o Foundry Toolkit para VS Code.
+**Parabéns!** Criou, testou e (se estiver no Percurso A) implementou um agente de IA alojado com o Microsoft Foundry e o Foundry Toolkit para VS Code.
 
 ---
 
-## O que construiu
+## O que criou
 
-Um agente **"Explique como se eu fosse um Executivo"** que:
+Um **"Explica-me como se fosse um executivo"** agente que:
 - Recebe relatórios técnicos de incidentes ou atualizações operacionais via HTTP (`POST /responses`)
-- Traduza-os em resumos executivos em linguagem simples
+- Converte-os em resumos executivos em linguagem simples
 - Segue um formato de saída estruturado (O que aconteceu / Impacto no negócio / Próximo passo)
-- Recusa pedidos fora do tema e tentativas de injeção de prompt
-- Executa como um agente alojado em contentor no Microsoft Foundry Agent Service
+- Recusa pedidos fora do tema e tentativas de injeção de prompts
+- É executado como agente alojado em contentor no Microsoft Foundry Agent Service
 
 ---
 
-## Conceitos chave aprendidos
+## Principais conceitos aprendidos
 
 | Conceito | O que praticou |
 |---------|-------------------|
-| **Arquitetura do Framework de Agentes** | Pipeline `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Ciclo de vida do Agente Alojado** | Scaffold → Configurar → Testar localmente → Implementar → Verificar na cloud |
-| **Engenharia do prompt do sistema** | Papel, público, formato de saída, regras, restrições de segurança e exemplos |
-| **Diferenças local vs. alojado** | Identidade (credencial pessoal vs. identidade gerida), endpoint, caminho de rede |
-| **Limites de segurança** | Defesa contra injeção de prompt, adesão ao papel, gestão elegante de casos limite |
-| **Fluxo de trabalho do Foundry Toolkit** | Criação de projeto, implementação de modelo, scaffold do agente, Agent Inspector, deploy com um clique |
+| **Arquitetura do Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` pipeline |
+| **Ciclo de vida do agente alojado** | Gerar estrutura → Configurar → Testar localmente → Implementar → Verificar na cloud |
+| **Engenharia de prompts do sistema** | Papel, público-alvo, formato de saída, regras, restrições de segurança e exemplos |
+| **Diferenças entre execução local e alojada** | Identidade (credencial pessoal vs. identidade gerida), endpoint, percurso de rede |
+| **Limites de segurança** | Defesa contra injeção de prompts, respeito pelo papel, tratamento adequado de casos limite |
+| **Fluxo de trabalho do Foundry Toolkit** | Criação de projetos, implementação de modelos, geração da estrutura do agente, Agent Inspector, implementação com um clique |
 
 ---
 
 ## O que concluiu
 
-### Caminho A (assinatura Foundry)
+### Percurso A (subscrição do Foundry)
 
 - [x] Configurou o Foundry Toolkit e criou um projeto Foundry com um modelo implementado
-- [x] Scaffoldou um agente alojado com estrutura de projeto auto-gerada
-- [x] Escreveu instruções estruturadas do agente com regras de segurança
+- [x] Gerou a estrutura de um agente alojado com uma estrutura de projeto criada automaticamente
+- [x] Escreveu instruções estruturadas para o agente, incluindo regras de segurança
 - [x] Testou localmente com 3 cenários funcionais (Agent Inspector)
-- [x] Implementou no Foundry Agent Service (em contentor)
-- [x] Verificou na playground da cloud com 4 testes de casos limite/segurança
+- [x] Implementou no Foundry Agent Service (num contentor)
+- [x] Verificou no ambiente de testes na cloud com 4 testes de casos limite/de segurança
 
-### Caminho B (Foundry Local)
+### Percurso B (Foundry Local)
 
 - [x] Configurou o Foundry Toolkit com um endpoint de modelo local
-- [x] Scaffoldou um projeto de agente alojado
-- [x] Escreveu instruções estruturadas do agente com regras de segurança
+- [x] Gerou a estrutura de um projeto de agente alojado
+- [x] Escreveu instruções estruturadas para o agente, incluindo regras de segurança
 - [x] Testou localmente com 3 cenários funcionais
-- [x] Validou o comportamento do agente sem necessitar de recursos cloud
+- [x] Validou o comportamento do agente sem precisar de recursos da cloud
 
 ---
 
@@ -57,56 +57,56 @@ Um agente **"Explique como se eu fosse um Executivo"** que:
 
 | Recurso | Descrição |
 |----------|-------------|
-| **[Lab 02 - Orquestração Multi-Agente](../../lab02-multi-agent/docs/README.md)** | Construa um workflow de 4 agentes (Resume → Job Fit Evaluator) com padrões de orquestração |
-| **[Adicione ferramentas ao seu agente](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Conecte APIs, bases de dados ou funções personalizadas via Catálogo de Ferramentas |
-| **[Adicione conhecimento (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Fundamente o seu agente com documentos, armazenamento vetorial ou pesquisa Bing |
-| **[Documentação Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Referência completa da plataforma |
-| **[Referência SDK Agent Framework](https://learn.microsoft.com/agent-framework/)** | Documentação API para o pacote `agent-framework` |
-| **[Foundry Toolkit - Novidades](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Notas de lançamento da extensão e histórico de alterações |
+| **[Laboratório 02 - Orquestração multiagente](../../lab02-multi-agent/docs/README.md)** | Crie um fluxo de trabalho com 4 agentes (CV → Avaliador de adequação ao emprego) com padrões de orquestração |
+| **[Adicione ferramentas ao seu agente](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Ligue APIs, bases de dados ou funções personalizadas através do Tool Catalog |
+| **[Adicione conhecimento (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Fundamente o seu agente com documentos, bases de dados vetoriais ou pesquisa do Bing |
+| **[Documentação do Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Referência completa da plataforma |
+| **[Referência do SDK do Agent Framework](https://learn.microsoft.com/agent-framework/)** | Documentação da API para o `agent-framework` pacote |
+| **[Novidades do Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Notas de versão e registo de alterações da extensão |
 
 ### Ideias para expandir o seu agente
 
-- **Adicione uma ferramenta de data** - Permita que o agente inclua contexto "a partir de hoje" nos resumos
-- **Conecte a uma base de dados de incidentes** - Obtenha detalhes reais de incidentes via uma função de ferramenta
-- **Adicione uma ferramenta de fundamentação Bing** - Permita que o agente consulte notícias recentes para contexto adicional
-- **Experimente diferentes modelos** - Compare a qualidade de saída do `gpt-4.1` vs. `gpt-4.1-mini`
-- **Avalie com Foundry** - Use a funcionalidade de Avaliações para medir a qualidade do agente em escala
+- **Adicione uma ferramenta de data** - Permita que o agente inclua o contexto «à data de hoje» nos resumos
+- **Ligue-se a uma base de dados de incidentes** - Obtenha dados reais sobre incidentes através de uma função de ferramenta
+- **Adicione uma ferramenta de fundamentação do Bing** - Permita que o agente procure notícias recentes para obter contexto adicional
+- **Experimente modelos diferentes** - Compare `gpt-4.1` com `gpt-4.1-mini` a qualidade das respostas
+- **Avalie com o Foundry** - Utilize a funcionalidade Avaliações para medir a qualidade do agente em grande escala
 
-### Para utilizadores do Caminho B: Atualize para implementação na cloud
+### Para utilizadores do Percurso B: atualize para a implementação na cloud
 
 Quando estiver pronto para implementar na cloud:
-1. Obtenha uma subscrição Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Complete o [Módulo 01, Configuração](01-setup.md#step-2-set-up-based-on-your-access) (crie projeto, implemente modelo, atribua RBAC)
-3. Atualize o seu `.env` com o endpoint do projeto Foundry e nome de implementação do modelo
+1. Obtenha uma subscrição do Azure ([azure.microsoft.com/gratuita](https://azure.microsoft.com/free/))
+2. Conclua [o Módulo 01, Configuração](01-setup.md#step-2-set-up-based-on-your-access) (crie o projeto, implemente o modelo e atribua funções RBAC)
+3. Atualize o seu `.env` com o endpoint do projeto Foundry e o nome da implementação do modelo
 4. Continue a partir do [Módulo 05 - Implementar no Foundry](05-deploy-to-foundry.md)
 
 ---
 
 ## Limpar recursos (opcional)
 
-Se desejar remover os recursos Azure criados durante este workshop:
+Se pretender remover os recursos do Azure criados durante este workshop:
 
-### Opção 1: Apagar o grupo de recursos (remove tudo)
+### Opção 1: Eliminar o grupo de recursos (remove tudo)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Opção 2: Apagar apenas o agente alojado
+### Opção 2: Eliminar apenas o agente alojado
 
-1. Abra [ai.azure.com](https://ai.azure.com) → seu projeto → **Construir** → **Agentes**.
-2. Clique no seu agente → clique em **Apagar**.
+1. Abra [ai.azure.com](https://ai.azure.com) → o seu projeto → **Criar** → **Agentes**.
+2. Clique no seu agente → clique em **Eliminar**.
 
-### Opção 3: Apagar a implementação do modelo
+### Opção 3: Eliminar a implementação do modelo
 
-1. No menu lateral do Foundry, expanda o seu projeto → **Modelos**.
-2. Clique com o botão direito na implementação do modelo → **Apagar**.
+1. Na barra lateral do Foundry, expanda o seu projeto → **Modelos**.
+2. Clique com o botão direito do rato na implementação do modelo → **Eliminar**.
 
-> **Nota de custo:** Agentes alojados só geram custos enquanto funcionam. Se parar ou apagar o agente, não há cobrança contínua. A implementação do modelo pode gerar uma pequena cobrança por capacidade reservada - apague-a se não precisar mais.
+> **Nota sobre os custos:** Os agentes alojados só têm custos enquanto estão em execução. Se parar ou eliminar o agente, não haverá custos contínuos. A implementação do modelo poderá ter um pequeno custo relativo à capacidade reservada — elimine-a quando já não precisar dela.
 
 ---
 
-**Anterior:** [06 - Verificar na Playground](06-verify-in-playground.md) · **Próximo:** [08 - Resolução de Problemas (Referência) →](08-troubleshooting.md)
+**Anterior:** [06 - Verificar no ambiente de testes](06-verify-in-playground.md) · **Seguinte:** [08 - Resolução de problemas (Referência) →](08-troubleshooting.md)
 
 ---
 

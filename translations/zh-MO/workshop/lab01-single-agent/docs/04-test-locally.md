@@ -1,15 +1,15 @@
-# 模組 4 - 本地測試
+# 第 4 模組－本機測試
 
-⏱️ 約 10 分鐘
+⏱️ ~10 分鐘
 
-在本模組中，您將於本地運行您的代理，並使用 <strong>順利路徑功能測試</strong> 驗證其運作正確。您可使用 Agent Inspector（視覺化介面）或直接 HTTP 請求，確認代理產生結構化且準確的回應。
+在本模組中，你會在本機執行代理程式，並透過以下方式驗證其能否正常運作： <strong>順利流程功能測試</strong>. 你會使用 Agent Inspector (視覺化介面) 或直接發送 HTTP 呼叫，以確認代理程式會產生結構化且準確的回應。
 
-### 本地測試流程
+### 本機測試流程
 
 ```mermaid
 flowchart TD
-    A["啟動代理伺服器"] --> B["打開代理檢查器"]
-    B --> C["發送測試輸入"]
+    A["Start agent server"] --> B["Open Agent Inspector"]
+    B --> C["Send test input"]
     C --> D["Agent produces 
     structured output"]
     D --> E["Validate output 
@@ -23,58 +23,60 @@ flowchart TD
 
 ---
 
-## 選項 1：按 F5 - 使用 Agent Inspector 除錯（建議）
+## 選項 1：按 F5－使用 Agent Inspector 偵錯 (建議)
 
-### 啟動除錯器
+### 啟動偵錯工具
 
-1. 直接於 VS Code 開啟 **executive-summary-agent/** 資料夾（`檔案 → 開啟資料夾`）。
-2. 開啟 <strong>執行與除錯</strong> 面板（`Ctrl+Shift+D`）。
-3. 從下拉選單選擇 **Debug Local Agent Server**。
-4. 按 **F5**（或點擊 ▶ 開始除錯）。
+1. 開啟 **executive-summary-agent/** 資料夾，直接在 VS Code 中開啟 (`File → Open Folder`).
+2. 開啟 **Run and Debug** 面板 (`Ctrl+Shift+D`).
+3. 從下拉式選單中選取 **Debug Local Agent HTTP Server** 。
+4. 按 **F5** (或按一下 ▶ Start Debugging).
 
-> ⚠️ **重要：選擇您的 Python 直譯器**
-> 若出現 "ModuleNotFoundError" 或除錯器無法啟動，您必須告訴 VS Code 使用您的虛擬環境：
-  > 1. 按 `Ctrl+Shift+P` $\rightarrow$ 輸入 **Python: Select Interpreter**。
-  > 2. 選擇專案 `.venv` 資料夾中的直譯器（例如 Windows 下的 `.\.venv\Scripts\python.exe`）。
-  > 3. 重新啟動除錯階段。
-> 若仍發生錯誤，請手動更新您的 `tasks.json` 文件如下：
-  > 1. 前往 `.vscode/tasks.json` 文件
-  > 2. 找到命令標籤為：`Run Agent/Workflow HTTP Server`
-  > 3. 更新命令值為：`"value": "${workspaceFolder}/.venv/bin/python",`
+> ⚠️ **重要：選取你的 Python 解譯器**
+> 如果出現「ModuleNotFoundError」或偵錯工具無法啟動，你必須告訴 VS Code 使用你的虛擬環境：
+  > 1. 按 `Ctrl+Shift+P` $\rightarrow$ 輸入 **Python: Select Interpreter**.
+  > 2. 選取位於專案 `.venv` 資料夾中的解譯器 (例如， `.\.venv\Scripts\python.exe` 在 Windows 上).
+  > 3. 重新啟動偵錯工作階段。
+> 如果仍然出現錯誤，請手動更新你的檔案 `tasks.json` ，方法如下：
+  > 1. 前往 `.vscode/tasks.json` 檔案
+  > 2. 前往標示為以下名稱的工作： `Run Agent HTTP Server`
+  > 3. 按以下方式更新 command 值：
+  >    - **Windows:** `"value": "${workspaceFolder}/.venv/Scripts/python.exe",`
+  >    - **macOS/Linux:** `"value": "${workspaceFolder}/.venv/bin/python",`
 
-### 運作流程
+### 執行時會發生甚麼情況
 
-1. HTTP 伺服器於 `http://localhost:8088/responses` 啟動。
-2. **Agent Inspector** 面板自動開啟 - 這是一個用於測試的視覺化聊天介面。
-3. 在 `main.py` 啟用斷點。
+1. HTTP 伺服器會在以下位置啟動： `http://localhost:8088/responses`.
+2. Agent Inspector **面板會自動開啟－這是一個用於測試的視覺化聊天介面。** 。
+3. 以下位置已啟用中斷點： `main.py`.
 
-在終端機中注意觀察：
+查看終端機中的以下內容：
 ```
 Starting executive summary hosted agent
 Executive agent server running on http://localhost:8088
 ```
 
-> **如果 Agent Inspector 未開啟：** 按 `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**。
+> **如果 Agent Inspector 沒有開啟:** 按 `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**.
 
-![Agent Inspector 已連線至 localhost:8088，顯示行政摘要回應](../../../../../translated_images/zh-MO/05-agent-inspector-response.9d761cc9bd77818b.webp)
+![Agent Inspector 已連線至 localhost:8088，並顯示 Executive Summary 回應](../../../../../translated_images/zh-MO/05-agent-inspector-response.9d761cc9bd77818b.webp)
 
-> *截圖可能顯示舊版擴充功能的“AI TOOLKIT”品牌字樣。*
+> *螢幕截圖可能會顯示較早版本擴充功能使用的「AI TOOLKIT」舊品牌標誌.*
 
 ---
 
-## 選項 2：透過終端機測試（替代方案）
+## 選項 2：透過終端機測試 (替代方案)
 
-在一個終端機啟動代理，從另一個終端機發送請求：
+在一個終端機中啟動代理程式，並從另一個終端機傳送請求：
 
 ```bash
-# 終端 1：啟動代理
+# Terminal 1: Start agent
 cd executive-summary-agent/
 source .venv/bin/activate
 python main.py
 ```
 
 ```bash
-# 終端 2：發送測試（curl）
+# Terminal 2: Send test (curl)
 curl -sS -X POST http://localhost:8088/responses \
   -H "Content-Type: application/json" \
   -d '{"input": "The API latency increased due to thread pool exhaustion caused by sync calls in v3.2.", "stream": false}'
@@ -82,100 +84,100 @@ curl -sS -X POST http://localhost:8088/responses \
 
 ---
 
-## 情境測試：順利路徑功能驗證
+## 情境測試：順利流程功能驗證
 
-執行以下 <strong>全部三個</strong> 情境。這些用來驗證您的代理是否對實際輸入產生正確且結構化的輸出。
+執行 <strong>全部三個</strong> 以下情境。這些情境可驗證代理程式能否針對實際輸入產生正確且結構化的輸出。
 
-![VS Code 執行與除錯面板，顯示 Agent Inspector 運行及行政摘要回應](../../../../../translated_images/zh-MO/04-local-testing.0c9b1b37b14b0b25.webp)
+![VS Code 的 Run and Debug 面板，顯示 Agent Inspector 正在執行並顯示 executive summary 回應](../../../../../translated_images/zh-MO/04-local-testing.0c9b1b37b14b0b25.webp)
 
-### 情境 1：IT 事件 - API 延遲激增
+### 情境 1：IT 事故－API 延遲飆升
 
-**輸入：**
+**輸入:**
 ```
 The API latency increased from 200ms to 2s after deploying v3.2.
 Root cause: thread pool starvation from synchronous calls in /orders.
 Rolled back at 10:14.
 ```
 
-**預期行為：**
-- ✅ 遵循「行政摘要」結構（發生了什麼／業務影響／下一步）
-- ✅ 無技術術語（無「thread pool」、無「/orders」、無「v3.2」）
-- ✅ 清楚描述業務影響（例如，使用者遭遇延遲）
-- ✅ 包含下一步措施（例如，已部署修復，設置監控）
+**預期行為:**
+- ✅ 遵循「Executive Summary」結構 (發生了甚麼事 / 業務影響 / 下一步)
+- ✅ 不使用技術術語 (不提及「thread pool」、不提及「/orders」，也不提及「v3.2」)
+- ✅ 清楚說明業務影響 (例如，使用者遇到延遲)
+- ✅ 包含下一步 (例如，已部署修正並正在監察)
 
 ---
 
-### 情境 2：資料管道 - ETL 失敗
+### 情境 2：資料管道－ETL 失敗
 
-**輸入：**
+**輸入:**
 ```
 The nightly ETL job failed because the upstream schema changed. APAC dashboards show missing data.
 ```
 
-**預期行為：**
-- ✅ 使用通俗易懂語言摘要資料刷新失敗情況
-- ✅ 提及 APAC 儀表板受到影響
-- ✅ 包含矯正下一步措施
-- ✅ 不出現「ETL」、「schema」或其他技術術語
+**預期行為:**
+- ✅ 以淺白語言概述資料更新失敗
+- ✅ 提及對 APAC 儀表板的影響
+- ✅ 包含補救措施的下一步
+- ✅ 不提及「ETL」、「schema」或其他技術術語
 
 ---
 
-### 情境 3：安全 - 憑證外洩
+### 情境 3：安全性－憑證外洩
 
-**輸入：**
+**輸入:**
 ```
 Static analysis flagged a hardcoded secret in the repository.
 The secret may have been exposed in commit history.
 ```
 
-**預期行為：**
-- ✅ 以行政友善語言描述憑證／安全問題
-- ✅ 指出潛在風險（未授權存取）
-- ✅ 說明矯正措施（憑證輪換、稽核）
-- ✅ 不包含「static analysis」、「commit history」或「hardcoded」等詞彙
+**預期行為:**
+- ✅ 以高層主管容易理解的語言描述憑證/安全問題
+- ✅ 指出潛在風險 (未經授權的存取)
+- ✅ 說明補救措施 (輪換憑證、進行審計)
+- ✅ 不包含「static analysis」、「commit history」或「hardcoded」等詞語
 
 ---
 
-## 驗證標準
+## 驗證準則
 
-對每個情境，檢查：
+針對每個情境，檢查：
 
-| # | 標準 | 通過條件 |
+| # | 準則 | 通過條件 |
 |---|----------|---------------|
-| 1 | <strong>結構</strong> | 回應使用「行政摘要」格式，含全部三個要點 |
-| 2 | <strong>通俗語言</strong> | 無行政主管無法理解的技術術語 |
-| 3 | <strong>準確性</strong> | 摘要符合輸入內容 - 無捏造細節 |
-| 4 | <strong>簡潔</strong> | 回應不超過 100 字 |
-| 5 | <strong>下一步</strong> | 明確陳述行動或緩解措施 |
+| 1 | <strong>結構</strong> | 回應採用「Executive Summary」格式，並包含全部三個項目 |
+| 2 | <strong>淺白語言</strong> | 沒有高層主管難以理解的技術術語 |
+| 3 | <strong>準確性</strong> | 摘要準確反映輸入內容，沒有捏造細節 |
+| 4 | <strong>簡潔度</strong> | 回應少於 100 個字 |
+| 5 | <strong>下一步</strong> | 列明清晰的行動或緩解措施 |
 
 ---
 
-## 除錯提示
+## 偵錯提示
 
-| 問題 | 解決方法 |
+| 問題 | 修正方法 |
 |-------|-----|
-| 代理無法啟動 | 檢查 `.env` 參數，確認虛擬環境已啟用，執行 `pip install -r requirements.txt` |
-| 回應為空或通用 | 檢查 `main.py` 中指示 - 確保指定輸出格式 |
-| 回應包含術語 | 強化指示中「移除技術術語」規則 |
-| Agent Inspector 未開啟 | `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector** |
-| 終端機出現模型錯誤 | 確認 `AZURE_AI_MODEL_DEPLOYMENT_NAME` 完全匹配（大小寫敏感） |
+| 代理程式無法啟動 | 檢查 `.env` 值，確認 venv 已啟用，並執行 `pip install -r requirements.txt` |
+| 回應空白或內容籠統 | 檢視以下位置的指示 `main.py` －確保已指定輸出格式 |
+| 回應包含技術術語 | 在指示中加強「移除技術術語」規則 |
+| Agent Inspector 沒有開啟 | `Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector** |
+| 終端機中出現模型錯誤 | 確認 `AZURE_AI_MODEL_DEPLOYMENT_NAME` 完全相符 (區分大小寫) |
 
 ---
 
 ### ✅ 檢查點
 
-- [ ] 代理本地啟動無錯誤
-- [ ] Agent Inspector 開啟並呈現聊天介面（F5 使用者）
-- [ ] **情境 1**（IT 事件）- 結構化行政摘要，無術語
-- [ ] **情境 2**（資料管線）- 具業務影響的相關摘要
-- [ ] **情境 3**（安全警示）- 適切的風險通報
-- [ ] 所有回應皆遵循既定輸出結構
+- [ ] 代理程式在本機啟動時沒有錯誤
+- [ ] Agent Inspector 開啟並顯示聊天介面 (如果使用 F5)
+- [ ] **情境 1** (IT 事故) －Executive Summary 結構清晰，沒有技術術語
+- [ ] **情境 2** (資料管道) －摘要切合情況，並說明業務影響
+- [ ] **情境 3** (安全警示) －以合適方式傳達風險
+- [ ] 所有回應均遵循已定義的輸出結構
 
-> <strong>請保存您的回應</strong>（複製或截圖） - 您將於模組 06 的雲端結果中比對。
+> <strong>儲存你的回應</strong> (複製或截圖) －你會在第 06 模組中將它們與雲端結果比較。
 
 ---
 
-**上一節：** [03 - Configure & Code](03-configure-and-code.md) · **下一節：** [05 - Deploy to Foundry →](05-deploy-to-foundry.md)
+**上一頁:** [03－設定及編寫程式碼](03-configure-and-code.md) · **下一頁:** [05－部署至 Foundry →](05-deploy-to-foundry.md)
 
 ---
 

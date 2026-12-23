@@ -2,22 +2,22 @@
 
 ⏱️ ~10 min
 
-> ⚠️ **Gebruikers van Pad B:** Deze module vereist een Foundry-abonnement. Als je Foundry Local gebruikt, ga dan door naar [Module 07 - Samenvatting](07-summary.md). Je hebt de lokale ontwikkelingsworkflow succesvol afgerond!
+> ⚠️ **Gebruikers van pad B:** Deze module vereist een Foundry-abonnement. Als je Foundry Local gebruikt, ga dan door naar [Module 07 - Samenvatting](07-summary.md). Je hebt de lokale ontwikkelworkflow succesvol afgerond!
 
-In deze module implementeer je je lokaal geteste agent naar Microsoft Foundry als een **Gehoste Agent**. De implementatie bouwt een containerimage, pusht deze naar Azure Container Registry en start de agent in de beheerde infrastructuur van Foundry.
+In deze module zet je je lokaal geteste agent in op Microsoft Foundry als een **Gehoste Agent**. De implementatie bouwt een containerimage, duwt deze naar Azure Container Registry en start de agent in Foundry's beheerde infrastructuur.
 
-### Implementatiepipeline
+### Implementatie-pijplijn
 
 ```mermaid
 flowchart LR
     A["Dockerfile
-    main.py"] -->|docker bouwen| B["Container
+    main.py"] -->|docker build| B["Container
     Image"]
-    B -->|docker pushen| C["Azure Container
+    B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|agent registreren| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|container starten| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -29,12 +29,12 @@ flowchart LR
 
 ---
 
-## Voorwaarden controleren
+## Controle van de vereisten
 
 Controleer vóór het implementeren:
 
-- [ ] Agent slaagt voor alle 3 lokale scenario’s uit [Module 04](04-test-locally.md)
-- [ ] Je hebt de **Azure AI User** rol op projectniveau ([Module 01, RBAC toewijzen](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] Agent slaagt voor alle 3 lokale scenario's uit [Module 04](04-test-locally.md)
+- [ ] Je hebt de rol **Azure AI User** op projectniveau ([Module 01, Toewijzen RBAC](01-setup.md#deploy-a-model--assign-rbac))
 - [ ] Je bent aangemeld bij Azure in VS Code (Accounts-icoon toont je naam)
 
 ---
@@ -44,7 +44,7 @@ Controleer vóór het implementeren:
 ### Optie A: Implementeer vanuit Agent Inspector (aanbevolen)
 
 Als de Agent Inspector geopend is (vanuit testen):
-1. Klik op de **Deploy** knop rechtsboven (wolk-icoon ↑).
+1. Klik op de **Deploy** knop rechtsboven (cloud-icoon ↑).
 
 ### Optie B: Implementeer vanuit Command Palette
 
@@ -61,46 +61,46 @@ De wizard vraagt je om:
 | Prompt | Selectie |
 |--------|-----------|
 | **Abonnement** | Je Azure-abonnement |
-| **Doelproject** | Je Foundry-project (bijvoorbeeld `workshop-agents`) |
+| **Doelproject** | Je Foundry-project (bijv. `workshop-agents`) |
 
 Klik op **volgende** om je agent te configureren.
 
-![Basics config](../../../../../translated_images/nl/05-configure-basics.4d5f3d6b0d96f033.webp)
+![Basisconfiguratie](../../../../../translated_images/nl/05-configure-basics.4d5f3d6b0d96f033.webp)
 
 | Prompt | Selectie |
 |--------|-----------|
 | **Implementatiemethode** | Container |
-| **Containerregister** | **Standaard ACR** (Microsoft Foundry maakt er één voor je aan en beheert deze) |
-| **Implementeer naar** | Nieuwe Agent (naam, `executive-summary-agent`) |
+| **Containerregister** | **Standaard ACR** (Microsoft Foundry maakt er een voor je aan en beheert deze) |
+| **Implementeren naar** | Nieuwe Agent (naam, `executive-summary-agent`) |
 
-Klik op **volgende** om je agent te bekijken en implementeren.
+Klik op **volgende** om je agent te beoordelen en te implementeren.
 
-![Review and deploy](../../../../../translated_images/nl/05-review-deploy.12b449d426bff886.webp)
+![Beoordelen en implementeren](../../../../../translated_images/nl/05-review-deploy.12b449d426bff886.webp)
 
 | Prompt | Selectie |
 |--------|-----------|
-| **CPU en geheugen** | **0.25 CPU-cores, 0.5 Gi geheugen** (voldoende voor workshop) |
+| **CPU en geheugen** | **0,5 CPU-kernen, 1,0 Gi geheugen** (standaard - voldoende voor workshop) |
 
 ---
 
-## Stap 3: Implementeer en monitor
+## Stap 3: Implementeer en bewaak
 
 1. Klik op **Deploy**.
-2. Bekijk het **Output** paneel (selecteer **Microsoft Foundry** in het dropdownmenu).
+2. Bekijk het **Output**-paneel (selecteer **Microsoft Foundry** in de dropdown).
 3. De implementatie doorloopt deze fasen:
-   - **Docker build** - bouwt container van je Dockerfile
-   - **Docker push** - pusht image naar ACR (1–3 min bij eerste implementatie)
-   - **Agentregistratie** - maakt gehoste agent aan in Foundry
-   - **Container starten** - start met systeem-beheerde identiteit
+   - **Docker build** - bouwt container vanuit je Dockerfile
+   - **Docker push** - duwt image naar ACR (1–3 min bij eerste implementatie)
+   - **Agent-registratie** - maakt gehoste agent aan in Foundry
+   - **Container start** - start met systeembeheerde identiteit
 
-4. Wanneer klaar, verschijnt een melding:
-   > **my-agent is succesvol geïmplementeerd.** `Bekijk logs` `Run agent`
+4. Wanneer voltooid, verschijnt een melding:
+   > **executive-summary-agent is succesvol geïmplementeerd.** `View logs` `Run agent`
 
 5. Klik op **Run agent** om de Agent Playground te openen.
 
-![Implementatie succes toont Agent Playground met Running status](../../../../../translated_images/nl/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![Implementatiesucces toont Agent Playground met status Running](../../../../../translated_images/nl/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
-### Statuswaarden implementatie
+### Waarden van implementatiestatus
 
 | Status | Betekenis |
 |--------|---------|
@@ -113,23 +113,23 @@ Klik op **volgende** om je agent te bekijken en implementeren.
 ## Veelvoorkomende implementatiefouten
 
 | Fout | Oorzaak | Oplossing |
-|-------|-----------|-----|
-| `agents/write` toestemming geweigerd | Ontbrekende **Azure AI User** rol op projectniveau | [Module 01, RBAC toewijzen](01-setup.md#deploy-a-model--assign-rbac) |
-| Docker draait niet | Docker Desktop niet gestart | Start Docker Desktop → verifieer `docker info` |
-| ACR autorisatie | Beheerde identiteit kan image niet ophalen | Zie [Module 08 - Probleemoplossing](08-troubleshooting.md) |
+|-------|---------|----------|
+| `agents/write` permissie geweigerd | Ontbrekende **Azure AI User**-rol op projectniveau | [Module 01, Toewijzen RBAC](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker niet actief | Docker Desktop niet gestart | Start Docker Desktop → verifieer `docker info` |
+| ACR-autorisatie | Beheerde identiteit kan image niet ophalen | Zie [Module 08 - Probleemoplossing](08-troubleshooting.md) |
 
 ---
 
 ### ✅ Controlepunt
 
 - [ ] Implementatie voltooid zonder fouten
-- [ ] Agent verschijnt onder **Hosted Agents (Preview)** in de Foundry-zijbalk
+- [ ] Agent verschijnt op de tab **Hosted Agent** wanneer je op **Agents** klikt onder je project in de Foundry Toolkit zijbalk
 - [ ] Containerstatus toont **Running**
-- [ ] Agent Playground tabblad geopend met agentdetails en endpoint-URL
+- [ ] Agent Playground tab is geopend en toont agentdetails en eindpunt-URL
 
 ---
 
-**Vorige:** [04 - Lokaal testen](04-test-locally.md) · **Volgende:** [06 - Verifiëren in Playground →](06-verify-in-playground.md)
+**Vorige:** [04 - Test lokaal](04-test-locally.md) · **Volgende:** [06 - Verifiëren in Playground →](06-verify-in-playground.md)
 
 ---
 

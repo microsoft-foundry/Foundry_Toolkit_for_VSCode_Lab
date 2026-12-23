@@ -2,59 +2,59 @@
 
 ⏱️ ~10 min
 
-Sa module na ito, tinetest mo ang iyong na-deploy na multi-agent workflow sa VS Code at Foundry Portal, kinukumpirma na ang agent ay kumikilos tulad ng lokal na pag-test.
+Sa module na ito, susubukan mo ang na-deploy mong multi-agent workflow sa VS Code at Foundry Portal, at kukumpirmahing pareho ang kilos ng agent gaya noong lokal na pagsubok.
 
 ---
 
-## Bakit kailangang mag-test ulit pagkatapos i-deploy?
+## Bakit susubukan muli pagkatapos mag-deploy?
 
-Ang hosted environment ay naiiba sa lokal sa ilang mahahalagang paraan:
+May ilang mahahalagang pagkakaiba ang naka-host na environment kumpara sa lokal:
 
-| | Lokal | Hosted |
+| | Lokal | Naka-host |
 |--|-------|--------|
-| **Identity** | Ang iyong personal na sign-in (`DefaultAzureCredential`) | Nakalaang Entra identity bawat agent (awtomatikong ipinrovide pag-deploy) |
-| **Endpoint** | `http://localhost:8088/responses` | Foundry Agent Service na pinamamahalaang URL |
-| **Network** | Iyong makina → Azure OpenAI + MCP | Azure backbone (mas mababang latency) |
+| **Pagkakakilanlan** | Personal mong pag-sign in (`DefaultAzureCredential`) | Nakatalagang Entra identity para sa bawat agent (awtomatikong naise-set up sa oras ng deployment) |
+| **Endpoint** | `http://localhost:8088/responses` | Pinamamahalaang URL ng Foundry Agent Service |
+| **Network** | Iyong machine → Azure OpenAI + MCP | Azure backbone (mas mababang latency) |
 
-Isang maling configuration ng env var, RBAC issue, o nakaharang na MCP outbound call ay unang lalabas dito.
+Dito unang makikita ang maling pagkaka-configure ng env var, problema sa RBAC, o naka-block na outbound na tawag sa MCP.
 
 ---
 
-## Opsyon A: Mag-test sa VS Code Playground (unang inirerekomenda)
+## Opsyon A: Subukan sa VS Code Playground (inirerekomenda munang gawin)
 
-### Hakbang 1: Puntahan ang iyong hosted agent
+### Hakbang 1: Pumunta sa naka-host mong agent
 
 1. I-click ang **Foundry Toolkit** icon sa Activity Bar.
-2. Palawakin ang iyong proyekto → **Hosted Agents (Preview)** → hanapin ang iyong agent.
+2. Sa ilalim ng **My Resources**, i-click ang **Agents** sa ilalim ng iyong project, piliin ang tab na **Hosted Agent** at pagkatapos ay i-click ang agent mo.
 
-![Foundry Toolkit sidebar showing Hosted Agents (Preview) with resume-job-fit-evaluator and its deployed versions](../../../../../translated_images/tl/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Bukas ang playground ng naka-host na agent sa tab na Details; ipinapakita ng Deployment Details na Running ang status ng agent](../../../../../translated_images/tl/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-### Hakbang 2: Piliin ang isang bersyon
+### Hakbang 2: Suriin ang status
 
-1. I-click ang agent para palawakin ang mga bersyon nito.
-2. I-click ang `v1` → tiyakin na ang status ay **active** (maaaring magpakita ang sidebar ng "Running" o "Started" - parehong nangangahulugang handa na).
+1. Bubukas ang **playground ng naka-host na agent** sa tab na **Details** .
+2. Tiyaking **Deployment Details** → **na ang** Status **ay** (active).
 
-### Hakbang 3: Buksan ang Playground
+### Maaaring ipakita ng VS Code ang “Running” o “Started” - parehong nangangahulugan na handa na ito
 
-1. I-click ang **Playground** (o i-right-click ang bersyon → **Open in Playground**).
-2. Bubukas ang isang chat window sa VS Code tab.
+1. Hakbang 3: Buksan ang Playground **I-click ang tab na** Playground
+2. Bubukas ang chat window sa isang tab ng VS Code.
 
-### Hakbang 4: Patakbuhin ang mga smoke tests mo
+### Hakbang 4: Patakbuhin ang mga smoke test
 
-Gamitin ang parehong 3 tests mula sa [Module 5](05-test-locally.md). I-type ang bawat mensahe sa Playground input box at pindutin ang **Send** (o **Enter**).
+Patakbuhin ang tatlong smoke test sa ibaba - ginagamit muli ng Test 1 ang prompt mula sa [Module 5](05-test-locally.md). I-type ang bawat mensahe sa input box ng Playground at pindutin ang **Send** (o **Enter**).
 
-#### Test 1 - Buong resume + JD (karaniwang daloy)
+#### Test 1 - Buong resume + JD (karaniwang workflow)
 
-I-paste ang buong resume + JD prompt mula sa Module 5, Test 1 (Jane Doe + Senior Cloud Engineer sa Contoso Ltd).
+I-paste ang prompt para sa buong resume + JD mula sa Module 5, Test 1 (Jane Doe + Senior Cloud Engineer sa Contoso Ltd).
 
 **Inaasahan:**
-- Fit score na may paliwanag sa math (100-point scale)
-- Matched Skills section
-- Missing Skills section
-- **Isang gap card bawat kulang na kasanayan** na may Microsoft Learn URLs
+- Fit score na may pagkalkula ng breakdown (iskalang 100 puntos)
+- seksyon ng mga katugmang kasanayan
+- seksyon ng mga kulang na kasanayan
+- **Isang gap card para sa bawat kulang na kasanayan** na may mga URL ng Microsoft Learn
 - Learning roadmap na may timeline
 
-#### Test 2 - Mabilis at maikling test (minimal na input)
+#### Test 2 - Mabilis na maikling pagsubok (pinakasimpleng input)
 
 ```
 RESUME: 3 years Python developer, knows Django and PostgreSQL, no cloud experience.
@@ -64,10 +64,10 @@ JOB: Cloud DevOps Engineer requiring AWS, Kubernetes, Terraform, CI/CD. 5 years 
 
 **Inaasahan:**
 - Mas mababang fit score (< 40)
-- Tapat na pagtatasa na may staged learning path
-- Maramihang gap cards (AWS, Kubernetes, Terraform, CI/CD, kulang na karanasan)
+- Tapat na pagtatasa na may unti-unting learning path
+- Maraming gap card (AWS, Kubernetes, Terraform, CI/CD, kakulangan sa karanasan)
 
-#### Test 3 - Kandidato na may mataas na fit
+#### Test 3 - Kandidatong mataas ang fit
 
 ```
 RESUME:
@@ -81,123 +81,123 @@ Senior Cloud Engineer. Required: AKS, Terraform, Azure DevOps, Python. Preferred
 
 **Inaasahan:**
 - Mataas na fit score (≥ 80)
-- Pokus sa kahandaan sa interbyu at pag-pino
-- Kaunti o walang gap cards
-- Maikling timeline nakatuon sa paghahanda
+- Tumuon sa kahandaan sa interview at pagpapahusay
+- Kaunti o walang gap card
+- Maikling timeline na nakatuon sa paghahanda
 
-### Hakbang 5: Ihambing sa lokal na resulta
+### Hakbang 5: Ihambing sa mga lokal na resulta
 
-Bukasan ang iyong mga tala o browser tab mula sa Module 5 kung saan mo sinave ang mga lokal na sagot. Para sa bawat test:
+Buksan ang iyong mga tala o tab ng browser mula sa Module 5 kung saan mo inimbak ang mga lokal na sagot. Para sa bawat pagsubok:
 
-- Pareho ba ang **istruktura** ng tugon (fit score, gap cards, roadmap)?
-- Sumusunod ba ito sa **parehong scoring rubric** (100-point na breakdown)?
-- Nandiyan pa ba ang **Microsoft Learn URLs** sa gap cards?
-- Mayroon bang **isang gap card bawat kulang na kasanayan** (hindi pinaikli)?
+- Mayroon bang **kaparehong istruktura** (fit score, gap card, roadmap)?
+- Sinusunod ba nito ang **kaparehong pamantayan sa pagmamarka** (100-puntos na breakdown)?
+- Nandoon pa rin ba ang mga **URL ng Microsoft Learn** sa mga gap card?
+- Mayroon bang **isang gap card para sa bawat kulang na kasanayan** (at hindi pinutol)?
 
-> **Normal lang ang maliliit na pagkakaiba sa mga salita** - ang modelo ay non-deterministic. Magtuon sa istruktura, konsistensya sa scoring, at paggamit ng MCP tool.
+> **Normal lang ang maliliit na pagkakaiba sa pananalita** - hindi deterministic ang modelo. Ituon ang pansin sa istruktura, pagkakapare-pareho ng pagmamarka, at paggamit ng mga MCP tool.
 
 ---
 
-## Opsyon B: Mag-test sa Foundry Portal
+## Opsyon B: Subukan sa Foundry Portal
 
-Ang [Foundry Portal](https://ai.azure.com) ay nagbibigay ng web-based na playground na kapaki-pakinabang para sa pagbabahagi sa mga kasama sa koponan o stakeholders.
+Nagbibigay ang [Foundry Portal](https://ai.azure.com) ng web-based na playground na kapaki-pakinabang para magbahagi sa mga kasamahan o stakeholder.
 
 ### Hakbang 1: Buksan ang Foundry Portal
 
-1. Buksan ang iyong browser at pumunta sa [https://ai.azure.com](https://ai.azure.com).
-2. Mag-sign in gamit ang parehong Azure account na ginagamit mo sa buong workshop.
+1. Buksan ang browser mo at pumunta sa [https://ai.azure.com](https://ai.azure.com).
+2. Mag-sign in gamit ang Azure account na ginagamit mo sa buong workshop.
 
-### Hakbang 2: Puntahan ang iyong proyekto
+### Hakbang 2: Pumunta sa iyong project
 
 1. Sa home page, hanapin ang **Recent projects** sa kaliwang sidebar.
-2. I-click ang pangalan ng proyekto mo (e.g., `workshop-agents`).
+2. I-click ang pangalan ng project mo (hal., `workshop-agents`).
 3. Kung hindi mo ito makita, i-click ang **All projects** at hanapin ito.
 
-### Hakbang 3: Hanapin ang iyong na-deploy na agent
+### Hakbang 3: Hanapin ang na-deploy mong agent
 
-1. Sa kaliwang navigation ng proyekto, i-click ang **Build** → **Agents** (o hanapin ang seksyon na **Agents**).
-2. Dapat makita mo ang listahan ng mga agents. Hanapin ang iyong na-deploy na agent (e.g., `resume-job-fit-evaluator`).
-3. I-click ang pangalan ng agent para buksan ang detail page nito.
+1. Sa kaliwang navigation ng project, i-click ang **Build** → **Agents** (o hanapin ang seksyong **Agents** dito).
+2. Dapat kang makakita ng listahan ng mga agent. Hanapin ang na-deploy mong agent (hal., `PersonalCareerCopilot`).
+3. I-click ang pangalan ng agent para buksan ang pahina ng mga detalye nito.
 
 ### Hakbang 4: Buksan ang Playground
 
-1. Sa agent detail page, tingnan ang top toolbar.
-2. I-click ang **Open in playground** (o **Try in playground**).
+1. Bubukas ang pahina ng agent sa tab na **Playground** . Kung ibang tab ang napili, i-click ang **Playground**.
+2. Tiyaking ipinapakita ng selector ng **Version** sa kanang itaas ang bersyong kaka-deploy mo lang.
 3. Bubukas ang chat interface.
 
-### Hakbang 5: Patakbuhin ang parehong smoke tests
+### Hakbang 5: Patakbuhin ang parehong mga smoke test
 
-Ulitin ang lahat ng 3 tests mula sa VS Code Playground section sa itaas. Ihambing ang bawat tugon sa parehong lokal na resulta (Module 5) at VS Code Playground results (Opsyon A sa itaas).
-
----
-
-## Multi-agent na partikular na beripikasyon
-
-Bukod sa pangkalahatang tama, beripikahin ang mga sumusunod na multi-agent-specific na kilos:
-
-### Pagpapatupad ng MCP tool
-
-| Suriin | Paano magberipika | Kundisyon ng pagdaan |
-|-------|---------------|----------------|
-| Tagumpay ng MCP calls | Ang mga gap card ay may `learn.microsoft.com` URLs | Totoong URLs, hindi mga fallback message |
-| Maramihang MCP calls | Bawat High/Medium priority gap ay may mga resources | Hindi lang unang gap card |
-| Gumagana ang MCP fallback | Kung nawawala ang URLs, tingnan ang fallback na teksto | Patuloy pa ring gumagawa ang agent ng gap cards (may o walang URLs) |
-
-### Koordinasyon ng mga agent
-
-| Suriin | Paano magberipika | Kundisyon ng pagdaan |
-|-------|---------------|----------------|
-| Naipatupad ang lahat ng 4 agents | Ang output ay naglalaman ng fit score AT gap cards | Ang score ay mula sa MatchingAgent, ang cards mula sa GapAnalyzer |
-| Sunud-sunod na pagpapatupad | Ang oras ng tugon ay makatwiran (< 2 min) | Kung > 3 min, tingnan ang mga error sa terminal log |
-| Integridad ng daloy ng data | Ang mga gap card ay tumutukoy sa mga kasanayan mula sa matching report | Walang hallucinated skills na wala sa JD |
+Ulitin ang lahat ng 3 pagsubok mula sa seksyon ng VS Code Playground sa itaas. Ihambing ang bawat sagot sa mga lokal na resulta (Module 5) at mga resulta ng VS Code Playground (sa Opsyon A sa itaas).
 
 ---
 
-## Rubrik para sa beripikasyon
+## Tiyak na beripikasyon para sa multi-agent
 
-Gamitin ang rubric na ito para suriin ang hosted behavior ng iyong multi-agent workflow:
+Bukod sa pangunahing kawastuhan, beripikahin ang mga gawi na partikular sa multi-agent:
 
-| # | Pamantayan | Kundisyon ng pagdaan | Nakapasa? |
+### Pagpapatakbo ng MCP tool
+
+| Suriin | Paano beripikahin | Pamantayan sa pagpasa |
+|-------|---------------|----------------|
+| Matagumpay ang mga MCP call | May mga `learn.microsoft.com` URL | ang mga gap card, at mga totoong URL ang mga ito, hindi mga fallback na mensahe |
+| Maraming MCP call | May mga resource ang bawat High/at Medium priority gap | Hindi lang ang unang gap card |
+| Gumagana ang MCP fallback | Kung walang mga URL, tingnan kung may fallback na teksto | Gumagawa pa rin ng mga gap card ang agent (may mga URL man o wala) |
+
+### Koordinasyon ng agent
+
+| Suriin | Paano beripikahin | Pamantayan sa pagpasa |
+|-------|---------------|----------------|
+| Tumakbo ang lahat ng 4 na agent | May fit score AT mga gap card sa output | Galing sa MatchingAgent ang score, at sa GapAnalyzer ang mga card |
+| Sunod-sunod na pagpapatakbo | Makatuwiran ang tagal ng pagtugon (< 2 min) | Kung > 3 min, tingnan kung may mga error sa terminal log |
+| Integridad ng daloy ng data | Tinutukoy sa mga gap card ang mga kasanayan mula sa ulat ng pagtutugma | Walang inimbentong kasanayang wala sa JD |
+
+---
+
+## Pamantayan sa pagpapatunay
+
+Gamitin ang pamantayang ito para suriin ang naka-host na gawi ng iyong multi-agent workflow:
+
+| # | Pamantayan | Pamantayan sa pagpasa | Pumasa? |
 |---|----------|---------------|-------|
-| 1 | **Functional correctness** | Ang agent ay tumutugon sa resume + JD na may fit score at gap analysis | |
-| 2 | **Scoring consistency** | Ang fit score ay gumagamit ng 100-point scale na may paliwanag sa math | |
-| 3 | **Kompletong gap card** | Isang card bawat kulang na kasanayan (hindi pinaikli o pinagsama) | |
-| 4 | **Pagsasama ng MCP tool** | Ang mga gap card ay may totoong Microsoft Learn URLs | |
-| 5 | **Konsistensya ng istruktura** | Tugma ang istruktura ng output sa pagitan ng lokal at hosted na mga run | |
-| 6 | **Oras ng tugon** | Ang hosted agent ay tumutugon sa loob ng 2 minuto para sa buong pagtatasa | |
-| 7 | **Walang error** | Walang HTTP 500 errors, timeouts, o walang sagot | |
+| 1 | **Kawastuhang gumagana** | Sumasagot ang agent sa resume + JD gamit ang fit score at pagsusuri ng mga gap | |
+| 2 | **Pagkakapare-pareho ng pagmamarka** | Gumagamit ang fit score ng iskalang 100 puntos at may pagkalkula ng breakdown | |
+| 3 | **Pagkakumpleto ng mga gap card** | Isang card para sa bawat kulang na kasanayan (hindi pinutol o pinagsama) | |
+| 4 | **Integrasyon ng MCP tool** | May mga totoong URL ng Microsoft Learn ang mga gap card | |
+| 5 | **Pagkakapare-pareho ng istruktura** | Magkatugma ang istruktura ng output sa lokal at naka-host na mga pagtakbo | |
+| 6 | **Tagal ng pagtugon** | Sumasagot ang naka-host na agent sa loob ng 2 minuto para sa buong pagtatasa | |
+| 7 | **Walang error** | Walang HTTP 500 error, timeout, o walang lamang sagot | |
 
-> Ang "pass" ay nangangahulugan na natugunan ang lahat ng 7 pamantayan para sa lahat ng 3 smoke tests sa kahit alin sa mga playground (VS Code o Portal).
+> Nangangahulugan ang “pumasa” na natugunan ang lahat ng 7 pamantayan sa lahat ng 3 smoke test sa kahit isang playground (VS Code o Portal).
 
 ---
 
 ## Pag-troubleshoot ng mga isyu sa playground
 
-| Sintomas | Posibleng dahilan | Ayusin |
+| Sintomas | Malamang na sanhi | Solusyon |
 |---------|-------------|-----|
-| Hindi naglo-load ang Playground | Ang container ay hindi nasa `active` state | Bumalik sa [Module 6](06-deploy-to-foundry.md), beripikahin ang status ng deployment. Maghintay kung `creating` pa |
-| Walang sagot ang agent | Mismatch sa pangalan ng model deployment | Tingnan ang `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` na tugma sa model na na-deploy |
-| Nagbibigay ng error message ang agent | Nawawalang [RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) permission | Mag-assign ng **[Foundry User](https://aka.ms/foundry-ext-project-role)** (dating Azure AI User) sa scope ng proyekto |
-| Walang Microsoft Learn URLs sa gap cards | MCP outbound blocked o MCP server hindi available | Suriin kung maabot ng container ang `learn.microsoft.com`. Tingnan ang [Module 8](08-troubleshooting.md) |
-| Isang gap card lang (pinaikli) | Nawawala ang "CRITICAL" na block sa GapAnalyzer instructions | Balikan ang [Module 3, Hakbang 2.4](03-configure-agents.md) |
-| Malaki ang pagkakaiba ng fit score mula sa lokal | Ibang model o instructions ang na-deploy | Ihambing ang `agent.yaml` env vars sa lokal `.env`. I-redeploy kung kailangan |
-| "Agent not found" sa Portal | Nagpapalaganap pa o nabigo ang deployment | Maghintay ng 2 minuto, i-refresh. Kung wala pa rin, i-redeploy mula sa [Module 6](06-deploy-to-foundry.md) |
+| Hindi naglo-load ang Playground | Wala sa `active` state ang container | Bumalik sa [Module 6](06-deploy-to-foundry.md), beripikahin ang status ng deployment. Maghintay kung `creating` |
+| Walang laman ang sagot ng agent | Hindi tugma ang pangalan ng model deployment | Tiyaking `agent.yaml` → `environment_variables` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` tumutugma ito sa na-deploy mong modelo |
+| Nagbabalik ng mensahe ng error ang agent | [Kulang ang pahintulot sa](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) RBAC | Italaga ang **[Foundry User](https://aka.ms/foundry-ext-project-role)** (dating Azure AI User) sa saklaw ng project |
+| Walang URL ng Microsoft Learn sa mga gap card | Naka-block ang outbound na MCP o hindi available ang MCP server | Tingnan kung makakakonekta ang container sa `learn.microsoft.com`. Tingnan ang [Module 8](08-troubleshooting.md) |
+| Iisang gap card lang (naputol) | Walang “CRITICAL” block sa mga tagubilin ng GapAnalyzer | Suriin ang [Module 3, Hakbang 2.4](03-configure-agents.md) |
+| Malaki ang diperensya ng fit score kumpara sa lokal | Iba ang naka-deploy na modelo o mga tagubilin | Ihambing ang `agent.yaml` mga env var sa lokal `.env`. I-deploy muli kung kailangan |
+| “Hindi nahanap ang agent” sa Portal | Nagpo-propagate pa ang deployment o nabigo ito | Maghintay ng 2 minuto at i-refresh. Kung wala pa rin, i-deploy muli mula sa [Module 6](06-deploy-to-foundry.md) |
 
 ---
 
 ### Checkpoint
 
-- [ ] Na-test ang agent sa VS Code Playground - lahat ng 3 smoke tests ay pumasa
-- [ ] Na-test ang agent sa [Foundry Portal](https://ai.azure.com) Playground - lahat ng 3 smoke tests ay pumasa
-- [ ] Tugma ang istruktura ng mga sagot sa lokal na pag-test (fit score, gap cards, roadmap)
-- [ ] Nandiyan ang Microsoft Learn URLs sa gap cards (gumagana ang MCP tool sa hosted environment)
-- [ ] Isang gap card bawat kulang na kasanayan (walang pagpapaikli)
-- [ ] Walang error o timeout habang nagte-test
-- [ ] Nakumpleto ang validation rubric (lahat ng 7 pamantayan ay pumasa)
+- [ ] Sinubukan ang agent sa VS Code Playground - pumasa ang lahat ng 3 smoke test
+- [ ] Sinubukan ang agent sa [Foundry Portal](https://ai.azure.com) Playground - pumasa ang lahat ng 3 smoke test
+- [ ] Magkakatugma ang istruktura ng mga sagot at ng lokal na pagsubok (fit score, gap card, roadmap)
+- [ ] May mga URL ng Microsoft Learn sa mga gap card (Gumagana ang MCP tool sa naka-host na environment)
+- [ ] Isang gap card para sa bawat kulang na kasanayan (walang pagputol)
+- [ ] Walang error o timeout habang sinusubukan
+- [ ] Nakumpleto ang pamantayan sa pagpapatunay (pumasa ang lahat ng 7 pamantayan)
 
 ---
 
-**Nauna:** [06 - Deploy to Foundry](06-deploy-to-foundry.md) · **Susunod:** [08 - Troubleshooting →](08-troubleshooting.md)
+**Nakaraan:** [06 - I-deploy sa Foundry](06-deploy-to-foundry.md) · **Susunod:** [08 - Pag-troubleshoot →](08-troubleshooting.md)
 
 ---
 

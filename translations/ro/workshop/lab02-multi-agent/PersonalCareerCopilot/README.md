@@ -1,6 +1,6 @@
-# PersonalCareerCopilot - Evaluator Compatibilitate CV → Job
+# PersonalCareerCopilot - Evaluator de compatibilitate CV → Job
 
-O aplicație multi-agent orientată pe workflow care evaluează cât de bine se potrivește un CV cu o descriere a postului, apoi generează un plan de învățare personalizat pentru a acoperi golurile.
+O aplicație multi-agent bazată pe workflow care evaluează cât de bine se potrivește un CV cu o descriere de job, apoi generează o foaie de parcurs personalizată de învățare pentru a acoperi golurile.
 
 ---
 
@@ -9,28 +9,28 @@ O aplicație multi-agent orientată pe workflow care evaluează cât de bine se 
 | Agent | Rol | Unelte |
 |-------|------|-------|
 | **ResumeParser** | Extrage competențe structurate, experiență, certificări din textul CV-ului | - |
-| **JobDescriptionAgent** | Extrage competențe, experiență, certificări necesare/preferate dintr-o descriere a postului (JD) | - |
-| **MatchingAgent** | Compară profilul cu cerințele → scor compatibilitate (0-100) + competențe potrivite/lipsă | - |
-| **GapAnalyzer** | Construiește un plan personalizat de învățare cu resurse Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
+| **JobDescriptionAgent** | Extrage competențe cerute/preferate, experiență, certificări dintr-o descriere de job | - |
+| **MatchingAgent** | Compară profilul cu cerințele → scor de potrivire (0-100) + competențe potrivite/necesare | - |
+| **GapAnalyzer** | Construiește o foaie de parcurs personalizată de învățare cu resurse Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
 
 ## Workflow
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: CV + Descrierea Jobului"] --> ResumeParser
-    ResumeParser -- "CV și descriere job analizate" --> JobDescriptionAgent
-    JobDescriptionAgent -- "Cerințe JD + transmiterea CV-ului" --> MatchingAgent
-    MatchingAgent -- "raport de potrivire + lacune" --> GapAnalyzerMCP["Analizator de lacune +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nScor de potrivire + Plan de parcurs"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
 ## Pornire rapidă
 
-### 1. Configurează mediul
+### 1. Configurare mediu
 
-Acest folder este implementarea de referință pentru scheletul bazat pe workflow al Laboratorului 02. `main.py` folosește blocurile de prompt existente plus `WorkflowBuilder` pentru a conecta cei patru agenți.
+Acest folder este implementarea de referință pentru scheletul Lab 02 bazat pe workflow. `main.py` folosește blocurile de prompt existente plus `WorkflowBuilder` pentru a conecta cei patru agenți.
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
@@ -40,7 +40,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Configurează credențialele
+### 2. Configurare credențiale
 
 Creează un fișier `.env` în acest folder:
 
@@ -55,10 +55,10 @@ FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projec
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
 
-| Valoare | Unde o găsești |
+| Valoare | Unde să o găsești |
 |-------|------------------|
 | `FOUNDRY_PROJECT_ENDPOINT` | Bara laterală Foundry Toolkit → click dreapta pe proiect → **Copy Project Endpoint** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Bara laterală Foundry → extinde proiectul → **Models + endpoints** → numele implementării |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Bara laterală Foundry → extinde proiectul → **Models + endpoints** → nume de deployment |
 
 ### 3. Rulează local
 
@@ -92,9 +92,9 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Așteptat:** Un scor de potrivire (0-100), competențe potrivite/lipsă, și un plan de învățare personalizat cu URL-uri Microsoft Learn.
+**Așteptat:** Un scor de potrivire (0-100), competențe potrivite/necesare și o foaie de parcurs personalizată de învățare cu URL-uri Microsoft Learn.
 
-### 5. Desfășoară pe Foundry
+### 5. Deploy în Foundry
 
 `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent** → selectează proiectul → confirmă.
 
@@ -116,17 +116,17 @@ PersonalCareerCopilot/
 ### `agent.yaml`
 
 Definește agentul găzduit pentru Foundry Agent Service:
-- `kind: hosted` - rulează ca un container gestionat
-- `protocols` - protocol `responses` cu `version: 1.0.0`, expune endpoint HTTP `/responses`
-- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` este declarat aici; `FOUNDRY_PROJECT_ENDPOINT` este injectat automat la momentul desfășurării
+- `kind: hosted` - rulează ca container gestionat
+- `protocols` - protocolul `responses` cu `version: 2.0.0`, expunând endpoint-ul HTTP `/responses`
+- `environment_variables` - `AZURE_AI_MODEL_DEPLOYMENT_NAME` este declarat aici; `FOUNDRY_PROJECT_ENDPOINT` este injectat automat la timp de deploy
 
 ### `main.py`
 
 Conține:
-- **Instrucțiuni pentru agenți** - patru constante `*_INSTRUCTIONS`, câte una per agent
-- **Unealtă MCP** - `search_microsoft_learn_for_plan()` apelează `https://learn.microsoft.com/api/mcp` prin Streamable HTTP
-- **Crearea agenților** - patru instanțe `Agent()` + `AgentExecutor()` care folosesc un singur `FoundryChatClient`
-- **Grafic workflow** - `WorkflowBuilder` leagă agenții într-un pipeline secvențial: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **Instrucțiuni agent** - patru constante `*_INSTRUCTIONS`, câte una per agent
+- **Unealtă MCP** - `search_microsoft_learn_for_plan()` apelează `https://learn.microsoft.com/api/mcp` prin HTTP Streamable
+- **Creare agenți** - patru instanțe `Agent()` + `AgentExecutor()` care împart un singur `FoundryChatClient`
+- **Grafic workflow** - `WorkflowBuilder` conectează agenții ca un pipeline secvențial: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
 - **Pornire server** - `ResponsesHostServer` rulează pe portul 8088
 
 ### `requirements.txt`
@@ -134,27 +134,27 @@ Conține:
 | Pachet | Scop |
 |---------|----------|
 | `agent-framework-foundry` | Runtime de bază: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + integrare hosting Foundry |
+| `agent-framework-foundry-hosting` | Integrare hosting `ResponsesHostServer` + Foundry |
 | `mcp<2,>=1.24.0` | Client MCP pentru GapAnalyzer (`streamable_http_client`) |
 | `debugpy` | Depanare Python (F5 în VS Code) |
 
 ---
 
-## Depanare
+## Soluționare probleme
 
-| Problemă | Soluție |
+| Problemă | Rezolvare |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` sau `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Creează `.env` cu ambele variabile `FOUNDRY_PROJECT_ENDPOINT` și `AZURE_AI_MODEL_DEPLOYMENT_NAME` setate |
-| `ModuleNotFoundError: No module named 'agent_framework'` | Activează mediul virtual și rulează `pip install -r requirements.txt` |
-| Fără URL-uri Microsoft Learn în output | Verifică conexiunea la internet către `https://learn.microsoft.com/api/mcp` |
-| Doar un card de gap (trunchiat) | Verifică că `GAP_ANALYZER_INSTRUCTIONS` include blocul `CRITICAL:` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` sau `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Creează `.env` cu atât `FOUNDRY_PROJECT_ENDPOINT` cât și `AZURE_AI_MODEL_DEPLOYMENT_NAME` setate |
+| `ModuleNotFoundError: No module named 'agent_framework'` | Activează venv și rulează `pip install -r requirements.txt` |
+| Lipsesc URL-uri Microsoft Learn în output | Verifică conectivitatea la internet către `https://learn.microsoft.com/api/mcp` |
+| Doar 1 card gap (tăiat) | Verifică dacă `GAP_ANALYZER_INSTRUCTIONS` include blocul `CRITICAL:` |
 | Portul 8088 este ocupat | Oprește alte servere: `netstat -ano \| findstr :8088` |
 
-Pentru depanare detaliată, vezi [Module 8 - Troubleshooting](../docs/08-troubleshooting.md).
+Pentru depanare detaliată, vezi [Modulul 8 - Soluționare probleme](../docs/08-troubleshooting.md).
 
 ---
 
-**Parcurgere completă:** [Lab 02 Docs](../docs/README.md) · **Înapoi la:** [Lab 02 README](../README.md) · [Acasă Workshop](../../../README.md)
+**Parcurgere completă:** [Documentația Lab 02](../docs/README.md) · **Înapoi la:** [README Lab 02](../README.md) · [Pagina workshop-ului](../../../README.md)
 
 ---
 

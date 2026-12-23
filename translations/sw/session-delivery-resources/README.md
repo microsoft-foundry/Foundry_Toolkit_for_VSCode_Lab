@@ -1,202 +1,202 @@
-# Jinsi ya kuwasilisha kikao hiki
+# Jinsi ya kuendesha kipindi hiki
 
-Asante kwa kuwasilisha kikao hiki!
+Asante kwa kuendesha kipindi hiki!
 
-Kabla ya kuwasilisha warsha, tafadhali:
+Kabla ya kuendesha warsha, tafadhali:
 
-1. Soma hati hii na rasilimali zote zilizo ndani yake kwa ukamilifu.
-2. Tazama kurekodi la kiwasilishaji cha kikao na ufuatiliaji wa warsha kuanzia mwanzo hadi mwisho.
-3. Pitia maabara zote mbili za vitendo kuanzia mwanzo hadi mwisho kwenye mashine yako mwenyewe **angalau mara moja** kabla ya tukio.
-4. Thibitisha mradi wako wa Microsoft Foundry, usambazaji wa modeli, na viwango.
-5. Wasiliana na msimamizi ikiwa kuna kitu kisichoeleweka.
+1. Soma hati hii na nyenzo zote zilizojumuishwa kwa ukamilifu.
+2. Tazama rekodi ya uendeshaji wa kipindi na mwongozo wa warsha kuanzia mwanzo hadi mwisho.
+3. Pitia maabara zote mbili za vitendo kuanzia mwanzo hadi mwisho kwenye kompyuta yako **angalau mara moja** kabla ya tukio.
+4. Thibitisha mradi wako wa Microsoft Foundry, uwekaji wa modeli na viwango vya matumizi.
+5. Wasiliana na msimamizi ikiwa kuna jambo lisiloeleweka.
 
 ---
 
 ## Muhtasari wa faili
 
-| Rasilimali                  | Kiungo                                                                             | Maelezo                                                                                   |
-|----------------------------|------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| Mfululizo wa slaidi za warsha   | [Workshop Deck](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                             | Slaidi za uwasilishaji wa warsha hii zikiwa na maelezo ya mtumiaji na video za maonyesho  |
-| Kurekodi uwasilishaji kikao  | _Itawekwa na msimamizi_                                                               | Kurekodi ya utangulizi wa warsha na ufuatiliaji wa slaidi                               |
-| Kurekodi warsha kuanzia hadi mwisho | _Itawekwa na msimamizi_                                                               | Kurekodi kuanzia mwanzo hadi mwisho ya maabara zote kutoka kwa mtazamo wa mshiriki       |
-| Nyaraka za warsha          | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)     | Hifadhi ya chanzo, maelezo ya maabara, moduli hatua kwa hatua                             |
-| Maabara 01 - wakala mmoja          | [Lab 01](../workshop/lab01-single-agent/README.md)                                   | Maabara ya vitendo: tengeneza, jaribu, na sambaza wakala *Explain Like I'm an Executive* aliyeandaliwa |
-| Maabara 02 - mtiririko wa wakala wengi | [Lab 02](../workshop/lab02-multi-agent/README.md)                                    | Maabara ya vitendo: tengeneza mtiririko wa wakala 4 wa *Resume to Job Fit Evaluator*     |
-| Demo 1: Wakala Mtendaji               | [Lab01 agent](../../../workshop/lab01-single-agent/agent)                                  | Demo ya Maabara 01: tafsiri jargon ya kiufundi kuwa muhtasari wa mtendaji                 |
-| Demo 2: Mtaalamu wa Kupima Kutosheleza Kazi kwa CV | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)         | Demo ya Maabara 02: mtiririko wa wakala 4 unaopima kufanana kwa CV na kazi na kutoa mapendekezo |
+| Nyenzo                      | Kiungo                                                                             | Maelezo                                                                                |
+|-------------------------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| Slaidi za warsha           | [Slaidi za Warsha](../../../session-delivery-resources/foundry-toolkit-deck.pptx)                                               | Slaidi za wasilisho la warsha hii zenye madokezo ya mwasilishaji na video za maonyesho zilizopachikwa        |
+| Rekodi ya uendeshaji wa kipindi    | _Itatolewa na msimamizi_                                               | Rekodi ya utangulizi wa warsha na mapitio ya slaidi                                              |
+| Rekodi ya warsha kuanzia mwanzo hadi mwisho | _Itatolewa na msimamizi_                                               | Rekodi ya maabara zote mbili kuanzia mwanzo hadi mwisho, kutoka kwa mtazamo wa mwanafunzi                              |
+| Nyaraka za warsha        | [Hifadhi ya msimbo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab) | Hifadhi ya msimbo, README za maabara, moduli za hatua kwa hatua                                       |
+| Maabara 01 - wakala mmoja         | [Maabara 01](../workshop/lab01-single-agent/README.md)                               | Maabara ya vitendo: jenga, jaribu na peleka *Eleza Kama Mimi ni Mkurugenzi* wakala unaopangishwa     |
+| Maabara 02 - mtiririko wa kazi wa mawakala wengi | [Maabara 02](../workshop/lab02-multi-agent/README.md)                                | Maabara ya vitendo: jenga *Kikadiria Ulinganifu wa Wasifu na Kazi* cha mawakala 4                     |
+| Onyesho la 1: Wakala wa Mkurugenzi             | [Wakala wa Lab01](../../../workshop/lab01-single-agent/agent)                                              | Onyesho la Maabara 01: tafsiri istilahi za kiufundi kuwa muhtasari wa kiutendaji                          |
+| Onyesho la 2: Kikadiria Ulinganifu wa Wasifu na Kazi | [PersonalCareerCopilot](../../../workshop/lab02-multi-agent/PersonalCareerCopilot)                     | Onyesho la Maabara 02: mtiririko wa kazi wa mawakala 4 unaopima ulinganifu wa wasifu na kazi na kutoa mapendekezo     |
 
-> **Kumbuka kwa wasifuzi:** Mfululizo wa slaidi na viungo vya video vitaongezwa mara kurekodi zitakapochapishwa. Hadi wakati huo, wasiliana na msimamizi (angalia [Mawasiliano](#mawasiliano)) kupata mali za hivi karibuni.
+> **Dokezo kwa wakufunzi:** Viungo vya slaidi na video vitaongezwa baada ya rekodi kuchapishwa. Hadi wakati huo, wasiliana na msimamizi (tazama [Anwani](#contacts)) kwa nyenzo za hivi punde.
 
 ---
 
-## Anza sasa
+## Anza
 
-Warsha hii inawafundisha waendelezaji jinsi ya kujenga, kujaribu, na kusambaza wakala wa AI kwenye **Huduma ya Wakala wa Microsoft Foundry** kama **Wakala Aliyeandaliwa** kwa taarifa zote kutoka VS Code, kwa kutumia upanuzi wa **Microsoft Foundry Toolkit**.
+Warsha hii huwafundisha wasanidi programu jinsi ya kujenga, kujaribu na kupeleka mawakala wa AI kwenye **Huduma ya Wakala ya Microsoft Foundry** kama **Mawakala Wanaopangishwa** kutoka VS Code pekee, kwa kutumia kiendelezi cha **Microsoft Foundry Toolkit** .
 
-Warsha imegawanywa katika sehemu kadhaa ikijumuisha slaidi, **maonyesho 2 ya moja kwa moja**, na **maabara 2 za vitendo**.
+Warsha imegawanywa katika sehemu kadhaa, zikiwemo slaidi, **maonyesho 2 ya moja kwa moja**, na **maabara 2 za vitendo**.
 
 ### Muda
 
 #### Uwasilishaji kamili (takriban saa 2)
 
-| Muda           | Maelezo                                                            |
-|----------------|-------------------------------------------------------------------|
-| 0:00 - 10:00   | Utangulizi: wakala aliyeandaliwa, Huduma ya Wakala wa Foundry, na zana |
-| 10:00 - 20:00  | Demo: Wakala Mtendaji kuanzia mwanzo hadi mwisho                   |
-| 20:00 - 60:00  | Maabara 01 - wakala mmoja (jenga, jaribu kwa ndani, sambaza, uwanja wa michezo) |
-| 60:00 - 110:00 | Maabara 02 - mtiririko wa wakala wengi (Mtaalamu wa Kupima Kutosheleza Kazi kwa CV) |
-| 110:00 - 120:00| Hitimisho, Maswali na Majibu, na rasilimali za kujifunza zaidi      |
+| Muda            | Maelezo                                                          |
+|-----------------|----------------------------------------------------------------------|
+| 0:00 - 10:00    | Utangulizi: mawakala wanaopangishwa, Huduma ya Wakala ya Foundry na toolkit         |
+| 10:00 - 20:00   | Onyesho: Wakala wa Mkurugenzi kuanzia mwanzo hadi mwisho                                     |
+| 20:00 - 60:00   | Maabara 01 - wakala mmoja (jenga, jaribu kwenye kompyuta yako, peleka, playground)     |
+| 60:00 - 110:00  | Maabara 02 - mtiririko wa kazi wa mawakala wengi (Kikadiria Ulinganifu wa Wasifu na Kazi)         |
+| 110:00 - 120:00 | Hitimisho, maswali na majibu, na nyenzo za kuendelea kujifunza                       |
 
 #### Uwasilishaji mfupi (takriban dakika 75)
 
-| Muda          | Maelezo                                                        |
-|---------------|----------------------------------------------------------------|
-| 0:00 - 10:00  | Utangulizi na muhtasari                                        |
-| 10:00 - 20:00 | Demo: Wakala Mtendaji                                          |
-| 20:00 - 70:00 | Maabara 01 tu (welekeza washiriki kwa Maabara 02 kama ya kujifunza peke yao) |
-| 70:00 - 75:00 | Hitimisho na Maswali na Majibu                                |
+| Muda          | Maelezo                                                  |
+|---------------|--------------------------------------------------------------|
+| 0:00 - 10:00  | Utangulizi na muhtasari                                           |
+| 10:00 - 20:00 | Onyesho: Wakala wa Mkurugenzi                                        |
+| 20:00 - 70:00 | Maabara 01 pekee (waelekeze washiriki kwenye Maabara 02 ili wajifunze kwa kasi yao wenyewe)        |
+| 70:00 - 75:00 | Hitimisho na maswali na majibu                                              |
 
 ### Maandalizi
 
-| Rasilimali                  | Kiungo                                                                                          | Maelezo                                             |
-|-----------------------------|-------------------------------------------------------------------------------------------------|-----------------------------------------------------|
-| Nyaraka za warsha          | [Repository](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)               | Nyaraka za warsha na chanzo                          |
-| Maelekezo ya Maabara 01    | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                  | Maabara ya vitendo: wakala mmoja aliyeandaliwa       |
-| Maelekezo ya Maabara 02    | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                    | Maabara ya vitendo: mtiririko wa wakala wengi       |
-| Orodha ya mahitaji          | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                  | Zana, akaunti, na ufikiaji wa Azure unahitajika      |
-| Mwongozo wa haraka wa wakala aliyeandaliwa (azd) | [Learn](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Mwongozo rasmi wa haraka wa kusambaza wakala aliyeandaliwa kwa kutumia `azd` |
-| Upatikanaji wa maeneo ya wakala aliyeandaliwa | [Learn](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Maeneo yanayounga mkono wakala aliyeandaliwa (mtazamo)  |
+| Nyenzo                       | Kiungo                                                                                          | Maelezo                                       |
+|--------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Nyaraka za warsha         | [Hifadhi ya msimbo](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab)             | Nyaraka za warsha na msimbo chanzo                 |
+| Maelekezo ya Maabara 01            | [lab01-single-agent](../workshop/lab01-single-agent/README.md)                                | Maabara ya vitendo: wakala mmoja anayopangishwa                 |
+| Maelekezo ya Maabara 02            | [lab02-multi-agent](../workshop/lab02-multi-agent/README.md)                                  | Maabara ya vitendo: mtiririko wa kazi wa mawakala wengi                |
+| Orodha hakiki ya mahitaji ya awali        | [00-prerequisites.md](../workshop/lab01-single-agent/docs/00-prerequisites.md)                | Zana, akaunti na ufikiaji wa Azure unaohitajika        |
+| Mwongozo wa haraka wa mawakala wanaopangishwa (azd) | [Jifunze](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) | Mwongozo rasmi wa haraka wa kupeleka wakala anayopangishwa kwa kutumia `azd` |
+| Upatikanaji wa maeneo kwa mawakala wanaopangishwa | [Jifunze](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) | Maeneo yanayotumika kwa mawakala wanaopangishwa (hakiki)     |
 
-### Mahitaji kwa msifuzi
+### Mahitaji ya awali kwa mkufunzi
 
-Kabla hujaanza kuwasilisha, hakikisha una:
+Kabla ya kuendesha kipindi, hakikisha una:
 
-- **Uanachama wa Azure** una idhini ya kuunda rasilimali (Mmiliki au Mchangiaji katika kundi la rasilimali).
-- Ufikiaji wa **mradi wa Microsoft Foundry** katika [eneo linalounga mkono wakala aliyeandaliwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-- Kiwango cha **gpt-4.1** (au **gpt-4.1-mini**) katika mradi wako wa Foundry.
-- Zana zifuatazo zimewekwa:
+- Usajili wa **Azure** wenye ruhusa ya kuunda rasilimali (Jukumu la Mmiliki au Mchangiaji kwenye kikundi cha rasilimali).
+- Ufikiaji wa mradi wa **Microsoft Foundry** katika [eneo linalotumia mawakala wanaopangishwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+- Kiwango cha matumizi cha **gpt-4.1** (au **gpt-4.1-mini**) katika mradi wako wa Foundry.
+- Zana zifuatazo zikiwa zimesakinishwa:
   - [Visual Studio Code](https://code.visualstudio.com/)
-  - [Upanuzi wa Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+  - [Kiendelezi cha Microsoft Foundry Toolkit](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
   - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli)
   - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
-  - [Docker Desktop](https://www.docker.com/) (Hiari)
-  - Python 3.10 au zaidi
+  - [Docker Desktop](https://www.docker.com/) (Si lazima)
+  - Python 3.12 au toleo jipya zaidi
 
-Endesha [Mwongozo wa haraka wa wakala aliyeandaliwa kwa `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) angalau mara moja kabla ya uwasilishaji ili uwe na mradi wa Foundry unaojulikana kuwa mzuri, usambazaji wa modeli, na Azure Container Registry ya kurejelea ikiwa mshiriki atakumbwa na shida.
+Tekeleza [mwongozo wa haraka wa mawakala wanaopangishwa kwa kutumia `azd`](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd) angalau mara moja kabla ya kipindi, ili uwe na mradi wa Foundry, uwekaji wa modeli na Azure Container Registry vilivyothibitishwa ambavyo unaweza kurejelea ikiwa mwanafunzi atakwama.
 
 ---
 
-## Ufuatiliaji wa slaidi
+## Mapitio ya slaidi
 
-Mfululizo unafuata mtiririko ule ule wa maabara. Vidokezo vya kusema kwa kila sehemu:
+Slaidi zinafuata mtiririko sawa na maabara. Hoja zinazopendekezwa za kuzungumzia katika kila sehemu:
 
-| Sehemu                      | Ujumbe mkuu                                                                                             |
-|----------------------------|-------------------------------------------------------------------------------------------------------|
-| Kichwa na ajenda           | Elezea warsha kama *VS Code hadi Foundry* bila kubadilisha dirisha lolote.                             |
-| Kwa nini wakala aliyeandaliwa? | Muda wa utekelezaji ulioendeshwa, usambazaji unaotegemea ACR, API ya `/responses` inayolingana na OpenAI, inayolenga miradi ya Foundry.  |
-| Mchoro wa usanifu          | Pitia [usanifu wa README](../README.md#architecture): anga, Mchunguzi, ACR, Huduma ya Wakala.          |
-| Muundo wa wakala aliyeandaliwa | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - kila faili inafanya nini.                    |
-| Demo ya moja kwa moja: Wakala Mtendaji | Badilisha hadi VS Code na endesha demo ya [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) kuanzia mwanzo hadi mwisho (angalia [Demo 1](#demo-1-wakala-mtendaji)). |
-| Demo ya moja kwa moja: Mtaalamu wa Kupima Kutosheleza Kazi kwa CV | Badilisha hadi VS Code na endesha demo ya wakala 4 [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) (angalia [Demo 2](#demo-2-mtaalamu-wa-kupima-kutosheleza-kazi-kwa-cv)). |
-| Muhtasari wa Maabara 01     | Mpelekee kwa washiriki. Waelekeze kwenye [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
-| Mifumo ya wakala wengi     | Msimamizi mmoja mmoja dhidi ya sambamba dhidi ya kuhamishiana - onyesha kabla ya kuanza Maabara 02.       |
-| Muhtasari wa Maabara 02     | Mpelekee kwa washiriki. Waelekeze kwenye [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
-| Hitimisho na rasilimali     | Viungo vya kujifunza zaidi kutoka sehemu ya [Rasilimali za ziada](#rasilimali-za-ziada).                |
+| Sehemu                     | Ujumbe muhimu                                                                                                  |
+|-----------------------------|--------------------------------------------------------------------------------------------------------------|
+| Kichwa na ajenda            | Wasilisha warsha kama mchakato wa *VS Code hadi Foundry* bila kuhitaji kubadilisha tovuti.                                |
+| Kwa nini mawakala wanaopangishwa?          | Mazingira ya uendeshaji yanayosimamiwa, upelekaji unaotegemea ACR, API inayooana na OpenAI, `/responses` iliyowekewa mipaka ya miradi ya Foundry.        |
+| Mchoro wa usanifu        | Pitia [usanifu wa README](../README.md#architecture): scaffold, Inspector, ACR, Agent Service.   |
+| Muundo wa ndani wa wakala anayopangishwa   | `agent.yaml`, `Dockerfile`, `main.py`, `requirements.txt` - kazi ya kila faili.                              |
+| Onyesho la moja kwa moja: Wakala wa Mkurugenzi  | Badili hadi VS Code na uendeshe [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) onyesho kuanzia mwanzo hadi mwisho (tazama [Onyesho la 1](#demo-1-executive-agent)). |
+| Onyesho la moja kwa moja: Kikadiria Ulinganifu wa Wasifu na Kazi | Badili hadi VS Code na uendeshe [`PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) onyesho la mawakala 4 (tazama [Onyesho la 2](#demo-2-resume-to-job-fit-evaluator)). |
+| Muhtasari wa Maabara 01                | Waachie wanafunzi waendelee. Waelekeze kwenye [`workshop/lab01-single-agent/README.md`](../workshop/lab01-single-agent/README.md). |
+| Miundo ya mawakala wengi        | Mfululizo dhidi ya wakati mmoja dhidi ya kukabidhi - utangulizi kabla ya kuanza Maabara 02.                                           |
+| Muhtasari wa Maabara 02                | Waachie wanafunzi waendelee. Waelekeze kwenye [`workshop/lab02-multi-agent/README.md`](../workshop/lab02-multi-agent/README.md). |
+| Hitimisho na nyenzo       | Viungo vya kuendelea kujifunza kutoka sehemu ya [Nyenzo za ziada](#additional-resources) .                      |
 
 ---
 
 ## Maonyesho
 
-Maonyesho mawili ya moja kwa moja yamejumuishwa katika uwasilishaji. Toa dakika 10 kwa kila moja.
+Uwasilishaji unajumuisha maonyesho mawili ya moja kwa moja. Tenga dakika 10 kwa kila moja.
 
-| Demo | Maabara | Faili | Kile cha kuonyesha |
-|------|---------|--------|-------------------|
-| Wakala Mtendaji | Maabara 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Wakala mmoja aliyeandaliwa; tafsiri jargon ya kiufundi kuwa muhtasari wa mtendaji |
-| Mtaalamu wa Kupima Kutosheleza Kazi kwa CV | Maabara 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Mtiririko wa wakala 4; pita alama za kufanana kwa CV na kazi na tengeneza mapendekezo |
+| Onyesho | Maabara | Faili | Cha kuonyesha |
+|------|-----|-------|--------------|
+| Wakala wa Mkurugenzi | Maabara 01 | [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent) | Wakala mmoja anayopangishwa; tafsiri istilahi za kiufundi kuwa muhtasari wa kiutendaji |
+| Kikadiria Ulinganifu wa Wasifu na Kazi | Maabara 02 | [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot) | Uratibu wa mawakala 4; pima ulinganifu wa wasifu na kazi na utoe pendekezo |
 
-### Demo 1: Wakala Mtendaji
+### Onyesho la 1: Wakala wa Mkurugenzi
 
-Wakala wa pekee katika [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Tumia huu kama demo ya dakika 10 kabla ya Maabara 01.
+Wakala wa kujitegemea katika [`workshop/lab01-single-agent/agent/`](../../../workshop/lab01-single-agent/agent). Tumia hili kama onyesho la dakika 10 kabla ya Maabara 01.
 
-1. Fungua [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) na pitia ufafanuzi wa wakala (kauli ya mfumo, modeli, fremu).
-2. Bonyeza `F5` kuzindua **Mchunguzi wa Wakala** kwa ndani.
-3. Bandika mfano wa kauli kutoka [README](../README.md#see-it-in-action) na onyesha jibu la muhtasari wa mtendaji.
-4. Onyesha [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) na [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) kuelezea vitu vya usambazaji.
-5. Onyesha mtiririko wa usambazaji (ujenzi wa Docker, kusukuma ACR, kuunda wakala aliyeandaliwa) bila kusubiri kumalizika.
+1. Fungua [`workshop/lab01-single-agent/agent/main.py`](../../../workshop/lab01-single-agent/agent/main.py) na upitie ufafanuzi wa wakala (kidokezo cha mfumo, modeli, mfumo wa uundaji).
+2. Bonyeza `F5` ili uanzishe **Agent Inspector** kwenye kompyuta yako.
+3. Bandika kidokezo cha mfano kutoka kwenye [README](../README.md#see-it-in-action) na uonyeshe jibu la muhtasari wa kiutendaji.
+4. Onyesha [`workshop/lab01-single-agent/agent/agent.yaml`](../../../workshop/lab01-single-agent/agent/agent.yaml) na [`workshop/lab01-single-agent/agent/Dockerfile`](../../../workshop/lab01-single-agent/agent/Dockerfile) ili kueleza vizalia vya upelekaji.
+5. Onyesha mtiririko wa upelekaji (ujenzi wa Docker, kusukuma hadi ACR, kuunda wakala anayopangishwa) bila kusubiri ukamilike.
 
-### Demo 2: Mtaalamu wa Kupima Kutosheleza Kazi kwa CV
+### Onyesho la 2: Kikadiria Ulinganifu wa Wasifu na Kazi
 
-Mtiririko wa wakala 4 katika [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Tumia huu kama demo ya dakika 10 kabla ya Maabara 02.
+Mtiririko wa kazi wa mawakala 4 katika [`workshop/lab02-multi-agent/PersonalCareerCopilot/`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot). Tumia hili kama onyesho la dakika 10 kabla ya Maabara 02.
 
-1. Fungua [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) na onyesha jinsi wakala wanne wanavyounganishwa kwa mtiririko mfululizo.
-2. Bonyeza `F5` kuzindua **Mchunguzi wa Wakala** kwa mtiririko wa wakala wengi.
-3. Bandika maelezo mafupi ya kazi na CV ya mfano katika mazungumzo ya Mchunguzi.
-4. Pitia mfereji wa wakala wanne: mchapishaji wa CV, mtoa mahitaji ya kazi, mchanua alama za kufanana, na mwandishi wa mapendekezo.
-5. Eleza jinsi matokeo ya kila wakala mdogo yanavyokuwa muktadha wa wakala unaofuata, ukionyesha mfumo wa kuhamishiana.
-6. Onyesha [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) kulinganisha na sawa na wakala mmoja kutoka Demo 1.
+1. Fungua [`PersonalCareerCopilot/main.py`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) na uonyeshe jinsi mawakala hao wanne walivyounganishwa katika uratibu wa mfululizo.
+2. Bonyeza `F5` ili uanzishe **Agent Inspector** kwa mtiririko wa kazi wa mawakala wengi.
+3. Bandika maelezo mafupi ya kazi na wasifu wa mfano kwenye gumzo la Inspector.
+4. Pitia mchakato wa mawakala wanne: kichanganuzi cha wasifu, kichota mahitaji ya kazi, kipima ulinganifu na mwandishi wa mapendekezo.
+5. Onyesha jinsi matokeo ya kila wakala mdogo yanavyokuwa muktadha wa wakala anayefuata, ukisisitiza muundo wa kukabidhiana.
+6. Onyesha [`PersonalCareerCopilot/agent.yaml`](../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ili kulinganisha na toleo la wakala mmoja kutoka Onyesho la 1.
 
 ---
 
 ## Vidokezo vya uwasilishaji
 
-- **Weka matarajio mapema.** Wakala aliyeandaliwa wako katika mtazamo - taja vizingiti vya eneo na kiwango mapema ili washiriki wasishtuke katikati ya maabara.
-- **Endesha awali kazi za mahitaji.** Maabara zote zimetuma kazi ya `Validate prerequisites` katika VS Code - wafanyie washiriki kabla ya kuandika msimbo wowote.
-- **Hifadhi Mchunguzi wa Wakala uwe wazi.** Nyakati nyingi za "aha" hutokea wakati washiriki wanaona taa za mzunguko wa `/responses` kwa ndani zikizima na kuwaka.
-- **Kuwa na mradi wa akiba.** Ikiwa mradi wa mshiriki wa Foundry unakumbwa na ukomo wa kiwango, shiriki mradi uliotayarishwa kabla kwa hatua ya usambazaji badala ya kuzuia chumba.
-- **Panga washiriki kwa wawili.** Maabara 02 (wakala wengi) ni rahisi zaidi kwa maana wakati washiriki wanaweza kuzungumza kuhusu mtiririko huo kwa mshirika.
-- **Tumia moduli za nyaraka kama vitu vya kupumzika.** Kila folda ya `docs/` ya maabara imegawanywa katika moduli 8 zilizo na nambari - tumia hizo kama sehemu za kupumzika za asili.
-- **Pakua awali picha ya msingi ya Docker** kwenye mashine za maabara za pamoja ili kuepuka vizingiti vya kiwango cha rejista.
+- **Weka matarajio mapema.** Mawakala wanaopangishwa wako katika hakiki - eleza mapema vizuizi vya maeneo na viwango vya matumizi ili washiriki wasishangazwe katikati ya maabara.
+- **Tekeleza kwanza kazi ya mahitaji ya awali.** Maabara zote mbili zinajumuisha kazi ya `Validate prerequisites` VS Code - waombe washiriki waitekeleze kabla ya kuandika msimbo wowote.
+- **Weka Agent Inspector ionekane.** Nyakati nyingi za "aha" hutokea wanafunzi wanapoona `/responses` mzunguko wa ombi na jibu ukifanya kazi.
+- **Kuwa na mradi mbadala.** Ikiwa mradi wa Foundry wa mwanafunzi utakumbana na kikomo cha kiwango cha matumizi, shiriki mradi uliotayarishwa mapema kwa hatua ya upelekaji badala ya kusimamisha washiriki wote.
+- **Wapangie washiriki wawili wawili.** Maabara 02 (ya mawakala wengi) ni rahisi zaidi kwa kiasi kikubwa wanafunzi wanapoweza kujadili uratibu na mwenza.
+- **Tumia moduli za nyaraka kama vituo vya ukaguzi.** Folda ya kila maabara ya `docs/` imegawanywa katika moduli zilizopewa nambari - zitumie kama vituo vya kawaida vya kusitisha kwa muda.
+- **Pakua mapema picha ya msingi ya Docker** kwenye kompyuta za maabara zinazotumiwa na wote ili kuepuka vikomo vya kasi vya registry.
 
 ---
 
-## Kutatua matatizo wakati wa uwasilishaji
+## Utatuzi wa matatizo wakati wa uwasilishaji
 
-| Dalili                                    | Kitu cha kujaribu kwanza                                                                |
-|------------------------------------------|------------------------------------------------------------------------------------------|
-| Mchunguzi wa Wakala hawezi kuunganishwa | Thibitisha bandari `8088` iko huru na kazi ya `Run Lab01 HTTP Server` / `Run Lab02 HTTP Server` inafanya kazi.   |
-| Kirekebishaji cha dosari hakiungi         | Angalia bandari `5679` ipo huru; anzisha upya VS Code ikiwa `debugpy` tayari imeshikilia. |
-| `azd up` inashindwa na kosa la uthibitisho | Endesha `az login` na `azd auth login`, hakikisha mpangilio sahihi wa mtoa leseni umechaguliwa. |
-| Usambazaji umepigwa hatua kwenye ACR push | Angalia Docker Desktop inaanzishwa na mtumiaji ana ruhusa ya `AcrPush` kwenye rejista.      |
-| Modeli inarudisha 404 / usambazaji haupo  | Jina la usambazaji wa modeli kwenye `agent.yaml` lazima lingane na usambazaji wa mradi wa Foundry. |
-| Wakala mwenye mwenyeji amekwama katika `Provisioning`         | Hakikisha eneo la mradi [linaunga mkono wakala wenye mwenyeji](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) na kwamba kuna kiasi kinachopatikana. |
-| Playground inarudisha 401                       | Jaribu tena kuidhinishwa upya upanuzi wa Foundry kutoka kwenye upau wa shughuli wa VS Code.                                     |
+| Dalili                                      | Jambo la kwanza la kujaribu                                                                                       |
+|----------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| Agent Inspector haiwezi kuunganisha               | Thibitisha kuwa port `8088` haijatumika na kwamba `Run Agent HTTP Server` kazi inaendelea.               |
+| Kitatuzi kinashindwa kuunganishwa                     | Hakikisha port `5679` haijatumika; anzisha upya VS Code ikiwa `debugpy` tayari imefungwa na mchakato mwingine.                           |
+| `azd up` inashindwa kwa hitilafu ya uthibitishaji               | Tekeleza `az login` na `azd auth login`, hakikisha tenant sahihi imechaguliwa.                              |
+| Upelekaji unakwama wakati wa kusukuma hadi ACR                 | Hakikisha Docker Desktop inaendeshwa na mtumiaji ana `AcrPush` kwenye registry.                              |
+| Modeli inarejesha 404 / deployment-not-found     | Jina la uwekaji wa modeli katika `agent.yaml` lazima lilingane na uwekaji katika mradi wa Foundry.              |
+| Wakala anayopangishwa amekwama katika `Provisioning`         | Thibitisha kuwa eneo la mradi [linatumia mawakala wanaopangishwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability) na kwamba kiwango cha matumizi kinapatikana. |
+| Playground inarejesha 401                       | Thibitisha tena utambulisho kwenye kiendelezi cha Foundry kutoka kwenye upau wa shughuli wa VS Code.                                     |
 
-Kwa mwongozo wa kina, kila maabara inaleta faili yake ya `08-troubleshooting.md` - ungana waalimu huko:
+Kwa mwongozo wa kina zaidi, kila maabara ina hati yake ya `08-troubleshooting.md` - waelekeze wanafunzi huko:
 
 - Maabara 01: [`workshop/lab01-single-agent/docs/08-troubleshooting.md`](../workshop/lab01-single-agent/docs/08-troubleshooting.md)
 - Maabara 02: [`workshop/lab02-multi-agent/docs/08-troubleshooting.md`](../workshop/lab02-multi-agent/docs/08-troubleshooting.md)
 
 ---
 
-## Kubinafsisha kikao hiki
+## Kubinafsisha kipindi hiki
 
-Unakaribishwa kubadilisha warsha kwa hadhira yako. Tofauti za kawaida:
+Unaweza kurekebisha warsha hii kulingana na hadhira yako. Mabadiliko ya kawaida:
 
-- **Hadhira ya backend:** tumia muda zaidi kwenye `agent.yaml`, Docker, na ACR; punguza maonyesho ya playground.
-- **Hadhira ya waendelezaji raia:** baki katika UI ya upanuzi wa Foundry kwa ajili ya scaffolding; punguza hatua za CLI.
-- **Muda wa dakika 60 mfululizo moja:** toa utangulizi, onyesho, na Maabara 01 tu.
-- **Umbizo la warsha tu (bila slaidi): fungua README zote za maabara na zitumie kama maandishi ya msingi.
+- **Hadhira za mifumo ya nyuma:** tenga muda zaidi kwa `agent.yaml`, Docker na ACR; punguza onyesho la playground.
+- **Hadhira za wasanidi raia:** baki kwenye kiolesura cha kiendelezi cha Foundry kwa ajili ya scaffold; punguza hatua za CLI.
+- **Kipindi cha dakika 60 chenye mada moja:** toa utangulizi, onyesho na Maabara 01 pekee.
+- **Warsha pekee (hakuna slaidi) muundo:** fungua README zote mbili za maabara na uzitumie kama mwongozo mkuu.
 
-Ikiwa utaongeza maabara, tafadhali changia mabadiliko kupitia PR ili mafunzi wengine waweze kufaidika.
+Ukiboresha maabara, tafadhali changia mabadiliko hayo kupitia PR ili wakufunzi wengine wanufaike.
 
 ---
 
-## Rasilimali za ziada
+## Nyenzo za ziada
 
 - [Nyaraka za Microsoft Foundry](https://learn.microsoft.com/azure/ai-foundry/)
-- [Muhtasari wa wakala wenye mwenyeji](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Anza haraka: sambaza wakala wako wa kwanza mwenye mwenyeji (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
-- [Sambaza wakala mwenye mwenyeji (jinsi ya)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
-- [Mfumo wa Wakala wa Microsoft](https://github.com/microsoft/agents)
-- [Seti ya Vifaa ya Microsoft Foundry kwa VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
+- [Muhtasari wa mawakala wanaopangishwa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Mwongozo wa kuanza haraka: sambaza wakala wako wa kwanza anayepangishwa (`azd`)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent?pivots=azd)
+- [Sambaza wakala anayepangishwa (mwongozo wa jinsi ya kufanya)](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/)
+- [Microsoft Foundry Toolkit for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
 
 ---
 
 ## Mawasiliano
 
-Ikiwa una maswali kuhusu utoaji wa kikao hiki, tafadhali fungua suala kwenye [ghala la warsha](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) na ihmadhubuti.
+Ikiwa una maswali kuhusu kuendesha kipindi hiki, tafadhali fungua suala kwenye [hazina ya warsha](https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab/issues) na umtaje msimamizi.
 
-| Jukumu              | Jina           | GitHub                                                  |
+| Jukumu                | Jina           | GitHub                                                  |
 |---------------------|----------------|---------------------------------------------------------|
 | Msimamizi / mawasiliano| Shivam Goyal   | [@ShivamGoyal03](https://github.com/ShivamGoyal03)      |
 

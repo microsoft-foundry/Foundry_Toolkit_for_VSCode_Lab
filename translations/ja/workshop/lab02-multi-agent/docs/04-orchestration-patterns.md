@@ -1,39 +1,39 @@
-# モジュール 4 - オーケストレーションパターン
+# モジュール4 - オーケストレーションパターン
 
 ⏱️ 約10分
 
-このモジュールでは、Resume Job Fit Evaluatorで使用されているオーケストレーションパターンを探り、ワークフローグラフの読み取り、修正、拡張方法を学びます。これらのパターンを理解することは、データフローの問題をデバッグしたり、自身の[multi-agent workflows](https://learn.microsoft.com/agent-framework/workflows/)を構築したりする上で不可欠です。
+このモジュールでは、Resume Job Fit Evaluatorで使用されているオーケストレーションパターンを確認し、ワークフローグラフの読み方、変更方法、拡張方法を学びます。これらのパターンを理解することは、データフローの問題をデバッグし、独自の [マルチエージェントワークフローを構築するうえで不可欠です](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
-## パターン1: シーケンシャルチェーン
+## パターン1：逐次チェーン
 
-ワークフローの基本的なパターンは <strong>シーケンシャルチェーン</strong> であり、各エージェントの出力が直接次のエージェントに渡されます。
+このワークフローの基本パターンは <strong>逐次チェーン</strong> です。各エージェントの出力が次のエージェントに直接渡されます。
 
 ```mermaid
 flowchart LR
-    RP[履歴書パーサー] --> JD[JDエージェント]
-    JD --> MA[マッチングエージェント]
-    MA --> GA[ギャップ分析ツール]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-コードでは、それぞれの `add_edge()` 呼び出しがチェーンの一歩を作成しています：
+コードでは、それぞれの `add_edge()` 呼び出しがチェーンの1つのステップを作成します。
 
 ```python
-.add_edge(resume_executor, jd_executor)       # ResumeParser 出力 → JD Agent
-.add_edge(jd_executor, matching_executor)     # JD Agent 出力 → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # MatchingAgent 出力 → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **なぜシーケンシャルで、ファンアウト/ファンインでないのか？** `WorkflowBuilder` は入力エッジに対して **ORセマンティクス** を使用しています：下流の実行者は<strong>いずれかの</strong>前任者が完了するとすぐに起動します。もし `matching_executor` に二つの入力エッジ（`resume_executor` と `jd_executor`の両方）があった場合、ResumeParserの完了時とJD Agentの完了時に2回トリガーされ、GapAnalyzerも2回実行されて出力が2回表示されてしまいます。シーケンシャルパイプラインはこれを完全に回避します。
+> **逐次処理を選ぶ理由：fan-outではなく/fan-in?** `WorkflowBuilder` では **ORセマンティクス** を使用するためです。下流の実行器は、 <strong>いずれかの</strong> 先行ノードが完了するとすぐに起動します。もし `matching_executor` に2つの入力エッジが (両方から `resume_executor` と `jd_executor`)存在すると、ResumeParserの完了時とJD Agentの完了時にそれぞれ起動し、GapAnalyzerも2回実行されて出力が2回表示されます。逐次パイプラインなら、これを完全に回避できます。
 
-## パターン2: コンテンツリレー
+## パターン2：コンテンツの引き継ぎ
 
-`context_mode="last_agent"` は各実行者が<strong>直接の前任者の出力のみ</strong>を見ることを意味するので、シーケンシャルチェーンのエージェントは下流のエージェントが必要とするデータを明示的に渡す必要があります。
+なぜなら `context_mode="last_agent"` では、各実行器が参照できるのはその <strong>直前のノードの出力だけ</strong>, だからです。逐次チェーン内のエージェントは、下流のエージェントが必要とするデータを明示的に引き継がなければなりません。
 
-このワークフローでは：
-- **ResumeParser** はJDをそのまま`[JOB DESCRIPTION PASS-THROUGH]`にコピーします（JD Agentが見つけられるように）。
-- **JD Agent** は`[PARSED RESUME]`をそのまま`[PARSED RESUME PASS-THROUGH]`にコピーします（MatchingAgentが両方のプロファイルを比較できるように）。
+このワークフローでは、次のようにしています。
+- **ResumeParser** JDをそのまま `[JOB DESCRIPTION PASS-THROUGH]` (にコピーし、JD Agentが見つけられるようにします).
+- **JD Agent** は `[PARSED RESUME]` をそのまま `[PARSED RESUME PASS-THROUGH]` (にコピーし、MatchingAgentが両方のプロフィールを比較できるようにします).
 
 ```
 ResumeParser output
@@ -45,89 +45,89 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-各リレー部分は<strong>厳密に原文のまま</strong>コピーしなければなりません。要約や言い換えをすると、それに依存する下流のエージェントが動作しなくなります。
+引き継ぎ部分はそれぞれ <strong>一字一句そのまま</strong> コピーする必要があります。要約や言い換えをすると、それに依存する下流エージェントが正しく動作しなくなります。
 
 ---
 
-## 完全なグラフ
+## グラフ全体
 
-シーケンシャルチェーンとコンテンツリレーパターンを組み合わせると、全体のワークフローができます：
+逐次チェーンとコンテンツの引き継ぎのパターンを組み合わせると、次の完全なワークフローになります。
 
 ```mermaid
 flowchart LR
-    U[ユーザー入力] --> RP[履歴書パーサー]
-    RP --> JD[職務記述書エージェント]
-    JD --> MA[マッチングエージェント]
-    MA --> GA[ギャップ解析＋MCP]
-    GA --> O[最終出力]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-エージェントインスペクターはローカルでエージェントが実行中の時に、この同じグラフ構造を表示します。スクリーンショットは[モジュール5 - ローカルでテスト](05-test-locally.md)を参照してください。
+エージェントをローカルで実行すると、Agent Inspectorにも同じグラフ構造が表示されます。 [モジュール5 - ローカルでのテスト](05-test-locally.md) スクリーンショットを参照してください。
 
 ---
 
-## WorkflowBuilderコードの読み方
+## WorkflowBuilderコードを読む
 
-完全な `create_workflow()` 関数は [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) にあります。3つの `add_edge()` 呼び出しがシーケンシャルパイプラインを作成します：
+ワークフローグラフは、 `main()` 関数内の [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)3つの `add_edge()` 呼び出しによって逐次パイプラインが構築されます。
 
 | # | エッジ | 効果 |
-|---|----------|-------------------------------|
-| 1 | `resume_executor → jd_executor` | JD Agentは`[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]`を受け取ります |
-| 2 | `jd_executor → matching_executor` | MatchingAgentは`[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]`を受け取ります |
-| 3 | `matching_executor → gap_executor` | GapAnalyzerはフィットレポートとギャップリストを受け取ります |
+|---|------|--------|
+| 1 | `resume_executor → jd_executor` | JD Agentが受け取る `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgentが受け取る `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzerが適合レポートとギャップ一覧を受け取る |
 
 ---
 
-## グラフの修正
+## グラフの変更
 
 ### 新しいエージェントの追加
 
-5番目のエージェント（例えばGapAnalyzerの後の **InterviewPrepAgent**）を追加するには：
+5つ目のエージェント、 (たとえば **InterviewPrepAgent** をGapAnalyzerの後に追加するには):
 
-1. `INTERVIEW_PREP_INSTRUCTIONS` 定数を定義する。
-2. `Agent` と `AgentExecutor` オブジェクトを作成する（既存の4つと同じパターンで）。
-3. `WorkflowBuilder`に `.add_edge(gap_executor, interview_exec)` を追加する。
-4. `output_executors=[interview_exec]` を更新する。
+1. 次の `INTERVIEW_PREP_INSTRUCTIONS` 定数を定義します。
+2. 次の `Agent` + `AgentExecutor` オブジェクトを作成します (既存の4つと同じパターンで).
+3. 次を追加します `.add_edge(gap_executor, interview_exec)` に `WorkflowBuilder`.
+4. 次を更新します `output_executors=[interview_exec]`.
 
-> **重要：** `start_executor` は生のユーザー入力を受け取る唯一のエージェントです。他のすべてのエージェントは上流のエッジの出力を受け取ります。
+> **重要:** `start_executor` ユーザーからの生の入力を受け取るのはこれだけです。他のすべてのエージェントは、上流エッジから出力を受け取ります。
 
 ---
 
 ## よくあるグラフの間違い
 
 | 間違い | 症状 | 修正方法 |
-|---------|---------|---------|
-| `output_executors` へのエッジがない | エージェントは動くが出力が空 | `start_executor`から`output_executors`内のすべてのエージェントにパスがあることを確認する |
-| 循環依存 | 無限ループまたはタイムアウト | どのエージェントも上流のエージェントに戻らないことを確認する |
-| 入力エッジなしの`output_executors`内エージェント | 出力が空 | 少なくとも一つ`add_edge(source, that_agent)`を追加する |
-| ファンインなしで複数の `output_executors` | 出力が一つのエージェントの応答のみ | 集約する単一の出力エージェントを使うか複数出力を受け入れる |
-| `start_executor` がない | ビルド時に`ValueError` | `WorkflowBuilder()`で必ず`start_executor`を指定する |
+|---------|---------|-----|
+| へのエッジがない `output_executors` | エージェントは実行されるが、出力が空 | から `start_executor` の各エージェントに至る経路があることを確認する `output_executors` |
+| 循環依存 | 無限ループまたはタイムアウト | エージェントが上流のエージェントにフィードバックしていないことを確認する |
+| 内のエージェント `output_executors` に入力エッジがない | 出力が空 | 少なくとも1つの `add_edge(source, that_agent)` |
+| 複数の `output_executors` fan-inなし | 出力に1つのエージェントの応答しか含まれない | 集約する出力エージェントを1つ使うか、複数の出力を受け入れる |
+| 指定漏れの `start_executor` | `ValueError` ビルド時に | 必ず指定する `start_executor` に `WorkflowBuilder()` |
 
 ---
 
 ## グラフのデバッグ
 
-### エージェントインスペクターの使用
+### Agent Inspectorを使う
 
-1. F5でエージェントをローカルで起動する。
-2. エージェントインスペクターを開く（`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**）。
-3. テストメッセージを送る。
-4. インスペクターの応答パネルで<strong>ストリーミング出力</strong>を探す - 各エージェントの貢献が順番に表示される。
+1. F5キーでエージェントをローカル起動します。
+2. Agent Inspectorを開きます (`Ctrl+Shift+P` → **Foundry Toolkit: Agent Inspectorを開く**).
+3. テストメッセージを送信します。
+4. Inspectorの応答パネルで、 <strong>ストリーミング出力</strong> を確認します。各エージェントの出力が順番に表示されます。
 
 
-### ロギングの使用
+### ログを使う
 
-`main.py`にロギングを追加してデータフローを追跡する：
+データフローを追跡するために、 `main.py` にログを追加します。
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# main() 内で、ワークフローの作成後：
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-サーバーログはエージェントの実行順序とMCPツールの呼び出しを表示します：
+サーバーログには、エージェントの実行順序とMCPツールの呼び出しが表示されます。
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -144,15 +144,15 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ### チェックポイント
 
-- [ ] ワークフロー内の2つのオーケストレーションパターン（シーケンシャルチェーンとコンテンツリレー）を識別できる
-- [ ] `context_mode="last_agent"`がエージェント間で明示的なデータリレーを必要とする理由を理解している
-- [ ] `WorkflowBuilder`コードを読み取り、それぞれの`add_edge()`呼び出しを視覚的なグラフに対応させられる
-- [ ] パイプラインの最後に新しいエージェントを追加する方法を知っている
-- [ ] よくあるグラフの間違いとその症状を識別できる
+- [ ] ワークフローにおける2つのオーケストレーションパターン、つまり逐次チェーンとコンテンツの引き継ぎを特定できる
+- [ ] なぜ `context_mode="last_agent"` エージェント間で明示的なデータの引き継ぎが必要なのかを理解している
+- [ ] の `WorkflowBuilder` コードを読み、各 `add_edge()` 呼び出しをビジュアルグラフに対応付けられる
+- [ ] パイプラインの末尾に新しいエージェントを追加する方法を理解している
+- [ ] よくあるグラフの間違いとその症状を特定できる
 
 ---
 
-**前へ：** [03 - エージェントと環境の設定](03-configure-agents.md) · **次へ：** [05 - ローカルでテスト →](05-test-locally.md)
+**前へ:** [03 - エージェントと環境の設定](03-configure-agents.md) · **次へ:** [05 - ローカルでのテスト →](05-test-locally.md)
 
 ---
 

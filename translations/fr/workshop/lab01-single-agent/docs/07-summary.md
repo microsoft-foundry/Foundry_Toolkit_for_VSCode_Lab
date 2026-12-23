@@ -1,112 +1,112 @@
-# Module 7 - Résumé & Prochaines étapes
+# Module 7 - Récapitulatif et prochaines étapes
 
 ⏱️ ~5 min
 
-**Félicitations !** Vous avez créé, testé et (si sur le Chemin A) déployé un agent IA hébergé utilisant Microsoft Foundry et le Foundry Toolkit pour VS Code.
+**Félicitations!** Vous avez créé, testé et (si vous avez suivi le parcours A) déployé un agent IA hébergé à l’aide de Microsoft Foundry et de Foundry Toolkit pour VS Code.
 
 ---
 
-## Ce que vous avez construit
+## Ce que vous avez créé
 
-Un agent **"Expliquez-le comme si j'étais un cadre dirigeant"** qui :
-- Reçoit des rapports d'incidents techniques ou des mises à jour opérationnelles via HTTP (`POST /responses`)
-- Les traduit en résumés exécutifs en langage clair
-- Suit un format de sortie structuré (Ce qui s'est passé / Impact commercial / Prochaine étape)
-- Refuse les demandes hors sujet et les tentatives d'injection de prompt
+Un **"Explique-moi comme si j’étais un cadre dirigeant"** agent qui :
+- Reçoit des rapports d’incidents techniques ou des mises à jour opérationnelles via HTTP (`POST /responses`)
+- Les traduit en résumés destinés aux cadres dirigeants, dans un langage clair
+- Suit un format de sortie structuré (Ce qui s’est passé / Impact sur l’activité / Prochaine étape)
+- Refuse les demandes hors sujet et les tentatives d’injection de prompt
 - Fonctionne comme un agent hébergé conteneurisé dans Microsoft Foundry Agent Service
 
 ---
 
 ## Concepts clés appris
 
-| Concept | Ce que vous avez pratiqué |
-|---------|------------------------|
-| **Architecture Agent Framework** | Pipeline `FoundryChatClient` → `Agent` → `ResponsesHostServer` |
-| **Cycle de vie d'un agent hébergé** | Scaffolding → Configuration → Test local → Déploiement → Vérification dans le cloud |
-| **Ingénierie du prompt système** | Rôle, audience, format de sortie, règles, contraintes de sécurité, et exemples |
-| **Différences local vs hébergé** | Identité (identifiants personnels vs identité gérée), point de terminaison, chemin réseau |
-| **Limites de sécurité** | Défense contre l'injection de prompt, respect du rôle, gestion élégante des cas limites |
-| **Flux de travail Foundry Toolkit** | Création de projet, déploiement de modèle, création d'agent, Agent Inspector, déploiement en un clic |
+| Concept | Ce que vous avez mis en pratique |
+|---------|-------------------|
+| **Architecture d’Agent Framework** | `FoundryChatClient` → `Agent` → `ResponsesHostServer` pipeline |
+| **Cycle de vie d’un agent hébergé** | Échafauder → Configurer → Tester localement → Déployer → Vérifier dans le cloud |
+| **Ingénierie des prompts système** | Rôle, public, format de sortie, règles, contraintes de sécurité et exemples |
+| **Différences entre local et hébergé** | Identité (identifiants personnels ou identité managée), point de terminaison, chemin réseau |
+| **Limites de sécurité** | Défense contre l’injection de prompt, respect du rôle, gestion élégante des cas limites |
+| **Flux de travail de Foundry Toolkit** | Création de projet, déploiement de modèle, échafaudage d’agent, Agent Inspector, déploiement en un clic |
 
 ---
 
 ## Ce que vous avez accompli
 
-### Chemin A (abonnement Foundry)
+### Parcours A (Abonnement Foundry)
 
-- [x] Installation de Foundry Toolkit et création d'un projet Foundry avec un modèle déployé
-- [x] Scaffold d'un agent hébergé avec structure de projet auto-générée
-- [x] Rédaction d'instructions d'agent structurées avec règles de sécurité
-- [x] Test local avec 3 scénarios fonctionnels (Agent Inspector)
-- [x] Déploiement sur Foundry Agent Service (conteneurisé)
-- [x] Vérification dans le bac à sable cloud avec 4 tests de cas limites/sécurité
+- [x] Vous avez configuré Foundry Toolkit et créé un projet Foundry avec un modèle déployé
+- [x] Vous avez échafaudé un agent hébergé avec une structure de projet générée automatiquement
+- [x] Vous avez rédigé des instructions structurées pour l’agent avec des règles de sécurité
+- [x] Vous avez effectué des tests locaux avec 3 scénarios fonctionnels (Agent Inspector)
+- [x] Vous avez déployé l’agent dans Foundry Agent Service (conteneurisé)
+- [x] Vous avez vérifié dans l’environnement de test cloud avec 4 tests de sécurité portant sur des/cas limites
 
-### Chemin B (Foundry Local)
+### Parcours B (Foundry Local)
 
-- [x] Installation de Foundry Toolkit avec un point de terminaison de modèle local
-- [x] Scaffold d'un projet agent hébergé
-- [x] Rédaction d'instructions d'agent structurées avec règles de sécurité
-- [x] Test local avec 3 scénarios fonctionnels
-- [x] Validation du comportement de l'agent sans besoin des ressources cloud
+- [x] Vous avez configuré Foundry Toolkit avec un point de terminaison de modèle local
+- [x] Vous avez échafaudé un projet d’agent hébergé
+- [x] Vous avez rédigé des instructions structurées pour l’agent avec des règles de sécurité
+- [x] Vous avez effectué des tests locaux avec 3 scénarios fonctionnels
+- [x] Vous avez validé le comportement de l’agent sans avoir besoin de ressources cloud
 
 ---
 
 ## Prochaines étapes
 
-### Continuer à apprendre
+### Poursuivre l’apprentissage
 
 | Ressource | Description |
 |----------|-------------|
-| **[Lab 02 - Orchestration Multi-Agent](../../lab02-multi-agent/docs/README.md)** | Créez un workflow à 4 agents (CV → Évaluateur d'adéquation au poste) avec des patterns d'orchestration |
-| **[Ajoutez des outils à votre agent](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Connectez des API, bases de données, ou fonctions personnalisées via le Catalogue d'Outils |
-| **[Ajoutez des connaissances (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Ancrez votre agent avec des documents, des stores vectoriels, ou la recherche Bing |
+| **[Atelier 02 - Orchestration multi-agents](../../lab02-multi-agent/docs/README.md)** | Créez un flux de travail à 4 agents (Évaluation de l’adéquation entre CV et offre d’emploi) à l’aide de modèles d’orchestration |
+| **[Ajouter des outils à votre agent](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** | Connectez des API, des bases de données ou des fonctions personnalisées via le catalogue d’outils |
+| **[Ajouter des connaissances (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Ancrez les réponses de votre agent dans des documents, des banques vectorielles ou des recherches Bing |
 | **[Documentation Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Référence complète de la plateforme |
-| **[Référence Agent Framework SDK](https://learn.microsoft.com/agent-framework/)** | Documentation API pour le package `agent-framework` |
-| **[Foundry Toolkit - Nouveautés](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Notes de version et journal des modifications de l'extension |
+| **[Référence du SDK Agent Framework](https://learn.microsoft.com/agent-framework/)** | Documentation de l’API pour le `agent-framework` package |
+| **[Foundry Toolkit - Nouveautés](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Notes de version et journal des modifications de l’extension |
 
-### Idées pour étendre votre agent
+### Idées pour améliorer votre agent
 
-- **Ajoutez un outil date** - Permet à l'agent d'inclure le contexte "à ce jour" dans les résumés
-- **Connectez-vous à une base de données d'incidents** - Récupérez de vraies informations d'incident via une fonction outil
-- **Ajoutez un outil d'ancrage Bing** - Permet à l'agent de rechercher les actualités récentes pour plus de contexte
-- **Essayez différents modèles** - Comparez la qualité de sortie entre `gpt-4.1` et `gpt-4.1-mini`
-- **Évaluez avec Foundry** - Utilisez la fonctionnalité d'Évaluations pour mesurer la qualité de l'agent à grande échelle
+- **Ajouter un outil de date** - Permettre à l’agent d’inclure le contexte « à la date d’aujourd’hui » dans ses résumés
+- **Se connecter à une base de données d’incidents** - Récupérer les détails réels des incidents au moyen d’une fonction outil
+- **Ajouter un outil d’ancrage Bing** - Permettre à l’agent de rechercher des actualités récentes pour obtenir du contexte supplémentaire
+- **Essayer différents modèles** - Comparer la qualité des réponses `gpt-4.1` par rapport à `gpt-4.1-mini` celle d’autres modèles
+- **Évaluer avec Foundry** - Utiliser la fonctionnalité Évaluations pour mesurer la qualité de l’agent à grande échelle
 
-### Pour les utilisateurs du Chemin B : passez au déploiement cloud
+### Pour les utilisateurs du parcours B : passer au déploiement cloud
 
-Quand vous serez prêt à déployer dans le cloud :
-1. Obtenez un abonnement Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Complétez [Module 01, Configuration](01-setup.md#step-2-set-up-based-on-your-access) (créez un projet, déployez un modèle, attribuez RBAC)
-3. Mettez à jour votre `.env` avec le point de terminaison du projet Foundry et le nom du déploiement modèle
-4. Continuez depuis [Module 05 - Déployer sur Foundry](05-deploy-to-foundry.md)
+Lorsque vous serez prêt à déployer dans le cloud :
+1. Obtenir un abonnement Azure ([azure.microsoft.com/gratuit](https://azure.microsoft.com/free/))
+2. Suivre [Module 01, Configuration](01-setup.md#step-2-set-up-based-on-your-access) (créer un projet, déployer un modèle, attribuer des rôles RBAC)
+3. Mettre à jour votre `.env` avec le point de terminaison du projet Foundry et le nom du déploiement du modèle
+4. Poursuivre à partir du [Module 05 - Déployer dans Foundry](05-deploy-to-foundry.md)
 
 ---
 
-## Nettoyer les ressources (optionnel)
+## Nettoyer les ressources (facultatif)
 
 Si vous souhaitez supprimer les ressources Azure créées pendant cet atelier :
 
-### Option 1 : Supprimez le groupe de ressources (supprime tout)
+### Option 1 : supprimer le groupe de ressources (supprime tout)
 
 ```bash
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Option 2 : Supprimez uniquement l'agent hébergé
+### Option 2 : supprimer uniquement l’agent hébergé
 
-1. Ouvrez [ai.azure.com](https://ai.azure.com) → votre projet → **Construire** → **Agents**.
+1. Ouvrez [ai.azure.com](https://ai.azure.com) → votre projet → **Créer** → **Agents**.
 2. Cliquez sur votre agent → cliquez sur **Supprimer**.
 
-### Option 3 : Supprimez le déploiement du modèle
+### Option 3 : supprimer le déploiement du modèle
 
 1. Dans la barre latérale de Foundry, développez votre projet → **Modèles**.
-2. Clic-droit sur le déploiement du modèle → **Supprimer**.
+2. Faites un clic droit sur le déploiement du modèle → **Supprimer**.
 
-> **Note sur les coûts :** Les agents hébergés génèrent un coût uniquement lorsqu'ils fonctionnent. Si vous arrêtez ou supprimez l'agent, il n'y a pas de charge continue. Le déploiement du modèle peut engendrer une petite charge pour la capacité réservée - supprimez-le si vous avez terminé.
+> **Remarque sur les coûts:** Les agents hébergés entraînent des coûts uniquement lorsqu’ils sont en cours d’exécution. Si vous arrêtez ou supprimez l’agent, aucuns frais récurrents ne sont facturés. Le déploiement du modèle peut entraîner de faibles frais pour la capacité réservée : supprimez-le si vous n’en avez plus besoin.
 
 ---
 
-**Précédent :** [06 - Vérifier dans Playground](06-verify-in-playground.md) · **Suivant :** [08 - Dépannage (Référence) →](08-troubleshooting.md)
+**Précédent:** [06 - Vérifier dans l’environnement de test](06-verify-in-playground.md) · **Suivant:** [08 - Dépannage (Référence) →](08-troubleshooting.md)
 
 ---
 

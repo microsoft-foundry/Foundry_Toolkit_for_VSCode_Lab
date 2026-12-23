@@ -2,25 +2,26 @@
 
 ⏱️ ~5 منٹ
 
-اس ماڈیول میں، آپ Foundry Toolkit استعمال کرتے ہوئے **ہوسٹڈ ایجنٹ پروجیکٹ بنانے کا اسکیفولڈ** کرتے ہیں۔ اس اسکیفولڈ سے مکمل پروجیکٹ کا ڈھانچہ تیار ہوتا ہے - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, اور VS Code ڈیبگ کنفیگریشن - تاکہ آپ ایجنٹ کے رویے کو حسبِ ضرورت بنانے پر توجہ دے سکیں۔
+اس ماڈیول میں، آپ Foundry Toolkit استعمال کرتے ہوئے **ہوسٹڈ ایجنٹ پروجیکٹ کا ابتدائی ڈھانچہ بناتے ہیں**. ابتدائی ڈھانچے میں پروجیکٹ کی مکمل ساخت شامل ہوتی ہے - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, اور VS Code کی ڈیبگ کنفیگریشن - تاکہ آپ ایجنٹ کے رویے کو اپنی ضروریات کے مطابق بنانے پر توجہ دے سکیں۔
 
-> **اہم تصور:** اس لیب میں `agent/` فولڈر Foundry Toolkit کے تیار کردہ نمونے کی مثال ہے۔ آپ یہ فائلیں شروع سے خود نہیں لکھتے۔
+> **اہم تصور:** اس لیب میں موجود `agent/` فولڈر اس کی مثال ہے کہ Foundry Toolkit کیا تیار کرتا ہے۔ آپ یہ فائلیں ابتدا سے نہیں بناتے۔
 
-### اسکیفولڈ وزرڈ کا عمل
+### ابتدائی ڈھانچہ بنانے کے وزرڈ کا طریقۂ کار
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["ماڈل منتخب کریں"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["تخلیق شدہ پروجیکٹ"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -35,47 +36,47 @@ flowchart LR
 
 ## مرحلہ 1: Create Hosted Agent وزرڈ کھولیں
 
-1. **کمانڈ پیلیٹ** کھولنے کے لیے `Ctrl+Shift+P` دبائیں۔
+1. دبائیں `Ctrl+Shift+P` کھولنے کے لیے **کمانڈ پیلیٹ**.
 2. ٹائپ کریں: **Foundry Toolkit: Create new Hosted Agent** اور اسے منتخب کریں۔
 
-> **متبادل: Foundry پورٹل کے ذریعے بنائیں**
-> اگر آپ براؤزر استعمال کرنا پسند کرتے ہیں تو آپ اپنا پروجیکٹ [https://ai.azure.com](https://ai.azure.com) پر بنا سکتے ہیں۔ پروجیکٹ تیار ہونے کے بعد VS Code میں واپس آ کر **Foundry Toolkit** سائیڈبار سے اس سے جڑیں۔
+> **متبادل: Foundry Portal کے ذریعے بنائیں**
+> اگر آپ براؤزر استعمال کرنا پسند کرتے ہیں، تو آپ اپنا پروجیکٹ یہاں بنا سکتے ہیں [https://ai.azure.com](https://ai.azure.com)۔ پروجیکٹ تیار ہو جانے کے بعد، VS Code پر واپس آئیں اور اس سے منسلک ہونے کے لیے **Foundry Toolkit** سائیڈبار استعمال کریں۔
 
-> **متبادل:** Foundry Toolkit سائیڈبار میں **Hosted Agents (Preview)** کے ساتھ موجود **+** آئیکن پر کلک کریں۔
+> **متبادل:** Foundry Toolkit کی سائیڈبار میں، اپنے پروجیکٹ کے تحت **Agents** پر ماؤس لے جائیں، **+** آئیکن پر کلک کریں، پھر **Create in Code With Template منتخب کریں**.
 
-## مرحلہ 2: سیٹنگز منتخب کریں
+## مرحلہ 2: ترتیبات منتخب کریں
 
-![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/ur/02-hosted-agents-sample.0aabd1638936c591.webp)
+![نمونے سے ہوسٹڈ ایجنٹ بنائیں - Agent Details ٹیب، جس میں Language، Framework، Protocol اور Template کے فلٹر دکھائے گئے ہیں](../../../../../translated_images/ur/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. بائیں نیویگیشن/اختیارات سیکشن میں درج ذیل انتخاب کریں:
-
-| مینو | انتخاب | نوٹس |
-|--------|-----------|-------|
-| **زبان** | Python | C# بھی سپورٹ شدہ ہے |
-| **فریم ورک** | Agent Framework | Agent Framework SDK کا سادہ آغاز نقطہ |
-| **API قسم** | Response API | `POST /responses` - مکالماتی، پلیٹ فارم کے زیر انتظام ہسٹری کے ساتھ |
-| **ٹیمپلیٹ** | Basic | Agent Framework SDK کا سادہ آغاز نقطہ |
-
-2. انتخاب مکمل ہونے پر، **Next** پر کلک کریں
-
-![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/ur/02-create-hosted-agents.9f10b6a566df3053.webp)
-
-3. اگلی ونڈو میں درج ذیل چنیں:
+1. بائیں جانب نیویگیشن کے/اختیارات والے حصے میں درج ذیل منتخب کریں:
 
 | مینو | انتخاب | نوٹس |
 |--------|-----------|-------|
-| **ورک اسپیس فولڈر** | ہدف فولڈر منتخب کریں | مثلاً `/workspace/Foundry_Toolkit_for_VSCode_Lab/` یا اس ریپو کا کوئی سب فولڈر |
-| **ایجنٹ کا نام** | نام درج کریں | مثلاً `executive-summary-agent` |
-| **ماحولیاتی سیٹ اپ** | ابھی سیٹ اپ چھوڑ دیں |  |
+| **زبان** | Python | C# بھی معاون ہے |
+| **فریم ورک** | Agent Framework | Agent Framework SDK استعمال کرتے ہوئے آغاز کا آسان طریقہ |
+| **API کی قسم** | Response API | `POST /responses` - گفتگو کے لیے، پلیٹ فارم کے زیرِ انتظام ہسٹری کے ساتھ |
+| **ٹیمپلیٹ** | Basic | Agent Framework SDK استعمال کرتے ہوئے آغاز کا آسان طریقہ |
 
-اپنا ایجنٹ بنانے کے لیے **create** پر کلک کریں۔ ایک نیا فولڈر ہوسٹڈ ایجنٹ کے نام سے بن جائے گا۔
+2. منتخب کرنے کے بعد، کلک کریں **Next**
 
-## مرحلہ 3: تیار شدہ پروجیکٹ کا جائزہ لیں
+![ہوسٹڈ ایجنٹ بنائیں - Create ٹیب، جس میں Workspace Folder، Folder Name اور Environment Setup کے اختیارات دکھائے گئے ہیں](../../../../../translated_images/ur/02-create-hosted-agents.9f10b6a566df3053.webp)
 
-اسکیفولڈنگ مکمل ہونے کے بعد، ایڈجسٹ کریں کہ ایکسپلورر (`Ctrl+Shift+E`) میں یہ فائلیں نظر آ رہی ہوں:
+3. اگلی ونڈو میں، درج ذیل منتخب کریں:
+
+| مینو | انتخاب | نوٹس |
+|--------|-----------|-------|
+| **ورک اسپیس فولڈر** | منزل کا فولڈر منتخب کریں | مثلاً، `/workspace/Foundry_Toolkit_for_VSCode_Lab/` یا اس ریپو میں کوئی ذیلی فولڈر |
+| **ایجنٹ کا نام** | ایک نام درج کریں | مثلاً، `executive-summary-agent` |
+| **ماحول کی ترتیب** | ابھی ترتیب کو چھوڑ دیں |  |
+
+کلک کریں **بنائیں** ہمارا ایجنٹ بنانے کے لیے۔ ہوسٹڈ ایجنٹ کے نام سے ایک نیا فولڈر بنایا جائے گا۔
+
+## مرحلہ 3: تیار کردہ پروجیکٹ کا معائنہ کریں
+
+ابتدائی ڈھانچہ بننے کے بعد، تصدیق کریں کہ Explorer میں یہ فائلیں نظر آ رہی ہیں (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -90,25 +91,25 @@ flowchart LR
 
 | فائل | مقصد |
 |------|---------|
-| `agent.yaml` | ایجنٹ کو `kind: hosted` کے طور پر ظاہر کرتا ہے، ماحولیاتی متغیرات کو میپ کرتا ہے، اور `/responses` پروٹوکول کی تعریف کرتا ہے |
-| `main.py` | `FoundryChatClient` بناتا ہے → اسے `Agent` میں ہدایات کے ساتھ لپیٹتا ہے → `ResponsesHostServer` کے ذریعہ پورٹ 8088 پر سروس دیتا ہے |
-| `Dockerfile` | `python:3.12-slim` استعمال کرتا ہے، انحصاریات انسٹال کرتا ہے، پورٹ 8088 کو کھولتا ہے، `main.py` چلاتا ہے |
+| `agent.yaml` | ایجنٹ کو بطور `kind: hosted`ظاہر کرتی ہے، ماحول کے متغیرات کو منسلک کرتی ہے، اور `/responses` پروٹوکول کی وضاحت کرتی ہے |
+| `main.py` | ایک `FoundryChatClient` بناتی ہے → اسے ایک `Agent` میں لپیٹتی ہے، ہدایات شامل کرتی ہے → اور اسے `ResponsesHostServer` کے ذریعے پورٹ 8088 پر فراہم کرتی ہے |
+| `Dockerfile` | استعمال کرتا ہے `python:3.12-slim`, انحصار انسٹال کرتا ہے، پورٹ 8088 ظاہر کرتا ہے، اور چلاتا ہے `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **اہم:** اسکیفولڈ کیا گیا ایجنٹ فولڈر براہ راست VS Code میں کھولیں (صرف `agent/` فولڈر خود) تاکہ `.vscode/launch.json` اور `tasks.json` ایف5 ڈیبگنگ کے لیے درست کام کریں۔
+> **اہم:** ابتدائی ڈھانچے سے بنے ایجنٹ فولڈر کو براہِ راست VS Code میں کھولیں (اس `agent/` فولڈر کو خود) تاکہ `.vscode/launch.json` اور `tasks.json` F5 ڈیبگنگ کے لیے درست طور پر کام کریں۔
 
 ---
 
-### ✅ چیک پوائنٹ
+### ✅ پڑتال کا مرحلہ
 
-- [ ] تمام متوقع فائلوں کے ساتھ اسکیفولڈ پروجیکٹ تیار ہو گیا
-- [ ] `agent.yaml` میں `kind: hosted` اور `protocol: responses` ظاہر ہو رہا ہے
-- [ ] `main.py` میں `Agent`, `FoundryChatClient`, `ResponsesHostServer` درآمد کیے گئے ہیں
-- [ ] ایجنٹ فولڈر ورک اسپیس روٹ کے طور پر VS Code میں کھلا ہے
+- [ ] تمام متوقع فائلوں کے ساتھ ابتدائی ڈھانچے والا پروجیکٹ بن گیا
+- [ ] `agent.yaml` دکھاتا ہے `kind: hosted` اور `protocol: responses`
+- [ ] `main.py` درآمد کرتا ہے `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] ایجنٹ فولڈر VS Code میں ورک اسپیس کی جڑ کے طور پر کھلا ہے
 
 ---
 
-**پچھلا:** [01 - Setup](01-setup.md) · **اگلا:** [03 - Configure & Code →](03-configure-and-code.md)
+**پچھلا:** [01 - سیٹ اپ](01-setup.md) · **اگلا:** [03 - کنفیگر کریں اور کوڈ لکھیں →](03-configure-and-code.md)
 
 ---
 

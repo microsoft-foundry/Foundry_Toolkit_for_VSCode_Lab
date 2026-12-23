@@ -1,12 +1,12 @@
 # Modul 8 - Riešenie problémov
 
-Tento modul je referenčná príručka pre bežné problémy. Uložte si ho do záložiek a vráťte sa k nemu, keď niečo prestane fungovať.
+Tento modul je referenčným sprievodcom pre bežné problémy. Uložte si ho do záložiek a vráťte sa, keď niečo nebude fungovať.
 
 ---
 
-## 1. Chyby povolení
+## 1. Chyby oprávnení
 
-### 1.1 Zamietnuté povolenie `agents/write`
+### 1.1 `agents/write` odmietnutý prístup
 
 ```
 Error: lacks the required data action 
@@ -15,43 +15,43 @@ Microsoft.CognitiveServices/accounts/AIServices/agents/write
 
 **Hlavná príčina:** Chýba rola `Azure AI User` na úrovni **projektu**. Toto je chyba číslo 1 na workshope.
 
-**Oprava:**
+**Riešenie:**
 1. Otvorte [portal.azure.com](https://portal.azure.com).
-2. Vyhľadajte názov vášho Foundry **projektu** → kliknite na výsledok typu **"Microsoft Foundry project"** (NIE na rodičovský účet).
-3. **Prístupová kontrola (IAM)** → **+ Pridať** → **Pridať priradenie roly**.
+2. Vyhľadajte názov vášho Foundry **projektu** → kliknite na výsledok typu **"Microsoft Foundry project"** (NIE rodičovský účet).
+3. **Prístupové riadenie (IAM)** → **+ Pridať** → **Pridať priradenie role**.
 4. Rola: **Azure AI User** → Ďalej.
-5. Členovia: Vyberte seba → Skontrolovať + priradiť → Skontrolovať + priradiť.
+5. Členovia: Vyberte seba → Prezrieť + priradiť → Prezrieť + priradiť.
 6. **Počkajte 1–2 minúty** → skúste znova.
 
-> **Prečo nie je postačujúce byť Owner/Contributor:** Tieto roly povoľujú iba *správcovské* akcie. Operácie agenta vyžadujú `agents/write` *dátovú akciu*, ktorá je dostupná iba v rolách `Azure AI User`, `Azure AI Developer` alebo `Azure AI Owner`. Viac nájdete v [Foundry RBAC dokumentácii](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
+> **Prečo nestačí Owner/Contributor:** Tieto role povoľujú len *manažérske* akcie. Operácie agenta vyžadujú `agents/write` *operáciu nad dátami*, ktorá je len v rolách `Azure AI User`, `Azure AI Developer` alebo `Azure AI Owner`. Viac informácií nájdete v [Foundry RBAC dokumentácii](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
 
-### 1.2 `AuthorizationFailed` počas provisioning
+### 1.2 `AuthorizationFailed` počas provisioningu
 
-**Oprava:** Požiadajte správcu, aby vám priradil rolu **Contributor** na skupinu prostriedkov, alebo nech vám vytvorí projekt a priradí rolu **Azure AI User**.
+**Riešenie:** Požiadajte svojho administrátora, aby vám priradil rolu **Contributor** na resource groupe, alebo aby vytvoril projekt za vás a priradil vám rolu **Azure AI User**.
 
 ### 1.3 `SubscriptionNotRegistered`
 
 ```bash
 az provider register --namespace Microsoft.CognitiveServices
 az provider show --namespace Microsoft.CognitiveServices --query "registrationState"
-# Počkajte, kým: "Registrovaný"
+# Wait until: "Registered"
 ```
 
 ---
 
 ## 2. Chyby Dockeru
 
-> Docker je **voliteľný**. Tieto chyby sa vyskytujú iba ak je nainštalovaný Docker Desktop a rozšírenie sa snaží o lokálnu zostavu.
+> Docker je **voliteľný**. Tieto chyby sa vzťahujú len v prípade, že je Docker Desktop nainštalovaný a rozšírenie sa snaží o lokálnu zostavu.
 
-### 2.1 Docker daemon neběží
+### 2.1 Docker daemon nie je spustený
 
-**Oprava:** Spustite Docker Desktop → počkajte na stav "beží" → overte cez `docker info` → skúste znova.
+**Riešenie:** Spustite Docker Desktop → počkajte na stav „running“ → overte pomocou `docker info` → skúste znova.
 
-### 2.2 Build zlyhá s chybami závislostí
+### 2.2 Zostava zlyhá kvôli závislostiam
 
-**Oprava:** Skontrolujte pravopis `requirements.txt`, najskôr testujte lokálne: `pip install -r requirements.txt`.
+**Riešenie:** Overte pravopis `requirements.txt`, otestujte lokálne najprv: `pip install -r requirements.txt`.
 
-### 2.3 Nezhoda platformy (Apple Silicon)
+### 2.3 Nekompatibilita platformy (Apple Silicon)
 
 ```bash
 docker build --platform linux/amd64 -t myagent:v1 .
@@ -59,55 +59,55 @@ docker build --platform linux/amd64 -t myagent:v1 .
 
 ---
 
-## 3. Chyby overenia
+## 3. Chyby autentifikácie
 
-### 3.1 Zlyhanie `DefaultAzureCredential`
+### 3.1 `DefaultAzureCredential` zlyhá
 
-**Oprava (vyskúšajte v poradí):**
-1. `az login` (znovu sa prihláste)
-2. `az account set --subscription "<id>"` (správny predplatný plán)
-3. VS Code → Účty → Odhlásiť sa → Prihlásiť sa znova
-4. Overte: `az account get-access-token --resource https://cognitiveservices.azure.com`
+**Riešenie (vyskúšajte postupne):**
+1. `az login` (opätovná autentifikácia)
+2. `az account set --subscription "<id>"` (správne predplatné)
+3. VS Code → Účty → Odhlásiť sa → Znova prihlásiť
+4. Overiť: `az account get-access-token --resource https://cognitiveservices.azure.com`
 
 ### 3.2 Token funguje lokálne, ale nie na hostingu
 
-**Očakávané:** Hostované agenty používajú systémovú spravovanú identitu, nie vaše poverenia. Ak hostovaný agent dostáva chyby overenia:
-- Overte, či je `AZURE_AI_PROJECT_ENDPOINT` v `agent.yaml` správny
+**Očakávané:** Hostované agenti používajú systémom spravovanú identitu, nie vaše prihlasovacie údaje. Ak má hostovaný agent chyby autentifikácie:
+- Overte, že `AZURE_AI_MODEL_DEPLOYMENT_NAME` v `agent.yaml` smeruje na názov vášho nasadenia modelu (`FOUNDRY_PROJECT_ENDPOINT` je injektovaný Foundry za behu - neuvádzajte ho v `agent.yaml`)
 - Skontrolujte, či má spravovaná identita projektu prístup k modelu
 
 ---
 
 ## 4. Chyby modelu
 
-### 4.1 Nenájdené nasadenie modelu
+### 4.1 Nasadenie modelu nenájdené
 
-**Oprava:** Názov je **citlivý na veľkosť písmen**. Porovnajte `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` s presným názvom v postrannom paneli Foundry → Modely.
+**Riešenie:** Názov je **citlivý na veľkosť písmen**. Porovnajte `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` s presným názvom v Foundry paneli → Modely.
 
 ### 4.2 Neočakávaný výstup modelu
 
-**Oprava:** Skontrolujte `AGENT_INSTRUCTIONS` v `main.py` (nie je orezané?). Vyskúšajte iný model (`gpt-4.1` vs `gpt-4.1-mini`).
+**Riešenie:** Skontrolujte `AGENT_INSTRUCTIONS` v `main.py` (nie je orezaný?). Skúste iný model (`gpt-4.1` vs `gpt-4.1-mini`).
 
 ---
 
 ## 5. Chyby nasadenia
 
-### 5.1 Zákaz stiahnutia z ACR
+### 5.1 Neautorizovaný ťah ACR
 
-**Oprava:** Azure Portal → Container Registry → Prístupová kontrola (IAM) → Pridať rolu **AcrPull** spravovanej identite Foundry projektu.
+**Riešenie:** Azure Portal → Container Registry → Prístupové riadenie (IAM) → Pridajte rolu **AcrPull** spravovanej identite Foundry projektu.
 
-### 5.2 Agent sa nespustí (stále "Čaká" alebo "Zlyhané")
+### 5.2 Agent sa nespustí (ostáva „Čaká“ alebo „Zlyhal“)
 
-Skontrolujte logy kontajnera v postrannom paneli. Bežné príčiny:
+Skontrolujte kontajnerové logy v paneli. Bežné príčiny:
 
-| Chybové hlásenie | Oprava |
-|-------------|-----|
+| Správa v logu | Riešenie |
+|-------------|----------|
 | `ModuleNotFoundError` | Pridajte chýbajúci balík do `requirements.txt`, znovu nasadiť |
-| `KeyError: 'AZURE_AI_PROJECT_ENDPOINT'` | Pridajte env premennú do `agent.yaml` pod `environment_variables` |
-| `Address already in use` | Uistite sa, že port 8088 viaže len jeden proces |
+| `ValueError: Missing required environment variables` | Potvrďte, že `AZURE_AI_MODEL_DEPLOYMENT_NAME` je deklarované v `agent.yaml` pod `environment_variables` a má hodnotu, potom nasadiť znovu. `FOUNDRY_PROJECT_ENDPOINT` je injektované Foundry za behu |
+| `Address already in use` | Uistite sa, že len jeden proces viaže port 8088 |
 
-### 5.3 Nasadenie vypršalo
+### 5.3 Čas nasadenia vypršal
 
-**Oprava:** Skontrolujte pripojenie na internet. Prvé nasadenie posiela >100MB dát. Ste za proxy? Nakonfigurujte proxy nastavenia v Docker Desktop.
+**Riešenie:** Skontrolujte internetové pripojenie. Začiatočné nasadenie posiela >100MB. Ste za proxy? Nastavte proxy v Docker Desktop.
 
 ---
 
@@ -115,46 +115,46 @@ Skontrolujte logy kontajnera v postrannom paneli. Bežné príčiny:
 
 ### 6.1 Foundry Local sa nespustí
 
-| Problém | Oprava |
-|-------|-----|
-| `foundry: command not found` | Preinštalujte: `winget install Microsoft.FoundryLocal` |
-| Nedostatok prostriedkov | Foundry Local potrebuje ~4GB voľnej RAM. Zatvorte iné aplikácie. |
+| Problém | Riešenie |
+|---------|----------|
+| `foundry: command not found` | Preinštalovať: `winget install Microsoft.FoundryLocal` |
+| Nedostatok zdrojov | Foundry Local potrebuje ~4GB voľnej RAM. Zatvorte ostatné aplikácie. |
 | Sťahovanie modelu zlyhá | Skontrolujte voľné miesto na disku (modely majú 2–8 GB). Skúste znova: `foundry local models pull <name>` |
 
-### 6.2 Chyby modelu vo Foundry Local
+### 6.2 Chyby modelu v Foundry Local
 
-| Problém | Oprava |
-|-------|-----|
-| Pomalé odpovede | Očakávané - lokálne modely bežia na CPU, ak nemáte GPU. Buďte trpezliví. |
-| Výstup nízkej kvality | Vyskúšajte väčší model, ak to váš hardvér dovoľuje. `phi-4-mini` je dobrý kompromis. |
-| Pripojenie odmietnuté | Overte, že Foundry Local beží: `foundry local status`. Ak nie, reštartujte. |
+| Problém | Riešenie |
+|---------|----------|
+| Pomalé odpovede | Očakávané - lokálne modely bežia na CPU, pokiaľ nemáte GPU. Buďte trpezliví. |
+| Nízka kvalita výstupu | Skúste väčší model, ak to váš hardvér umožňuje. `phi-4-mini` je dobrý kompromis. |
+| Pripojenie odmietnuté | Overte, či Foundry Local beží: `foundry local status`. Ak nie, reštartujte. |
 
 ---
 
-## 7. Rýchla referencia: RBAC roly
+## 7. Rýchla referencia: RBAC role
 
-| Rola | Rozsah | Udeľuje |
-|------|-------|--------|
-| **Azure AI User** | Projekt | Dátové akcie: `agents/write`, `agents/read` |
-| **Azure AI Developer** | Projekt/Účet | Dátové akcie + vytváranie projektov |
+| Rola | Rozsah | Zabezpečuje |
+|-------|---------|-----------|
+| **Azure AI User** | Projekt | Akcie nad dátami: `agents/write`, `agents/read` |
+| **Azure AI Developer** | Projekt/Účet | Akcie nad dátami + tvorba projektov |
 | **Azure AI Owner** | Účet | Plný prístup + správa rolí |
-| **Contributor** | Predplatné/RG | Iba správcovské akcie (**bez** dátových akcií) |
-| **Owner** | Predplatné/RG | Správcovské akcie + prideľovanie rolí (**bez** dátových akcií) |
+| **Contributor** | Predplatné/RG | Len manažérske akcie (**žiadne** akcie nad dátami) |
+| **Owner** | Predplatné/RG | Manažérske + priradenie rolí (**žiadne** akcie nad dátami) |
 
 ---
 
 ## 8. Kontrolný zoznam dokončenia workshopu
 
 | # | Položka | Modul |
-|---|------|--------|
-| 1 | Nainštalované a overené predpoklady | [00](00-prerequisites.md) |
-| 2 | Rozšírenie Foundry Toolkit nainštalované, projekt pripojený (alebo nastavená Cesta B) | [01](01-setup.md) |
-| 3 | Hostovaný agent vytvorený | [02](02-create-hosted-agent.md) |
-| 4 | `.env` nastavený, napísané inštrukcie, nainštalované závislosti | [03](03-configure-and-code.md) |
+|---|---------|--------|
+| 1 | Predpoklady nainštalované a overené | [00](00-prerequisites.md) |
+| 2 | Nainštalované Foundry Toolkit rozšírenie, projekt pripojený (alebo nastavená Cesta B) | [01](01-setup.md) |
+| 3 | Hostovaný agent pripravený | [02](02-create-hosted-agent.md) |
+| 4 | `.env` nastavené, napísané inštrukcie, nainštalované závislosti | [03](03-configure-and-code.md) |
 | 5 | Agent otestovaný lokálne - 3 funkčné scenáre prešli | [04](04-test-locally.md) |
 | 6 | Nasadené vo Foundry (len Cesta A) | [05](05-deploy-to-foundry.md) |
-| 7 | Testy okrajových prípadov/bezpečnosti v cloude prešli (len Cesta A) | [06](06-verify-in-playground.md) |
-| 8 | Preskúmané zhrnutie, identifikované ďalšie kroky | [07](07-summary.md) |
+| 7 | Testy okrajových prípadov/bezpečnosti na cloud prešli (len Cesta A) | [06](06-verify-in-playground.md) |
+| 8 | Prehľad zhrnutý, ďalšie kroky určené | [07](07-summary.md) |
 
 ---
 

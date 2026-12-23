@@ -1,10 +1,10 @@
-# Module 5 - Triển khai tới Dịch vụ Agent Foundry
+# Mô-đun 5 - Triển khai lên Dịch vụ Foundry Agent
 
 ⏱️ ~10 phút
 
-> ⚠️ **Người dùng Path B:** Module này yêu cầu một đăng ký Foundry. Nếu bạn đang sử dụng Foundry Local, hãy chuyển đến [Module 07 - Tóm tắt](07-summary.md). Bạn đã hoàn thành thành công quy trình phát triển cục bộ!
+> ⚠️ **Người dùng Đường dẫn B:** Mô-đun này yêu cầu đăng ký Foundry. Nếu bạn đang sử dụng Foundry Local, hãy chuyển sang [Mô-đun 07 - Tóm tắt](07-summary.md). Bạn đã hoàn thành quy trình phát triển cục bộ thành công!
 
-Trong module này, bạn sẽ triển khai agent đã được kiểm thử cục bộ của mình lên Microsoft Foundry dưới dạng **Hosted Agent**. Việc triển khai sẽ xây dựng một image container, đẩy nó lên Azure Container Registry và khởi động agent trong cơ sở hạ tầng được quản lý của Foundry.
+Trong mô-đun này, bạn sẽ triển khai agent bạn đã kiểm tra cục bộ lên Microsoft Foundry dưới dạng **Hosted Agent**. Việc triển khai sẽ tạo hình ảnh container, đẩy nó lên Azure Container Registry và khởi chạy agent trong hạ tầng được quản lý của Foundry.
 
 ### Quy trình triển khai
 
@@ -31,22 +31,22 @@ flowchart LR
 
 ## Kiểm tra điều kiện tiên quyết
 
-Trước khi triển khai, xác minh:
+Trước khi triển khai, hãy xác minh:
 
-- [ ] Agent vượt qua cả 3 kịch bản cục bộ từ [Module 04](04-test-locally.md)
-- [ ] Bạn có vai trò **Azure AI User** ở cấp dự án ([Module 01, Gán RBAC](01-setup.md#triển-khai-mô-hình-gán-rbac))
+- [ ] Agent vượt qua tất cả 3 kịch bản cục bộ từ [Mô-đun 04](04-test-locally.md)
+- [ ] Bạn có vai trò **Azure AI User** ở cấp dự án ([Mô-đun 01, Phân quyền RBAC](01-setup.md#deploy-a-model--assign-rbac))
 - [ ] Bạn đã đăng nhập vào Azure trong VS Code (biểu tượng Tài khoản hiển thị tên của bạn)
 
 ---
 
 ## Bước 1: Bắt đầu triển khai
 
-### Tùy chọn A: Triển khai từ Agent Inspector (khuyến nghị)
+### Lựa chọn A: Triển khai từ Agent Inspector (khuyến nghị)
 
-Nếu Agent Inspector đang mở (từ quá trình kiểm thử):
-1. Nhấp nút **Deploy** ở góc trên bên phải (biểu tượng đám mây ↑).
+Nếu Agent Inspector đang mở (từ việc kiểm tra):
+1. Nhấn nút **Deploy** ở góc trên bên phải (biểu tượng đám mây ↑).
 
-### Tùy chọn B: Triển khai từ Command Palette
+### Lựa chọn B: Triển khai từ Command Palette
 
 1. Nhấn `Ctrl+Shift+P` → **Foundry Toolkit: Deploy Hosted Agent**.
 
@@ -54,82 +54,82 @@ Nếu Agent Inspector đang mở (từ quá trình kiểm thử):
 
 ## Bước 2: Cấu hình triển khai
 
-Trình hướng dẫn sẽ yêu cầu:
+Trình hướng dẫn sẽ yêu cầu bạn:
 
-![Cấu hình Dự án](../../../../../workshop/lab01-single-agent/docs/images/05-foundry-project-setup.png)
+![Cấu hình Dự án](../../../../../translated_images/vi/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
-| Trường | Lựa chọn |
+| Yêu cầu | Lựa chọn |
 |--------|-----------|
-| **Subscription** | Your Azure Subscription |
-| **Target project** | Dự án Foundry của bạn (ví dụ, `workshop-agents`) |
+| **Đăng ký** | Đăng ký Azure của bạn |
+| **Dự án mục tiêu** | Dự án Foundry của bạn (ví dụ, `workshop-agents`) |
 
-Nhấp **next** để cấu hình agent của bạn.
+Nhấn **next** để cấu hình agent của bạn.
 
-![Cấu hình cơ bản](../../../../../workshop/lab01-single-agent/docs/images/05-configure-basics.png)
+![Cấu hình cơ bản](../../../../../translated_images/vi/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| Trường | Lựa chọn |
+| Yêu cầu | Lựa chọn |
 |--------|-----------|
-| **Deployment Method** | Container |
-| **Container registry** | **Default ACR** (Microsoft Foundry tạo và quản lý một registry cho bạn) |
-| **Deploy to** | New Agent (name, `executive-summary-agent`) |
+| **Phương pháp triển khai** | Container |
+| **Đăng ký container** | **ACR Mặc định** (Microsoft Foundry tạo và quản lý cho bạn) |
+| **Triển khai đến** | Agent Mới (tên, `executive-summary-agent`) |
 
-Nhấp **next** để xem lại và triển khai agent của bạn.
+Nhấn **next** để xem lại và triển khai agent của bạn.
 
-![Xem lại và triển khai](../../../../../workshop/lab01-single-agent/docs/images/05-review-deploy.png)
+![Xem lại và Triển khai](../../../../../translated_images/vi/05-review-deploy.12b449d426bff886.webp)
 
-| Trường | Lựa chọn |
+| Yêu cầu | Lựa chọn |
 |--------|-----------|
-| **CPU and memory** | **0.25 lõi CPU, 0.5 Gi bộ nhớ** (đủ cho workshop) |
+| **CPU và bộ nhớ** | **0.5 lõi CPU, 1.0 Gi bộ nhớ** (mặc định - đủ dùng cho hội thảo) |
 
 ---
 
 ## Bước 3: Triển khai và theo dõi
 
-1. Nhấp **Deploy**.
-2. Theo dõi bảng **Output** (chọn **Microsoft Foundry** từ menu thả xuống).
-3. Việc triển khai sẽ chạy qua các giai đoạn sau:
+1. Nhấn **Deploy**.
+2. Xem bảng **Output** (chọn **Microsoft Foundry** trong menu thả xuống).
+3. Quá trình triển khai gồm các giai đoạn sau:
    - **Docker build** - xây dựng container từ Dockerfile của bạn
-   - **Docker push** - đẩy image lên ACR (1–3 phút khi triển khai lần đầu)
-   - **Agent registration** - tạo hosted agent trong Foundry
-   - **Container start** - khởi động với managed identity do hệ thống quản lý
+   - **Docker push** - đẩy hình ảnh lên ACR (1–3 phút khi triển khai lần đầu)
+   - **Đăng ký agent** - tạo agent hosted trong Foundry
+   - **Khởi động container** - khởi động với danh tính được quản lý hệ thống
 
-4. Khi hoàn tất, một thông báo sẽ xuất hiện:
-   > **my-agent đã được triển khai thành công.** `View logs` `Run agent`
+4. Khi hoàn tất, một thông báo sẽ hiển thị:
+   > **executive-summary-agent đã được triển khai thành công.** `View logs` `Run agent`
 
-5. Nhấp **Run agent** để mở Agent Playground.
+5. Nhấn **Run agent** để mở Agent Playground.
 
-![Triển khai thành công hiển thị Agent Playground với trạng thái Đang chạy](../../../../../workshop/lab01-single-agent/docs/images/05-deployed-asset.png)
+![Triển khai thành công hiển thị Agent Playground với trạng thái Đang chạy](../../../../../translated_images/vi/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
-### Giá trị trạng thái triển khai
+### Các giá trị trạng thái triển khai
 
 | Trạng thái | Ý nghĩa |
 |--------|---------|
-| **Running** | Container sẵn sàng, agent phản hồi |
-| **Pending** | Container đang khởi động - chờ 30–60 giây |
-| **Failed** | Kiểm tra nhật ký (xem khắc phục sự cố bên dưới) |
+| **Đang chạy** | Container sẵn sàng, agent phản hồi |
+| **Đang chờ** | Container đang khởi động - chờ 30–60 giây |
+| **Thất bại** | Kiểm tra nhật ký (xem khắc phục sự cố bên dưới) |
 
 ---
 
-## Các lỗi triển khai phổ biến
+## Các lỗi triển khai thường gặp
 
-| Lỗi | Nguyên nhân gốc | Khắc phục |
+| Lỗi | Nguyên nhân gốc rễ | Cách sửa |
 |-------|-----------|-----|
-| `agents/write` permission denied | Thiếu vai trò **Azure AI User** ở cấp dự án | [Module 01, Gán RBAC](01-setup.md#triển-khai-mô-hình-gán-rbac) |
-| Docker not running | Docker Desktop chưa được khởi chạy | Khởi động Docker Desktop → xác minh `docker info` |
-| ACR authorization | Managed identity không thể kéo image | Xem [Module 08 - Khắc phục sự cố](08-troubleshooting.md) |
+| `agents/write` bị từ chối quyền | Thiếu vai trò **Azure AI User** ở cấp dự án | [Mô-đun 01, Phân quyền RBAC](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker không chạy | Docker Desktop chưa khởi động | Khởi động Docker Desktop → xác minh `docker info` |
+| Xác thực ACR | Danh tính được quản lý không thể kéo hình ảnh | Xem [Mô-đun 08 - Khắc phục sự cố](08-troubleshooting.md) |
 
 ---
 
 ### ✅ Điểm kiểm tra
 
-- [ ] Triển khai hoàn tất mà không có lỗi
-- [ ] Agent xuất hiện dưới **Hosted Agents (Preview)** trong thanh bên Foundry
+- [ ] Triển khai hoàn tất không lỗi
+- [ ] Agent xuất hiện trên tab **Hosted Agent** khi bạn nhấn **Agents** dưới dự án của bạn trong thanh bên Foundry Toolkit
 - [ ] Trạng thái container hiển thị **Đang chạy**
-- [ ] Tab Agent Playground được mở và hiển thị chi tiết agent và URL endpoint
+- [ ] Tab Agent Playground được mở hiển thị thông tin agent và URL endpoint
 
 ---
 
-**Trước:** [04 - Kiểm thử cục bộ](04-test-locally.md) · **Tiếp theo:** [06 - Xác minh trong Playground →](06-verify-in-playground.md)
+**Trước:** [04 - Kiểm tra cục bộ](04-test-locally.md) · **Tiếp:** [06 - Xác minh trong Playground →](06-verify-in-playground.md)
 
 ---
 

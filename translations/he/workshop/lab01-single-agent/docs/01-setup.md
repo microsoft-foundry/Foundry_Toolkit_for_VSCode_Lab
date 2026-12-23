@@ -1,44 +1,44 @@
-# התקנה: תוסף, פרויקט ודגם
+# הגדרה: הרחבה, פרויקט ומודל
 
 ⏱️ ~15 דקות
 
-במודול זה, תתקין ותאמת את תוסף Foundry Toolkit, תיצור (או תתחבר ל) פרויקט Foundry, ותפרוס דגם שסוכן שלך ישתמש בו.
+במודול הזה תתקינו ותאמתו את ההרחבה Foundry Toolkit, תיצרו (או תתחברו אל) פרויקט Foundry ותפרסו מודל שהסוכן שלכם ישתמש בו.
 
 ## שלב 1: התקנת Foundry Toolkit
 
-**Foundry Toolkit עבור VS Code** הוא התוסף הראשי לסדנה זו. הוא מספק יצירת פרויקטים, פריסת דגמים, יצירת שלד לסוכן, בדיקות מקומיות (Agent Inspector) ופריסה לענן – הכל מתוך VS Code.
+**Foundry Toolkit for VS Code** היא ההרחבה העיקרית לסדנה זו. היא מספקת יצירת פרויקטים, פריסת מודלים, תשתית לסוכנים, בדיקות מקומיות (Agent Inspector), ופריסה בענן — הכול מתוך VS Code.
 
-1. פתח את VS Code ואז לחץ `Ctrl+Shift+X` לפתיחת לוח **תוספים**.
-2. חפש **Foundry Toolkit**.
-3. התקן את **Foundry Toolkit for VS Code** (מוציא לאור: Microsoft, מזהה: `ms-windows-ai-studio.windows-ai-studio`).
-4. לאחר ההתקנה, סמל **Foundry Toolkit** יופיע בסרגל הפעילות (סרגל צד שמאלי).
+1. פתחו את VS Code ולאחר מכן לחצו על `Ctrl+Shift+X` כדי לפתוח את חלונית **ההרחבות** .
+2. חפשו **Foundry Toolkit**.
+3. התקינו את **Foundry Toolkit for VS Code** (מפרסם: Microsoft, מזהה: `ms-windows-ai-studio.windows-ai-studio`).
+4. לאחר ההתקנה, הסמל של **Foundry Toolkit** יופיע בסרגל הפעילות (בסרגל הצד השמאלי).
 
-> *הערה: סרגל הפעילות עשוי להציג "AI TOOLKIT" בגירסאות ישנות יותר של התוסף. הפונקציונליות זהה.*
+> *הערה: בגרסאות ישנות של ההרחבה, ייתכן שבסרגל הפעילות יופיע הכיתוב "AI TOOLKIT". הפונקציונליות זהה.*
 
-![Foundry Toolkit icon in VS Code Activity Bar with sidebar showing MY RESOURCES, DEVELOPER TOOLS, and Hosted Agents sections](../../../../../translated_images/he/01-foundry-sidebar-view.38c79ec78b053df4.webp)
+![הסמל של Foundry Toolkit נבחר בסרגל הפעילות של VS Code, ובסרגל הצד מוצג My Resources (פרויקט עם Models, Agents, Tools, Knowledge ו-Evaluations) ו-Developer Tools](../../../../../translated_images/he/01-foundry-sidebar-view.38c79ec78b053df4.webp)
 
-## שלב 2: הגדר לפי הגישה שלך
+## שלב 2: הגדרה בהתאם להרשאות הגישה שלכם
 
-> **בחר את הדרך שלך:** הרחב את הסעיף שמתאים להגדרות שלך. יש להשלים **דרך אחת בלבד**.
+> **בחרו את המסלול שלכם:** הרחיבו את המקטע שלהלן שתואם להגדרה שלכם. עליכם להשלים רק **מסלול** אחד.
 
 <details>
-<summary><strong>🅰️ דרך א - ענן Azure (דרוש מנוי ל-Azure)</strong></summary>
+<summary><strong>🅰️ מסלול A — ענן Azure (דורש מינוי Azure)</strong></summary>
 
 ### Azure CLI
 
-1. התקן מ-[learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
-2. אמת: `az --version` (מצופה 2.80.0+).
-3. התחבר: `az login`
+1. התקינו מתוך [learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli).
+2. אימות: `az --version` (צפו לגרסה 2.80.0 ומעלה).
+3. התחברות: `az login`
 
 ### אפשרויות אימות
 
-[מסגרת הסוכן של Microsoft](https://learn.microsoft.com/agent-framework/overview/) משתמשת ב-[`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) שמנסה מספר שיטות אימות לפי סדר. בחר את המתאים לסביבה שלך:
+המסגרת [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/) משתמשת ב- [`DefaultAzureCredential`](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview) שמנסה כמה שיטות אימות לפי הסדר. בחרו את השיטה המתאימה לסביבה שלכם:
 
 #### אפשרות 1: חשבונות VS Code (מומלץ לסדנאות)
-1. לחץ על סמל **חשבונות** (סילואט של אדם) בפינה השמאלית התחתונה של VS Code.
-2. בחר **Sign in to use Microsoft Foundry** (או **Sign in with Azure**).
-3. דפדפן ייפתח - התחבר עם חשבון Azure שיש לו גישה למנוי שלך.
-4. חזור ל-VS Code. אמור להופיע שמך בפינה השמאלית התחתונה.
+1. לחצו על סמל **Accounts** (חשבונות) (בצורת צללית של אדם) בפינה השמאלית התחתונה של VS Code.
+2. בחרו **Sign in to use Microsoft Foundry** (או **Sign in with Azure**).
+3. ייפתח דפדפן — התחברו באמצעות חשבון Azure שיש לו גישה למינוי שלכם.
+4. חזרו אל VS Code. שם החשבון שלכם אמור להופיע בפינה השמאלית התחתונה.
 
 #### אפשרות 2: Azure CLI
 ```bash
@@ -47,160 +47,160 @@ az account set --subscription "<your-subscription-id>"
 ```
 
 #### אפשרות 3: Service Principal (ארגוני/CI)
-עבור סביבות מוגבלות או צינורות CI/CD, הגדר את משתני הסביבה האלה בקובץ `.env` שלך:
+בסביבות מוגבלות או לצורך CI/CD, הגדירו את משתני הסביבה האלה בקובץ `.env` :
 ```env
 AZURE_TENANT_ID=<your-tenant-id>
 AZURE_CLIENT_ID=<your-client-id>
 AZURE_CLIENT_SECRET=<your-client-secret>
 ```
 
-> **איך `DefaultAzureCredential` עובד:** הוא מנסה משתני סביבה קודם, אחר כך זהות מנוהלת, אחר כך כניסה ל-VS Code, ואחר כך Azure CLI - ומשתמש במה שמצליח ראשון. ראה [תיעוד שרשרת האימות](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
+> **איך `DefaultAzureCredential` זה עובד:** הוא בודק תחילה משתני סביבה, אחר כך זהות מנוהלת, לאחר מכן התחברות ל-VS Code ולבסוף Azure CLI — ומשתמש בשיטה הראשונה שמצליחה. ראו את [התיעוד על שרשרת האישורים](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains#defaultazurecredential-overview).
 
 ### Azure Developer CLI (azd)
 
-1. התקן: `winget install microsoft.azd` (Windows) או ראה [תיעוד התקנה](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
-2. אמת: `azd version`
-3. התחבר: `azd auth login`
+1. התקנה: `winget install microsoft.azd` (Windows) או עיינו ב [הוראות ההתקנה](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd).
+2. אימות: `azd version`
+3. התחברות: `azd auth login`
 
 ### Docker Desktop (אופציונלי)
 
-דרוקר דרוש רק אם ברצונך לבנות מכולות באופן מקומי. תוסף Foundry מטפל בבנייה אוטומטית במהלך הפריסה.
+יש צורך ב-Docker רק אם ברצונכם לבנות מכלים באופן מקומי. ההרחבה Foundry מטפלת בבנייה אוטומטית במהלך הפריסה.
 
-1. התקן מ-[docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
-2. אמת: `docker info`
+1. התקינו מתוך [docs.docker.com/get-docker](https://docs.docker.com/get-docker/).
+2. אימות: `docker info`
 
-### מנוי Azure ו-RBAC
+### מינוי Azure והרשאות RBAC
 
-1. התחבר ב-[portal.azure.com](https://portal.azure.com).
-2. עבור ל**Subscriptions** ואמת לפחות מנוי אחד שהוא **פעיל**.
-3. רשום את **זהות המנוי** שלך - תזדקק לה במודול 01.
+1. התחברו בכתובת [portal.azure.com](https://portal.azure.com).
+2. נווטו אל **Subscriptions** ואשרו שלפחות מינוי אחד הוא **Active**.
+3. רשמו את **מזהה המינוי** — תצטרכו אותו במודול 01.
 
-![Azure Portal Subscriptions blade showing an active subscription with Subscription ID](../../../../../translated_images/he/00-azure-portal-subscriptions.062ae2c370326bac.webp)
+![החלונית Subscriptions בפורטל Azure מציגה מינוי פעיל עם מזהה המינוי](../../../../../translated_images/he/00-azure-portal-subscriptions.062ae2c370326bac.webp)
 
 #### טבלת תרחישי RBAC
 
-פריסת [Hosted Agent](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) דורשת הרשאות *פעולת נתונים* שסוגי התפקידים הרגילים של Azure `Owner` ו-`Contributor` לא כוללים. השתמש בטבלה שלמטה לקביעת התפקידים הנדרשים:
+[סוכן מתארח](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) פריסה דורשת הרשאות **לפעולות נתונים** שאינן כלולות בתפקידי Azure הסטנדרטיים `Owner` וב- `Contributor` תפקידים **אינם** כלולים. השתמשו בטבלה שלהלן כדי לקבוע אילו תפקידים דרושים לכם:
 
 | תרחיש | תפקידים נדרשים | היכן להקצות אותם |
 |----------|---------------|----------------------|
-| יצירת פרויקט Foundry חדש | **Azure AI Owner** על משאב Foundry | משאב Foundry בפורטל Azure |
-| פריסה לפרויקט קיים (משאבים חדשים) | **Azure AI Owner** + **Contributor** על המנוי | מנוי + משאב Foundry |
-| פריסה לפרויקט מוגדר במלואו | **Reader** על החשבון + **Azure AI User** על הפרויקט | חשבון + פרויקט בפורטל Azure |
-| בדיקה מקומית בלבד (ללא פריסה) | **Azure AI User** על הפרויקט | פרויקט בפורטל Azure |
+| יצירת פרויקט Foundry חדש | **Azure AI Owner** במשאב Foundry | משאב Foundry בפורטל Azure |
+| פריסה בפרויקט קיים (משאבים חדשים) | **Azure AI Owner** + **Contributor** במינוי | המינוי ומשאב Foundry |
+| פריסה בפרויקט שהוגדר במלואו | **Reader** בחשבון ו- **Azure AI User** בפרויקט | החשבון והפרויקט בפורטל Azure |
+| בדיקות מקומיות בלבד (ללא פריסה) | **Azure AI User** בפרויקט | הפרויקט בפורטל Azure |
 
-> **נקודה מרכזית:** תפקידי Azure `Owner` ו-`Contributor` מכסים רק הרשאות *ניהול* (פעולות ARM). אתה צריך [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (או גבוה יותר) עבור *פעולות נתונים* כמו `agents/write` הדרושות ליצירה ופריסת סוכנים.
+> **נקודה חשובה:** תפקידי Azure `Owner` ו- `Contributor` מכסים רק הרשאות *ניהול* של (פעולות ARM). נדרש לכם [**Azure AI User**](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles) (או תפקיד בעל הרשאות גבוהות יותר) עבור *פעולות נתונים* כגון `agents/write` הנדרשות ליצירה ולפריסה של סוכנים.
 
-## התחבר או צור פרויקט Foundry
+## התחברות לפרויקט Foundry או יצירת פרויקט
 
-![Foundry Toolkit commands in the VS Code Command Palette](../../../../../translated_images/he/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
+![הפקודות של Foundry Toolkit בלוח הפקודות של VS Code](../../../../../translated_images/he/01-command-palette-foundry-commands.a5967a795e0fc9be.webp)
 
-1. לחץ `Ctrl+Shift+P` → הקלד **Foundry Toolkit: Create Project** → בחר את הפקודה.
-2. בחר את **מנוי Azure** מהרשימה הנפתחת.
-3. בחר או צור **קבוצת משאבים** (למשל, `rg-hosted-agents-workshop`).
-4. בחר **אזור** התומך בסוכנים מארחים: `East US`, `West US 2` או `Sweden Central`. ראה [זמינות אזורים](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
-5. הזן שם לפרויקט (למשל, `workshop-agents`).
-6. המתן 2–5 דקות לפרוביזיה. הודעת התקדמות תוצג ב-VS Code.
-7. בסיום, הפרויקט יופיע בסרגל הצד של **Foundry Toolkit** תחת **MY RESOURCES**.
+1. לחצו על `Ctrl+Shift+P` → הקלידו **Foundry Toolkit: Create Project** → בחרו בו.
+2. בחרו את **מינוי Azure** שלכם מהרשימה הנפתחת.
+3. בחרו או צרו **קבוצת משאבים** (לדוגמה, `rg-hosted-agents-workshop`).
+4. בחרו **אזור** שתומך בסוכנים מתארחים: `East US`, `West US 2`, או `Sweden Central`. ראו [זמינות האזורים](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+5. הזינו שם לפרויקט (לדוגמה, `workshop-agents`).
+6. המתינו 2–5 דקות להקצאת המשאבים. הודעת התקדמות תופיע ב-VS Code.
+7. בסיום, הפרויקט יופיע בסרגל הצד של **Foundry Toolkit** תחת **My Resources**.
 
-![Foundry Toolkit sidebar showing newly created project under MY RESOURCES with Models and Agents sections](../../../../../translated_images/he/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
+![סרגל הצד של Foundry Toolkit מציג את הפרויקט תחת My Resources, עם הצמתים Models ו-Agents שלו](../../../../../translated_images/he/02-foundry-sidebar-new-project.eb1e27c07d876c41.webp)
 
-## פרוס דגם והקצה RBAC
+## פריסת מודל והקצאת RBAC
 
-הסוכן שלך המארח זקוק לדגם AI כדי ליצור תגובות.
+הסוכן המתארח שלכם זקוק למודל AI כדי ליצור תשובות.
 
-#### מטריצת בחירת דגם
-בהתאם לצרכים שלך, ניתן לבחור מרמות דגם שונות:
+#### מטריצת בחירת מודל
+בהתאם לצרכים שלכם, תוכלו לבחור מבין רמות מודל שונות:
 
-| דגם | מתאים ביותר ל | עלות | הערות |
+| מודל | מתאים במיוחד ל- | עלות | הערות |
 |-------|----------|------|-------|
-| `gpt-4.1` | תגובות איכותיות ומדויקות | גבוה יותר | התוצאות הטובות ביותר, מומלץ לבדיקה סופית |
-| `gpt-4.1-mini/gpt-5-mini` | איטרציה מהירה, עלות נמוכה יותר | נמוכה יותר | טוב לפיתוח בסדנה ובדיקות מהירות |
-| `gpt-4.1-nano` | משימות קלות | הנמוכה ביותר | החסכוני ביותר, אך תגובות פשוטות יותר |
+| `gpt-4.1` | תשובות איכותיות ומדויקות | גבוהה יותר | התוצאות הטובות ביותר, מומלץ לבדיקה סופית |
+| `gpt-4.1-mini/gpt-5-mini` | איטרציות מהירות יותר ובעלות נמוכה יותר | נמוכה יותר | מתאים לפיתוח בסדנה ולבדיקות מהירות |
+| `gpt-4.1-nano` | משימות קלות | הנמוכה ביותר | החסכוני ביותר, אך התשובות פשוטות יותר |
 
-1. לחץ `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (או לחץ **Model Catalog** בסרגל הצד תחת TOOLS DEVELOPER → Discover).
-2. חפש **gpt-4.1** בקטלוג.
-3. מצא את **OpenAI GPT-4.1-mini** (או `gpt-5-mini` לאיכות טובה יותר) ולחץ **Deploy**.
+1. לחצו על `Ctrl+Shift+P` → **Foundry Toolkit: Open Model Catalog** (או לחצו על **Model Catalog** בסרגל הצד תחת **Developer Tools** → **Discover**).
+2. חפשו **gpt-4.1** בקטלוג.
+3. אתרו את **OpenAI GPT-4.1-mini** (או את `gpt-5-mini` לאיכות טובה יותר) ולחצו על **Deploy**.
 
-![Model Catalog showing gpt-4.1 models available for deployment to Microsoft Foundry](../../../../../translated_images/he/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
+![קטלוג המודלים מציג מודלים מסוג gpt-4.1 הזמינים לפריסה ב-Microsoft Foundry](../../../../../translated_images/he/02-model-catalog-gpt41.4a48eddc2c53e3cc.webp)
 
-4. בקונפיגורציית הפריסה:
-   - **שם פריסה:** השאר את ברירת המחדל או הכנס שם מותאם. **זכור את השם הזה.**
-   - **יעד:** בחר **Deploy to Foundry Toolkit** → בחר את הפרויקט שלך.
-5. לחץ **Deploy** והמתן 1–3 דקות.
+4. בהגדרות הפריסה:
+   - **שם הפריסה:** השאירו את ברירת המחדל או הזינו שם מותאם אישית. **זכרו את השם הזה.**
+   - **יעד:** בחרו **Deploy to Foundry Toolkit** → בחרו את הפרויקט שלכם.
+5. לחצו על **Deploy** והמתינו 1–3 דקות.
 
-> **המלצה:** השתמש ב-`gpt-4.1-mini/gpt-5-mini` לסדנה – מהיר, זול ומשיג תוצאות טובות.
+> **המלצה:** השתמשו ב- `gpt-4.1-mini/gpt-5-mini` לסדנה — הוא מהיר, משתלם ומפיק תוצאות טובות.
 
-### רשום את הערכים שלך
+### רשמו את הערכים שלכם
 
-לאחר הפריסה, רשום את שני הערכים האלה (תצטרך אותם במודול 03):
+לאחר הפריסה, רשמו את שני הערכים האלה (תצטרכו אותם במודול 03):
 
 | ערך | היכן למצוא אותו |
 |-------|-----------------|
-| **נקודת הקצה של הפרויקט** | לחץ על הפרויקט בסרגל הצד → פרטי התצוגה מציגים את כתובת ה-URL (למשל, `https://<account>.services.ai.azure.com/api/projects/<project>`) |
-| **שם פריסת הדגם** | הרחב את הפרויקט → **Models** → השם ליד הדגם שפורסם (למשל, `gpt-4.1-mini/gpt-5-mini`) |
+| **נקודת הקצה של הפרויקט** | לחצו על הפרויקט בסרגל הצד → בתצוגת הפרטים תופיע כתובת ה-URL (לדוגמה, `https://<account>.services.ai.azure.com/api/projects/<project>`) |
+| **שם פריסת המודל** | הרחיבו את הפרויקט → **Models** → השם שמופיע לצד המודל שפרסתם (לדוגמה, `gpt-4.1-mini/gpt-5-mini`) |
 
-### הקצה תפקיד RBAC
+### הקצאת תפקיד RBAC
 
-> ⚠️ **זהו השלב שנפנק הכי הרבה.** ללא התפקיד הנכון, הפריסה במודול 05 תכשל.
+> ⚠️ **זהו השלב שהכי קל לפספס.** ללא התפקיד הנכון, הפריסה במודול 05 תיכשל.
 
 #### איזה תפקיד דרוש לי?
-בהתאם לתרחיש שלך, אתה צריך את שילובי התפקידים הבאים:
+בהתאם לתרחיש שלכם, נדרשים צירופי התפקידים הבאים:
 
 | תרחיש | תפקידים נדרשים | היכן להקצות אותם |
 |----------|---------------|----------------------|
-| יצירת פרויקט Foundry חדש | **Azure AI Owner** על משאב Foundry | משאב Foundry בפורטל Azure |
-| פריסה לפרויקט קיים (משאבים חדשים) | **Azure AI Owner** + **Contributor** על מנוי | מנוי + משאב Foundry |
-| פריסה לפרויקט מוגדר במלואו | **Reader** על חשבון + **Azure AI User** על הפרויקט | חשבון + פרויקט בפורטל Azure |
+| יצירת פרויקט Foundry חדש | **Azure AI Owner** במשאב Foundry | משאב Foundry בפורטל Azure |
+| פריסה בפרויקט קיים (משאבים חדשים) | **Azure AI Owner** + **Contributor** במינוי | המינוי ומשאב Foundry |
+| פריסה בפרויקט שהוגדר במלואו | **Reader** בחשבון ו- **Azure AI User** בפרויקט | החשבון והפרויקט בפורטל Azure |
 
-**נקודה מרכזית:** תפקידי Azure `Owner` ו-`Contributor` מכסים רק הרשאות *ניהול*. אתה צריך **Azure AI User** (או מעל) עבור *פעולות נתונים* כגון `agents/write` הדרושות ליצירה ופריסה של סוכנים.
+**נקודה חשובה:** תפקידי Azure `Owner` ו- `Contributor` מכסים רק הרשאות *ניהול* . נדרש לכם **Azure AI User** (או תפקיד בעל הרשאות גבוהות יותר) עבור *פעולות נתונים* כגון `agents/write` הנדרשות ליצירה ולפריסה של סוכנים.
 
-1. פתח את [portal.azure.com](https://portal.azure.com).
-2. חפש את שם **פרויקט Foundry** שלך → לחץ על התוצאה מסוג **"Foundry Toolkit project"** (לא החשבון הראשי).
-3. לחץ על **Access control (IAM)** בניווט השמאלי.
-4. לחץ **+ הוסף** → **הוסף הקצאת תפקיד**.
-5. **כרטיסיית תפקיד:** חפש **Azure AI User**, בחר אותו, לחץ **הבא**.
-6. **כרטיסיית חברים:** בחר **משתמש, קבוצה או שירות ראשי** → לחץ **+ בחר חברים** → מצא ובחר את עצמך → לחץ **בחר**.
-7. לחץ **סקירה והקצאה** → לחץ **סקירה והקצאה** שוב.
-8. **המתן 1–2 דקות** להפצה.
+1. פתחו את [portal.azure.com](https://portal.azure.com).
+2. חפשו את **שם פרויקט Foundry** → לחצו על התוצאה מהסוג **"Foundry Toolkit project"** (ולא על חשבון האב).
+3. לחצו על **Access control (IAM)** בתפריט הניווט השמאלי.
+4. לחצו על **+ Add** → **Add role assignment**.
+5. **הכרטיסייה Role:** חפשו את **Azure AI User**, בחרו אותו ולחצו על **Next**.
+6. **הכרטיסייה Members:** בחרו **User, group, or service principal** → לחצו על **+ Select members** → אתרו ובחרו את עצמכם → לחצו על **Select**.
+7. לחצו על **Review + assign** → **Review + assign** שוב.
+8. **המתינו 1–2 דקות** להפצת השינוי.
 
-> **למה התפקיד הזה?** תפקידי Azure `Owner`/`Contributor` מעניקים רק הרשאות ניהול. תפקיד **Azure AI User** מעניק את פעולת הנתונים `agents/write` הדרושה ליצירה ופריסת סוכנים. ראה [תיעוד RBAC של Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
+> **למה נדרש התפקיד הזה?** תפקידי Azure `Owner`/`Contributor` מעניקים הרשאות ניהול בלבד. התפקיד **Azure AI User** מעניק את הרשאת `agents/write` פעולת הנתונים הנדרשת ליצירה ולפריסה של סוכנים. ראו את [תיעוד RBAC של Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry#built-in-roles).
 
-![Azure Portal Access Control IAM page showing Azure AI User role assignment](../../../../../translated_images/he/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
+![דף Access Control IAM בפורטל Azure מציג הקצאת תפקיד Azure AI User](../../../../../translated_images/he/02-azure-portal-iam-add-role.70e6e2c2c80f4c3f.webp)
 
 </details>
 
 <details>
-<summary><strong>🅱️ דרך ב - מקומית / שכבת חינם (אין צורך במנוי Azure)</strong></summary>
+<summary><strong>🅱️ מסלול B — מקומי / רובד חינמי (אין צורך במינוי Azure)</strong></summary>
 
 ### Foundry Local
 
-Foundry Local מאפשר לך להריץ דגמי AI במחשבך – אין צורך בחשבון ענן. ניתן לגשת לדגמי Foundry Local באמצעות Foundry Toolkit דרך קטלוג הדגמים כך:
+Foundry Local מאפשר להריץ מודלים של AI במחשב שלכם — ללא צורך בחשבון ענן. ניתן לגשת למודלים של Foundry Local באמצעות Foundry Toolkit דרך קטלוג המודלים, כך:
 
-1. עבור לתוסף Foundry Toolkit.
-2. בניווט Foundry Toolkit עבור ל**Developer Tools** > ובחר **Model Catalog**
-3. בחלון החדש, בחר **local** בסרגל הניווט.
-4. גלול למטה ל-**Phi 4 Mini,** ולחץ על כפתור ההוספה – תופיע הודעה שמראה שהדגם מורד.
-5. ברגע שהדגם יורד, תוכל להמשיך לשלב הבא.
+1. עברו להרחבה Foundry Toolkit.
+2. בניווט של Foundry Toolkit עברו אל **Developer Tools** > ובחרו ב- **Model Catalog**
+3. בחלון החדש, בחרו ב- **local** בסרגל הניווט. 
+4. גללו מטה אל **Phi 4 Mini,** ולחצו על **כפתור ההוספה** תופיע הודעה קופצת המציינת שהמודל נמצא בתהליך הורדה.
+5. לאחר הורדת המודל, תוכלו להמשיך לשלב הבא.
 
 </details>
 
 ### ✅ נקודת בדיקה
 
 
-- [ ] `Ctrl+Shift+P` → "Foundry Toolkit" מציג פקודות זמינות
-- [ ] תוסף Foundry Toolkit מותקן וסרגל הצד נטען ללא שגיאות
-- [ ] VS Code נפתח ופועל נכונה
-- [ ] `python --version` מציג 3.10+
-- [ ] סמל Foundry Toolkit נראה בסרגל הפעילות של VS Code
-- [ ] **דרך א:** `az login` מצליח, המנוי פעיל
-- [ ] **דרך ב:** Foundry Local פועל (`foundry local status`)
-- [ ] **דרך א:** פרויקט Foundry נראה בסרגל הצד, דגם פרוס, מוקצה תפקיד Azure AI User
-- [ ] **דרך ב:** Foundry Local פועל עם דגם
-- [ ] רשמת את **נקודת הקצה** ואת **שם פריסת הדגם**
+- [ ] `Ctrl+Shift+P` → ב-"Foundry Toolkit" מוצגות פקודות זמינות
+- [ ] ההרחבה Foundry Toolkit מותקנת וסרגל הצד נטען ללא שגיאות
+- [ ] VS Code נפתח ופועל כראוי
+- [ ] `python --version` מציג גרסה 3.12 ומעלה
+- [ ] הסמל של Foundry Toolkit מופיע בסרגל הפעילות של VS Code
+- [ ] **מסלול A:** `az login` הצליח, והמינוי במצב Active
+- [ ] **מסלול B:** Foundry Local פועל (`foundry local status`)
+- [ ] **מסלול A:** פרויקט Foundry מופיע בסרגל הצד, המודל נפרס, והתפקיד Azure AI User הוקצה
+- [ ] **מסלול B:** Foundry Local פועל עם מודל
+- [ ] רשמתם את **נקודת הקצה** ואת **שם פריסת המודל**
 
 
 
-**הקודם:** [00 - דרישות מוקדמות](00-prerequisites.md) · **הבא:** [02 - יצירת סוכן מארח →](02-create-hosted-agent.md)
+**הקודם:** [00 - דרישות מוקדמות](00-prerequisites.md) · **הבא:** [02 - יצירת סוכן מתארח →](02-create-hosted-agent.md)
 
 ---
 

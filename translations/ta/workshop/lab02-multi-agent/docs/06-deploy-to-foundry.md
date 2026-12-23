@@ -1,50 +1,50 @@
-# Module 6 - Foundry Agent சேவைக்கு 배포 செய்யவும்
+# தொகுதி 6 - Foundry Agent Service-க்கு deploy செய்தல்
 
-⏱️ ~10 நிமிடங்கள்
+⏱️ ~10 நிமிடம்
 
-இந்த மூட்யூலில், நீங்கள் உள்ளூர் சோதிக்கப்பட்ட பல-ஏஜென்ட் வேலைநிரல் [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) இல் ஒரு **ஓவிய ஏஜென்ட்** ஆக 배포 செய்கிறீர்கள். 배포 செயல்முறை ஒரு Docker தொகுப்பு படம் உருவாக்கி, அதை [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) க்கு அனுப்பி, [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent) இல் ஓவிய ஏஜென்ட் பதிப்பை உருவாக்குகிறது.
+இந்தத் தொகுதியில், உள்ளூரில் சோதிக்கப்பட்ட பல-ஏஜென்ட் workflow-ஐ நீங்கள் deploy செய்கிறீர்கள் [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) ஆகியவற்றை **Hosted Agent**. Deployment செயல்முறை Docker container image-ஐ உருவாக்கி, அதை [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)க்கு push செய்து, [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Lab 01 லிருந்து முக்கிய வித்தியாசம்:** 배포 செயல்முறை அதேவே. Foundry உங்கள் பல-ஏஜென்ட் வேலைநிரலை ஒரு ஒற்றை ஓவிய ஏஜென்ட் என கருதுகிறது - சிக்கல் தொகுப்புக்குள் இருப்பதால், 배포 பகுதி அதே `/responses` முடிவென்றலில் உள்ளது.
+> **Lab 01-இலிருந்து முக்கியமான வேறுபாடு:** Deployment செயல்முறை ஒன்றுதான். உங்கள் பல-ஏஜென்ட் workflow-ஐ Foundry ஒரே hosted agent-ஆகக் கருதுகிறது - அதன் சிக்கலான தன்மை container-க்குள் உள்ளது; ஆனால் deployment முறையும் அதேதான் `/responses` endpoint.
 
-### 배포 குழாய்
+### Deployment செயல்முறை
 
 ```mermaid
 flowchart LR
-    A[VS Code: ஹோஸ்டெட் ஏஜென்ட் ஐ வெளியிடு] --> B[டாக்கர் கட்டமை மற்றும் ACRக்கு தள்ளுங்கள்]
-    B --> C[Foundry Agent Service: ஹோஸ்டெட் ஏஜென்ட் பதிப்பை உருவாக்கு]
-    C --> D[Foundry இல் ஹோஸ்டெட் ஏஜென்ட் கன்டெய்னர் தொடங்குகிறது]
-    D --> E[WorkflowBuilder கன்டெய்னரின் உள்ளே 4 ஏஜென்ட்களை வரிசையாக இயக்குகிறது]
-    E --> F[ஏஜென்ட் /responses கோரிக்கைகளுக்கு பதிலளிக்கிறது]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## முன் தேவைகள் சோதனை
+## முன்நிபந்தனைகளைச் சரிபார்த்தல்
 
-배포 செய்யும்முன், கீழ்க்கண்ட அனைத்தையும் சரிபார்க்கவும்:
+Deploy செய்வதற்கு முன், கீழே உள்ள ஒவ்வொரு உருப்படியையும் சரிபார்க்கவும்:
 
-1. **ஏஜென்ட் உள்ளூர் புகைத்தெறிவு சோதனைகளை கடந்து உள்ளது:**
-   - நீங்கள் [Module 5](05-test-locally.md) இல் உள்ள 3 சோதனைகளையும் முடித்துள்ளீர்கள் மற்றும் வேலைநிரல் முழுமையான வெளியீட்டை உருவாக்கியது உருவகக் கார்ட்கள் மற்றும் Microsoft Learn URL களை உடையது.
+1. **Agent உள்ளூர்ச் smoke test-களில் தேர்ச்சி பெற்றுள்ளது:**
+   - இரண்டு smoke test-களையும் நீங்கள் முடித்துள்ளீர்கள் [தொகுதி 5](05-test-locally.md) மேலும் workflow, gap card-களும் Microsoft Learn URL-களும் கொண்ட முழுமையான வெளியீட்டை உருவாக்கியது.
 
-2. **நீங்கள் [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) பங்கு பெற்றிருக்கிறீர்கள்** (배포க்கு, குறைந்தபட்சமாக **Foundry Project Manager** பங்கு திட்ட இலவசத்தில் தேவை):
+2. **உங்களிடம் [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) பங்கு உள்ளது** (deploy செய்ய, குறைந்தபட்சம் இந்தப் பங்கு தேவை **Foundry Project Manager** project scope-இல்):
 
-   > **குறிப்பு:** Foundry RBAC பணிகள் சமீபத்தில் பெயர் மாற்றம் செய்யப்பட்டுள்ளன - **Foundry User**, **Foundry Owner**, மற்றும் **Foundry Project Manager** முன்பாக Azure AI User, Azure AI Owner மற்றும் Azure AI Project Manager ஆக அழைக்கப்பட்டன. பங்கு IDs மற்றும் அனுமதிகள் மாற்றப்படவில்லை.
+   > **குறிப்பு:** Foundry RBAC பங்குகளின் பெயர்கள் சமீபத்தில் மாற்றப்பட்டன - **Foundry User**, **Foundry Owner**, மற்றும் **Foundry Project Manager** ஆகியவை முன்பு Azure AI User, Azure AI Owner, Azure AI Project Manager என அழைக்கப்பட்டன. Role ID-களும் அனுமதிகளும் மாறவில்லை.
 
-   - [Azure Portal](https://portal.azure.com) → உங்கள் Foundry **திட்டம்** வளம் → **Access control (IAM)** → **Role assignments** நுழைந்து உங்கள் கணக்கிற்கான **Foundry User** (அதாவது மேலதிகம்) பட்டியலிடப்பட்டுள்ளதா என உறுதிப்படுத்தவும்.
+   - இதில் சரிபார்க்கவும் [Azure Portal](https://portal.azure.com) → உங்கள் Foundry **project** resource → **அணுகல் கட்டுப்பாடு (IAM)** → **Role assignments** → உங்கள் கணக்கில் **Foundry User** (அல்லது அதற்கு மேற்பட்ட பங்கு) பட்டியலிடப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்.
 
-3. **நீங்கள் VS Code இல் Azure இல் உள்நுழைந்துள்ளீர்கள்:**
-   - VS Code இன் கீழ் இடது மூலையில் உள்ள கணக்கு ஐகானை சரிபார்க்கவும். உங்கள் கணக்கு பெயர் காணப்படுகிறது.
+3. **VS Code-இல் Azure-இல் உள்நுழைந்துள்ளீர்கள்:**
+   - VS Code-இன் கீழ்-இடது மூலையில் உள்ள Accounts ஐகானைப் பார்க்கவும். உங்கள் கணக்குப் பெயர் அங்கே தெரிந்திருக்க வேண்டும்.
 
-4. **`agent.yaml` சரியான மதிப்புகளை கொண்டுள்ளது:**
-   - `PersonalCareerCopilot/agent.yaml` ஐ திறந்து சரிபார்க்கவும்:
+4. **`agent.yaml` சரியான மதிப்புகளைக் கொண்டுள்ளது:**
+   - திறந்து `PersonalCareerCopilot/agent.yaml` இவற்றைச் சரிபார்க்கவும்:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` இங்கு பட்டியலிடப்படவில்லை - Foundry இதை இயக்க நேரத்தில் ஊட்டுகிறது. `AZURE_AI_MODEL_DEPLOYMENT_NAME` மட்டும் அறிவிக்க வேண்டும்.
+   - `FOUNDRY_PROJECT_ENDPOINT` என்பது **இல்லை** இங்கே பட்டியலிடப்பட்டுள்ளது - Foundry இதை இயக்க நேரத்தில் சேர்க்கிறது. இதை மட்டும் `AZURE_AI_MODEL_DEPLOYMENT_NAME` அறிவிக்க வேண்டும்.
 
-5. **`requirements.txt` சரியான பதிப்புகளை கொண்டுள்ளது:**
+5. **`requirements.txt` சரியான பதிப்புகளைக் கொண்டுள்ளது:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ flowchart LR
 
 ---
 
-## படி 1: 배포 ஆரம்பிக்கவும்
+## படி 1: Deployment-ஐத் தொடங்கவும்
 
-### விருப்பம் A: Agent Inspector இலிருந்து 배포 (பரிந்துரை செய்யப்பட்ட)
+### விருப்பம் A: Agent Inspector-இலிருந்து deploy செய்யவும் (பரிந்துரைக்கப்படுகிறது)
 
-ஏஜென்ட் F5 மூலம் இயக்கப்பட்டு Agent Inspector திறக்கப்பட்டிருந்தால்:
+Agent Inspector திறந்த நிலையில் F5 மூலம் agent இயங்கினால்:
 
-1. Agent Inspector பேனலின் **மேல்தெரிவு கუთხில்** பாருங்கள்.
-2. **Deploy** பொத்தானை கிளிக் செய்க (மேல்திசை அம்பு கொண்ட மேகம் ஐகான் ↑).
-3. 배포 ஜன்னல் திறக்கும்.
+1. Agent Inspector பேனலின் **மேல்-வலது மூலையைப்** பார்க்கவும்.
+2. இந்தப் பொத்தானைக் **கிளிக் செய்யவும்: Deploy** பொத்தான் (மேல்நோக்கிய அம்புக்குறி ↑ கொண்ட மேகக்கணி ஐகான்).
+3. Deployment வழிகாட்டி திறக்கும்.
 
-![Agent Inspector top-right corner showing the Deploy button (cloud icon)](../../../../../translated_images/ta/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Deploy பொத்தானைக் காட்டும் Agent Inspector-இன் மேல்-வலது மூலை (மேகக்கணி ஐகான்)](../../../../../translated_images/ta/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### விருப்பம் B: கட்டளை பட்டியலிலிருந்து 배포
+### விருப்பம் B: Command Palette-இலிருந்து deploy செய்யவும்
 
-1. `Ctrl+Shift+P` அழுத்தி **Command Palette** திறக்கவும்.
-2. தட்டச்சு செய்யவும்: **Foundry Toolkit: Deploy Hosted Agent** மற்றும் தேர்வு செய்யவும்.
-3. 배포 ஜன்னல் திறக்கும்.
+1. அழுத்தி `Ctrl+Shift+P` திறக்கவும் **Command Palette-ஐ**.
+2. இதைத் தட்டச்சு செய்யவும்: **Foundry Toolkit: Deploy Hosted Agent** என்பதைத் தேர்ந்தெடுக்கவும்.
+3. Deployment வழிகாட்டி திறக்கும்.
 
 ---
 
-## படி 2: 배포 கட்டமைக்கவும்
+## படி 2: Deployment-ஐ உள்ளமைக்கவும்
 
-### 2.1 இலக்கு திட்டத்தை தேர்வு செய்யவும்
+### 2.1 இலக்கு project-ஐத் தேர்ந்தெடுக்கவும்
 
-1. ஒரு டிராப்டவுன் உங்கள் Foundry திட்டங்களை காட்டும்.
-2. பணிமனை முழுவதும் பயன்படுத்திய திட்டத்தை தேர்வு செய்யவும் (உதாரணமாக, `workshop-agents`).
+1. கீழிறங்கும் பட்டியலில் உங்கள் Foundry project-கள் காட்டப்படும்.
+2. பயிற்சிப் பட்டறை முழுவதும் நீங்கள் பயன்படுத்திய project-ஐத் தேர்ந்தெடுக்கவும் (எ.கா., `workshop-agents`).
 
-### 2.2 டொக்கர் ஏஜென்ட் கோப்பை தேர்வு செய்யவும்
+### 2.2 Container agent கோப்பைத் தேர்ந்தெடுக்கவும்
 
-1. நீங்கள் ஏஜென்ட் நுழைவு புள்ளியை தேர்ந்தெடுக்க கேட்கப்படுவீர்கள்.
-2. `workshop/lab02-multi-agent/PersonalCareerCopilot/` யில் சென்று **`main.py`** ஐ தேர்வு செய்யவும்.
+1. Agent நுழைவுப் புள்ளியைத் தேர்ந்தெடுக்குமாறு கேட்கப்படும்.
+2. இதற்குச் செல்லவும் `workshop/lab02-multi-agent/PersonalCareerCopilot/` பின்னர் தேர்ந்தெடுக்கவும் **`main.py`**.
 
-### 2.3 வளங்களை கட்டமைக்கவும்
+### 2.3 வளங்களை உள்ளமைக்கவும்
 
-| அமைப்பு | பரிந்துரைக்கபட்ட மதிப்பு | குறிப்புகள் |
+| அமைப்பு | பரிந்துரைக்கப்படும் மதிப்பு | குறிப்புகள் |
 |---------|------------------|-------|
-| **배포 முறை** | **Container** (பரிந்துரை செய்யப்பட்ட) அல்லது **Code** | தொகுப்பு Docker படம் உருவாக்கும்; Code மூலத்துடன் ZIP ஆக பதிவேற்றம் செய்கிறது (முன் காட்சி) |
-| **Container Registry** | **Default ACR** | Foundry உங்கள் பெயரில் மற்றும் நிர்வகிப்பதில் ஒன்றை உருவாக்குகிறது |
-| **CPU** | `0.25` | இயல்புநிலை. பல-ஏஜென்ட் வேலைநிரல்கள் அதிக CPU தேவையில்லை ஏனெனில் மாடல் அழைப்புகள் I/O-பிலவையாக இருக்கின்றன |
-| **Memory** | `0.5Gi` | இயல்புநிலை. பெரும் தரவு செயலாக்க கருவிகள் சேர்த்தால் `1Gi` ஆக அதிகரிக்கவும் |
+| **Deployment முறை** | **Container** (பரிந்துரைக்கப்படுகிறது) அல்லது **Code** | Container ஒரு Docker image-ஐ உருவாக்கும்; Code மூலக் கோப்புகளை ZIP ஆகப் பதிவேற்றும் (முன்னோட்டம்) |
+| **Container Registry** | **இயல்புநிலை ACR** | Foundry உங்களுக்காக ஒன்றை உருவாக்கி நிர்வகிக்கும் |
+| **CPU** | `0.5` | இயல்புநிலை. மாதிரி அழைப்புகள் I/O-ஐச் சார்ந்தவை என்பதால், பல-ஏஜென்ட் workflow-களுக்கு அதிக CPU தேவையில்லை |
+| **நினைவகம்** | `1.0Gi` | இயல்புநிலை. பெரிய தரவுச் செயலாக்கக் கருவிகளைச் சேர்த்தால் அதிகரிக்கவும் |
 
 ---
 
-## படி 3: உறுதி செய்து 배포 செய்யவும்
+## படி 3: உறுதிப்படுத்தி deploy செய்யவும்
 
-1. ஜன்னல் 배포 சுருக்கத்தை காட்டும்.
-2. பரிசீலித்து **Confirm and Deploy** கிளிக் செய்யவும்.
-3. VS Code இல் முன்னேற்றத்தை கவனிக்கவும்.
+1. வழிகாட்டி deployment சுருக்கத்தைக் காட்டும்.
+2. மதிப்பாய்வு செய்து இதைக் கிளிக் செய்யவும் **உறுதிப்படுத்தி deploy செய்யவும்**.
+3. VS Code-இல் முன்னேற்றத்தைக் கவனிக்கவும்.
 
-### 배포 நேரத்தில் என்ன நிகழ்கிறது
+### Deployment-இன்போது என்ன நடக்கும்
 
-VS Code **Output** பகுதியை கவனிக்கவும் (விருப்பமாக "Microsoft Foundry" டிராப்டவுன் தேர்வு செய்யவும்):
+VS Code-இன் **Output** பேனலைப் (பார்க்கவும் (கீழிறங்கும் பட்டியலில் "Microsoft Foundry" என்பதைத் தேர்ந்தெடுக்கவும்)):
 
-1. **Docker build** - உங்கள் `Dockerfile` இலிருந்து தொகுப்பை உருவாக்குகிறது
+1. **Docker உருவாக்கம்** - உங்கள் கோப்பிலிருந்து container-ஐ உருவாக்குகிறது `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,45 +115,44 @@ VS Code **Output** பகுதியை கவனிக்கவும் (வ�
    Successfully built abc123def456
    ```
 
-2. **Docker push** - படம் ACR க்கு அனுப்பப்படுகிறது (முதல் 배포க்கு 1-3 நிமிடங்கள்).
+2. **Docker push** - Image-ஐ ACR-க்கு push செய்கிறது (முதல் deploy-இல் 1-3 நிமிடங்கள்).
 
-3. **ஏஜென்ட் பதிவு** - Foundry `agent.yaml` இயல்பு தகவலுடன் ஓவிய ஏஜென்ட் உருவாக்குகிறது. ஏஜென்ட் பெயர் `resume-job-fit-evaluator`.
+3. **Agent பதிவு** - Foundry, இதைப் பயன்படுத்தி hosted agent-ஐ உருவாக்குகிறது `agent.yaml` metadata. Agent-இன் பெயர் `PersonalCareerCopilot`.
 
-4. **தொகுப்பு துவக்கம்** - Foundry நிர்வகிக்கும் கட்டமைப்பில் தொகுப்பு துவங்குகிறது, கணினி-நிர்வகிக்கப்பட்ட அடையாளத்துடன்.
+4. **Container தொடக்கம்** - Foundry-யின் நிர்வகிக்கப்படும் உள்கட்டமைப்பில், கணினியால் நிர்வகிக்கப்படும் அடையாளத்துடன் container தொடங்குகிறது.
 
-> **முதல் 배포 மெல்லிசை** (Docker அனைத்து அடுக்குகளை அனுப்புகிறது). அடுத்த 배포 இல் பதியப்பட்ட அடுக்குகளை மீண்டும் பயன்படுத்தி வேகமானது.
+> **முதல் deployment மெதுவாக இருக்கும்** (Docker அனைத்து layer-களையும் push செய்கிறது). அடுத்தடுத்த deployment-கள் தற்காலிகமாகச் சேமிக்கப்பட்ட layer-களை மீண்டும் பயன்படுத்துவதால் வேகமாக இருக்கும்.
 
-### பல-ஏஜென்ட் குறிப்புகள்
+### பல-ஏஜென்ட் workflow-களுக்கான குறிப்புகள்
 
-- **அனைத்து நான்கு ஏஜென்டுகள் ஒரு தொகுப்புக்குள் உள்ளன.** Foundry ஒரு ஒரே ஓவிய ஏஜென்ட் காண்கிறது. WorkflowBuilder வரைபடம் அலைபோக்கு இயக்கத்தில் ஓடுகிறது.
-- **MCP அழைப்புகள் புறமாக செல்கின்றன.** தொகுப்பு இணைய அணுகலை தேவைப்படுத்துகிறது `https://learn.microsoft.com/api/mcp` ஐ அணுக. Foundry நிர்வகிக்கும் கட்டமைப்பு தானாக இதை வழங்குகிறது.
-- **[நிர்வகிக்கப்பட்ட அடையாளம்](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry 배포 நேரத்தில் ஒவ்வொரு ஓவிய ஏஜென்ட் க்கும் தனி Entra அடையாளத்தை தானாக உருவாக்குகிறது. ஓவிய சூழலில் `DefaultAzureCredential` தானாக இந்த ஏஜென்ட் அடையாளத்தைக் காண்கிறது - கைமுறை நிர்வகிக்கப்பட்ட அடையாள அமைப்பு தேவை இல்லை.
+- **நான்கு agent-களும் ஒரே container-க்குள் உள்ளன.** Foundry இதை ஒரே hosted agent-ஆகப் பார்க்கிறது. WorkflowBuilder graph உள்நாட்டில் இயங்குகிறது.
+- **MCP அழைப்புகள் வெளியே செல்கின்றன.** Container-க்கு இணைய அணுகல் தேவை `https://learn.microsoft.com/api/mcp`. Foundry-யின் நிர்வகிக்கப்படும் உள்கட்டமைப்பு இயல்பாகவே இதை வழங்குகிறது.
+- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry தானாகவே உருவாக்குகிறது **ஒவ்வொரு agent-க்கும் தனித்த Entra அடையாளத்தை** ஒவ்வொரு Hosted agent-க்கும் deploy செய்யும் நேரத்தில். Hosted சூழலில், `DefaultAzureCredential` இது தானாகவே இந்த agent அடையாளத்துக்குத் தீர்மானிக்கப்படும் - managed identity-ஐ கைமுறையாக உள்ளமைக்கத் தேவையில்லை.
 
 ---
 
-## படி 4: 배포 நிலையை உறுதி செய்யவும்
+## படி 4: Deployment நிலையைச் சரிபார்க்கவும்
 
-1. **Microsoft Foundry** பக்கம் திறக்கவும் (Activity Bar இல் உள்ள Foundry ஐகானை கிளிக் செய்யவும்).
-2. உங்கள் திட்டத்திலிருந்து **Hosted Agents (Preview)** விரிவாக்கவும்.
-3. **resume-job-fit-evaluator** (அல்லது உங்கள் ஏஜென்ட் பெயர்) கண்டு பிடிக்கவும்.
-4. ஏஜென்ட் பெயரை கிளிக் செய்யவும் → பதிப்புகள் (உதா., `v1`) விரிவாக்கவும்.
-5. பதிப்பை கிளிக் செய்யவும் → **Container Details** → **நிலை** பார்க்கவும்:
+1. திறக்கவும் **Foundry Toolkit** பக்கப்பட்டியை ((Activity Bar-இல் உள்ள Foundry Toolkit ஐகானைக் கிளிக் செய்யவும்)).
+2. உங்கள் project-இன் கீழ் உள்ள **My Resources**, என்பதைக் கிளிக் செய்து **Agents**, பின்னர் **Hosted Agent** தாவலைத் தேர்ந்தெடுக்கவும்.
+3. இதைக் கிளிக் செய்யவும் **PersonalCareerCopilot** (அல்லது உங்கள் agent பெயரை).
+4. Hosted agent playground **திறக்கும்** Details **தாவலில். இதைச் சரிபார்க்கவும்** Deployment Details **நிலை** → **நிலை**:
 
-![Foundry sidebar showing Hosted Agents expanded with agent version and status](../../../../../translated_images/ta/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Details தாவலில் திறந்திருக்கும் Hosted agent playground; Deployment Details பகுதியில் agent-இன் நிலை Running எனக் காட்டப்படுகிறது](../../../../../translated_images/ta/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | நிலை | பொருள் |
 |--------|---------|
-| **செயலில்** | ஏஜென்ட் இயங்குகிறது மற்றும் கோரிக்கைகளை ஏற்ற தயாராக உள்ளது |
-| **தயாராகிறது** | தொகுப்பு துவங்குகிறது (30–60 வினாடிகள் காத்திருங்கள்) |
-| **தோல்வி** | தொகுப்பு துவங்க முடியவில்லை (லாக் களை சரிபார்க்கவும் - கீழே காண்க) |
+| **செயலில்** | Agent இயங்குகிறது; கோரிக்கைகளை ஏற்கத் தயாராக உள்ளது |
+| **உருவாக்கப்படுகிறது** | Container தொடங்கிக் கொண்டிருக்கிறது (30–60 வினாடிகள் காத்திருக்கவும்) |
+| **தோல்வியடைந்தது** | Container தொடங்கத் தவறியது (பதிவுகளைப் பார்க்கவும் - கீழே காண்க) |
 
-> **குறிப்பு:** VS Code பக்கம் "Running" அல்லது "Started" போன்ற லேபிள்களை காட்டலாம் ஆனால் அடிப்படை API நிலை `active`/`creating` ஆக இருக்கிறது. இரண்டும் அதே நிலையை குறிக்கிறது.
+> **குறிப்பு:** இதை **Details** தாவல், "Running" அல்லது "Started" போன்ற லேபிள்களைக் காட்டலாம்; அதே நேரத்தில் அடிப்படை API நிலை `active`/`creating`எனக் குறிப்பிடுகிறது. இரு காட்சிகளும் ஒரே நிலையையே குறிக்கின்றன.
 
-> **பல-ஏஜென்ட் துவக்கம் ஒரே-ஏஜென்ட் விட நீண்ட நேரம் எடுக்கலாம்** ஏனெனில் தொகுப்பு துவக்கத்தில் 4 ஏஜென்ட் பிரதி உருவாக்குகிறது. `creating` 2 நிமிடங்கள் வரை இயல்பானது.
+> **பல-ஏஜென்ட் தொடக்கம் மெதுவாக இருக்கும்** ஏனெனில் container தொடங்கும்போது 4 agent நிகழ்வுகளை உருவாக்குகிறது; ஒற்றை agent-ஐவிட அதிக நேரம் எடுக்கும். `creating` 2 நிமிடங்கள் வரை இயல்பானதே.
 
 ---
 
-## பொதுவான 배포 பிழைகள் மற்றும் திருத்தங்கள்
+## பொதுவான deployment பிழைகளும் தீர்வுகளும்
 
 ### பிழை 1: அனுமதி மறுக்கப்பட்டது - `agents/write`
 
@@ -162,7 +161,7 @@ Error: lacks the required data action
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**திருத்தம்:** **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** பங்கு (முந்தைய **Azure AI User**) **திட்ட** மட்டத்தில் ஒதுக்கவும். படி-படி வழிகாட்டலுக்கு [Module 8 - Troubleshooting](08-troubleshooting.md) பார்க்கவும்.
+**தீர்வு:** இந்தப் **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** பங்கை (முன்பு **Azure AI User**) என அழைக்கப்பட்டதை **project** நிலையில் ஒதுக்கவும். பார்க்கவும் [தொகுதி 8 - சிக்கல் தீர்த்தல்](08-troubleshooting.md) படிப்படியான வழிமுறைகளுக்கு.
 
 ### பிழை 2: Docker இயங்கவில்லை
 
@@ -170,20 +169,20 @@ Microsoft.CognitiveServices/accounts/AIServices/agents/write
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**திருத்தம்:**
-1. Docker Desktop ஐ துவக்கவும்.
-2. "Docker Desktop is running" வரைக்கும் காத்திருக்கவும்.
+**தீர்வு:**
+1. Docker Desktop-ஐத் தொடங்கவும்.
+2. "Docker Desktop is running" என்று காட்டும் வரை காத்திருக்கவும்.
 3. சரிபார்க்கவும்: `docker info`
-4. **Windows:** Docker Desktop அமைப்புகளில் WSL 2 பின்புலம் இயக்கப்பட்டிருக்க வேண்டும்.
-5. மறுபடியும் முயற்சி செய்யவும்.
+4. **Windows:** Docker Desktop அமைப்புகளில் WSL 2 backend இயக்கப்பட்டிருப்பதை உறுதிசெய்யவும்.
+5. மீண்டும் முயற்சிக்கவும்.
 
-### பிழை 3: Docker கட்டுக்கு போது pip நிறுவல் தோல்வி
+### பிழை 3: Docker உருவாக்கத்தின்போது pip install தோல்வியடைகிறது
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**திருத்தம்:** `requirements.txt` பொருந்துகிறதா என சரிபார்க்கவும்:
+**தீர்வு:** சரிபார்க்கவும் `requirements.txt` ஒத்துப்போகிறதா என்பதை:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-கட்டடை இன்னும் தோல்வியடையும் என்றால், உங்கள் Docker நெட்வொர்க் PyPI ஐ தடுக்கும். `docker info` இல் பிரதிநிதி அமைப்புகளை பாருங்கள்.
+உருவாக்கம் இன்னும் தோல்வியடைந்தால், உங்கள் Docker நெட்வொர்க் PyPI-ஐத் தடுக்கக்கூடும். இதைப் பார்க்கவும் `docker info` proxy அமைப்புகளுக்கு.
 
-### பிழை 4: MCP கருவி ஓவிய ஏஜென்டில் தோல்வி
+### பிழை 4: Hosted agent-இல் MCP கருவி தோல்வியடைகிறது
 
-배포க்குப் பிறகு Gap நிலைகருதுநர் Microsoft Learn URL களை உருவாக்க रोकுகிறது என்றால்:
+Deployment-க்குப் பிறகு Gap Analyzer, Microsoft Learn URL-களை உருவாக்குவதை நிறுத்தினால்:
 
-**மூலக்காரணம்:** நெட்வொர்க் கொள்கை தொகுப்பிலிருந்து புறநக ஒரு HTTPS தடை செய்யலாம்.
+**மூலக் காரணம்:** நெட்வொர்க் கொள்கை, container-இலிருந்து வெளியே செல்லும் HTTPS இணைப்பைத் தடுக்கக்கூடும்.
 
-**திருத்தம்:**
-1. இது பொதுவாக Foundry இன் இயல்புநிலை கட்டமைப்பில் பிரச்சனை இல்லை.
-2. இது நிகழின், உங்கள் Foundry திட்டத்தின் காட்சி நெட்வொர்கில் உள்ள NSG புறநக HTTPS ஐ தடுக்கும் என்று சரிபார்க்கவும்.
-3. MCP கருவியில் உள்ளேFallback URL கள் உள்ளன, அதனால் ஏஜென்ட் இன்னும் வெளியீடு (உற்சுடர் URL இல்லாமல்) வழங்கும்.
-
----
-
-### சரிபார்ப்பு புள்ளி
-
-- [ ] 배포 கட்டளை VS Code இல் பிழைகளை இல்லாமல் நிறைவேறியது
-- [ ] Foundry பக்கக்கூறு இல் **Hosted Agents (Preview)** கீழ் ஏஜென்ட் தோன்றியது
-- [ ] ஏஜென்ட் பெயர் `resume-job-fit-evaluator` (அல்லது நீங்கள் தேர்ந்தெடுத்த பெயர்)
-- [ ] தொகுப்பு நிலை **Started** அல்லது **Running** காட்டுகிறது
-- [ ] (பிழைகள் இருந்தால்) நீங்கள் பிழையை கண்டறிந்து, திருத்தத்தை பதியவும் மற்றும் மீண்டும் 배포 செய்து வெற்றிபடுத்தினீர்
+**தீர்வு:**
+1. பொதுவாக Foundry-யின் இயல்புநிலை உள்ளமைவில் இது ஒரு பிரச்சினையாக இருக்காது.
+2. இது நிகழ்ந்தால், Foundry project-இன் மெய்நிகர் நெட்வொர்க்கில் வெளியே செல்லும் HTTPS-ஐத் தடுக்கும் NSG உள்ளதா எனச் சரிபார்க்கவும்.
+3. MCP கருவியில் உள்ளமைக்கப்பட்ட மாற்று URL-கள் இருப்பதால், agent வெளியீட்டைத் தொடர்ந்து உருவாக்கும் (நேரடி URL-கள் இல்லாமலும்).
 
 ---
 
-**முந்தைய:** [05 - உள்ளூர் சோதனை](05-test-locally.md) · **அடுத்து:** [07 - Playground இல் உறுதி செய்யவும் →](07-verify-in-playground.md)
+### சரிபார்ப்புப் பட்டியல்
+
+- [ ] VS Code-இல் பிழைகள் இன்றி deployment கட்டளை நிறைவடைந்தது
+- [ ] Project-இன் கீழ் உள்ள **Hosted Agent** தாவலில் agent தோன்றுகிறது; நீங்கள் கிளிக் செய்யும்போது **Agents** Foundry Toolkit பக்கப்பட்டியில்
+- [ ] Agent பெயர் `PersonalCareerCopilot` (அல்லது நீங்கள் தேர்ந்தெடுத்த பெயர்)
+- [ ] Container நிலை **Started** அல்லது **Running**
+- [ ] (பிழைகள் இருந்தால்) பிழையைக் கண்டறிந்து, தீர்வைப் பயன்படுத்தி, வெற்றிகரமாக மீண்டும் deploy செய்துள்ளீர்கள்
+
+---
+
+**முந்தையது:** [05 - உள்ளூரில் சோதிக்கவும்](05-test-locally.md) · **அடுத்து:** [07 - Playground-இல் சரிபார்க்கவும் →](07-verify-in-playground.md)
 
 ---
 

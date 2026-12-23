@@ -6,8 +6,8 @@
     "language_code": "kn"
   },
   "README.md": {
-    "original_hash": "e4cb3996613e11264e496ec4ecdf3254",
-    "translation_date": "2026-07-11T17:01:16+00:00",
+    "original_hash": "04c989dafea41eb2d8b9d00b07a2e15d",
+    "translation_date": "2026-11-28T01:32:16+00:00",
     "source_file": "README.md",
     "language_code": "kn"
   },
@@ -24,86 +24,86 @@
     "language_code": "kn"
   },
   "session-delivery-resources/README.md": {
-    "original_hash": "d38591a4051a2460fcbf758d0b143114",
-    "translation_date": "2026-07-11T17:04:24+00:00",
+    "original_hash": "1b8d5d9bbc74006ae209614dce8bce48b9fc726544e216457df2fee58a8de1af",
+    "translation_date": "2026-12-20T07:01:50+00:00",
     "source_file": "session-delivery-resources/README.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/README.md": {
-    "original_hash": "3e749fcf578fe48be7b8564d8907fc59",
-    "translation_date": "2026-07-11T17:05:57+00:00",
+    "original_hash": "ed0d9f9f6f0db792799f19bb514fccc3",
+    "translation_date": "2026-11-28T01:40:40+00:00",
     "source_file": "workshop/lab01-single-agent/README.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/00-prerequisites.md": {
-    "original_hash": "3ba7d97188789af567b85d2adc9983d1",
-    "translation_date": "2026-07-11T17:15:18+00:00",
+    "original_hash": "9e783eaba2b33cc681441c3d5a0927ef",
+    "translation_date": "2026-11-28T01:57:04+00:00",
     "source_file": "workshop/lab01-single-agent/docs/00-prerequisites.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/01-setup.md": {
-    "original_hash": "5d37a299eb0084c706748b7a95591efa",
-    "translation_date": "2026-07-11T17:10:10+00:00",
+    "original_hash": "5ef0ee6715ee50f8c4d8c97af6e316bc0afee37674482cf60a950a586f6bc8f0",
+    "translation_date": "2026-12-20T07:02:40+00:00",
     "source_file": "workshop/lab01-single-agent/docs/01-setup.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/02-create-hosted-agent.md": {
-    "original_hash": "ef9bcadf784d7d4b070b667e10fb730d",
-    "translation_date": "2026-07-11T17:16:09+00:00",
+    "original_hash": "7be45fdb2b3cb640711c91486f5b86d67770051fb668d345c60d55869a0bdb8b",
+    "translation_date": "2026-12-20T07:02:54+00:00",
     "source_file": "workshop/lab01-single-agent/docs/02-create-hosted-agent.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/03-configure-and-code.md": {
-    "original_hash": "e34d77c2196dfa9a4256134ad9ffd265",
-    "translation_date": "2026-07-11T17:17:30+00:00",
+    "original_hash": "2ada50d1842cfed0d8690717afe54f63",
+    "translation_date": "2026-11-28T01:52:43+00:00",
     "source_file": "workshop/lab01-single-agent/docs/03-configure-and-code.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/04-test-locally.md": {
-    "original_hash": "3b61dcf93852f7010ee1fcdb129d033b",
-    "translation_date": "2026-07-11T17:18:57+00:00",
+    "original_hash": "8addfc391ebb1e8da0001ca245749a3a",
+    "translation_date": "2026-11-28T01:50:51+00:00",
     "source_file": "workshop/lab01-single-agent/docs/04-test-locally.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/05-deploy-to-foundry.md": {
-    "original_hash": "85ae60f00a64535a73c5671009a59434",
-    "translation_date": "2026-07-11T17:08:07+00:00",
+    "original_hash": "5a977945577b50047e161a09b65e0e8b3815b5c30d99d680a8b596925ce645d9",
+    "translation_date": "2026-12-20T07:03:10+00:00",
     "source_file": "workshop/lab01-single-agent/docs/05-deploy-to-foundry.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/06-verify-in-playground.md": {
-    "original_hash": "e30bce1c90a639b0c881340aed2163b2",
-    "translation_date": "2026-07-11T17:14:05+00:00",
+    "original_hash": "1a183ad03e9d696aa16a34d3253a14a32b46aa8e43830c0dfab3b8a4baad973e",
+    "translation_date": "2026-12-20T07:03:31+00:00",
     "source_file": "workshop/lab01-single-agent/docs/06-verify-in-playground.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/07-summary.md": {
-    "original_hash": "3a6c24e06b86f17b39c4d4c951552d9d",
-    "translation_date": "2026-07-11T17:11:17+00:00",
+    "original_hash": "c772b8be5f44b6f1a76be2435c0821f0136f8df9c92e36988d1ffa2786e75852",
+    "translation_date": "2026-12-20T07:03:47+00:00",
     "source_file": "workshop/lab01-single-agent/docs/07-summary.md",
     "language_code": "kn"
   },
   "workshop/lab01-single-agent/docs/08-troubleshooting.md": {
-    "original_hash": "32f10789260ee2b770cd307608f6666b",
-    "translation_date": "2026-07-11T17:12:43+00:00",
+    "original_hash": "8477053fa63291740eca3cd4a997233375940c4e4a29a3c04d54cc76d9e76b4a",
+    "translation_date": "2026-12-20T07:04:09+00:00",
     "source_file": "workshop/lab01-single-agent/docs/08-troubleshooting.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/PersonalCareerCopilot/README.md": {
-    "original_hash": "c858e255f693c15efac5d3b7985c9221",
-    "translation_date": "2026-07-11T17:20:07+00:00",
+    "original_hash": "45a1c9d10e37a057568a23eaac0db2b00b203aec926e6e47beea3ba652f8ad50",
+    "translation_date": "2026-12-20T07:06:03+00:00",
     "source_file": "workshop/lab02-multi-agent/PersonalCareerCopilot/README.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/README.md": {
-    "original_hash": "3e00eff55f39f4dda00715c549660889",
-    "translation_date": "2026-07-11T17:06:44+00:00",
+    "original_hash": "e51dee33e5209e720e1e6a1dfb72bbcf",
+    "translation_date": "2026-11-28T01:40:58+00:00",
     "source_file": "workshop/lab02-multi-agent/README.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/00-prerequisites.md": {
-    "original_hash": "54ba7831ffdeea92d53c2554186b667e",
-    "translation_date": "2026-07-11T17:33:17+00:00",
+    "original_hash": "5bcbd7112972507e60bc6c616367668b",
+    "translation_date": "2026-11-28T02:30:55+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/00-prerequisites.md",
     "language_code": "kn"
   },
@@ -114,8 +114,8 @@
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md": {
-    "original_hash": "af885886a474dbfb40cfe7d9c912d142",
-    "translation_date": "2026-07-11T17:25:51+00:00",
+    "original_hash": "3d966768f838a76ab93955608bdd093213c7943c83c632aa2e73c90e81c1cb4a",
+    "translation_date": "2026-12-20T07:04:21+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md",
     "language_code": "kn"
   },
@@ -126,38 +126,38 @@
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/04-orchestration-patterns.md": {
-    "original_hash": "ca775735e9c9fd337cde4bf7362c2bb5",
-    "translation_date": "2026-07-11T17:23:38+00:00",
+    "original_hash": "33f75603c3dd3b2c431baa5d01a721d2",
+    "translation_date": "2026-11-28T02:34:17+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/04-orchestration-patterns.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/05-test-locally.md": {
-    "original_hash": "f2b948f9380c2582aa19bb81759b83ed",
-    "translation_date": "2026-07-11T17:32:23+00:00",
+    "original_hash": "e556411c32a24fc65c5276caeae9d07d",
+    "translation_date": "2026-11-28T02:03:55+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/05-test-locally.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md": {
-    "original_hash": "a44990aa7558e1ffba4b4a8b616c6069",
-    "translation_date": "2026-07-11T17:28:32+00:00",
+    "original_hash": "bdf04d4dd64fdd89f238c207af4e9e788401ef3e3ee6de5f4cdc2fdcbe821b85",
+    "translation_date": "2026-12-20T07:04:42+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/07-verify-in-playground.md": {
-    "original_hash": "ebcb5164fc20bd7371e74df37ed824b8",
-    "translation_date": "2026-07-11T17:22:00+00:00",
+    "original_hash": "691f48d5a0a7e4ef423ab2f46e023dd299f06d7922b7f3c8fc9f3fd74fe4ef4b",
+    "translation_date": "2026-12-20T07:05:05+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/07-verify-in-playground.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/08-troubleshooting.md": {
-    "original_hash": "71add693cf051711af929dc2e6a029c5",
-    "translation_date": "2026-07-11T17:31:05+00:00",
+    "original_hash": "b3e71295c3512107ddf6c9d255c42617280db9e73e5b2d0f29ae6cf3e931c772",
+    "translation_date": "2026-12-20T07:05:32+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/08-troubleshooting.md",
     "language_code": "kn"
   },
   "workshop/lab02-multi-agent/docs/09-summary.md": {
-    "original_hash": "d6e2997a57b8e577385126124663b3e7",
-    "translation_date": "2026-07-11T17:36:03+00:00",
+    "original_hash": "1072102c70f1c5e20f89a779d4053dbde9f95200e2f995a8372d02af9c0310ee",
+    "translation_date": "2026-12-20T07:05:50+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/09-summary.md",
     "language_code": "kn"
   },

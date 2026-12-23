@@ -1,71 +1,71 @@
-# ಮೋಡುಲ್ 2 - ಬಹು-ಕಾರ್ಯನಿರ್ವಹಕ ಯೋಜನೆಯನ್ನು ವಿಸ್ತರಿಸಿ
+# ಮಾಡ್ಯೂಲ್ 2 - ಬಹು-ಏಜೆಂಟ್ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಮೂಲ ರಚನೆ ಸಿದ್ಧಪಡಿಸಿ
 
 ⏱️ ~5 ನಿಮಿಷ
 
-ಈ ಮೋಡುಲ್‌ನಲ್ಲಿ, ನೀವು [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ಬಳಸಿ **ಬಹು-ಕಾರ್ಯನಿರ್ವಹಕ ಯೋಜನೆಯನ್ನು ವಿಸ್ತರಿಸುತ್ತೀರಿ**. ವಿಜಾರ್ಡ್ `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`, ಮತ್ತು VS Code ಡೀಬಗ್ ಸಂರಚನೆಯನ್ನು ಉತ್ಪಾದಿಸುತ್ತದೆ - ಹಾಗಾಗಿ ನೀವು ಮೋಡುಲ್ 3 ರಲ್ಲಿ 4-ಕಾರ್ಯನಿರ್ವಹಕ ವರ್ಕ್ಫ್ಲೋವನ್ನು ಜೋಡಿಸುವುದರ ಮೇಲೆ ಗಮನ ಕೇಂದ್ರೀಕರಿಸಬಹುದು.
+ಈ ಮಾಡ್ಯೂಲ್‌ನಲ್ಲಿ, ನೀವು [Foundry Toolkit for VS Code](https://aka.ms/foundrytk) ಬಳಸಿ **ಬಹು-ಏಜೆಂಟ್ ಪ್ರಾಜೆಕ್ಟ್‌ನ ಮೂಲ ರಚನೆಯನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತೀರಿ**. ವಿಝಾರ್ಡ್ ರಚಿಸುತ್ತದೆ `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`ಮತ್ತು VS Code ಡೀಬಗ್ ಸಂರಚನೆಯನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ - ಇದರಿಂದ ಮಾಡ್ಯೂಲ್ 3ರಲ್ಲಿ 4-ಏಜೆಂಟ್ ವರ್ಕ್‌ಫ್ಲೋವನ್ನು ಜೋಡಿಸುವತ್ತ ನೀವು ಗಮನಹರಿಸಬಹುದು.
 
-> **ಪ್ರಮುಖ ಸಂಜ್ಞೆ:** ಈ ವಿಸ್ತರಣೆ ಒಂದು ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಸ್ಟಬ್ ಆಗಿದೆ ಒಂದು ಕಾರ್ಯನಿರ್ವಹಕದೊಂದಿಗೆ. ನೀವು ಮೋಡುಲ್ 3 ರಲ್ಲಿ `WorkflowBuilder` ಗ್ರಾಫ್ ಅನ್ನು ಸ್ಥಳಾಪಕ ನಿಯಮಿಕತೆಗೆ ಬದಲಾಯಿಸುತ್ತೀರಿ. ನೀವು ಬೊಯ್ಲರ್ ಪ್ಲೇಟ್ ಅನ್ನು ಶುರಿನಿಂದ ಬರೆಯುವುದಿಲ್ಲ.
+> **ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆ:** ಒಂದು ಏಜೆಂಟ್ ಹೊಂದಿರುವ, ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಮೂಲ ಮಾದರಿಯೇ ಈ ಮೂಲ ರಚನೆ. ಸ್ಥಾನಪಲ್ಲಟದ ಲಾಜಿಕ್ ಅನ್ನು ನೀವು `WorkflowBuilder` ಮಾಡ್ಯೂಲ್ 3ರ ಗ್ರಾಫ್‌ನಿಂದ ಬದಲಿಸುತ್ತೀರಿ. ಆರಂಭದಿಂದಲೇ ಬಾಯ್ಲರ್‌ಪ್ಲೇಟ್ ಕೋಡ್ ಬರೆಯಬೇಕಾಗಿಲ್ಲ.
 
-> **ರೆಫರೆನ್ಸ್ ಅನುಷ್ಠಾನ:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ಒಂದು ಸಕಲ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಉದಾಹರಣೆ. ನೀವು ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದಂತೆ ಅದನ್ನು ಹೋಲಿಕೆ ಮಾಡಲು ಉಪಯೋಗಿಸಿ.
+> **ಉಲ್ಲೇಖ ಅನುಷ್ಠಾನ:** [`PersonalCareerCopilot/`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot) ಸಂಪೂರ್ಣವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಉದಾಹರಣೆಯಾಗಿದೆ. ಕೆಲಸ ಮುಂದುವರಿಸುತ್ತಾ ನಿಮ್ಮ ಕೆಲಸದೊಂದಿಗೆ ಹೋಲಿಸಲು ಇದನ್ನು ಬಳಸಿ.
 
-### ವಿಸ್ತರಣೆ ವಿಜಾರ್ಡ್ ಪ್ರವಾಹ
+### ಮೂಲ ರಚನೆ ಸಿದ್ಧಪಡಿಸುವ ವಿಝಾರ್ಡ್‌ನ ಹಂತಗಳು
 
 ```mermaid
 flowchart LR
-    A[Command Palette: ಹೊಸ ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ ರಚಿಸಿ] --> B[ಭಾಷೆ: ಪೈಥಾನ್]
-    B --> C[API Type: ಪ್ರತಿಕ್ರಿಯೆ API]
-    C --> D[Template: ವರ್ಕ್‌ಫ್ಲೋಗಳು]
-    D --> E[ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ]
-    E --> F[ವರ್ಕ್‌ಸ್ಪೇಸ್ ಫೋಲ್ಡರ್ ಮತ್ತು ಏಜೆಂಟ್ ಹೆಸರು]
-    F --> G[ರಚಿಸಲಾದ ಪ್ರಾಜೆಕ್ಟ್]
+    A[Command Palette: Create New Hosted Agent] --> B[Language: Python]
+    B --> C[API Type: Response API]
+    C --> D[Template: Workflows]
+    D --> E[Select Model]
+    E --> F[Workspace Folder and Agent Name]
+    F --> G[Generated Project]
 ```
 
 ---
 
-## ಹಂತ 1: ಹೊಸ ಹೋಸ್ತ್ಡ್ ಕಾರ್ಯನಿರ್ವಹಕ ಸೃಷ್ಟಿ ಮಂತ್ರಿಯನ್ನು ತೆರೆಯಿರಿ
+## ಹಂತ 1: Create Hosted Agent ವಿಝಾರ್ಡ್ ತೆರೆಯಿರಿ
 
-1. `Ctrl+Shift+P` ಒತ್ತಿ **ಕಮಾಂಡ್ ಪ್ಯಾಲೆಟ್** ತೆರೆಯಲು.
-2. ಟೈಪ್ ಮಾಡಿ: **Foundry Toolkit: Create a New Hosted Agent** ಮತ್ತು ಆಯ್ಕೆಮಾಡಿ.
-3. ವಿಜಾರ್ಡ್ **ಕಾರ್ಯನಿರ್ವಹಕ ವಿವರಗಳು** ಟ್ಯಾಬ್ ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.
+1. ಒತ್ತಿರಿ `Ctrl+Shift+P` ತೆರೆಯಲು **Command Palette**.
+2. ಹೀಗೆ ಟೈಪ್ ಮಾಡಿ: **Foundry Toolkit: Create new Hosted Agent** ಮತ್ತು ಅದನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+3. ವಿಝಾರ್ಡ್ ತೆರೆಯುವಾಗ **Agent Details** ಟ್ಯಾಬ್ ಕಾಣಿಸುತ್ತದೆ.
 
-> **ವಿಕಲ್ಪ:** ಚಟುವಟಿಕೆ ಬಾರಿನಲ್ಲಿನ **Foundry Toolkit** ಐಕಾನ್ ಅನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ → **Hosted Agents** ಪಕ್ಕದ **+** ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ → **Create New Hosted Agent** ಕ್ಲಿಕ್ ಮಾಡಿ.
-
----
-
-## ಹಂತ 2: ಸೆಟ್ಟಿಂಗ್ಸ್ ಆಯ್ಕೆಮಾಡಿ
-
-![Create Hosted Agent from Sample - Agent Details tab with Workflows template selected](../../../../../translated_images/kn/02-scaffold-wizard-details.af4798708b4a87f4.webp)
-
-1. ಬಲ ಪದಿ ನ್ಯಾವಿಗೇಶನ್/ಆಪ್ಷನ್ಸ್ ವಿಭಾಗದಲ್ಲಿ ಕೆಳಗಿನವುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:
-
-| ಮೆನು | ಆಯ್ಕೆ | ಟಿಪ್ಪಣಿಗಳು |
-|--------|-----------|-------|
-| **ಭಾಷೆ** | ಪೈಥಾನ್ | C# (.NET) ಕೂಡ ಬೆಂಬಲಿಸಲಾಗಿದೆ |
-| **ಫ್ರೇಮ್ವರ್ಕ್** | ಕಾರ್ಯನಿರ್ವಹಕ ಫ್ರೇಮ್ವರ್ಕ್ | `Agent`, `AgentExecutor`, `WorkflowBuilder` ಒದಗಿಸುತ್ತದೆ |
-| **API ಪ್ರಕಾರ** | ಪ್ರತಿಕ್ರಿಯೆ API | `POST /responses` - ವೇದಿಕೆ-ನಿಯಂತ್ರಿತ ಇತಿಹಾಸ, ಸ್ಟ್ರೀಮಿಂಗ್ ಬೆಂಬಲ |
-| **ಟೆಂಪ್ಲೇಟು** | **ವರ್ಕ್ಫ್ಲೋಸ್** | ಅನೇಕ ಕಾರ್ಯನಿರ್ವಹಕರ ಮೂಲಕ ವಿನಂತಿಗಳನ್ನು ಸರಣಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆ ಮಾಡುತ್ತದೆ |
-
-2. ಆಯ್ಕೆಮಾಡಿದ ಮೇಲೆ, **ಮುಂದೆ** ಕ್ಲಿಕ್ ಮಾಡಿ
-
-![Create Hosted Agent from Sample - Create tab showing PersonalCareerCopilot as the folder name](../../../../../translated_images/kn/02-scaffold-wizard-create.ae0c285c309698ba.webp)
-
-3. ಮುಂದಿನ ವಿಂಡೋದಲ್ಲಿ ಕೆಳಗಿನವುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:
-
-| ಮೆನು | ಆಯ್ಕೆ | ಟಿಪ್ಪಣಿಗಳು |
-|--------|-----------|-------|
-| **ಕಾರ್ಯಸ್ಥಳ ಫೋಲ್ಡರ್** | ಗುರಿ ಫೋಲ್ಡರ್ಗಾಗಿ ಬ್ರೌಸ್ ಮಾಡಿ | ಉದಾ., ಈ ರೆಪೋನಲ್ಲಿನ `workshop/lab02-multi-agent/` |
-| **ಕಾರ್ಯನಿರ್ವಹಕ ಹೆಸರು** | `PersonalCareerCopilot` | ಇದು ಯೋಜನೆಯ ಡೈರೆಕ್ಟರಿ ಹೆಸರು ಆಗುತ್ತದೆ |
-| **ಮಾದರಿ ನಿಯೋಜನೆ** | ನಿಮ್ಮ ನಿಯೋಜಿತ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ | ಉದಾ., ಲ್ಯಾಬ್ 01 ನಿಂದ `gpt-4.1-mini` |
-
-4. ಯೋಜನೆಯನ್ನು ವಿಸ್ತರಿಸಲು **ಸೃಷ್ಟಿಸಿ** ಕ್ಲಿಕ್ ಮಾಡಿ. VS Code ಫೈಲುಗಳನ್ನು ಉತ್ಪಾದಿಸಿ ಫೋಲ್ಡರ್ ತೆರೆಯುತ್ತದೆ.
-
-> **ಸೂಚನೆ:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) ಬಹು-ಕಾರ್ಯನಿರ್ವಹಕ ಅಭಿವೃದ್ಧಿಗಾಗಿ ವೇಗ ಮತ್ತು ಗುಣಮಟ್ಟವನ್ನು ಸಮತೋಲಿಸಲು ಉತ್ತಮವಾಗಿದೆ.
+> **ಪರ್ಯಾಯ ವಿಧಾನ:** ಕ್ಲಿಕ್ ಮಾಡಿ **Foundry Toolkit** Activity Bar‌ನಲ್ಲಿರುವ ಐಕಾನ್ → ಪಕ್ಕದಲ್ಲಿರುವ ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ **+** ಐಕಾನ್ **Hosted Agents** → **Create New Hosted Agent**.
 
 ---
 
-## ಹಂತ 3: ಉತ್ಪಾದಿತ ಯೋಜನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ
+## ಹಂತ 2: ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ
 
-ವಿಸ್ತರಣೆ ನಡಲಾಗಿದೆ ನಂತರ, ಈ ಫೈಲುಗಳು ಎಕ್ಸ್‌ಪ್ಲೋರರ್ (`Ctrl+Shift+E`) ನಲ್ಲಿ ತೋರಿಸಿದೆಯೇ ಪರಿಶೀಲಿಸಿ:
+![ಮಾದರಿಯಿಂದ Hosted Agent ರಚಿಸಿ - Workflows ಟೆಂಪ್ಲೇಟ್ ಆಯ್ಕೆಮಾಡಿರುವ Agent Details ಟ್ಯಾಬ್](../../../../../translated_images/kn/02-scaffold-wizard-details.af4798708b4a87f4.webp)
+
+1. ಎಡಭಾಗದ ನ್ಯಾವಿಗೇಶನ್‌ನಲ್ಲಿರುವ/ಆಯ್ಕೆಗಳ ವಿಭಾಗದಲ್ಲಿ ಈ ಕೆಳಗಿನವುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:
+
+| ಮೆನು | ಆಯ್ಕೆ | ಟಿಪ್ಪಣಿಗಳು |
+|--------|-----------|-------|
+| **ಭಾಷೆ** | Python | C# (.NET) ಇವುಗಳಿಗೂ ಬೆಂಬಲವಿದೆ |
+| **ಫ್ರೇಮ್‌ವರ್ಕ್** | Agent Framework | ಒದಗಿಸುತ್ತದೆ `Agent`, `AgentExecutor`, `WorkflowBuilder` |
+| **API ಪ್ರಕಾರ** | Response API | `POST /responses` - ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ನಿರ್ವಹಿಸುವ ಇತಿಹಾಸ, ಸ್ಟ್ರೀಮಿಂಗ್ ಬೆಂಬಲ |
+| **ಟೆಂಪ್ಲೇಟ್** | **Workflows** | ಅನೇಕ ಏಜೆಂಟ್‌ಗಳ ಮೂಲಕ ಕ್ರಮವಾಗಿ ವಿನಂತಿಗಳನ್ನು ಸಂಸ್ಕರಿಸುತ್ತದೆ |
+
+2. ಆಯ್ಕೆ ಮಾಡಿದ ನಂತರ, ಕ್ಲಿಕ್ ಮಾಡಿ **ಮುಂದೆ**
+
+![ಮಾದರಿಯಿಂದ Hosted Agent ರಚಿಸಿ - ಫೋಲ್ಡರ್ ಹೆಸರಾಗಿ PersonalCareerCopilot ತೋರಿಸಿರುವ Create ಟ್ಯಾಬ್](../../../../../translated_images/kn/02-scaffold-wizard-create.ae0c285c309698ba.webp)
+
+3. ಮುಂದಿನ ವಿಂಡೋದಲ್ಲಿ, ಈ ಕೆಳಗಿನವುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:
+
+| ಮೆನು | ಆಯ್ಕೆ | ಟಿಪ್ಪಣಿಗಳು |
+|--------|-----------|-------|
+| **ವರ್ಕ್‌ಸ್ಪೇಸ್ ಫೋಲ್ಡರ್** | ಗುರಿ ಫೋಲ್ಡರ್‌ಗೆ ಬ್ರೌಸ್ ಮಾಡಿ | ಉದಾ., `workshop/lab02-multi-agent/` ಈ ರೆಪೊದಲ್ಲಿ |
+| **ಏಜೆಂಟ್ ಹೆಸರು** | `PersonalCareerCopilot` | ಇದೇ ಪ್ರಾಜೆಕ್ಟ್ ಡೈರೆಕ್ಟರಿಯ ಹೆಸರಾಗುತ್ತದೆ |
+| **ಮಾದರಿ ನಿಯೋಜನೆ** | ನೀವು ನಿಯೋಜಿಸಿರುವ ಮಾದರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ | ಉದಾ., `gpt-4.1-mini` Lab 01ರಿಂದ |
+
+4. ಕ್ಲಿಕ್ ಮಾಡಿ **ರಚಿಸಿ** ಪ್ರಾಜೆಕ್ಟ್‌ನ ಮೂಲ ರಚನೆ ಸಿದ್ಧಪಡಿಸಲು. VS Code ಫೈಲ್‌ಗಳನ್ನು ರಚಿಸಿ ಫೋಲ್ಡರ್ ತೆರೆಯುತ್ತದೆ.
+
+> **ಸಲಹೆ:** [`gpt-4.1-mini`](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-41-series) ಬಹು-ಏಜೆಂಟ್ ಅಭಿವೃದ್ಧಿಗೆ ವೇಗ ಮತ್ತು ಗುಣಮಟ್ಟದ ಉತ್ತಮ ಸಮತೋಲನ ಒದಗಿಸುತ್ತದೆ.
+
+---
+
+## ಹಂತ 3: ರಚಿಸಿದ ಪ್ರಾಜೆಕ್ಟ್ ಪರಿಶೀಲಿಸಿ
+
+ಮೂಲ ರಚನೆ ಸಿದ್ಧವಾದ ನಂತರ, Explorer‌ನಲ್ಲಿ ಈ ಫೈಲ್‌ಗಳು ಕಾಣಿಸುತ್ತಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ (`Ctrl+Shift+E`):
 
 ```
 📂 <your-agent-name>/
@@ -81,33 +81,33 @@ flowchart LR
 └── requirements.txt    ← Python dependencies
 ```
 
-> **ಪ್ರಮುಖ:** `.vscode/launch.json` ಮತ್ತು `tasks.json` ಸರಿಯಾಗಿ F5 ಡೀಬಗಿಗಾಗಿ ಅನ್ವಯವಾಗಲು ಈ ವಿಸ್ತರಿಸಲಾದ ಫೋಲ್ಡರ್ ನೇರವಾಗಿ VS Code ನಲ್ಲಿ ತೆರೆಯಿರಿ.
+> **ಮುಖ್ಯ:** ಈ ಮೂಲ ರಚನೆಯ ಫೋಲ್ಡರ್ ಅನ್ನು ನೇರವಾಗಿ VS Code‌ನಲ್ಲಿ ತೆರೆಯಿರಿ; ಆಗ `.vscode/launch.json` ಮತ್ತು `tasks.json` F5 ಡೀಬಗ್ ಮಾಡುವಾಗ ಸರಿಯಾಗಿ ಅನ್ವಯಿಸುತ್ತವೆ.
 
-### ಪ್ರಮುಖ ಫೈಲುಗಳ ವಿವರಣೆ
+### ಪ್ರಮುಖ ಫೈಲ್‌ಗಳ ವಿವರಣೆ
 
-| ಫೈಲು | ಉದ್ದೇಶ |
+| ಫೈಲ್ | ಉದ್ದೇಶ |
 |------|---------|
-| `agent.yaml` | `kind: hosted` ಘೋಷಿಸುತ್ತದೆ, env vars ನಕ್ಷೆ ಮಾಡುತ್ತದೆ, `/responses` ಪ್ರೋಟೋಕಾಲ್ ನಿರ್ದಿಷ್ಟಪಡಿಸುತ್ತದೆ |
-| `main.py` | ಸ್ಟಬ್: ಒಂದು `FoundryChatClient` → `Agent` → `ResponsesHostServer`. ನೀವು ಮೋಡುಲ್ 3 ರಲ್ಲಿ 4 ಕಾರ್ಯನಿರ್ವಹಕ + `WorkflowBuilder` ಜೊತೆ ಇದನ್ನು ಬದಲಾಯಿಸುತ್ತೀರಿ |
-| `Dockerfile` | `python:3.12-slim`, `requirements.txt` ಸ್ಥಾಪಿಸುತ್ತದೆ, 8088 ಪೋರ್ಟ್ ತೆರೆಯುತ್ತದೆ, `python main.py` ರನ್ ಮಾಡುತ್ತದೆ |
+| `agent.yaml` | ಘೋಷಿಸುತ್ತದೆ `kind: hosted`, env vars ಅನ್ನು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ, ಮತ್ತು `/responses` ಪ್ರೋಟೋಕಾಲ್ ಅನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುತ್ತದೆ |
+| `main.py` | ಮೂಲ ಮಾದರಿ: ಒಂದು `FoundryChatClient` → `Agent` → `ResponsesHostServer`. ಮಾಡ್ಯೂಲ್ 3ರಲ್ಲಿ ಇದನ್ನು 4 ಏಜೆಂಟ್‌ಗಳು + `WorkflowBuilder` ನಿಂದ ಬದಲಿಸುತ್ತೀರಿ |
+| `Dockerfile` | `python:3.12-slim`, ಸ್ಥಾಪಿಸುತ್ತದೆ `requirements.txt`, 8088 ಪೋರ್ಟ್ ಅನ್ನು ಬಹಿರಂಗಪಡಿಸುತ್ತದೆ, ರನ್ ಮಾಡುತ್ತದೆ `python main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp<2,>=1.24.0`, `debugpy` |
 
-> **ರೆಫರೆನ್ಸ್:** ಸಕಲ ಉತ್ಪಾದಿತ ವಿಷಯಕ್ಕಾಗಿ [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ಮತ್ತು [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) ನೋಡಿ.
+> **ಉಲ್ಲೇಖ:** ನೋಡಿ [`PersonalCareerCopilot/agent.yaml`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/agent.yaml) ಮತ್ತು [`PersonalCareerCopilot/requirements.txt`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/requirements.txt) ರಚಿಸಿದ ಸಂಪೂರ್ಣ ವಿಷಯಕ್ಕಾಗಿ.
 
 ---
 
-### ✅ ಚેક್ಪಾಯಿಂಟ್
+### ✅ ಪರಿಶೀಲನಾ ಹಂತ
 
-- [ ] ವಿಸ್ತರಣೆ ಮಂತ್ರಿ ಪೂರ್ಣಗೊಂಡಿದೆ - ಹೊಸ ಯೋಜನಾ ಫೋಲ್ಡರ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ
-- [ ] ನಿರೀಕ್ಷಿತ ಎಲ್ಲ ಫೈಲುಗಳು ಇದ್ದವೆ: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
-- [ ] `agent.yaml` ನಲ್ಲಿ `kind: hosted` ಮತ್ತು `protocol: responses` ತೋರಿಸುತ್ತದೆ
-- [ ] `main.py` ಯಲ್ಲಿ `Agent`, `FoundryChatClient`, `ResponsesHostServer` ಆಮದು ಮಾಡಿಕೊಳ್ಳಲಾಗಿದೆ
-- [ ] ವಿಸ್ತರಿಸಿದ ಫೋಲ್ಡರ್ VS Code ಕಾರ್ಯಕ್ಷೇತ್ರ ಮೂಲವಾಗಿ ತೆರೆಯಲಾಗಿದೆ
-- [ ] ನಿಮಗೆ ಗೊತ್ತಿದೆ `main.py` ಒಂದು ಸ್ಟಬ್ - `WorkflowBuilder` ಮೋಡುಲ್ 3 ರಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ
+- [ ] ವಿಝಾರ್ಡ್ ಮೂಲಕ ಮೂಲ ರಚನೆ ಸಿದ್ಧವಾಗಿದೆ - Explorer‌ನಲ್ಲಿ ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್ ಫೋಲ್ಡರ್ ಕಾಣಿಸುತ್ತದೆ
+- [ ] ನಿರೀಕ್ಷಿತ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು ಇವೆ: `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt`, `.env`
+- [ ] `agent.yaml` ತೋರಿಸುತ್ತದೆ `kind: hosted` ಮತ್ತು `protocol: responses`
+- [ ] `main.py` ಆಮದು ಮಾಡುತ್ತದೆ `Agent`, `FoundryChatClient`, `ResponsesHostServer`
+- [ ] ಮೂಲ ರಚಿಸಿದ ಫೋಲ್ಡರ್ VS Code ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನ ರೂಟ್ ಆಗಿ ತೆರೆಯಲಾಗಿದೆ
+- [ ] ನಿಮಗೆ ಅರ್ಥವಾಗಿದೆ `main.py` ಮೂಲ ಮಾದರಿಯಾಗಿದೆ - `WorkflowBuilder` ಮಾಡ್ಯೂಲ್ 3ರಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ
 
 ---
 
-**ಹಿಂದಿನದು:** [01 - ಬಹು-ಕಾರ್ಯನಿರ್ವಹಕ ವಾಸ್ತುಶಿಲ್ಪವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು](01-understand-multi-agent.md) · **ಮುಂದಿನದು:** [03 - ಕಾರ್ಯನಿರ್ವಹಕರು ಮತ್ತು ಪರಿಸರವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ →](03-configure-agents.md)
+**ಹಿಂದಿನದು:** [01 - ಬಹು-ಏಜೆಂಟ್ ಆರ್ಕಿಟೆಕ್ಚರ್ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ](01-understand-multi-agent.md) · **ಮುಂದಿನದು:** [03 - ಏಜೆಂಟ್‌ಗಳು ಮತ್ತು ಪರಿಸರವನ್ನು ಸಂರಚಿಸಿ →](03-configure-agents.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # PersonalCareerCopilot - Hodnotitel shody životopisu s pracovním místem
 
-Víceagentní aplikace založená na workflow, která hodnotí, jak dobře životopis odpovídá popisu pracovní pozice, a poté generuje personalizovanou vzdělávací cestu k doplnění chybějících dovedností.
+Aplikace s více agenty zaměřená na pracovní postup, která hodnotí, jak dobře životopis odpovídá popisu práce, a následně generuje personalizovaný plán učení pro odstranění mezer.
 
 ---
 
@@ -8,29 +8,29 @@ Víceagentní aplikace založená na workflow, která hodnotí, jak dobře živo
 
 | Agent | Role | Nástroje |
 |-------|------|-------|
-| **ResumeParser** | Vytahuje strukturované dovednosti, zkušenosti, certifikace z textu životopisu | - |
-| **JobDescriptionAgent** | Vytahuje požadované/preferované dovednosti, zkušenosti, certifikace z popisu práce | - |
-| **MatchingAgent** | Porovnává profil versus požadavky → skóre shody (0-100) + shodující se/chybějící dovednosti | - |
-| **GapAnalyzer** | Vytváří personalizovanou vzdělávací cestu s zdroji Microsoft Learn | `search_microsoft_learn_for_plan` (MCP) |
+| **ResumeParser** | Extrahuje strukturované dovednosti, zkušenosti, certifikace z textu životopisu | - |
+| **JobDescriptionAgent** | Extrahuje potřebné/preferované dovednosti, zkušenosti, certifikace z popisu práce | - |
+| **MatchingAgent** | Porovnává profil vs požadavky → skóre shody (0-100) + shodné/chybějící dovednosti | - |
+| **GapAnalyzer** | Tvoří personalizovaný plán učení s Microsoft Learn zdroji | `search_microsoft_learn_for_plan` (MCP) |
 
-## Workflow
+## Pracovní postup
 
 ```mermaid
 flowchart LR
-    UserInput["User Input: Životopis + popis práce"] --> ResumeParser
-    ResumeParser -- "analyzovaný životopis + přenos popisu práce" --> JobDescriptionAgent
-    JobDescriptionAgent -- "požadavky z popisu práce + přenos životopisu" --> MatchingAgent
-    MatchingAgent -- "zpráva o vhodnosti + mezery" --> GapAnalyzerMCP["Analyzátor mezer +\nMicrosoft Learn MCP"]
-    GapAnalyzerMCP --> FinalOutput["Final Output:\nSkóre vhodnosti + plánek"]
+    UserInput["User Input: Resume + Job Description"] --> ResumeParser
+    ResumeParser -- "parsed resume + JD relay" --> JobDescriptionAgent
+    JobDescriptionAgent -- "JD requirements + resume relay" --> MatchingAgent
+    MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
+    GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
 
 ---
 
 ## Rychlý start
 
-### 1. Nastavte prostředí
+### 1. Nastavení prostředí
 
-Tato složka je referenční implementací workflow založené kostry Lab 02. Její `main.py` používá existující bloky promptů plus `WorkflowBuilder` pro propojení čtyř agentů.
+Tato složka je referenční implementací základní kostry Lab 02 založené na pracovním postupu. Její `main.py` využívá existující bloky promptů plus `WorkflowBuilder` k propojení čtyř agentů.
 
 ```powershell
 cd workshop\lab02-multi-agent\PersonalCareerCopilot
@@ -40,7 +40,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Nakonfigurujte přihlašovací údaje
+### 2. Konfigurace přihlašovacích údajů
 
 Vytvořte v této složce soubor `.env`:
 
@@ -57,8 +57,8 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 
 | Hodnota | Kde ji najít |
 |-------|------------------|
-| `FOUNDRY_PROJECT_ENDPOINT` | Foundry Toolkit panel → pravým klikem na projekt → **Kopírovat adresu projektu** |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry panel → rozbalit projekt → **Modely + endpointy** → název nasazení |
+| `FOUNDRY_PROJECT_ENDPOINT` | Postranní panel Foundry Toolkit → pravý klik na projekt → **Kopírovat koncový bod projektu** |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Postranní panel Foundry → rozbalte projekt → **Modely + koncové body** → název nasazení |
 
 ### 3. Spuštění lokálně
 
@@ -66,11 +66,11 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
 
-Nebo použijte úlohu ve VS Code: `Ctrl+Shift+P` → **Úlohy: Spustit úlohu** → **Spustit Agent HTTP Server**.
+Nebo použijte VS Code úlohu: `Ctrl+Shift+P` → **Úlohy: Spustit úlohu** → **Spustit lokální HTTP server agenta**.
 
-Pro ladění s F5 použijte **Debug Local Agent HTTP Server**.
+Pro ladění s F5 použijte **Ladit lokální HTTP server agenta**.
 
-### 4. Test s Agent Inspector
+### 4. Testování s Agent Inspector
 
 Otevřete Agent Inspector: `Ctrl+Shift+P` → **Foundry Toolkit: Otevřít Agent Inspector**.
 
@@ -92,11 +92,11 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Očekává se:** Skóre shody (0-100), shodující se/chybějící dovednosti a personalizovaná vzdělávací cesta s odkazy Microsoft Learn.
+**Očekáváno:** Skóre shody (0-100), shodné/chybějící dovednosti a personalizovaný plán učení s odkazy na Microsoft Learn.
 
 ### 5. Nasazení do Foundry
 
-`Ctrl+Shift+P` → **Foundry Toolkit: Nasadit hostovaného agenta** → vyberte projekt → potvrďte.
+`Ctrl+Shift+P` → **Foundry Toolkit: Nasadit hostovaného agenta** → vyberte váš projekt → potvrďte.
 
 ---
 
@@ -115,28 +115,28 @@ PersonalCareerCopilot/
 
 ### `agent.yaml`
 
-Definuje hostovaného agenta pro Foundry Agent Service:
+Definuje hostovaného agenta pro službu Foundry Agent Service:
 - `kind: hosted` - běží jako spravovaný kontejner
-- `protocols` - protokol `responses` s `version: 1.0.0`, vystavující HTTP endpoint `/responses`
-- `environment_variables` - zde je deklarováno `AZURE_AI_MODEL_DEPLOYMENT_NAME`; `FOUNDRY_PROJECT_ENDPOINT` je automaticky vloženo při nasazení
+- `protocols` - protokol `responses` s `version: 2.0.0`, vystavuje HTTP koncový bod `/responses`
+- `environment_variables` - zde je deklarován `AZURE_AI_MODEL_DEPLOYMENT_NAME`; `FOUNDRY_PROJECT_ENDPOINT` je automaticky injektován při nasazení
 
 ### `main.py`
 
 Obsahuje:
-- **Instrukce agentů** - čtyři konstanty `*_INSTRUCTIONS`, každá pro jednoho agenta
-- **MCP nástroj** - `search_microsoft_learn_for_plan()` volá `https://learn.microsoft.com/api/mcp` přes streamable HTTP
+- **Instrukce pro agenty** - čtyři konstanty `*_INSTRUCTIONS`, jedna pro každého agenta
+- **Nástroj MCP** - `search_microsoft_learn_for_plan()` volá `https://learn.microsoft.com/api/mcp` přes Streamable HTTP
 - **Vytvoření agentů** - čtyři instance `Agent()` + `AgentExecutor()` sdílející jeden `FoundryChatClient`
-- **Graf workflow** - `WorkflowBuilder` propojuje agenty jako sekvenční pipeline: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
+- **Graf pracovního postupu** - `WorkflowBuilder` proplétá agenty jako sekvenční pipeline: ResumeParser → JD Agent → MatchingAgent → GapAnalyzer
 - **Spuštění serveru** - `ResponsesHostServer` běží na portu 8088
 
 ### `requirements.txt`
 
 | Balíček | Účel |
-|---------|---------|
-| `agent-framework-foundry` | Základ běhového prostředí: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
-| `agent-framework-foundry-hosting` | `ResponsesHostServer` + integrace hostingu Foundry |
+|---------|----------|
+| `agent-framework-foundry` | Jádro běhového prostředí: `Agent`, `AgentExecutor`, `WorkflowBuilder`, `@tool`, `FoundryChatClient` |
+| `agent-framework-foundry-hosting` | Integrace s hostingem Foundry + `ResponsesHostServer` |
 | `mcp<2,>=1.24.0` | MCP klient pro GapAnalyzer (`streamable_http_client`) |
-| `debugpy` | Python ladění (F5 ve VS Code) |
+| `debugpy` | Ladění Pythonu (F5 ve VS Code) |
 
 ---
 
@@ -144,17 +144,17 @@ Obsahuje:
 
 | Problém | Řešení |
 |-------|-----|
-| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` nebo `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Vytvořte `.env` se zadanými `FOUNDRY_PROJECT_ENDPOINT` a `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
+| `KeyError: 'FOUNDRY_PROJECT_ENDPOINT'` nebo `KeyError: 'AZURE_AI_MODEL_DEPLOYMENT_NAME'` | Vytvořte `.env` s nastavenými oběma `FOUNDRY_PROJECT_ENDPOINT` a `AZURE_AI_MODEL_DEPLOYMENT_NAME` |
 | `ModuleNotFoundError: No module named 'agent_framework'` | Aktivujte venv a spusťte `pip install -r requirements.txt` |
-| Výstup neobsahuje odkazy Microsoft Learn | Zkontrolujte připojení k internetu na `https://learn.microsoft.com/api/mcp` |
-| Pouze 1 karta s mezí (zkrácená) | Zkontrolujte, zda `GAP_ANALYZER_INSTRUCTIONS` obsahují blok `CRITICAL:` |
-| Port 8088 je již používán | Zastavte ostatní servery: `netstat -ano \| findstr :8088` |
+| Žádné odkazy Microsoft Learn ve výstupu | Zkontrolujte připojení k internetu k `https://learn.microsoft.com/api/mcp` |
+| Pouze 1 karta mezery (oříznutá) | Ověřte, že `GAP_ANALYZER_INSTRUCTIONS` obsahuje blok `CRITICAL:` |
+| Port 8088 je obsazen | Zastavte jiné servery: `netstat -ano \| findstr :8088` |
 
 Pro podrobné řešení problémů viz [Modul 8 - Řešení problémů](../docs/08-troubleshooting.md).
 
 ---
 
-**Kompletní průvodce:** [Lab 02 Docs](../docs/README.md) · **Zpět na:** [Lab 02 README](../README.md) · [Domovská stránka workshopu](../../../README.md)
+**Úplný průvodce:** [Lab 02 Docs](../docs/README.md) · **Zpět na:** [Lab 02 README](../README.md) · [Domů workshopu](../../../README.md)
 
 ---
 

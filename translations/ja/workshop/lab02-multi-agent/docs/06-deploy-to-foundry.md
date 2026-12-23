@@ -1,50 +1,50 @@
-# モジュール 6 - Foundry Agent Service へデプロイ
+# モジュール 6 - Foundry Agent Service にデプロイする
 
-⏱️ 約10分
+⏱️ ~10 分
 
-このモジュールでは、ローカルでテストされたマルチエージェントワークフローを [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) に <strong>ホスト型エージェント</strong> としてデプロイします。デプロイプロセスでは、Dockerコンテナイメージをビルドし、[Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) にプッシュし、[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent) でホスト型エージェントのバージョンを作成します。
+このモジュールでは、ローカルでテストしたマルチエージェント ワークフローを [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) を使用して **ホステッド エージェント**. としてデプロイします。デプロイ プロセスでは Docker コンテナー イメージをビルドし、 [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)にプッシュして、 [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **ラボ01との重要な違い:** デプロイプロセスは同じです。Foundryはマルチエージェントワークフローを単一のホスト型エージェントとして扱います。複雑さはコンテナ内にありますが、デプロイするエンドポイントは同じ `/responses` です。
+> **Lab 01 との主な違い:** デプロイ プロセスは同じです。Foundry では、マルチエージェント ワークフローは単一のホステッド エージェントとして扱われます。複雑さはコンテナー内にありますが、デプロイの仕組みは同じです `/responses` エンドポイント。
 
-### デプロイパイプライン
+### デプロイ パイプライン
 
 ```mermaid
 flowchart LR
-    A[VS Code: ホストエージェントをデプロイ] --> B[Docker ビルド＆ACRへプッシュ]
-    B --> C[Foundry Agent Service: ホストエージェントのバージョン作成]
-    C --> D[ホストエージェントコンテナがFoundryで起動]
-    D --> E[WorkflowBuilderがコンテナ内で4つのエージェントを順次実行]
-    E --> F[エージェントが /responses リクエストに応答]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## 前提条件の確認
 
-デプロイ前に以下の項目を確認してください：
+デプロイする前に、以下の項目をすべて確認してください。
 
-1. **エージェントがローカルのスモークテストに合格していること：**
-   - [モジュール5](05-test-locally.md) の3つのテストすべてを完了し、ギャップカードとMicrosoft LearnのURLを含む完全な出力が生成されたこと。
+1. **エージェントがローカルのスモークテストに合格している:**
+   - 次の両方のスモークテストを完了していること [モジュール 5](05-test-locally.md) また、ワークフローがギャップ カードと Microsoft Learn URL を含む完全な出力を生成したこと。
 
-2. **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) ロールを持っていること**（デプロイには最低でもプロジェクトスコープの **Foundry Project Manager** が必要です）：
+2. **次のロールが割り当てられている [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) ロール** (デプロイするには、最低でも次のロールが必要です **Foundry Project Manager** プロジェクト スコープで):
 
-   > **補足:** FoundryのRBACロールは最近名前が変更されました。**Foundry User**、**Foundry Owner**、**Foundry Project Manager** は以前は Azure AI User、Azure AI Owner、Azure AI Project Manager と呼ばれていました。ロールIDや権限は変更されていません。
+   > **注:** Foundry の RBAC ロールは最近名前が変更されました。 **Foundry User**, **Foundry Owner**, および **Foundry Project Manager** は以前、それぞれ Azure AI User、Azure AI Owner、Azure AI Project Manager という名前でした。ロール ID とアクセス許可に変更はありません。
 
-   - [Azureポータル](https://portal.azure.com) → Foundryの<strong>プロジェクト</strong>リソース → **アクセス制御 (IAM)** → <strong>ロールの割り当て</strong> → アカウントに **Foundry User**（またはそれ以上）がリストされていることを確認してください。
+   - 次の場所で確認します [Azure Portal](https://portal.azure.com) → Foundry の <strong>プロジェクト</strong> リソース → **アクセス制御 (IAM)** → <strong>ロールの割り当て</strong> → 次を確認します **Foundry User** (またはそれ以上のロール) が自分のアカウントに割り当てられていること。
 
-3. **VS CodeでAzureにサインインしていること：**
-   - VS Codeの左下のアカウントアイコンを確認し、アカウント名が表示されていることを確認してください。
+3. **VS Code で Azure にサインインしている:**
+   - VS Code の左下にあるアカウント アイコンを確認します。アカウント名が表示されているはずです。
 
-4. **`agent.yaml` に正しい値が設定されていること：**
-   - `PersonalCareerCopilot/agent.yaml` を開き、以下を確認してください：
+4. **`agent.yaml` 値が正しく設定されている:**
+   - 次を開いて `PersonalCareerCopilot/agent.yaml` 以下を確認します。
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` はここに記載されていません。Foundryがランタイムに注入します。宣言が必要なのは `AZURE_AI_MODEL_DEPLOYMENT_NAME` のみです。
+   - `FOUNDRY_PROJECT_ENDPOINT` は <strong>ここに</strong> 記載されて `AZURE_AI_MODEL_DEPLOYMENT_NAME` いる必要があります。Foundry が実行時に挿入します。宣言する必要があるのは
 
-5. **`requirements.txt` に正しいバージョンが設定されていること：**
+5. **`requirements.txt` バージョンが正しく設定されている:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ flowchart LR
 
 ---
 
-## ステップ 1: デプロイの開始
+## ステップ 1: デプロイを開始する
 
-### オプションA: Agent Inspector からデプロイ（推奨）
+### オプション A: Agent Inspector からデプロイする (推奨)
 
-エージェントがF5で実行中でAgent Inspectorが開いている場合：
+F5 でエージェントを実行し、Agent Inspector を開いている場合:
 
-1. Agent Inspectorパネルの<strong>右上隅</strong>を見てください。
-2. **Deploy** ボタン（上向き矢印 ↑ の雲アイコン）をクリックします。
-3. デプロイウィザードが開きます。
+1. Agent Inspector パネルの <strong>右上隅</strong> を確認します。
+2. <strong>デプロイ</strong> ボタン (上向き矢印 ↑ が付いたクラウド アイコン) をクリックします。
+3. デプロイ ウィザードが開きます。
 
-![エージェントインスペクター右上隅に表示されているDeployボタン（雲アイコン）](../../../../../translated_images/ja/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Deploy ボタンが表示された Agent Inspector の右上隅 (クラウド アイコン)](../../../../../translated_images/ja/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### オプションB: コマンドパレットからデプロイ
+### オプション B: コマンド パレットからデプロイする
 
-1. `Ctrl+Shift+P` を押して<strong>コマンドパレット</strong>を開きます。
-2. 「Foundry Toolkit: Deploy Hosted Agent」と入力して選択します。
-3. デプロイウィザードが開きます。
+1. `Ctrl+Shift+P` を押して **コマンド パレット** を開きます。
+2. 次を入力します: **Foundry Toolkit: Deploy Hosted Agent** を選択します。
+3. デプロイ ウィザードが開きます。
 
 ---
 
-## ステップ 2: デプロイの構成
+## ステップ 2: デプロイを構成する
 
-### 2.1 ターゲットプロジェクトの選択
+### 2.1 ターゲット プロジェクトを選択する
 
-1. Foundryのプロジェクトがドロップダウンで表示されます。
-2. ワークショップ全体で使用したプロジェクトを選択します（例：`workshop-agents`）。
+1. ドロップダウンに Foundry プロジェクトが表示されます。
+2. ワークショップ全体で使用したプロジェクトを選択します (例: `workshop-agents`).
 
-### 2.2 コンテナエージェントファイルの選択
+### 2.2 コンテナー エージェント ファイルを選択する
 
-1. エージェントのエントリポイントを選択するよう求められます。
-2. `workshop/lab02-multi-agent/PersonalCareerCopilot/` に移動して **`main.py`** を選択します。
+1. エージェントのエントリ ポイントを選択するよう求められます。
+2. `workshop/lab02-multi-agent/PersonalCareerCopilot/` に移動し、**`main.py`** を選択します。
 
-### 2.3 リソースの設定
+### 2.3 リソースを構成する
 
 | 設定 | 推奨値 | 備考 |
 |---------|------------------|-------|
-| <strong>デプロイ方法</strong> | <strong>コンテナ</strong>（推奨）または <strong>コード</strong> | コンテナはDockerイメージをビルド。コードはソースをZIPでアップロード（プレビュー） |
-| <strong>コンテナレジストリ</strong> | **デフォルトのACR** | Foundryが作成し管理します |
-| **CPU** | `0.25` | デフォルト。マルチエージェントワークフローはモデル呼び出しがI/Oバウンドのため多くのCPUは不要です |
-| <strong>メモリ</strong> | `0.5Gi` | デフォルト。大きなデータ処理ツールを追加する場合は `1Gi` に増やしてください |
+| <strong>デプロイ方法</strong> | <strong>コンテナー</strong> (推奨) または <strong>コード</strong> | コンテナーでは Docker イメージをビルドし、コードではソースを ZIP としてアップロードします (プレビュー) |
+| **コンテナー レジストリ** | **既定の ACR** | Foundry が作成して管理します |
+| **CPU** | `0.5` | 既定値。マルチエージェント ワークフローで CPU を増やす必要はありません。モデル呼び出しは I/O バウンド |
+| <strong>メモリ</strong> | `1.0Gi` | 既定値。大規模なデータ処理ツールを追加する場合は増やしてください |
 
 ---
 
-## ステップ 3: 確認とデプロイ
+## ステップ 3: 確認してデプロイする
 
-1. ウィザードにデプロイ要約が表示されます。
-2. レビューして **Confirm and Deploy** をクリックします。
-3. VS Codeで進捗を監視します。
+1. ウィザードにデプロイの概要が表示されます。
+2. 内容を確認して、 <strong>確認してデプロイ</strong>.
+3. VS Code で進行状況を確認します。
 
-### デプロイ中に何が起こるか
+### デプロイ中に行われる処理
 
-VS Codeの **Output** パネルを見てください（「Microsoft Foundry」ドロップダウンを選択）：
+VS Code の <strong>出力</strong> パネルを確認します (ドロップダウンで「Microsoft Foundry」を選択):
 
-1. **Dockerビルド** - `Dockerfile` からコンテナをビルドします
+1. **Docker のビルド** - 次のファイルからコンテナーをビルドします: `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ VS Codeの **Output** パネルを見てください（「Microsoft Foundry」�
    Successfully built abc123def456
    ```
 
-2. **Dockerプッシュ** - イメージをACRにプッシュします（初回デプロイは1～3分かかります）。
+2. **Docker のプッシュ** - イメージを ACR にプッシュします (初回のデプロイでは 1～3 分かかります).
 
-3. <strong>エージェント登録</strong> - Foundryが `agent.yaml` のメタデータを使ってホスト型エージェントを作成します。エージェント名は `resume-job-fit-evaluator` です。
+3. <strong>エージェントの登録</strong> - Foundry が次を使用してホステッド エージェントを作成します: `agent.yaml` メタデータ。エージェント名は `PersonalCareerCopilot`.
 
-4. <strong>コンテナ起動</strong> - コンテナがFoundryの管理インフラストラクチャでシステム管理IDと共に起動します。
+4. <strong>コンテナーの起動</strong> - Foundry のマネージド インフラストラクチャで、システム管理 ID を使用してコンテナーを起動します。
 
-> <strong>初回デプロイは遅いです</strong>（Dockerが全レイヤーをプッシュするため）。2回目以降はキャッシュレイヤーを再利用し高速になります。
+> <strong>初回のデプロイには時間がかかる</strong> (Docker がすべてのレイヤーをプッシュするためです)。以降のデプロイではキャッシュされたレイヤーが再利用されるため、より速くなります。
 
-### マルチエージェント用の特記事項
+### マルチエージェント固有の注意事項
 
-- **4つのエージェントが1つのコンテナ内にあります。** Foundryは単一のホスト型エージェントとして認識します。WorkflowBuilderのグラフは内部で動作します。
-- **MCP呼び出しは外部に出ます。** コンテナには `https://learn.microsoft.com/api/mcp` に到達するためのインターネット接続が必要です。Foundryの管理インフラストラクチャがこれをデフォルトで提供します。
-- **[マネージドID](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity)。** Foundryはデプロイ時に各ホスト型エージェントに対して専用のEntra IDを自動作成します。ホスト環境では `DefaultAzureCredential` がこのエージェントIDに自動的に解決され、手動の管理ID設定は不要です。
+- **4 つのエージェントすべてが 1 つのコンテナー内にある.** Foundry には単一のホステッド エージェントとして認識されます。WorkflowBuilder グラフは内部で実行されます。
+- **MCP 呼び出しは外部に送信される.** コンテナーから次にアクセスするにはインターネット接続が必要です `https://learn.microsoft.com/api/mcp`。Foundry のマネージド インフラストラクチャでは、既定でこれが提供されます。
+- **[マネージド ID](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry は **エージェントごとに専用の Entra ID** をデプロイ時に各ホステッド エージェント用に自動作成します。ホステッド環境では、 `DefaultAzureCredential` は自動的にこのエージェント ID に解決されるため、マネージド ID を手動で構成する必要はありません。
 
 ---
 
-## ステップ 4: デプロイ状況の確認
+## ステップ 4: デプロイの状態を確認する
 
-1. **Microsoft Foundry** サイドバーを開く（Activity BarのFoundryアイコンをクリック）。
-2. プロジェクトの下の **Hosted Agents (Preview)** を展開。
-3. **resume-job-fit-evaluator**（またはあなたのエージェント名）を探します。
-4. エージェント名をクリック → バージョンを展開（例：`v1`）。
-5. バージョンをクリック → **Container Details** → **Status** を確認：
+1. **Foundry Toolkit** サイドバーを開きます (アクティビティ バーで Foundry Toolkit アイコンをクリックします).
+2. **マイ リソース** の下にある <strong>エージェント</strong> をクリックし、**ホステッド エージェント** タブを選択します。
+3. **PersonalCareerCopilot** (または自分のエージェント名) をクリックします。
+4. **ホステッド エージェントのプレイグラウンド** が開き、<strong>詳細</strong> タブが表示されます。<strong>デプロイの詳細</strong> → <strong>状態</strong> を確認します:
 
-![FoundryサイドバーでHosted Agentsが展開され、エージェントバージョンとステータスが表示されている](../../../../../translated_images/ja/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![詳細タブを開いたホステッド エージェントのプレイグラウンド。デプロイの詳細にエージェントの状態が「実行中」と表示されている](../../../../../translated_images/ja/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| ステータス | 意味 |
+| 状態 | 意味 |
 |--------|---------|
-| **active** | エージェントが稼働中でリクエストを受け付け可能 |
-| **creating** | コンテナが起動中（30～60秒待機） |
-| **failed** | コンテナ起動失敗（ログを確認してください - 下記参照） |
+| <strong>アクティブ</strong> | エージェントは実行中で、要求を受け付ける準備ができています |
+| <strong>作成中</strong> | コンテナーを起動しています (30～60 秒待ちます) |
+| <strong>失敗</strong> | コンテナーの起動に失敗しました (ログを確認してください。下記を参照) |
 
-> **補足:** VS Codeサイドバーは「Running」や「Started」というラベルを表示することがありますが、APIの状態は `active` または `creating` を示しています。どちらも同じ状態です。
+> **注:** の <strong>詳細</strong> タブには「Running」や「Started」などのラベルが表示されることがありますが、基盤となる API の状態では `active`/`creating`が使用されます。どちらの表示も同じ状態を示します。
 
-> **マルチエージェントの起動は単一エージェントより時間がかかります。** コンテナ起動時に4つのエージェントインスタンスを作成するためです。`creating` 状態が最大2分続くのは正常です。
+> **マルチエージェントの起動には、単一エージェントより時間がかかります** 。起動時にコンテナーが 4 つのエージェント インスタンスを作成するためです。 `creating` 最大 2 分かかるのは正常です。
 
 ---
 
-## 一般的なデプロイエラーと対処法
+## よくあるデプロイ エラーと修正方法
 
-### エラー1: Permission denied - `agents/write`
+### エラー 1: アクセス許可が拒否されました - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**対処:** プロジェクトレベルで **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** ロール（旧 **Azure AI User**）を割り当ててください。詳細な手順は [モジュール8 - トラブルシューティング](08-troubleshooting.md) を参照。
+**修正方法:** 次のロールを割り当てます: **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** ロール (以前の名前は **Azure AI User**) で、割り当て先は <strong>プロジェクト</strong> レベルです。 [モジュール 8 - トラブルシューティング](08-troubleshooting.md) で手順を確認してください。
 
-### エラー2: Dockerが起動していない
+### エラー 2: Docker が実行されていない
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**対処:**
-1. Docker Desktopを起動する。
-2. 「Docker Desktop is running」と表示されるのを待つ。
-3. `docker info` で確認。
-4. **Windows:** Docker Desktop設定でWSL 2バックエンドが有効になっていることを確認。
-5. 再試行。
+**修正方法:**
+1. Docker Desktop を起動します。
+2. 「Docker Desktop is running」と表示されるまで待ちます。
+3. 確認方法: `docker info`
+4. **Windows:** Docker Desktop の設定で WSL 2 バックエンドが有効になっていることを確認します。
+5. 再試行します。
 
-### エラー3: Dockerビルド中にpip installが失敗
+### エラー 3: Docker ビルド中に pip install が失敗する
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**対処:** `requirements.txt` の内容が以下と一致しているか確認：
+**修正方法:** 次を確認します `requirements.txt` と一致していること:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-ビルドが依然失敗する場合は、DockerのネットワークがPyPIをブロックしている可能性があります。`docker info` でプロキシ設定を確認してください。
+それでもビルドが失敗する場合は、Docker ネットワークが PyPI をブロックしている可能性があります。次を確認してください `docker info` プロキシの設定を
 
-### エラー4: ホスト型エージェントでMCPツールが失敗
+### エラー 4: ホステッド エージェントで MCP ツールが失敗する
 
-デプロイ後、Gap AnalyzerがMicrosoft LearnのURLを生成しなくなった場合：
+デプロイ後、Gap Analyzer が Microsoft Learn URL を生成しなくなった場合:
 
-**原因:** ネットワークポリシーがコンテナのアウトバウンドHTTPS通信をブロックしている可能性があります。
+**根本原因:** ネットワーク ポリシーによって、コンテナーからの送信 HTTPS がブロックされている可能性があります。
 
-**対処:**
-1. 通常はFoundryのデフォルト設定では問題ありません。
-2. 発生する場合はFoundryプロジェクトの仮想ネットワークがアウトバウンドHTTPSをNSGでブロックしていないか確認してください。
-3. MCPツールにはフォールバックURLが組み込まれているため、ライブURLなしでも出力は生成されます。
+**修正方法:**
+1. 通常、Foundry の既定の構成では問題になりません。
+2. 発生した場合は、Foundry プロジェクトの仮想ネットワークに送信 HTTPS をブロックする NSG があるか確認します。
+3. MCP ツールにはフォールバック URL が組み込まれているため、エージェントは引き続き出力を生成します (ライブ URL がなくても).
 
 ---
 
 ### チェックポイント
 
-- [ ] VS Codeでエラーなくデプロイコマンドが完了した
-- [ ] Foundryサイドバーの **Hosted Agents (Preview)** にエージェントが表示された
-- [ ] エージェント名が `resume-job-fit-evaluator`（または選択した名前）である
-- [ ] コンテナのステータスが **Started** または **Running** を示している
-- [ ] （エラーがあった場合）エラーを特定し、修正し、再デプロイに成功した
+- [ ] デプロイ コマンドが VS Code でエラーなく完了した
+- [ ] エージェントが次に表示される **ホステッド エージェント** タブで、 <strong>エージェント</strong> を Foundry Toolkit サイドバーのプロジェクトの下でクリックしたとき
+- [ ] エージェント名が `PersonalCareerCopilot` (または自分で選択した名前である)
+- [ ] コンテナーの状態が **Started** または **Running**
+- [ ] (エラーがある場合) エラーを特定し、修正を適用して、正常に再デプロイした
 
 ---
 
-**前へ:** [05 - ローカルでテスト](05-test-locally.md) · **次へ:** [07 - プレイグラウンドで確認 →](07-verify-in-playground.md)
+**前へ:** [05 - ローカルでテストする](05-test-locally.md) · **次へ:** [07 - プレイグラウンドで確認する →](07-verify-in-playground.md)
 
 ---
 

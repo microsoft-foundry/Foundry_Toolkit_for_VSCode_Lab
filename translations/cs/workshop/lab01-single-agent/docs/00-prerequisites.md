@@ -3,71 +3,71 @@
 ⏱️ ~10 min
 
 > [!WARNING]
-> **Náhled a omezení:** [Hostovaní agenti](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) jsou aktuálně ve **veřejném náhledu** - nedoporučuje se pro produkční zátěže. Mějte na paměti následující:
-> - **Podporované regiony jsou omezené** - před vytvořením zdrojů zkontrolujte [dostupnost regionu](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability). Pokud zvolíte nepodporovaný region, nasazení selže.
-> - Balíček `azure-ai-agentserver-agentframework` je ve fázi předběžného vydání - API se může mezi verzemi měnit.
-> - Limity škálování: hostovaní agenti podporují 0–5 replik (včetně škálování na nulu).
-> - Některé funkce zobrazené v tomto workshopu se mohou změnit, jak se služba bude posouvat směrem k obecnému dostupnosti.
+> **Náhled a omezení:** [Hosted Agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) jsou momentálně v **veřejném náhledu** – nedoporučují se pro produkční nasazení. Vezměte na vědomí následující:
+> - **Podporované regiony jsou omezené** – před vytvořením prostředků si zkontrolujte [dostupnost regionů](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability). Pokud zvolíte nepodporovaný region, nasazení selže.
+> - Balíček `agent-framework-foundry-hosting` je ve fázi před vydáním – API může mezi verzemi měnit.
+> - Limity škálování: hosted agents podporují 0–5 replik (včetně škálování na nulu).
+> - Některé funkce z této workshopové části se mohou měnit, jakmile služba směřuje k obecné dostupnosti.
 
-## Co vybudujete
+## Co si postavíte
 
-V tomto workshopu vybudujete agenta **"Vysvětli to jako pro vedení"** - hostovaného AI agenta, který vezme složité technické aktualizace a přepíše je do výstižných výtažků v běžné angličtině pro vedení.
+V tomto workshopu si vytvoříte **"Vysvětli mi to, jako bych byl výkonný manažer"** agenta – hosted AI agenta, který převezme složité technické aktualizace a přepíše je do prostých anglických manažerských shrnutí.
 
 ```mermaid
 flowchart LR
-    A["🧑‍💻 Posíláte\ntechnickou aktualizaci"] --> B["🤖 Agent pro\nvýkonný souhrn"]
-    B --> C["📝 Výkonný souhrn\nv prosté češtině"]
+    A["🧑‍💻 You send a\ntechnical update"] --> B["🤖 Executive Summary\nAgent"]
+    B --> C["📝 Plain-English\nexecutive summary"]
 ```
 
-**Agent využívá:**
-- **Microsoft Agent Framework** - pro logiku a strukturu agenta
-- **Foundry Toolkit pro VS Code** - pro vytváření, lokální testování a nasazení
-- **AI model** (např. `gpt-4.1-mini/gpt-5-mini`) - k generování souhrnů
+**Agent používá:**
+- **Microsoft Agent Framework** – pro logiku a strukturu agenta
+- **Foundry Toolkit for VS Code** – pro vytváření kostry, lokální testování a nasazení
+- **AI model** (např. `gpt-4.1-mini/gpt-5-mini`) – pro generování shrnutí
 
-Na konci tohoto modulu budete mít funkčního agenta, kterého můžete otestovat lokálně přes Agent Inspector, a volitelně nasadit do cloudu.
+Na konci tohoto labu budete mít funkční agenta, kterého můžete otestovat lokálně pomocí Agent Inspector, a případně nasadit do cloudu.
 
 ---
 
-## Co jsou hostovaní agenti?
+## Co jsou hosted agents?
 
-**Hostovaný agent** je AI agent běžící jako spravovaná služba v Microsoft Foundry. Místo správy vlastní infrastruktury balíte kód agenta do kontejneru a Foundry se stará o škálování, hosting a zpřístupnění přes standardní HTTP endpoint.
+**Hosted agent** je AI agent, který běží jako spravovaná služba v Microsoft Foundry. Místo správy vlastní infrastruktury zabalíte svůj agent kód do kontejneru a Foundry zvládne škálování, hostování a zpřístupnění přes standardní HTTP endpoint.
 
-| Koncept | Co znamená |
+| Koncept | Co to znamená |
 |---------|--------------|
-| **Agent** | Váš Python kód, který přijímá zprávu uživatele, volá AI model a vrací strukturovanou odpověď |
-| **Hostovaný** | Foundry spouští váš kontejner za vás - žádné VM, Kubernetes ani správa infrastruktury |
-| **Protokol odpovědí** | Standardní HTTP API (`POST /responses`), které může použít libovolný klient pro komunikaci s agentem |
-| **Agent Inspector** | Lokální testovací UI (součást Foundry Toolkit), které vám umožňuje chatovat s agentem před nasazením |
+| **Agent** | Váš Python kód, který přijme zprávu uživatele, zavolá AI model a vrátí strukturovanou odpověď |
+| **Hosted** | Foundry spustí váš kontejner za vás – žádné VM, žádný Kubernetes, žádná infrastruktura k správě |
+| **Protokol odpovědí** | Standardní HTTP API (`POST /responses`), které může každý klient volat pro interakci s agentem |
+| **Agent Inspector** | Lokální testovací uživatelské rozhraní (součást Foundry Toolkit), které vám umožní chatovat s agentem před nasazením |
 
-V tomto workshopu přejdete od nuly až k plně hostovanému agentovi - nebo můžete zůstat u lokálního testování.
+V tomto workshopu přejdete od nuly k plně hosted agentovi – případně můžete zůstat jen u lokálního testování.
 
 ---
 
-## Vyberte si cestu
+## Vyberte si svou cestu
 
-> ⚠️ **Vyberte si jednu cestu před pokračováním.** Váš výběr určí, které nástroje nainstalujete a které moduly budete následovat. Z cesty B → cesta A můžete později přejít, pokud získáte předplatné.
+> ⚠️ **Před pokračováním si vyberte jednu cestu.** Váš výběr určuje, které nástroje nainstalujete a které moduly budou relevantní. Můžete později přejít z Cesty B → Cesta A, pokud získáte předplatné.
 
 <details open>
-<summary><strong>🅰️ Cesta A - Azure cloud (vyžaduje Azure předplatné)</strong></summary>
+<summary><strong>🅰️ Cesta A – Azure cloud (vyžaduje Azure předplatné)</strong></summary>
 
 | | Podrobnosti |
 |---|---|
-| **Pro koho je?** | Máte aktivní předplatné Azure a můžete vytvářet Foundry zdroje |
+| **Pro koho je?** | Máte aktivní Azure předplatné a můžete vytvářet Foundry zdroje |
 | **Model** | Azure OpenAI přes Foundry (např. `gpt-4.1-mini/gpt-5-mini`) |
 | **Pokryté moduly** | Všechny moduly (00–07) |
-| **Nasazení do cloudu?** | ✅ Ano - plné end-to-end nasazení |
+| **Nasazení do cloudu?** | ✅ Ano – kompletní nasazení end-to-end |
 
 </details>
 
 <details open>
-<summary><strong>🅱️ Cesta B - Lokální / free-tier (nevyžaduje Azure předplatné)</strong></summary>
+<summary><strong>🅱️ Cesta B – Lokálně / free-tier (nevyžaduje Azure předplatné)</strong></summary>
 
 | | Podrobnosti |
 |---|---|
-| **Pro koho je?** | MVP, studenti nebo kdokoliv bez přístupu k Azure |
+| **Pro koho je?** | MVP, studenti, nebo kdokoli bez přístupu k Azure |
 | **Model** | **Foundry Local** (zdarma, běží na vašem počítači) |
-| **Pokryté moduly** | Moduly 00–04 (vynechat nasazení a ověření v cloudu) |
-| **Nasazení do cloudu?** | ❌ Ne - pouze lokální testování přes Agent Inspector |
+| **Pokryté moduly** | Moduly 00–04 (vynecháno nasazení & ověření v cloudu) |
+| **Nasazení do cloudu?** | ❌ Ne – pouze lokální testování přes Agent Inspector |
 
 </details>
 
@@ -75,24 +75,24 @@ V tomto workshopu přejdete od nuly až k plně hostovanému agentovi - nebo mů
 
 ## Všechny cesty: Požadované nástroje
 
-Nainstalujte každý nástroj níže. Po instalaci ověřte, že funguje spuštěním kontrolního příkazu.
+Nainstalujte každý níže uvedený nástroj. Po instalaci ověřte jeho funkčnost spuštěním kontrolního příkazu.
 
 | # | Nástroj | Verze | Instalace | Ověření (očekávaný výstup) |
 |---|------|---------|---------|---------------------------|
 | 1 | **Visual Studio Code** | Nejnovější | [code.visualstudio.com](https://code.visualstudio.com/) | Otevře se bez chyb |
-| 2 | **Python** | 3.12 nebo vyšší| [python.org/downloads](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
-| 3 | **Foundry Toolkit pro VS Code** | Nejnovější | Extension ID: `ms-windows-ai-studio.windows-ai-studio` | Ikona Foundry v Activity Baru |
-| 4 | **Python rozšíření pro VS Code** | Nejnovější | Extension ID: `ms-python.python` | Nainstalováno v panelu rozšíření |
+| 2 | **Python** | 3.12 nebo vyšší | [python.org/downloads](https://www.python.org/downloads/) | `python --version` $\rightarrow$ `Python 3.12.x` |
+| 3 | **Foundry Toolkit for VS Code** | Nejnovější | ID rozšíření: `ms-windows-ai-studio.windows-ai-studio` | Ikona Foundry v Activity Bar |
+| 4 | **Python rozšíření pro VS Code** | Nejnovější | ID rozšíření: `ms-python.python` | Nainstalováno v panelu rozšíření |
 
 > [!TIP]
-> **Tipy pro instalaci:**
-> - **Python PATH (Windows):** Vždy zaškrtněte **"Add Python to PATH"** v první obrazovce instalátoru Pythonu. Bez toho nebude příkaz `python` v terminálu rozpoznán.
-> - **Více verzí Pythonu:** Pokud máte nainstalované verze Python 3.10 i 3.12, použijte `python3.12 -m venv .venv` pro správné vytvoření virtuálního prostředí s požadovanou verzí.
-> - **Docker WSL 2 (Windows):** Při instalaci Docker Desktopu se ujistěte, že je vybrán **WSL 2 backend**. Docker s Hyper-V je pomalejší a může způsobovat problémy s buildy Foundry kontejnerů.
-> - **Docker se nespouští?** Po spuštění Docker Desktop počkejte 30–60 sekund. Spusťte `docker info` - pokud vidíte "Cannot connect to the Docker daemon," Docker se ještě inicializuje.
-> - **Rozšíření VS Code se nenačítají?** Po instalaci rozšíření znovu načtěte okno: `Ctrl+Shift+P` → `Developer: Reload Window`.
+> **Profi tipy pro instalaci:**
+> - **Python PATH (Windows):** Vždy zaškrtněte **"Add Python to PATH"** na první obrazovce instalátoru Pythonu. Bez toho nebude `python` rozpoznán v terminálu.
+> - **Více verzí Pythonu:** Pokud máte nainstalovány Python 3.10 i 3.12, použijte `python3.12 -m venv .venv`, aby se zajistilo, že pro virtuální prostředí bude použita správná verze.
+> - **Docker WSL 2 (Windows):** Při instalaci Docker Desktop zvolte backend **WSL 2**. Docker s Hyper-V je pomalejší a může způsobovat problémy při stavbě Foundry kontejnerů.
+> - **Docker nenabíhá?** Po spuštění Docker Desktop počkejte 30–60 sekund. Spusťte `docker info` – pokud uvidíte "Cannot connect to the Docker daemon", Docker se teprve inicializuje.
+> - **Rozšíření VS Code se nenabírají?** Po instalaci rozšíření obnovte okno: `Ctrl+Shift+P` → `Developer: Reload Window`.
 
-> **Uživatelé Windows:** Při instalaci Pythonu zaškrtněte **"Add Python to PATH"**.
+> **Uživatelé Windows:** Během instalace Pythonu zkontrolujte **"Add Python to PATH"**.
 
 
 

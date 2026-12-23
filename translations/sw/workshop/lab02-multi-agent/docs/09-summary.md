@@ -1,123 +1,123 @@
-# Moduli 9 - Muhtasari & Hatua Zinazo Fuata
+# Moduli 9 - Muhtasari & Hatua Zifuatazo
 
-⏱️ ~5 min
+⏱️ ~5 dakika
 
-**Hongera!** Umetengeneza, kujaribu, na (ikiwa uko Kwenye Njia A) kupeleka mchakato wa kazi wa mawakala wengi ukitumia Microsoft Foundry na Foundry Toolkit kwa VS Code.
-
----
-
-## Uliujenga Nini
-
-**Mchingatisho wa Kazi → Mkaguzi wa Kufaa Kazi** - mchakato wa kazi wa mawakala wengi uliowekwa mwenyeji unaofanya yafuatayo:
-- Unapokea mchingatisho wa kazi + maelezo ya kazi kupitia HTTP (`POST /responses`)
-- Unasimamia mawakala wanne maalum katika mfululizo wa mchakato - kila wakala hupitisha data ambayo mfuatiliaji wake anahitaji
-- Unarudisha alama ya ufaa (0–100 pamoja na muhtasari), orodha ya mapungufu ya ujuzi na vyeti, na ramani ya kujifunza binafsi yenye viungo rasmi vya Microsoft Learn kwa kila upungufu
-- Unaita seva ya Microsoft Learn MCP (`https://learn.microsoft.com/api/mcp`) kuvutia rasilimali rasmi za kujifunza kwa kila upungufu wa ujuzi uliotambuliwa
-- Unafanya kazi kama wakala mmoja aliyefungashwa mwenyeji katika Huduma ya Wakala ya Microsoft Foundry
+**Hongera!** Umejenga, kujaribu, na (ikiwa kwenye Njia A) kupeleka mtiririko wa kazi wa mawakala wengi ukitumia Microsoft Foundry na Foundry Toolkit kwa VS Code.
 
 ---
 
-## Misingi Mikuu Uliyojifunza
+## Umejenga nini
 
-| Dhana | Uliyofanya Mazoezi |
+**Mchakato wa Resume → Ulinganifu wa Kazi** - mtiririko wa kazi wa mawakala wengi uliowekwa mwenyeji ambao:
+- Unapokea resume + maelezo ya kazi kupitia HTTP (`POST /responses`)
+- Unaendesha mawakala wanne maalum katika mfululizo wa hatua - kila wakala hunakili data ambayo mtangulizi wake anahitaji
+- Unarudisha alama ya ulinganifu (0–100 na mgawanyiko), orodha ya upungufu wa ujuzi na vyeti, na ramani ya kujifunza iliyobinafsishwa yenye viungo halisi vya Microsoft Learn kwa kila upungufu
+- Unaita seva ya MCP ya Microsoft Learn (`https://learn.microsoft.com/api/mcp`) ili kupata rasilimali rasmi za kujifunza kwa kila upungufu ulioainishwa
+- Unaendesha kama wakala mmoja aliyopakiwa kwenye kontena katika Microsoft Foundry Agent Service
+
+---
+
+## Dhana kuu zilizojifunza
+
+| Dhana | Ulizofanyia mazoezi |
 |---------|-------------------|
-| **Usimamizi wa mawakala wengi** | `WorkflowBuilder` mlolongo wa mchakato na `add_edge()` |
-| **Utaalam wa wakala** | Mawakala wanne waliolengwa wanafanya kazi vizuri zaidi kuliko wakala mmoja wa ujumla |
-| **Mfumo wa Mpangaji wa Yaliyomo** | ResumeParser inahudumu pia kama mpangaji - huhifadhi maandishi ya JD katika sehemu ya `[JOB DESCRIPTION PASS-THROUGH]` ili mawakala waliopo chini waweze kuyapata (hii ni muhimu kwa sababu `context_mode="last_agent"` inamaanisha mtekelezaji wa mwanzoni ndiye anayeona ujumbe wa mtumiaji wa asili pekee) |
-| **Mfumo wa Uwasilishaji Yaliyomo** | Wakala wa JD hutuma mbele `[PARSED RESUME PASS-THROUGH]` ili MatchingAgent apate maelezo yote mawili; inazuia kuchochea mara mbili kutokana na semantiki ya OR kwenye michoro ya kuingiza wingi |
-| **Uingizaji wa zana ya MCP** | `@tool` + `streamable_http_client` kuwasiliana na seva ya MCP ya nje |
-| **Mzunguko wa maisha wa Wakala mwenyeji** | Anza → Sanidi → Jaribu kwa ndani → Peleka → Thibitisha katika wingu |
-| **`context_mode="last_agent"`** | Kila mtekelezaji anaona tu matokeo ya mfuatiliaji wake wa moja kwa moja |
-| **Mchakato wa kazi wa Foundry Toolkit** | Mhandisi wa skripti, Mchakaguzi wa Wakala, Muwakilishi wa Mchakato, uenezaji kwa kitufe kimoja |
+| **Mpangilio wa mawakala wengi** | `WorkflowBuilder` mfululizo wa hatua na `add_edge()` |
+| **Utaalam wa wakala** | Wakala wanne maalum wanafaa zaidi kuliko wakala mmoja wa matumizi ya jumla |
+| **Mfano wa Kuhamisha Maudhui** | ResumeParser hufanya kazi pia kama njia ya kupeleka - huhifadhi maandishi ya JD katika sehemu ya `[JOB DESCRIPTION PASS-THROUGH]` ili mawakala wa chini ya mtiririko wapate kufikia (inahitajika kwa sababu `context_mode="last_agent"` inamaanisha kama si `start_executor` tu ndiye anaona ujumbe wa mtumiaji wa asili) |
+| **Mfano wa Uhamisho wa Maudhui** | Wakala wa JD hupeleka `[PARSED RESUME PASS-THROUGH]` mbele ili MatchingAgent apate wasifu wote; huzuia kuwasha mara mbili kwa mantiki ya OR ambayo michoro ya fan-in husababisha |
+| **Muunganiko wa zana ya MCP** | `@tool` + `streamable_http_client` kuitisha seva ya MCP ya nje |
+| **Mzunguko wa huduma ya Wakala aliyetawazwa** | Anza → Sanidi → Jaribu ndani ya ndani → Peleka → Thibitisha katika mtandao |
+| **`context_mode="last_agent"`** | Kila mtekelezaji anaona matokeo tu ya mtangulizi wake wa moja kwa moja |
+| **Mtiririko wa kazi wa Foundry Toolkit** | Msaidizi wa kujenga, Mpelelezi wa Wakala, Muenzi wa Mtiririko wa Kazi, peleka kwa bonyeza moja |
 
 ---
 
-## Ulikamilisha Nini
+## Ulimaliza nini
 
 <details open>
 <summary><strong>🅰️ Njia A - Usajili wa Foundry</strong></summary>
 
-- [x] Umehakiki usanidi wa maabara 01: mradi, mfano, na RBAC bado vinafanya kazi
-- [x] Umetengeneza mradi wa wakala wengi ukitumia kiolezo cha Workflows
-- [x] Umeandika seti nne za maagizo za wakala (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [x] Umeunganisha zana ya Microsoft Learn MCP na `streamable_http_client`
-- [x] Umetunga mchoro wa mchakato wa kazi ukitumia `WorkflowBuilder` (mlolongo wa mchakato na usambazaji wa yaliyomo)
-- [x] Umejaribu kwa ndani na majaribio 3 ya thamani (Mchakaguzi wa Wakala) - alama ya ufaa, kadi za mapungufu, na viungo vya MCP
-- [x] Umepeleka kwenye Huduma ya Wakala ya Foundry (imefungashwa, kitambulisho kilichosimamiwa)
-- [x] Umehakiki matokeo kwenye uwanja wa majaribio wa wingu - ulinganifu wa muundo na matokeo ya ndani
+- [x] Thibitisha usanidi wa Kiwanda 01: mradi, mfano, na RBAC bado vinaendelea
+- [x] Umeunda mradi wa mawakala wengi kwa kutumia kiolezo cha Mitiririko ya Kazi
+- [x] Umeandika maagizo ya wakala wanne (ResumeParser, Wakala wa JD, MatchingAgent, GapAnalyzer)
+- [x] Umeunganisha zana ya MCP ya Microsoft Learn na `streamable_http_client`
+- [x] Umeunganishwa mchoro wa mtiririko wa kazi na `WorkflowBuilder` (mfululizo wa hatua na uhamisho wa maudhui)
+- [x] Umejaribu ndani ya ndani na majaribio mawili ya moshi (Mpelelezi wa Wakala) - alama ya kufaa, kadi za mapungufu, na viungo vya MCP
+- [x] Umepeleka kwenye Foundry Agent Service (imekwazwa kwenye kontena, kujitambua kusimamiwa)
+- [x] Umetathmini katika uwanja wa majaribio mtandaoni - muundo unavyoendana na matokeo ya ndani ya ndani
 
 </details>
 
 <details open>
-<summary><strong>🅱️ Njia B - Foundry Lokali</strong></summary>
+<summary><strong>🅱️ Njia B - Foundry Local</strong></summary>
 
-- [x] Umehakiki usanidi wa maabara 01: Foundry Lokali inafanya kazi na mfano wa ndani
-- [x] Umetengeneza mradi wa wakala wengi ukitumia kiolezo cha Workflows
-- [x] Umeandika seti nne za maagizo za wakala na kutengeneza mchoro wa mchakato wa kazi
-- [x] Umeunganisha zana ya Microsoft Learn MCP
-- [x] Umejaribu kwa ndani na majaribio 3 ya thamani
-- [x] Umehakiki tabia ya wakala wengi bila hitaji la rasilimali za wingu
+- [x] Thibitisha usanidi wa Kiwanda 01: Foundry Local inaendesha na mfano wa ndani
+- [x] Umeunda mradi wa mawakala wengi kwa kutumia kiolezo cha Mitiririko ya Kazi
+- [x] Umeandika maagizo ya wakala wanne na kuunganisha mchoro wa mtiririko wa kazi
+- [x] Umeunganisha zana ya MCP ya Microsoft Learn
+- [x] Umejaribu ndani ya ndani na majaribio mawili ya moshi
+- [x] Umehakiki tabia ya mawakala wengi bila kuhitaji rasilimali za mtandao
 
 </details>
 
 ---
 
-## Hatua Zinazo Fuata
+## Hatua zifuatazo
 
 ### Endelea kujifunza
 
 | Rasilimali | Maelezo |
 |----------|-------------|
-| **[Rejea SDK ya Agent Framework](https://learn.microsoft.com/agent-framework/)** | Hati za API za `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
-| **[Katalogi ya zana za MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Unganisha mawakala na seva nyingine za MCP (Bing, GitHub, maalum) |
-| **[Ongeza ujuzi (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | Weka mawakala kwa hati, maduka ya vector, au utafutaji wa Bing |
-| **[Tathmini za Foundry](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | Pima ubora wa wakala kwa kiwango kikubwa kwa kutumia wataalam wa kiotomatiki |
-| **[Hati za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Marejeo kamili ya jukwaa |
-| **[Foundry Toolkit - Mabadiliko mapya](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Taarifa za toleo la nyongeza na historia ya mabadiliko |
+| **[Marejeleo ya Agent Framework SDK](https://learn.microsoft.com/agent-framework/)** | Hati za API za `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[Katalogi ya zana ya MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | Unganisha mawakala na seva wengine wa MCP (Bing, GitHub, maalum) |
+| **[Ongeza maarifa (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | Waweke wakala kwenye nyaraka, hifadhidata za vekta, au utafutaji wa Bing |
+| **[Tathmini za Foundry](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | Pima ubora wa wakala kwa kiwango kikubwa kwa tathmini za kiotomatiki |
+| **[Nyaraka za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/)** | Marejeleo kamili ya jukwaa |
+| **[Foundry Toolkit - Mabadiliko](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | Kumbukumbu za toleo na mabadiliko |
 
-### Mawazo ya kupanua mchakato huu
+### Mawazo ya kuongeza mtiririko huu wa kazi
 
-- **Ongeza wakala wa tano** - Kocha wa mahojiano anayetoa maswali yanayoweza kuulizwa kulingana na ripoti ya mapungufu
-- **Ongeza zana ya kutilia msingi Bing** - Weka Wakala wa JD atafute matangazo ya kazi yanayofanana kuongeza mahitaji
-- **Unganisha na hifadhidata ya mchingatisho** - Vuta wasifu wa wagombea kutoka hifadhidata kupitia `@tool` maalum
-- **Jaribu mifano tofauti** - Linganisha ubora na ucheleweshaji wa `gpt-4.1` dhidi ya `gpt-4.1-mini`
-- **Tathmini na Foundry** - Tumia kipengele cha Tathmini kupima ripoti za ufaa dhidi ya seti ya dhahabu
+- **Ongeza wakala wa 5** - Kocha wa mahojiano anayeleta maswali yanayoweza kuulizwa kulingana na ripoti ya mapungufu
+- **Ongeza zana ya kuhimiza Bing** - Mruhusu Wakala wa JD kutafuta matangazo ya kazi yanayofanana ili kuimarisha mahitaji
+- **Unganisha na hifadhidata ya maombi** - Vuta wasifu wa wagombea kutoka hifadhidata kwa kutumia `@tool` maalum
+- **Jaribu mifano tofauti** - Linganisha ubora na uchelewa wa matokeo ya `gpt-4.1` dhidi ya `gpt-4.1-mini`
+- **Tathmini kwa Foundry** - Tumia kipengele cha Tathmini kupima ripoti za kufaa dhidi ya seti ya dhahabu
 
-### Kwa watumiaji wa Njia B: Sasa boresha kwenye uenezaji wa wingu
+### Kwa watumiaji wa Njia B: Boreshaji kwa utawishaji wa wingu
 
 Unapokuwa tayari kupeleka kwenye wingu:
 1. Pata usajili wa Azure ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. Kamilisha [Maabara 01, Moduli 01](../../lab01-single-agent/docs/01-setup.md) (tengeneza mradi, peleka mfano, tumia RBAC)
-3. Sasisha `.env` yako na kiungo cha mradi wa Foundry na jina la uenezaji wa mfano
+2. Maliza [Kiwanda 01, Moduli 01](../../lab01-single-agent/docs/01-setup.md) (tengeneza mradi, peleka mfano, kagua RBAC)
+3. Sasisha `.env` yako kwa anwani ya mradi wa Foundry na jina la utawishaji wa mfano
 4. Endelea kutoka [Moduli 06 - Peleka kwenye Foundry](06-deploy-to-foundry.md)
 
 ---
 
 ## Safisha rasilimali (hiari)
 
-Ikiwa unataka kuondoa rasilimali za Azure zilizoanzishwa wakati wa warsha hii:
+Ikiwa unataka kuondoa rasilimali za Azure zilizoundwa wakati wa warsha hii:
 
-### Chaguo 1: Futa kikundi cha rasilimali (huondoa kila kitu)
+### Chaguo 1: Futa kundi la rasilimali (huondoa kila kitu)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### Chaguo 2: Futa wakala mwenyeji tu
+### Chaguo 2: Futa tu wakala aliyepakiwa mwenyeji
 
-1. Fungua [ai.azure.com](https://ai.azure.com) → mradi wako → **Build** → **Agents**.
-2. Tafuta **PersonalCareerCopilot** → bofya **Delete**.
+1. Fungua [ai.azure.com](https://ai.azure.com) → mradi wako → **Jenga** → **Mawakala**.
+2. Tafuta **PersonalCareerCopilot** → bonyeza **Futa**.
 
-### Chaguo 3: Futa uenezaji wa mfano
+### Chaguo 3: Futa utawishaji wa mfano
 
-1. Katika menyu ya pembeni ya Foundry, panua mradi wako → **Models**.
-2. Bofya kulia uenezaji wa mfano → **Delete**.
+1. Katika bar ya Foundry upande, panua mradi wako → **Mifano**.
+2. Bonyeza kulia utawishaji wa mfano → **Futa**.
 
-> **Kumbuka gharama:** Mawakala waliowekwa mwenyeji huleta gharama tu wakati wanapofanya kazi. Ukizuia au kufuta wakala, hakuna malipo yanayoendelea. Uenezaji wa mfano unaweza kuleta gharama ndogo ya uwezo ulihifadhiwa - ufute ikiwa umeisha kutumia.
+> **Kumbuka gharama:** Mawakala waliohifadhiwa huwa na gharama tu wanapokuwa wakifanya kazi. Ukizuia au kufuta wakala, hakuna malipo yanayoendelea. Utawishaji wa mfano unaweza kuwa na gharama ndogo kwa uwezo uliotengwa - uufute kama umemaliza.
 
 ---
 
-**Iliyopita:** [08 - Matatizo na Ufumbuzi](08-troubleshooting.md) · **Nyumbani:** [Lab 02 README](../README.md) · [Nyumbani Warsha](../../../README.md)
+**Iliyotangulia:** [08 - Kutatua matatizo](08-troubleshooting.md) · **Nyumbani:** [Lab 02 README](../README.md) · [Nyumbani Warsha](../../../README.md)
 
 ---
 

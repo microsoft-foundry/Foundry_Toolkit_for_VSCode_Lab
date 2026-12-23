@@ -1,7 +1,7 @@
-# Foundry Toolkit + Warsha ya Wakala Waliohifadhiwa wa Foundry
+# Zana ya Foundry + Warsha ya Wakala Waliopewa Nafasi Foundry
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Microsoft Agent Framework](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://github.com/microsoft/agents)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Microsoft Agent Framework](https://img.shields.io/badge/Microsoft%20Agent%20Framework-v1.1.0%2B-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/agent-framework/)
 [![Hosted Agents](https://img.shields.io/badge/Hosted%20Agents-Enabled-5E5ADB?logo=microsoft&logoColor=white)](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
 [![Microsoft Foundry](https://img.shields.io/badge/Microsoft%20Foundry-Agent%20Service-0078D4?logo=microsoft&logoColor=white)](https://ai.azure.com/)
 [![Azure OpenAI](https://img.shields.io/badge/Azure%20OpenAI-GPT--4.1-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/ai-services/openai/)
@@ -9,24 +9,24 @@
 [![Azure Developer CLI](https://img.shields.io/badge/azd-Required-0078D4?logo=microsoftazure&logoColor=white)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
 [![Docker](https://img.shields.io/badge/Docker-Optional-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Foundry Toolkit](https://img.shields.io/badge/Foundry%20Toolkit-VS%20Code-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](../../LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Jenga, jaribu, na sambaza wakala za AI kwenye **Microsoft Foundry Agent Service** kama **Hosted Agents** - yote kutoka VS Code ukitumia **Microsoft Foundry extension** na **Foundry Toolkit**.
+Jenga, jaribu, na anzisha mawakala wa AI kwenye **Huduma ya Wakala ya Microsoft Foundry** kama **Wakala Waliopewa Nafasi** - kabisa kutoka VS Code ukitumia **kiongezi cha Microsoft Foundry** na **Zana ya Foundry**.
 
-> **Hosted Agents are currently in preview.** Supported regions are limited - see [upatikanaji wa mikoa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
+> **Mawakala Waliopewa Nafasi kwa sasa yapo katika awamu ya maonyesho.** Mikoa inayounga mkono ni chache - ona [upatikanaji wa mikoa](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents#region-availability).
 
-> Folda ya `agent/` ndani ya kila maabara imeundwa **kiotomatiki** na nyongeza ya Foundry - kisha ubinafsishe msimbo, ujaribu kwa ndani, na usambaze.
+> Folda ya `agent/` ndani ya kila maabara ni **imejengwa moja kwa moja** na kiongezi cha Foundry - kisha ubinafsishe msimbo, jaribu eneo lako, na uzindue.
 
-### 🌐 Msaada wa Lugha Nyingi
+### 🌐 Usaidizi wa Lugha Nyingi
 
-#### Inasaidiwa kupitia GitHub Action (Iliyejiendesha Kiotomatiki & Inayosasishwa Daima)
+#### Inasaidiwa kupitia Kitendo cha GitHub (Kiotomatiki & Kitaasisi Kila Wakati)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](./README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kiblgaria](../bg/README.md) | [Kiburma (Myanmar)](../my/README.md) | [Kichina (kilorahisishwa)](../zh-CN/README.md) | [Kichina (cha jadi, Hong Kong)](../zh-HK/README.md) | [Kichina (cha jadi, Macau)](../zh-MO/README.md) | [Kichina (cha jadi, Taiwan)](../zh-TW/README.md) | [Kikroeshia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestonia](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigiriki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungari](../hu/README.md) | [Kihindonesia](../id/README.md) | [Kiitaliano](../it/README.md) | [Kijapani](../ja/README.md) | [Kikannada](../kn/README.md) | [Kikmeri](../km/README.md) | [Kikorea](../ko/README.md) | [Kilithuania](../lt/README.md) | [Kimalay](../ms/README.md) | [Kimalayalam](../ml/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pidgin ya Nigeria](../pcm/README.md) | [Kinorwe](../no/README.md) | [Kiajemi (Farsi)](../fa/README.md) | [Kipolishi](../pl/README.md) | [Kireno (Brazil)](../pt-BR/README.md) | [Kireno (Portugal)](../pt-PT/README.md) | [Kipunjabi (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbia (Cyrillic)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalog (Kifilipino)](../tl/README.md) | [Kitamili](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukrania](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
 
-> **Unapendelea Kukopa Kwenye Kompyuta?**
+> **Unapendelea Kuigiza Kwenye Kompyuta Binafsi?**
 >
-> Hifadhi hii ina tafsiri zaidi ya lugha 50 ambazo zinaongeza ukubwa wa upakuaji kwa kiasi kikubwa. Ili kukopa bila tafsiri, tumia sparse checkout:
+> Hifadhi hii ina tafsiri za lugha 50+ ambazo huongeza kiasi cha kupakua kwa kiasi kikubwa. Ili kuiga bila tafsiri, tumia sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -42,12 +42,12 @@ Jenga, jaribu, na sambaza wakala za AI kwenye **Microsoft Foundry Agent Service*
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Hii inakupa kila kitu unachohitaji kukamilisha kozi kwa upakuaji wa haraka sana.
+> Hii inakupa kila kitu unachohitaji kukamilisha kozi kwa kupakua kwa kasi zaidi.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 ---
 
-## Usanifu
+## Muundo
 
 ```mermaid
 flowchart TB
@@ -92,48 +92,48 @@ flowchart TB
     style Cloud fill:#fff4e6,stroke:#f59e0b,stroke-width:2px
 ```
 
-**Mtiririko:** Nyongeza ya Foundry inaunda wakala → wewe ubinafsishe msimbo & maagizo → ujaribu kwa ndani na Agent Inspector → sambaza kwenye Foundry (imaji ya Docker itatupwa kwenye ACR) → thibitisha katika Playground.
+**Mtiririko:** Kiongezi cha Foundry kinajenga wakala → wewe ubinafsishe msimbo & maagizo → jaribu ndani kwa Agent Inspector → anzisha kwenye Foundry (picha ya Docker inapandikizwa ACR) → hakiki kwenye Playground.
 
 ---
 
-## Kile Utakachojenga
+## Kile utakachojenga
 
 | Maabara | Maelezo | Hali |
 |-----|-------------|--------|
-| **Lab 01 - Wakala Mmoja** | Jenga wakala **"Explain Like I'm an Executive"**, ujaribu kwa ndani, na usambaze kwenye Foundry | ✅ Inapatikana |
-| **Lab 02 - Mtiririko wa Wakala Wengi** | Jenga **"Resume → Job Fit Evaluator"** - wakala 4 zinashirikiana kupima ubagayifu wa wasifu na kuunda ramani ya kujifunza | ✅ Inapatikana |
+| **Maabara 01 - Wakala Mmoja** | Jenga **"Eleza Kama Mimi ni Mkurugenzi" Wakala**, jaribu ndani, na anzisha kwa Foundry | ✅ Inapatikana |
+| **Maabara 02 - Mtiririko wa Wakala Wengi** | Jenga **"Tathmini ya Kupata Kazi Kutoka kwa Wasifu"** - mawakala 4 wanafanya kazi pamoja kutathmini usawa wa wasifu na kutengeneza ramani ya kujifunza | ✅ Inapatikana |
 
 ---
 
-## Kutana na Wakala Mtendaji
+## Kutana na Wakala Mkurugenzi
 
-Katika warsha hii utajenga wakala wa AI **"Explain Like I'm an Executive"** - wakala wa AI unaochukua istilahi tata za kiufundi na kuziweka katika muhtasari mtulivu, unaofaa kwa vikao vya bodi. Kwa ukweli, hakuna mtu katika ngazi ya uongozi anayetaka kusikia kuhusu "thread pool exhaustion caused by synchronous calls introduced in v3.2."
+Katika warsha hii utajenga **"Eleza Kama Mimi ni Mkurugenzi" Wakala** - wakala wa AI anayechukua maneno magumu ya kiufundi na kuyaeleza upya kwa muhtasari tulivu, unaofaa kwa mkutano wa bodi. Maana tuseme kweli, hakuna mtu kwenye ngazi ya juu anayetaka kusikia kuhusu "uchokozi wa thread pool ulio sababishwa na simu za synchronous zilizozinduliwa katika v3.2."
 
-Niliunda wakala huyu baada ya matukio mengi ambapo post-mortem yangu iliyobuniwa kikamilifu ilipokelewa na jibu: *"Basi... tovuti imeanguka au la?"*
+Nimejenga wakala huyu baada ya matukio mengi ambapo ripoti yangu kamili ya baada ya tukio ilipata jibu: *"Basi... tovuti imeshakufa au bado ipo hai?"*
 
 ### Jinsi inavyofanya kazi
 
-Unamupe taarifa ya kiufundi. Anakuletea muhtasari wa mtendaji - vifungu vitatu, bila istilahi ngumu, bila stack traces, bila hofu ya kiutu. Tu **kilichotokea**, **athari kwa biashara**, na **hatua inayofuata**.
+Unampa taarifa ya kisasa ya kiufundi. Anarejeshea muhtasari wa mkurugenzi - pointi tatu, bila mchanganyiko wa maneno magumu, bila nyaraka za makosa, wala hofu ya maisha. Kila kitu ni **kilichotokea**, **athari za biashara**, na **hatua inayofuata**.
 
-### Uione Ikifanya Kazi
+### Tazama inavyofanya kazi
 
 **Unasema:**
-> "Ucheleweshaji wa API uliongezeka kutokana na uchovu wa thread pool uliosababishwa na miito ya synchronous iliyotolewa katika v3.2."
+> "Muda wa majibu ya API umeongezeka kutokana na uchokozi wa thread pool ulio sababishwa na simu za synchronous zilizoanzishwa katika v3.2."
 
 **Wakala anajibu:**
 
-> **Muhtasari wa Mtendaji:**
-> - **Kilichotokea:** Baada ya toleo la hivi karibuni, mfumo ulicheleweshwa.
-> - **Athari kwa biashara:** Baadhi ya watumiaji walikumbwa na ucheleweshaji walipotumia huduma.
-> - **Hatua inayofuata:** Mabadiliko yamerudishwa nyuma na marekebisho yanaandaliwa kabla ya kusambazwa tena.
+> **Muhtasari wa Mkurugenzi:**
+> - **Kilichotokea:** Baada ya toleo la hivi karibuni, mfumo ulichelewa.
+> - **Athari za biashara:** Baadhi ya watumiaji walikumbwa na kuchelewa walipotumia huduma.
+> - **Hatua inayofuata:** Mabadiliko yamerejeshwa nyuma na suluhisho linaandaliwa kabla ya uzindishaji tena.
 
-### Kwanini wakala huyu?
+### Kwa nini wakala huyu?
 
-Ni wakala rahisi kabisa, mwenye kusudi moja - mkamilifu kwa kujifunza mtiririko wa wakala waliohifadhiwa kutoka mwanzo hadi mwisho bila kuingia kwenye mnyororo wa zana tata. Na kwa ukweli? Kila timu ya uhandisi ingeweza kutumia mmoja wa hawa.
+Ni wakala rahisi, mwenye lengo moja - kamilifu kwa kujifunza mtiririko wa wakala anayepewa nafasi kutoka mwanzo hadi mwisho bila kupotelea katika minyororo ngumu ya zana. Na ukweli ni kwamba? Kila timu ya uhandisi inaweza kutumia wakala huyu.
 
 ---
 
-## Muundo wa Warsha
+## Muundo wa warsha
 
 ```
 📂 Foundry_Toolkit_for_VSCode_Lab/
@@ -167,7 +167,8 @@ Ni wakala rahisi kabisa, mwenye kusudi moja - mkamilifu kwa kujifunza mtiririko 
         │   ├── 05-test-locally.md
         │   ├── 06-deploy-to-foundry.md
         │   ├── 07-verify-in-playground.md
-        │   └── 08-troubleshooting.md
+        │   ├── 08-troubleshooting.md
+        │   └── 09-summary.md
         └── 📂 PersonalCareerCopilot/ ← Reference solution (multi-agent workflow)
             ├── agent.yaml
             ├── Dockerfile
@@ -175,26 +176,26 @@ Ni wakala rahisi kabisa, mwenye kusudi moja - mkamilifu kwa kujifunza mtiririko 
             └── requirements.txt
 ```
 
-> **Kumbuka:** Folda ya `agent/` ndani ya kila maabara ndiyo inayoongoza na **Microsoft Foundry extension** unapoendesha `Microsoft Foundry: Create a New Hosted Agent` kutoka kwenye Command Palette. Faili kisha zinabinafsishwa kwa maagizo, zana, na usanidi wa wakala wako. Lab 01 inakuongoza jinsi ya kuunda hili kutoka mwanzo.
+> **Kumbuka:** Folda ya `agent/` ndani ya kila maabara ni ile ambayo **kiongezi cha Microsoft Foundry** kinazalisha unapotekeleza `Microsoft Foundry: Create a New Hosted Agent` kutoka kwenye Command Palette. Faili kisha hubinafsishwa na maagizo, zana, na usanidi wa wakala wako. Maabara 01 inakuongoza kujenga hii kutoka mwanzo.
 
 ---
 
 ## Kuanzia
 
-### 1. Clone the repository
+### 1. Nakili hifadhi hii
 
 ```bash
 git clone https://github.com/microsoft-foundry/Foundry_Toolkit_for_VSCode_Lab.git
 cd Foundry_Toolkit_for_VSCode_Lab
 ```
 
-### 2. Set up a Python virtual environment
+### 2. Anzisha mazingira ya Python virtual
 
 ```bash
 python -m venv venv
 ```
 
-Iwezeshwe:
+Shinikiza:
 
 - **Windows (PowerShell):**
   ```powershell
@@ -205,15 +206,15 @@ Iwezeshwe:
   source venv/bin/activate
   ```
 
-### 3. Sakinisha utegemezi
+### 3. Sakinisha vitengo vinavyotegemezwa
 
 ```bash
 pip install -r workshop/lab01-single-agent/agent/requirements.txt
 ```
 
-### 4. Sanidi vigezo vya mazingira
+### 4. Sanidi mazingira ya vigezo
 
-Nakili faili la mfano `.env` ndani ya folda ya wakala na ujaze thamani zako:
+Nakili faili mfano `.env` ndani ya folda ya wakala na jaza thamani zako:
 
 ```bash
 cp workshop/lab01-single-agent/agent/.env.example workshop/lab01-single-agent/agent/.env
@@ -222,41 +223,43 @@ cp workshop/lab01-single-agent/agent/.env.example workshop/lab01-single-agent/ag
 Hariri `workshop/lab01-single-agent/agent/.env`:
 
 ```env
-AZURE_AI_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
+FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=<your-model-deployment-name>
 ```
 
 ### 5. Fuata maabara za warsha
 
-Kila maabara ni huru yenye moduli zake. Anza na **Lab 01** kujifunza misingi, kisha uende kwenye **Lab 02** kwa mitiririko ya wakala wengi.
+Kila maabara ni huru yenye moduli zake. Anza na **Maabara 01** kujifunza misingi, kisha hama kwenda **Maabara 02** kwa mtiririko wa mawakala wengi.
 
-#### Lab 01 - Wakala Mmoja ([maagizo kamili](workshop/lab01-single-agent/README.md))
+#### Maabara 01 - Wakala Mmoja ([maelekezo kamili](workshop/lab01-single-agent/README.md))
 
 | # | Moduli | Kiungo |
 |---|--------|------|
-| 1 | Soma mahitaji ya awali | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
-| 2 | Sakinisha Foundry Toolkit & nyongeza ya Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 3 | Unda mradi wa Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
-| 4 | Tengeneza wakala uliohifadhiwa | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
+| 1 | Soma yale yanayohitajika | [00-prerequisites.md](workshop/lab01-single-agent/docs/00-prerequisites.md) |
+| 2 | Sakinisha Zana ya Foundry & kiongezi cha Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 3 | Tengeneza mradi wa Foundry | [01-setup.md](workshop/lab01-single-agent/docs/01-setup.md) |
+| 4 | Tengeneza wakala aliyepewa nafasi | [02-create-hosted-agent.md](workshop/lab01-single-agent/docs/02-create-hosted-agent.md) |
 | 5 | Sanidi maagizo & mazingira | [03-configure-and-code.md](workshop/lab01-single-agent/docs/03-configure-and-code.md) |
-| 6 | Jaribu kwa ndani | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
-| 7 | Sambaza kwenye Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
-| 8 | Thibitisha katika eneo la majaribio | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
-| 9 | Utatuzi wa matatizo | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
+| 6 | Jaribu ndani | [04-test-locally.md](workshop/lab01-single-agent/docs/04-test-locally.md) |
+| 7 | Anzisha kwa Foundry | [05-deploy-to-foundry.md](workshop/lab01-single-agent/docs/05-deploy-to-foundry.md) |
+| 8 | Hakiki kwenye uwanja wa michezo | [06-verify-in-playground.md](workshop/lab01-single-agent/docs/06-verify-in-playground.md) |
+| 9 | Muhtasari & hatua zinazofuata | [07-summary.md](workshop/lab01-single-agent/docs/07-summary.md) |
+| 10 | Tatizo la utatuzi | [08-troubleshooting.md](workshop/lab01-single-agent/docs/08-troubleshooting.md) |
 
-#### Lab 02 - Mtiririko wa Wakala Wengi ([maagizo kamili](workshop/lab02-multi-agent/README.md))
+#### Maabara 02 - Mtiririko wa Wakala Wengi ([maelekezo kamili](workshop/lab02-multi-agent/README.md))
 
 | # | Moduli | Kiungo |
 |---|--------|------|
-| 1 | Mahitaji ya awali (Lab 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
-| 2 | Elewa usanifu wa wakala wengi | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
-| 3 | Tengeneza mradi wa wakala wengi | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
-| 4 | Sanidi wakala & mazingira | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
-| 5 | Mifumo ya uratibu | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
-| 6 | Jaribu kwa ndani (wakala wengi) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
-| 7 | Sambaza kwenye Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
-| 8 | Thibitisha katika eneo la majaribio | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
-| 9 | Utatuzi wa matatizo (wakala wengi) | [08-troubleshooting.md](workshop/lab02-multi-agent/docs/08-troubleshooting.md) |
+| 1 | Masharti (Maabara 02) | [00-prerequisites.md](workshop/lab02-multi-agent/docs/00-prerequisites.md) |
+| 2 | Elewa muundo wa mawakala wengi | [01-understand-multi-agent.md](workshop/lab02-multi-agent/docs/01-understand-multi-agent.md) |
+| 3 | Jenga mradi wa mawakala wengi | [02-scaffold-multi-agent.md](workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md) |
+| 4 | Sanidi mawakala & mazingira | [03-configure-agents.md](workshop/lab02-multi-agent/docs/03-configure-agents.md) |
+| 5 | Mifumo ya kuongoza mtiririko | [04-orchestration-patterns.md](workshop/lab02-multi-agent/docs/04-orchestration-patterns.md) |
+| 6 | Jaribu ndani (mawakala wengi) | [05-test-locally.md](workshop/lab02-multi-agent/docs/05-test-locally.md) |
+| 7 | Anzisha kwa Foundry | [06-deploy-to-foundry.md](workshop/lab02-multi-agent/docs/06-deploy-to-foundry.md) |
+| 8 | Hakiki kwenye uwanja wa michezo | [07-verify-in-playground.md](workshop/lab02-multi-agent/docs/07-verify-in-playground.md) |
+| 9 | Tatizo la utatuzi (mawakala wengi) | [08-troubleshooting.md](workshop/lab02-multi-agent/docs/08-troubleshooting.md) |
+| 10 | Muhtasari & hatua zinazofuata | [09-summary.md](workshop/lab02-multi-agent/docs/09-summary.md) |
 
 ---
 
@@ -276,24 +279,24 @@ Kila maabara ni huru yenye moduli zake. Anza na **Lab 01** kujifunza misingi, ki
 
 ## Ruhusa zinazohitajika (marejeo ya haraka)
 
-| Hali | Nafasi zinazohitajika |
+| Hali | Nafasi Zinazohitajika |
 |----------|---------------|
-| Unda mradi mpya wa Foundry | **Azure AI Owner** on Foundry resource |
-| Sambaza kwenye mradi uliopo (rasilimali mpya) | **Azure AI Owner** + **Contributor** on subscription |
-| Sambaza kwenye mradi uliosanikishwa kikamilifu | **Reader** on account + **Azure AI User** on project |
+| Tengeneza mradi mpya wa Foundry | **Azure AI Owner** kwenye rasilimali ya Foundry |
+| Anzisha katika mradi uliopo (rasilimali mpya) | **Azure AI Owner** + **Contributor** kwenye usajili |
+| Anzisha kwenye mradi uliosanidiwa kabisa | **Reader** kwenye akaunti + **Azure AI User** kwenye mradi |
 
-> **Muhimu:** Azure `Owner` na `Contributor` roles only include *management* permissions, not *development* (data action) permissions. You need **Azure AI User** or **Azure AI Owner** to build and deploy agents.
+> **Muhimu:** Nafasi za Azure `Owner` na `Contributor` zina ruhusa za *usimamizi* tu, si ruhusa za *maendeleo* (hatua za data). Unahitaji **Mtumiaji wa Azure AI** au **Mmiliki wa Azure AI** kujenga na kuanzisha mawakala.
 
 ---
 
-## Marejeo
+## Marejeleo
 
-- [Mwanzo wa Haraka: Weka wakala wako wa kwanza mwenyeji (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
-- [Wakala wenyeji ni nini?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
-- [Tengeneza mtiririko wa kazi wa wakala mwenyeji katika VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
-- [Weka wakala mwenyeji](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
+- [Anza Haraka: Anzisha wakala wako wa kwanza mwenyeji (VS Code)](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Mawakala wenyeji ni nini?](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)
+- [Tengeneza taratibu za wakala mwenyeji katika VS Code](https://learn.microsoft.com/azure/foundry/agents/how-to/vs-code-agents-workflow-pro-code)
+- [Anzisha wakala mwenyeji](https://learn.microsoft.com/azure/foundry/agents/how-to/deploy-hosted-agent)
 - [RBAC kwa Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)
-- [Mfano wa Wakala wa Ukaguzi wa Usanifu](https://github.com/Azure-Samples/agent-architecture-review-sample) - Wakala mwenyeji wa kweli na zana za MCP, michoro ya Excalidraw, na utekelezaji mara mbili
+- [Mfano wa Wakala wa Mapitio ya Miundo](https://github.com/Azure-Samples/agent-architecture-review-sample) - Wakala halisi mwenyeji na zana za MCP, michoro ya Excalidraw, na uanzishaji mara mbili
 
 ---
 

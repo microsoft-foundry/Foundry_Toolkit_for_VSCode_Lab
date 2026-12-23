@@ -1,10 +1,10 @@
-# ラボ 02 - マルチエージェントワークフロー: 履歴書 → ジョブ適合度評価者
+# ラボ 02 - マルチエージェント ワークフロー: 履歴書 → 求人適合度評価ツール
 
 ## 概要
 
-このハンズオンラボでは、VS Code の Foundry Toolkit を使用して <strong>ワークフローファーストのマルチエージェントアプリ</strong> を構築し、それを Microsoft Foundry Agent Service にデプロイします。
+この実践ラボでは、 **ワークフロー優先のマルチエージェント アプリ** を Foundry Toolkit in VS Code を使用して構築し、Microsoft Foundry Agent Service にデプロイします。
 
-**構築するもの:** 履歴書と職務記述書を解析し、適合度をスコア付けして、Microsoft Learn リソースを使ったパーソナライズされた学習ロードマップを生成する履歴書 → ジョブ適合度評価者。
+**作成するもの:** 履歴書と求人票を解析し、適合度を採点して、Microsoft Learn のリソースを活用した個別学習ロードマップを作成する、履歴書 → 求人適合度評価ツール。
 
 ---
 
@@ -12,11 +12,11 @@
 
 ```mermaid
 flowchart TD
-    A["ユーザー入力"] --> B["履歴書パーサー"]
-    B -->|"[解析された履歴書] + [求人内容パススルー]"| C["求人内容エージェント"]
-    C -->|"[JD要件] + [解析された履歴書パススルー]"| D["マッチングエージェント"]
-    D -->|適合レポート + ギャップ| E["ギャップアナライザー + Microsoft Learn MCP"]
-    E -->|適合スコア + ロードマップ| F["出力"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -27,11 +27,11 @@ flowchart TD
 ```
 
 **動作の仕組み:**
-1. ユーザーが履歴書と職務記述書を貼り付けます。
-2. **ResumeParser** が履歴書を解析し、職務記述書をそのまま `[JOB DESCRIPTION PASS-THROUGH]` セクションにコピーします。
-3. **JD Agent** がパススルーから構造化された要件を抽出し、`[PARSED RESUME]` を `[PARSED RESUME PASS-THROUGH]` として転送します。
-4. **MatchingAgent** が `[PARSED RESUME PASS-THROUGH]` と `[JD REQUIREMENTS]` を比較し、適合スコアを生成します。
-5. **GapAnalyzer** がギャップを実用的なロードマップに変換し、MCP 経由で Microsoft Learn のリンクを取得します。
+1. ユーザーが履歴書と求人票を貼り付けます。
+2. **ResumeParser** 履歴書を解析し、JDをそのまま `[JOB DESCRIPTION PASS-THROUGH]` セクションにコピーします。
+3. **JD Agent** パススルーから構造化された要件を抽出し、 `[PARSED RESUME]` を次の名前で転送し、 `[PARSED RESUME PASS-THROUGH]`.
+4. **MatchingAgent** を比較し、 `[PARSED RESUME PASS-THROUGH]` 対 `[JD REQUIREMENTS]` 適合度スコアを算出します。
+5. **GapAnalyzer** ギャップを実践的なロードマップにまとめ、MCP を通じて実際の Microsoft Learn リンクを取得します。
 
 ---
 
@@ -39,42 +39,43 @@ flowchart TD
 
 まずラボ 01 を完了してください:
 
-- [Lab 01 - Single Agent](../lab01-single-agent/README.md)
+- [ラボ 01 - シングルエージェント](../lab01-single-agent/README.md)
 
 ---
 
 ## パート 1: モジュールを順番に読む
 
-フル学習パスは以下を参照してください:
+学習パスの全容はこちらをご覧ください:
 
-- [Lab 2 Docs - Prerequisites](docs/00-prerequisites.md)
-- [Lab 2 Docs - Full Learning Path](docs/README.md)
-- [PersonalCareerCopilot run guide](PersonalCareerCopilot/README.md)
-
----
-
-## パート 2: ワークフローの構築とテスト
-
-1. Foundry Toolkit のウィザードを使ってワークフローベースのプロジェクトをスキャフォールドします。
-2. `PersonalCareerCopilot/main.py` からプロンプトブロックとワークフローグラフをワークスペースにコピーします。
-3. エージェントインスペクターでローカル実行し、4つのエージェントと MCP ツールがすべて動作することを確認します。
-4. ローカルテストが合格したらホストされたエージェントを Foundry にデプロイします。
+- [ラボ 2 ドキュメント - 前提条件](docs/00-prerequisites.md)
+- [ラボ 2 ドキュメント - 学習パスの全容](docs/README.md)
+- [PersonalCareerCopilot の実行ガイド](PersonalCareerCopilot/README.md)
 
 ---
 
-## オーケストレーションパターン
+## パート 2: ワークフローを構築してテストする
 
-ラボ 02 にはデフォルトの **ファンアウト → ファンイン → シーケンシャル** フローが含まれており、ドキュメントには実験用の代替オーケストレーションパターンも説明されています。
-
-- **加重コンセンサス付き ファンアウト/ファンイン**
-- **最終ロードマップ前のレビュアー/批評フェーズ**
-- 適合スコアと不足スキルに基づく <strong>条件付きルーター</strong>
-
-詳しくは [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md) を参照してください。
+1. Foundry Toolkit ウィザードを使って、ワークフローベースのプロジェクトのひな形を作成します。
+2. プロンプトブロックとワークフローグラフを次からコピーして `PersonalCareerCopilot/main.py` ワークスペースに配置します。
+3. Agent Inspector を使ってローカルで実行し、4 つすべてのエージェントと MCP ツールが動作することを確認します。
+4. ローカルテストに合格したら、ホスト型エージェントを Foundry にデプロイします。
 
 ---
 
-**前へ:** [Lab 01 - Single Agent](../lab01-single-agent/README.md) · **戻る:** [Workshop Home](../../README.md)
+## オーケストレーション パターン
+
+ラボ 02 では、 <strong>逐次パイプライン</strong>: を使用します。各エージェントの出力が次のエージェントに渡され、ワークフローは最後のエージェントの応答を返します。これを実現する 2 つのパターンがあります:
+
+- <strong>逐次チェーン</strong> - `WorkflowBuilder` ResumeParser → JD Agent → MatchingAgent → GapAnalyzer を、各ステップで 1 回の `add_edge()` 呼び出しで接続します
+- <strong>コンテンツの中継</strong> - 各エージェントが直接の前段エージェントの出力しか見られないため、ResumeParser と JD Agent は、後続のエージェントが必要とするデータを、ラベル付きのパススルーセクションにコピーします
+
+ドキュメントでは、このラボで fan-out を使用しない理由も説明しています/fan-in の仕組みや、別のエージェントを追加してグラフを拡張する方法についても説明しています。
+
+詳細は [ドキュメント/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
+
+---
+
+**前へ:** [ラボ 01 - シングルエージェント](../lab01-single-agent/README.md) · **戻る::** [ワークショップ ホーム](../../README.md)
 
 ---
 

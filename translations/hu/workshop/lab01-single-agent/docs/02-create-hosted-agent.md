@@ -2,25 +2,26 @@
 
 ⏱️ ~5 perc
 
-Ebben a modulban a Foundry Toolkit-et használod, hogy **hosztolt ügynök projektet létrehozz**. A sablon legenerálja a teljes projekt struktúrát - `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt` és VS Code hibakeresési beállítások - így te az ügynök viselkedésének testreszabására koncentrálhatsz.
+Ebben a modulban a Foundry Toolkit segítségével **hosztolt ügynök projekt alapvázat hozol létre**. Az alapváz generálja a teljes projektstruktúrát – `agent.yaml`, `main.py`, `Dockerfile`, `requirements.txt` és a VS Code hibakereső konfigurációt –, így az ügynök viselkedésének testreszabására koncentrálhatsz.
 
-> **Kulcsfogalom:** Az ebben a laborban található `agent/` mappa egy példa arra, amit a Foundry Toolkit generál. Ezeket a fájlokat nem neked kell a nulláról megírnod.
+> **Kulcsfogalom:** A laborban található `agent/` mappa a Foundry Toolkit által generált példát mutatja. Ezeket a fájlokat nem te írod kézzel.
 
-### Sablonkészítő varázsló folyamata
+### Alapváz varázsló menete
 
 ```mermaid
 flowchart LR
     A["Command Palette:
     Create new Hosted Agent"] --> B["Language:
     Python"]
-    B --> C["API type:
+    B --> C["Framework:
+    Agent Framework"]
+    C --> D["API type:
     Response API"]
-    C --> D["Template:
-    Basic - Agent Framework"]
-    D --> E["Modell kiválasztása"]
+    D --> E["Template:
+    Basic"]
     E --> F["Workspace folder
     & agent name"]
-    F --> G["Létrehozott projekt"]
+    F --> G["Generated project"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -35,28 +36,28 @@ flowchart LR
 
 ## 1. lépés: Nyisd meg a Create Hosted Agent varázslót
 
-1. Nyomd meg a `Ctrl+Shift+P` billentyűket a **Parancspaletta** megnyitásához.
+1. Nyomd meg a `Ctrl+Shift+P`-t a **Parancs paletta** megnyitásához.
 2. Írd be: **Foundry Toolkit: Create new Hosted Agent** és válaszd ki.
 
 > **Alternatíva: Létrehozás a Foundry Portálon keresztül**
-> Ha inkább a böngészőt használod, létrehozhatod projekted a [https://ai.azure.com](https://ai.azure.com) címen. Miután a projekt létrejött, térj vissza a VS Code-ba és használd a **Foundry Toolkit** oldalsávját, hogy kapcsolódj hozzá.
+> Ha inkább a böngészőt használod, létrehozhatod a projektedet a [https://ai.azure.com](https://ai.azure.com) oldalon. Miután a projekt elkészül, térj vissza a VS Code-ba, és a **Foundry Toolkit** oldalsávjával csatlakozz hozzá.
 
-> **Alternatíva:** Kattints a **+** ikonra a **Hosted Agents (Preview)** mellett a Foundry Toolkit oldalsávban.
+> **Alternatíva:** A Foundry Toolkit oldalsávjában vidd az egeret a projekted alatti **Agents** fölé, kattints a **+** ikonra, majd válaszd a **Create in Code With Template** opciót.
 
-## 2. lépés: Válaszd ki a beállításokat
+## 2. lépés: Állítsd be a beállításokat
 
 ![Create Hosted Agent from Sample - Agent Details tab showing Language, Framework, Protocol, and Template filters](../../../../../translated_images/hu/02-hosted-agents-sample.0aabd1638936c591.webp)
 
-1. A bal oldali navigációs/opciós részen válaszd ki a következőket:
+1. A bal oldali navigációs/beállítási panelen válaszd ki a következőket:
 
 | Menü | Kiválasztás | Megjegyzések |
 |--------|-----------|-------|
-| **Nyelv** | Python | támogatott a C# is |
-| **Keretrendszer** | Agent Framework | Egyszerű kiindulópont az Agent Framework SDK használatával |
+| **Nyelv** | Python | C# is támogatott |
+| **Keretrendszer** | Agent Framework | Egyszerű kiindulási pont az Agent Framework SDK-val |
 | **API típus** | Response API | `POST /responses` - beszélgetős, platform által kezelt előzményekkel |
-| **Sablon** | Basic | Egyszerű kiindulópont az Agent Framework SDK használatával |
+| **Sablon** | Basic | Egyszerű kiindulási pont az Agent Framework SDK-val |
 
-2. Ha kiválasztottad, kattints a **Next** gombra
+2. Amint kiválasztottad, kattints a **Next** gombra
 
 ![Create Hosted Agent - Create tab showing Workspace Folder, Folder Name, and Environment Setup options](../../../../../translated_images/hu/02-create-hosted-agents.9f10b6a566df3053.webp)
 
@@ -64,18 +65,18 @@ flowchart LR
 
 | Menü | Kiválasztás | Megjegyzések |
 |--------|-----------|-------|
-| **Munkaterület mappa** | Válassz ki egy célmappát | pl. `/workspace/Foundry_Toolkit_for_VSCode_Lab/` vagy egy almappát ebben a repo-ban |
-| **Ügynök neve** | Írj be egy nevet | pl. `executive-summary-agent` |
-| **Környezet beállítása** | hagyd ki most a beállítást |  |
+| **Munkaterület mappa** | Célnak megfelelő mappa kiválasztása | pl. `/workspace/Foundry_Toolkit_for_VSCode_Lab/` vagy ennek a repo-nak egy almappája |
+| **Ügynök neve** | Név megadása | pl. `executive-summary-agent` |
+| **Környezeti beállítás** | Jelenleg ugord át a beállítást |  |
 
-Kattints a **create** gombra az ügynök létrehozásához. Egy új mappa jön létre a hosztolt ügynök nevével.
+Kattints a **create**-re az ügynök létrehozásához. Egy új mappa fog létrejönni az ügynök nevével.
 
-## 3. lépés: Ellenőrizd a generált projektet
+## 3. lépés: Nézd át a generált projektet
 
-A sablonkészítés befejezése után ellenőrizd, hogy látod-e ezeket a fájlokat a Felfedezőben (`Ctrl+Shift+E`):
+Az alapváz elkészülte után ellenőrizd, hogy a következő fájlokat látod-e a Navigátorban (`Ctrl+Shift+E`):
 
 ```
-📂 my-agent/
+📂 executive-summary-agent/
 ├── .env                ← Environment variables (placeholders)
 ├── .vscode/
 │   ├── launch.json     ← Debug config (F5 → run + Agent Inspector)
@@ -88,27 +89,27 @@ A sablonkészítés befejezése után ellenőrizd, hogy látod-e ezeket a fájlo
 
 ### Fontos fájlok magyarázata
 
-| Fájl | Célja |
+| Fájl | Cél |
 |------|---------|
-| `agent.yaml` | Meghatározza az ügynököt mint `kind: hosted`, leképezi a környezeti változókat, definiálja a `/responses` protokollt |
-| `main.py` | Létrehoz egy `FoundryChatClient`-et → becsomagolja egy `Agent`-be utasításokkal → szolgáltatja a `ResponsesHostServer`-en keresztül a 8088-as porton |
-| `Dockerfile` | A `python:3.12-slim`-et használja, telepíti a függőségeket, megnyitja a 8088-as portot, futtatja a `main.py`-t |
+| `agent.yaml` | Az ügynök `kind: hosted`-ként való deklarálása, környezeti változók leképezése, `/responses` protokoll definiálása |
+| `main.py` | Létrehoz egy `FoundryChatClient` → becsomagolja egy `Agent`-be utasításokkal → `ResponsesHostServer` szolgálja ki a 8088-as porton |
+| `Dockerfile` | Használja `python:3.12-slim`, telepíti a függőségeket, kinyitja a 8088-as portot, futtatja `main.py` |
 | `requirements.txt` | `agent-framework-foundry`, `agent-framework-foundry-hosting`, `mcp`, `debugpy` |
 
-> **Fontos:** Nyisd meg a sablon által létrehozott ügynök mappát közvetlenül a VS Code-ban (magát az `agent/` mappát), hogy a `.vscode/launch.json` és `tasks.json` helyesen működjön az F5 hibakereséshez.
+> **Fontos:** Nyisd meg közvetlenül az alapozott ügynök mappáját a VS Code-ban (magát a `agent/` mappát), hogy a `.vscode/launch.json` és a `tasks.json` helyesen működjenek az F5-ös hibakereséshez.
 
 ---
 
-### ✅ Ellenőrző pont
+### ✅ Ellenőrzőpont
 
-- [ ] A sablonkészített projekt létrejött az összes várt fájllal
-- [ ] Az `agent.yaml` mutatja a `kind: hosted` és `protocol: responses` értékeket
-- [ ] A `main.py` importálja az `Agent`, `FoundryChatClient`, `ResponsesHostServer`-t
-- [ ] Az ügynök mappa meg van nyitva VS Code-ban munkaterület gyökérként
+- [ ] Az alapváz projekt elkészült minden várt fájllal
+- [ ] `agent.yaml` megjeleníti `kind: hosted`-t és `protocol: responses`-t
+- [ ] `main.py` importálja `Agent`-t, `FoundryChatClient`-at, `ResponsesHostServer`-et
+- [ ] Az ügynök mappa nyitva van VS Code-ban munkaterület gyökerűként
 
 ---
 
-**Előző:** [01 - Beállítás](01-setup.md) · **Következő:** [03 - Konfigurálás és kódolás →](03-configure-and-code.md)
+**Előző:** [01 - Beállítás](01-setup.md) · **Következő:** [03 - Konfiguráció & Kód →](03-configure-and-code.md)
 
 ---
 

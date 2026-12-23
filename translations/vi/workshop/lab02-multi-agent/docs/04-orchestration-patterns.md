@@ -1,37 +1,37 @@
-# Module 4 - Mẫu Điều phối
+# Mô-đun 4 - Các mẫu điều phối
 
 ⏱️ ~10 phút
 
-Trong module này, bạn khám phá các mẫu điều phối được sử dụng trong Trình đánh giá Phù hợp Công việc của Resume và học cách đọc, chỉnh sửa và mở rộng đồ thị luồng công việc. Hiểu các mẫu này rất quan trọng để gỡ lỗi các sự cố luồng dữ liệu và xây dựng [luồng công việc đa tác nhân](https://learn.microsoft.com/agent-framework/workflows/) của riêng bạn.
+Trong mô-đun này, bạn khám phá các mẫu điều phối được sử dụng trong Resume Job Fit Evaluator và học cách đọc, chỉnh sửa, và mở rộng biểu đồ quy trình. Hiểu các mẫu này là điều cần thiết để gỡ lỗi các vấn đề luồng dữ liệu và xây dựng các [luồng công việc đa tác nhân](https://learn.microsoft.com/agent-framework/workflows/) của riêng bạn.
 
 ---
 
 ## Mẫu 1: Chuỗi tuần tự
 
-Mẫu cơ bản trong luồng công việc là **chuỗi tuần tự** - đầu ra của mỗi tác nhân trực tiếp cung cấp cho tác nhân tiếp theo.
+Mẫu cơ bản trong quy trình làm việc là một **chuỗi tuần tự** - output của mỗi tác nhân được truyền trực tiếp vào tác nhân kế tiếp.
 
 ```mermaid
 flowchart LR
-    RP[Trình phân tích sơ yếu lý lịch] --> JD[Đại lý JD]
-    JD --> MA[Đại lý phù hợp]
-    MA --> GA[Trình phân tích khoảng trống]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-Trong mã, mỗi lần gọi `add_edge()` tạo ra một bước trong chuỗi:
+Trong mã, mỗi gọi `add_edge()` tạo ra một bước trong chuỗi:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # Đầu ra ResumeParser → JD Agent
-.add_edge(jd_executor, matching_executor)     # Đầu ra JD Agent → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # Đầu ra MatchingAgent → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **Tại sao là chuỗi tuần tự, không phải fan-out/fan-in?** `WorkflowBuilder` sử dụng **ngữ nghĩa OR** cho các cạnh đầu vào: một tác nhân bên dưới được kích hoạt ngay khi **bất kỳ** tác nhân tiền nhiệm nào hoàn thành. Nếu `matching_executor` có hai cạnh đầu vào (từ cả `resume_executor` và `jd_executor`), nó sẽ được kích hoạt hai lần - một lần khi ResumeParser kết thúc và một lần nữa khi JD Agent kết thúc - khiến GapAnalyzer cũng chạy hai lần và đầu ra xuất hiện hai lần. Đường ống tuần tự hoàn toàn tránh được điều này.
+> **Tại sao tuần tự, không phải fan-out/fan-in?** `WorkflowBuilder` sử dụng **ngữ nghĩa OR** cho các cạnh đầu vào: một thực thi phía hạ nguồn sẽ kích hoạt ngay khi **bất kỳ** người tiền nhiệm nào hoàn thành. Nếu `matching_executor` có hai cạnh đầu vào (từ cả `resume_executor` và `jd_executor`), nó sẽ kích hoạt hai lần - một lần khi ResumeParser kết thúc và một lần khi JD Agent kết thúc - khiến GapAnalyzer cũng chạy hai lần và output xuất hiện hai lần. Chuỗi pipeline tuần tự tránh hoàn toàn điều này.
 
-## Mẫu 2: Chuyển tiếp nội dung
+## Mẫu 2: Truyền tải nội dung
 
-Vì `context_mode="last_agent"` có nghĩa là mỗi tác nhân chỉ thấy **đầu ra của tác nhân tiền nhiệm trực tiếp**, các tác nhân trong chuỗi tuần tự phải truyền rõ ràng bất kỳ dữ liệu nào mà các tác nhân phía dưới cần.
+Vì `context_mode="last_agent"` có nghĩa là mỗi thực thi chỉ thấy output **người tiền nhiệm trực tiếp của mình**, các tác nhân trong chuỗi tuần tự phải truyền rõ ràng bất kỳ dữ liệu nào mà các tác nhân phía hạ nguồn cần.
 
-Trong luồng công việc này:
+Trong quy trình này:
 - **ResumeParser** sao chép JD nguyên văn vào `[JOB DESCRIPTION PASS-THROUGH]` (để JD Agent có thể tìm thấy nó).
 - **JD Agent** sao chép `[PARSED RESUME]` nguyên văn vào `[PARSED RESUME PASS-THROUGH]` (để MatchingAgent có thể so sánh cả hai hồ sơ).
 
@@ -45,74 +45,74 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Mỗi phần chuyển tiếp phải được sao chép **nguyên văn** - tóm tắt hoặc diễn giải lại sẽ làm hỏng tác nhân phía dưới phụ thuộc vào nó.
+Mỗi phần truyền tiếp phải được sao chép **nguyên văn** - tóm tắt hoặc diễn giải lại sẽ làm hỏng tác nhân hạ nguồn phụ thuộc vào nó.
 
 ---
 
-## Đồ thị hoàn chỉnh
+## Biểu đồ hoàn chỉnh
 
-Kết hợp các mẫu chuỗi tuần tự và chuyển tiếp nội dung tạo ra luồng công việc đầy đủ:
+Kết hợp các mẫu chuỗi tuần tự và truyền tải nội dung tạo ra quy trình đầy đủ:
 
 ```mermaid
 flowchart LR
-    U[Đầu vào Người dùng] --> RP[Bộ phân tích CV]
-    RP --> JD[Đại lý JD]
-    JD --> MA[Đại lý Ghép nối]
-    MA --> GA[Bộ phân tích Khoảng cách + MCP]
-    GA --> O[Kết quả Cuối cùng]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Agent Inspector hiển thị cấu trúc đồ thị tương tự khi tác nhân đang chạy cục bộ. Tham khảo [Module 5 - Test Locally](05-test-locally.md) để xem ảnh chụp màn hình.
+Công cụ Agent Inspector cũng hiển thị cấu trúc biểu đồ tương tự khi tác nhân đang chạy cục bộ. Tham khảo [Mô-đun 5 - Test Locally](05-test-locally.md) để xem ảnh chụp màn hình.
 
 ---
 
 ## Đọc mã WorkflowBuilder
 
-Hàm đầy đủ `create_workflow()` nằm trong [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Ba lần gọi `add_edge()` xây dựng đường ống tuần tự:
+Biểu đồ quy trình được xây dựng trong hàm `main()` trong [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Ba lệnh gọi `add_edge()` xây dựng pipeline tuần tự:
 
 | # | Cạnh | Hiệu ứng |
-|---|------|--------|
+|---|-------|----------|
 | 1 | `resume_executor → jd_executor` | JD Agent nhận `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
 | 2 | `jd_executor → matching_executor` | MatchingAgent nhận `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
 | 3 | `matching_executor → gap_executor` | GapAnalyzer nhận báo cáo phù hợp + danh sách khoảng trống |
 
 ---
 
-## Chỉnh sửa đồ thị
+## Điều chỉnh biểu đồ
 
-### Thêm tác nhân mới
+### Thêm một tác nhân mới
 
 Để thêm tác nhân thứ năm (ví dụ, một **InterviewPrepAgent** sau GapAnalyzer):
 
 1. Định nghĩa một hằng số `INTERVIEW_PREP_INSTRUCTIONS`.
-2. Tạo các đối tượng `Agent` + `AgentExecutor` (theo mẫu tương tự bốn tác nhân hiện có).
+2. Tạo các đối tượng `Agent` + `AgentExecutor` (theo mẫu giống như bốn tác nhân hiện có).
 3. Thêm `.add_edge(gap_executor, interview_exec)` trong `WorkflowBuilder`.
 4. Cập nhật `output_executors=[interview_exec]`.
 
-> **Quan trọng:** `start_executor` là tác nhân duy nhất nhận đầu vào thô từ người dùng. Các tác nhân khác đều nhận đầu ra từ cạnh phía trên.
+> **Quan trọng:** `start_executor` là tác nhân duy nhất nhận đầu vào thô từ người dùng. Tất cả các tác nhân khác nhận output từ cạnh thượng nguồn của họ.
 
 ---
 
-## Sai lầm phổ biến với đồ thị
+## Các lỗi phổ biến trong biểu đồ
 
-| Sai lầm | Triệu chứng | Cách sửa |
-|---------|---------|-----|
-| Thiếu cạnh đến `output_executors` | Tác nhân chạy nhưng đầu ra trống | Đảm bảo có đường dẫn từ `start_executor` đến mọi tác nhân trong `output_executors` |
-| Phụ thuộc vòng lặp | Vòng lặp vô hạn hoặc quá thời gian | Kiểm tra không có tác nhân nào cấp dữ liệu trở lại tác nhân phía trên |
-| Tác nhân trong `output_executors` không có cạnh đầu vào | Đầu ra trống | Thêm ít nhất một `add_edge(source, that_agent)` |
-| Nhiều `output_executors` không có fan-in | Đầu ra chỉ chứa phản hồi của một tác nhân | Dùng một tác nhân đầu ra duy nhất tổng hợp, hoặc chấp nhận nhiều đầu ra |
+| Lỗi | Triệu chứng | Sửa |
+|---------|------------|-----|
+| Thiếu cạnh tới `output_executors` | Tác nhân chạy nhưng output trống | Đảm bảo luôn có đường dẫn từ `start_executor` đến mọi tác nhân trong `output_executors` |
+| Phụ thuộc vòng | Vòng lặp vô hạn hoặc hết thời gian | Kiểm tra không có tác nhân nào phản hồi lại tác nhân thượng nguồn |
+| Tác nhân trong `output_executors` không có cạnh đầu vào | Output trống | Thêm ít nhất một `add_edge(source, that_agent)` |
+| Nhiều `output_executors` không có fan-in | Output chỉ chứa phản hồi của một tác nhân | Sử dụng một tác nhân đầu ra duy nhất để tổng hợp, hoặc chấp nhận nhiều output |
 | Thiếu `start_executor` | `ValueError` khi xây dựng | Luôn chỉ định `start_executor` trong `WorkflowBuilder()` |
 
 ---
 
-## Gỡ lỗi đồ thị
+## Gỡ lỗi biểu đồ
 
 ### Sử dụng Agent Inspector
 
-1. Khởi động tác nhân cục bộ với F5.
-2. Mở Agent Inspector (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**).
+1. Khởi động tác nhân cục bộ với phím F5.
+2. Mở Agent Inspector (`Ctrl+Shift+P` → **Foundry Toolkit: Mở Agent Inspector**).
 3. Gửi một tin nhắn thử nghiệm.
-4. Trong bảng phản hồi của Inspector, tìm **đầu ra phát trực tuyến** - nó hiển thị đóng góp của từng tác nhân theo trình tự.
+4. Trong bảng phản hồi của Inspector, tìm **output streaming** - nó hiển thị đóng góp của từng tác nhân theo trình tự.
 
 
 ### Sử dụng ghi nhật ký
@@ -123,11 +123,11 @@ Thêm ghi nhật ký vào `main.py` để theo dõi luồng dữ liệu:
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# Trong main(), sau khi xây dựng quy trình làm việc:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-Nhật ký máy chủ hiển thị thứ tự thực thi tác nhân và các cuộc gọi công cụ MCP:
+Nhật ký máy chủ hiển thị thứ tự thực thi tác nhân và các lệnh gọi công cụ MCP:
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -142,17 +142,17 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ---
 
-### Điểm kiểm tra
+### Kiểm tra
 
-- [ ] Bạn có thể xác định hai mẫu điều phối trong luồng công việc: chuỗi tuần tự và chuyển tiếp nội dung
-- [ ] Bạn hiểu tại sao `context_mode="last_agent"` lại yêu cầu chuyển tiếp dữ liệu rõ ràng giữa các tác nhân
-- [ ] Bạn có thể đọc mã `WorkflowBuilder` và ánh xạ mỗi lần gọi `add_edge()` với đồ thị trực quan
-- [ ] Bạn biết cách thêm tác nhân mới vào cuối đường ống
-- [ ] Bạn có thể nhận biết các sai lầm phổ biến trong đồ thị và các triệu chứng của chúng
+- [ ] Bạn có thể nhận biết hai mẫu điều phối trong quy trình: chuỗi tuần tự và truyền tải nội dung
+- [ ] Bạn hiểu tại sao `context_mode="last_agent"` yêu cầu truyền dữ liệu rõ ràng giữa các tác nhân
+- [ ] Bạn có thể đọc mã `WorkflowBuilder` và ánh xạ mỗi lần gọi `add_edge()` tới biểu đồ trực quan
+- [ ] Bạn biết cách thêm một tác nhân mới vào cuối pipeline
+- [ ] Bạn có thể nhận biết các lỗi phổ biến trong biểu đồ và triệu chứng của chúng
 
 ---
 
-**Trước:** [03 - Cấu hình Tác nhân & Môi trường](03-configure-agents.md) · **Tiếp:** [05 - Kiểm tra cục bộ →](05-test-locally.md)
+**Trước:** [03 - Cấu hình Tác nhân & Môi trường](03-configure-agents.md) · **Tiếp:** [05 - Test Locally →](05-test-locally.md)
 
 ---
 

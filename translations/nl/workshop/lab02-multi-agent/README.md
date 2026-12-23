@@ -2,9 +2,9 @@
 
 ## Overzicht
 
-In deze praktijkgerichte lab bouw je een **workflow-first multi-agent app** met Foundry Toolkit in VS Code en zet je deze uit naar de Microsoft Foundry Agent Service.
+In deze praktische lab bouw je een **workflow-eerst multi-agent app** met Foundry Toolkit in VS Code en zet je deze uit op Microsoft Foundry Agent Service.
 
-**Wat je bouwt:** een CV → Job Fit Evaluator die een cv en functieomschrijving verwerkt, de match scoort en een gepersonaliseerde leerroute maakt met Microsoft Learn-bronnen.
+**Wat je bouwt:** een CV → Job Fit Evaluator die een cv en functiebeschrijving analyseert, de match scoret en een gepersonaliseerd leertraject produceert met Microsoft Learn-hulpmiddelen.
 
 ---
 
@@ -12,11 +12,11 @@ In deze praktijkgerichte lab bouw je een **workflow-first multi-agent app** met 
 
 ```mermaid
 flowchart TD
-    A["Gebruikersinvoer"] --> B["CV Parser"]
-    B -->|"[GEPARSEERD CV] + [FUNCTIEOMSCHRIJVING DOORGAVE]"| C["Functieomschrijving Agent"]
-    C -->|"[FUNCTIE-EISEN] + [GEPARSEERD CV DOORGAVE]"| D["Match Agent"]
-    D -->|passend rapport + hiaten| E["Hiaatanalyse + Microsoft Learn MCP"]
-    E -->|passendheidsscore + routekaart| F["Uitvoer"]
+    A["User Input"] --> B["Resume Parser"]
+    B -->|"[PARSED RESUME] + [JOB DESCRIPTION PASS-THROUGH]"| C["Job Description Agent"]
+    C -->|"[JD REQUIREMENTS] + [PARSED RESUME PASS-THROUGH]"| D["Matching Agent"]
+    D -->|fit report + gaps| E["Gap Analyzer + Microsoft Learn MCP"]
+    E -->|fit score + roadmap| F["Output"]
 
     style A fill:#4A90D9,color:#fff
     style B fill:#7B68EE,color:#fff
@@ -26,12 +26,12 @@ flowchart TD
     style F fill:#4A90D9,color:#fff
 ```
 
-**Hoe werkt het:**
-1. De gebruiker plakt een cv en een functieomschrijving.
-2. **ResumeParser** verwerkt het cv en kopieert de JD letterlijk naar een `[JOB DESCRIPTION PASS-THROUGH]` sectie.
-3. **JD Agent** extraheert gestructureerde vereisten uit de pass-through en geeft vervolgens de `[PARSED RESUME]` door als `[PARSED RESUME PASS-THROUGH]`.
+**Hoe het werkt:**
+1. De gebruiker plakt een cv en functiebeschrijving.
+2. **ResumeParser** analyseert het cv en kopieert de functiebeschrijving woordelijk naar een `[JOB DESCRIPTION PASS-THROUGH]` sectie.
+3. **JD Agent** haalt gestructureerde vereisten uit het doorgeefgedeelte en geeft `[PARSED RESUME]` door als `[PARSED RESUME PASS-THROUGH]`.
 4. **MatchingAgent** vergelijkt `[PARSED RESUME PASS-THROUGH]` met `[JD REQUIREMENTS]` en maakt een fit-score.
-5. **GapAnalyzer** zet de hiaten om in een praktische roadmap en haalt echte Microsoft Learn-links op via MCP.
+5. **GapAnalyzer** zet de hiaten om in een praktisch leertraject en haalt echte Microsoft Learn-links via MCP op.
 
 ---
 
@@ -45,10 +45,10 @@ Voltooi eerst Lab 01:
 
 ## Deel 1: Lees de modules op volgorde
 
-Bekijk het volledige leerpad in:
+Zie het volledige leertraject in:
 
 - [Lab 2 Docs - Vereisten](docs/00-prerequisites.md)
-- [Lab 2 Docs - Volledig Leerpad](docs/README.md)
+- [Lab 2 Docs - Volledig Leertraject](docs/README.md)
 - [PersonalCareerCopilot handleiding](PersonalCareerCopilot/README.md)
 
 ---
@@ -56,25 +56,26 @@ Bekijk het volledige leerpad in:
 ## Deel 2: Bouw en test de workflow
 
 1. Gebruik de Foundry Toolkit wizard om het workflow-gebaseerde project op te zetten.
-2. Kopieer de prompt-blokken en workflow-grafiek van `PersonalCareerCopilot/main.py` naar je werkruimte.
-3. Voer lokaal uit met de Agent Inspector en verifieer alle vier agents plus de MCP-tool.
-4. Zet de gehoste agent in Foundry uit zodra de lokale test slaagt.
+2. Kopieer de promptblokken en workflowgrafiek van `PersonalCareerCopilot/main.py` naar je werkruimte.
+3. Voer lokaal uit met de Agent Inspector en verifieer alle vier agents plus MCP-hulpmiddel.
+4. Zet de gehoste agent uit op Foundry zodra de lokale test geslaagd is.
 
 ---
 
 ## Orkestratiepatronen
 
-Lab 02 bevat de standaard **fan-out → fan-in → sequentiële** flow, en de docs beschrijven ook alternatieve orkestratiepatronen voor experimentatie.
+Lab 02 gebruikt een **sequentiële pijplijn**: de output van elke agent voedt de volgende en de workflow geeft de response van de laatste agent terug. Twee patronen maken dit mogelijk:
 
-- **Fan-out/Fan-in met gewogen consensus**
-- **Reviewer/criticus doorgenomen voordat de uiteindelijke roadmap wordt gemaakt**
-- **Voorwaardelijke router** gebaseerd op fit-score en ontbrekende vaardigheden
+- **Sequentiële keten** - `WorkflowBuilder` verbindt ResumeParser → JD Agent → MatchingAgent → GapAnalyzer met één `add_edge()` oproep per stap
+- **Inhoud doorgeven** - omdat elke agent alleen de output van zijn directe voorganger ziet, kopiëren ResumeParser en JD Agent de data die downstream agents nodig hebben naar gelabelde doorgeefsecties
+
+De docs leggen ook uit waarom de lab geen fan-out/fan-in gebruikt en hoe je de grafiek met een extra agent uitbreidt.
 
 Zie [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 
 ---
 
-**Vorig:** [Lab 01 - Single Agent](../lab01-single-agent/README.md) · **Terug naar:** [Workshop Home](../../README.md)
+**Vorige:** [Lab 01 - Single Agent](../lab01-single-agent/README.md) · **Terug naar:** [Workshop Home](../../README.md)
 
 ---
 

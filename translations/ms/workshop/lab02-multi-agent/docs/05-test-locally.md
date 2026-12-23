@@ -1,63 +1,64 @@
 # Modul 5 - Uji Secara Tempatan
 
-⏱️ ~15 min
+⏱️ ~15 minit
 
-Dalam modul ini, anda menjalankan aliran kerja ejen pelbagai secara tempatan, mengujinya dengan Agent Inspector, dan mengesahkan kesemua empat ejen dan alat MCP berfungsi dengan betul sebelum melakukan pelancaran.
+Dalam modul ini, anda menjalankan aliran kerja berbilang ejen secara tempatan, mengujinya dengan Agent Inspector dan mengesahkan bahawa keempat-empat ejen serta alat MCP berfungsi dengan betul sebelum penggunaan.
 
 ---
 
 ## Langkah 1: Mulakan pelayan ejen
 
-### Pilihan A: Menggunakan tugasan VS Code (disyorkan)
+### Pilihan A: Menggunakan tugas VS Code (disyorkan)
 
 1. Buka `workshop/lab02-multi-agent/PersonalCareerCopilot/` sebagai folder VS Code anda.
 2. Tekan `Ctrl+Shift+P` → taip **Tasks: Run Task** → pilih **Run Agent HTTP Server**.
-3. Tugasan memulakan pelayan dengan debugpy dipasang pada port `5679` dan ejen pada port `8088`.
-4. Tunggu output menunjukkan:
+3. Tugas ini memulakan pelayan dengan debugpy dipautkan pada port `5679` dan ejen pada port `8088`.
+4. Tunggu sehingga output memaparkan mesej permulaan, diikuti mesej sedia daripada pelayan itu sendiri (baris log lain akan muncul di antaranya):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
-### Pilihan B: Menggunakan F5 (mod debug)
+### Pilihan B: Menggunakan F5 (mod nyahpepijat)
 
 1. Tekan `F5` → pilih **Debug Local Agent HTTP Server**.
-2. Pelayan bermula dengan sokongan titik henti penuh - berguna untuk memeriksa respons MCP atau output ejen.
+2. Pelayan bermula dengan sokongan titik henti sepenuhnya - berguna untuk memeriksa respons MCP atau output ejen.
 
 ---
 
 ## Langkah 2: Buka Agent Inspector
 
 1. Tekan `Ctrl+Shift+P` → taip **Foundry Toolkit: Open Agent Inspector**.
-2. Agent Inspector dibuka sebagai panel VS Code yang bersambung ke `http://localhost:8088`.
-3. Anda sepatutnya melihat antara muka ejen siap menerima mesej.
+2. Agent Inspector dibuka sebagai panel VS Code yang disambungkan kepada `http://localhost:8088`.
+3. Anda sepatutnya melihat antara muka ejen yang sedia menerima mesej.
 
-![Agent Inspector open and ready - Playground shows the welcome prompt](../../../../../translated_images/ms/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector dibuka dan sedia - Playground memaparkan gesaan alu-aluan](../../../../../translated_images/ms/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Jika Agent Inspector tidak dibuka:** Pastikan pelayan telah bermula sepenuhnya (anda melihat log "Server running"). Jika port 5679 sibuk, lihat [Modul 8 - Penyelesaian Masalah](08-troubleshooting.md).
+> **Jika Agent Inspector tidak dibuka:** Pastikan pelayan telah dimulakan sepenuhnya (anda melihat `Running on http://0.0.0.0:8088` log). Jika port 5679 sedang digunakan, lihat [Modul 8 - Penyelesaian Masalah](08-troubleshooting.md).
 
 ---
 
-## Langkah 2b: (Pilihan) Buka Visualizer Aliran Kerja
+## Langkah 2b: (Pilihan) Buka Workflow Visualizer
 
-Foundry Toolkit termasuk **Workflow Visualizer** masa nyata yang menunjukkan bagaimana ejen berinteraksi semasa graph dieksekusi. Ini sangat berguna untuk debug multi-ejen.
+Foundry Toolkit merangkumi **Workflow Visualizer** masa nyata yang menunjukkan cara ejen berinteraksi semasa graf dijalankan. Ini amat berguna untuk penyahpepijatan berbilang ejen.
 
 1. Tekan `Ctrl+Shift+P` → taip **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Tab VS Code baru dibuka menunjukkan graph pelaksanaan langsung.
-3. Semasa anda menghantar mesej dalam Agent Inspector, visualizer dikemas kini secara automatik - node hijau menandakan ejen yang selesai, dan tepi animasi menunjukkan data mengalir di antara mereka.
+2. Tab VS Code baharu dibuka dan memaparkan graf pelaksanaan secara langsung.
+3. Semasa anda menghantar mesej dalam Agent Inspector, visualizer dikemas kini secara automatik - nod hijau menandakan ejen yang telah selesai, manakala tepi beranimasi menunjukkan data mengalir antaranya.
 
-> **Pertindihan port:** Jika port visualizer sudah digunakan, tukar dalam Tetapan VS Code → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Konflik port:** Jika port visualizer sudah digunakan, ubahnya dalam VS Code Settings → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
 
 ---
 
 ## Langkah 3: Jalankan ujian asap
 
-Jalankan tiga ujian ini mengikut urutan. Setiap ujian menguji secara progresif lebih banyak bahagian aliran kerja.
+Jalankan dua ujian ini mengikut urutan. Setiap ujian merangkumi bahagian aliran kerja yang semakin banyak.
 
-### Ujian 1: Resume asas + deskripsi jawatan
+### Ujian 1: Resume asas + huraian kerja
 
-Tampal yang berikut ke dalam Agent Inspector:
+Tampal yang berikut dalam Agent Inspector:
 
 ```
 Resume:
@@ -77,31 +78,31 @@ Certifications: Azure Solutions Architect Expert preferred.
 
 **Struktur output yang dijangka:**
 
-Respons sepatutnya mengandungi output dari keempat-empat ejen secara berurutan:
+Respons sepatutnya mengandungi output daripada keempat-empat ejen mengikut urutan:
 
-1. **Output Resume Parser** - Dua bahagian bertanda: `[PARSED RESUME]` (profil calon dengan kemahiran terkumpul) dan `[JOB DESCRIPTION PASS-THROUGH]` (teks JD sebenar yang memberi input kepada JD Agent)
-2. **Output JD Agent** - Keperluan berstruktur dengan kemahiran wajib dan pilihan dipisahkan
-3. **Output Matching Agent** - Skor kesesuaian (0-100) dengan perincian, kemahiran dipadankan, kemahiran hilang, jurang
-4. **Output Gap Analyzer** - Kad jurang individu untuk setiap kemahiran hilang, setiap satu dengan URL Microsoft Learn
+1. **Output Resume Parser** - Dua bahagian berlabel: `[PARSED RESUME]` (profil calon dengan kemahiran yang dikumpulkan) dan `[JOB DESCRIPTION PASS-THROUGH]` (teks JD verbatim yang disalurkan kepada JD Agent)
+2. **Output JD Agent** - Keperluan berstruktur dengan kemahiran wajib dan pilihan diasingkan
+3. **Output Matching Agent** - Skor kesepadanan (0-100) dengan pecahan, kemahiran sepadan, kemahiran yang tiada dan jurang
+4. **Output Gap Analyzer** - Kad jurang individu bagi setiap kemahiran yang tiada, setiap satunya dengan URL Microsoft Learn
 
-![Agent Inspector showing complete response with fit score, gap cards, and Microsoft Learn URLs](../../../../../translated_images/ms/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector memaparkan respons lengkap dengan skor kesepadanan, kad jurang dan URL Microsoft Learn](../../../../../translated_images/ms/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Agent Inspector response panel showing learning resources with Microsoft Learn links](../../../../../translated_images/ms/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Panel respons Agent Inspector memaparkan sumber pembelajaran dengan pautan Microsoft Learn](../../../../../translated_images/ms/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### Apa yang perlu disahkan dalam Ujian 1
+### Perkara yang perlu disahkan dalam Ujian 1
 
-| Semak | Dijangka | Lulus? |
+| Semakan | Jangkaan | Lulus? |
 |-------|----------|-------|
-| Respons mengandungi skor kesesuaian | Nombor antara 0-100 dengan perincian | |
-| Kemahiran dipadankan disenaraikan | Python, CI/CD (sebahagian), dll. | |
-| Kemahiran hilang disenaraikan | Azure, Kubernetes, Terraform, dll. | |
-| Kad jurang wujud untuk setiap kemahiran hilang | Satu kad setiap kemahiran | |
-| URL Microsoft Learn ada | Pautan sebenar `learn.microsoft.com` | |
-| Tiada mesej ralat dalam respons | Output berstruktur bersih | |
+| Respons mengandungi skor kesepadanan | Nombor antara 0-100 berserta pecahan | |
+| Kemahiran yang sepadan disenaraikan | Python, CI/CD (separa), dan sebagainya. | |
+| Kemahiran yang tiada disenaraikan | Azure, Kubernetes, Terraform dan sebagainya. | |
+| Kad jurang tersedia bagi setiap kemahiran yang tiada | Satu kad bagi setiap kemahiran | |
+| URL Microsoft Learn disertakan | Pautan `learn.microsoft.com` sebenar | |
+| Tiada mesej ralat dalam respons | Output berstruktur yang kemas | |
 
-### Ujian 2: Kes tepi - calon berkesesuaian tinggi
+### Ujian 2: Kes pinggir - calon dengan kesepadanan tinggi
 
-Tampal resume yang hampir sepadan dengan JD untuk mengesahkan GapAnalyzer mengendalikan senario berkesesuaian tinggi:
+Tampal resume yang hampir sepadan dengan JD untuk mengesahkan GapAnalyzer mengendalikan senario kesepadanan tinggi:
 
 ```
 Resume:
@@ -120,40 +121,40 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Kelakuan dijangka:**
-- Skor kesesuaian harus **80+** (kebanyakan kemahiran sepadan)
-- Kad jurang harus fokus pada kemasan/kesediaan temuduga dan bukan pembelajaran asas
-- Arahan GapAnalyzer berkata: "Jika kesesuaian >= 80, fokus pada kemasan/kesediaan temuduga"
+**Tingkah laku yang dijangka:**
+- Skor kesepadanan sepatutnya **80+** (kebanyakan kemahiran sepadan)
+- Kad jurang sepatutnya menumpukan pada penggilapan/kesediaan menghadapi temu duga, bukannya pembelajaran asas
+- Arahan GapAnalyzer menyatakan: "Jika kesepadanan >= 80, fokus pada penggilapan/kesediaan menghadapi temu duga"
 
 ---
 
 ## Langkah 4: Uji dengan data anda sendiri (pilihan)
 
-Cuba tampal resume dan deskripsi jawatan sebenar anda. Ini membantu mengesahkan:
+Cuba tampal resume anda sendiri dan huraian kerja sebenar. Ini membantu mengesahkan:
 
-- Ejen mengendalikan format resume berbeza (kronologi, fungsional, hibrid)
-- JD Agent mengendalikan gaya JD berbeza (titik peluru, perenggan, berstruktur)
-- Alat MCP memulangkan sumber relevan untuk kemahiran sebenar
-- Kad jurang dipersonalisasi mengikut latar belakang khusus anda
+- Ejen mengendalikan format resume yang berbeza (kronologi, fungsian, hibrid)
+- JD Agent mengendalikan gaya JD yang berbeza (senarai berbulet, perenggan, berstruktur)
+- Alat MCP mengembalikan sumber yang berkaitan untuk kemahiran sebenar
+- Kad jurang diperibadikan mengikut latar belakang khusus anda
 
-> **Privasi - Laluan A (Foundry awan):** Teks resume dan JD dihantar ke penyebaran Azure OpenAI anda untuk inferens. Ia tidak direkod atau disimpan oleh infrastruktur bengkel. Gunakan nama tempat letak (contohnya, "Jane Doe") jika anda mahu.
+> **Privasi - Laluan A (Foundry cloud):** Teks resume dan JD dihantar kepada penggunaan Azure OpenAI anda untuk inferens. Teks itu tidak direkodkan atau disimpan oleh infrastruktur bengkel. Gunakan nama rekaan (contohnya, "Jane Doe") jika anda mahu.
 >
-> **Privasi - Laluan B (Foundry Tempatan):** Keempat-empat inferens ejen berjalan sepenuhnya pada peranti anda. Teks resume dan deskripsi jawatan anda **tidak pernah meninggalkan mesin anda**. Panggilan keluar satu-satunya adalah alat MCP mengambil sumber dari `https://learn.microsoft.com/api/mcp`; pertanyaan itu hanya mengandungi nama kemahiran, bukan data peribadi anda.
+> **Privasi - Laluan B (Foundry Local):** Inferens keempat-empat ejen dijalankan sepenuhnya pada peranti anda. Teks resume dan huraian kerja anda **tidak pernah meninggalkan mesin anda**. Satu-satunya panggilan keluar ialah alat MCP mendapatkan sumber daripada `https://learn.microsoft.com/api/mcp`; pertanyaan itu hanya mengandungi nama kemahiran, bukan data peribadi anda.
 
 ---
 
-### Titik Semak
+### Pusat pemeriksaan
 
-- [ ] Pelayan berjaya bermula pada port `8088` (log menunjukkan "Server running")
-- [ ] Agent Inspector dibuka dan bersambung dengan ejen
-- [ ] Ujian 1: Respons lengkap dengan skor kesesuaian, kemahiran dipadankan/hilang, kad jurang, dan URL Microsoft Learn
-- [ ] Ujian 2: Calon berkesesuaian tinggi mendapat skor 80+ dengan cadangan fokus kemasan
-- [ ] Semua kad jurang wujud (satu setiap kemahiran hilang, tiada pemotongan)
-- [ ] Tiada ralat atau jejak timbunan dalam terminal pelayan
+- [ ] Pelayan berjaya dimulakan pada port `8088` (log menunjukkan `Running on http://0.0.0.0:8088`)
+- [ ] Agent Inspector dibuka dan disambungkan kepada ejen
+- [ ] Ujian 1: Respons lengkap dengan skor kesepadanan, kemahiran sepadan/dan kemahiran yang tiada, kad jurang serta URL Microsoft Learn
+- [ ] Ujian 2: Calon dengan kesepadanan tinggi mendapat skor 80+ dengan saranan yang menumpukan pada penggilapan
+- [ ] Semua kad jurang tersedia (satu bagi setiap kemahiran yang tiada, tiada pemotongan)
+- [ ] Tiada ralat atau surihan tindanan dalam terminal pelayan
 
 ---
 
-**Sebelumnya:** [04 - Pola Pengurusan](04-orchestration-patterns.md) · **Seterusnya:** [06 - Lancarkan ke Foundry →](06-deploy-to-foundry.md)
+**Sebelumnya:** [04 - Corak Orkestrasi](04-orchestration-patterns.md) · **Seterusnya:** [06 - Gunakan pada Foundry →](06-deploy-to-foundry.md)
 
 ---
 

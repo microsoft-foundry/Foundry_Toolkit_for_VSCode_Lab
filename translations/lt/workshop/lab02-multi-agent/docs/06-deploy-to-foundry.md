@@ -1,48 +1,48 @@
-# 6 modulis – Diegimas į Foundry agentų paslaugą
+# 6 modulis – Diegimas į Foundry Agent Service
 
-⏱️ ~10 min
+⏱️ ~10 min.
 
-Šiame modulyje savo lokaliai išbandytą daugiaagentį darbo eigą diegiate į [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kaip **priglobtą agentą**. Diegimo procesas sukuria Docker konteinerio atvaizdą, įkelia jį į [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) ir sukuria priglobto agente versiją [Foundry agentų paslaugoje](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+Šiame modulyje įdiegsite vietoje išbandytą kelių agentų darbo eigą į [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kaip **priglobtą agentą**. Diegimo proceso metu sukuriamas „Docker“ konteinerio atvaizdas, jis įkeliamas į [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)ir sukuriama priglobto agento versija [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Svarbus skirtumas nuo 1 laboratorijos:** Diegimo procesas yra identiškas. Foundry traktuoją jūsų daugiaagentę darbo eigą kaip vieną priglobtą agentą – sudėtingumas yra konteineryje, bet diegimo paviršius yra tas pats `/responses` galinis taškas.
+> **Pagrindinis skirtumas nuo 01 laboratorinio darbo:** Diegimo procesas yra toks pat. Foundry jūsų kelių agentų darbo eigą laiko vienu priglobtu agentu – sudėtingumas slypi konteineryje, tačiau diegimo sąsaja nesikeičia `/responses` pabaigos taškas.
 
-### Diegimo pipeline
+### Diegimo eiga
 
 ```mermaid
 flowchart LR
-    A[VS Code: Diegti talpinamą agentą] --> B[Docker kūrimas ir įkėlimas į ACR]
-    B --> C[Foundry Agent Service: Kurti talpinamo agente versiją]
-    C --> D[Talpinamo agente konteineris paleidžiamas Foundry]
-    D --> E[WorkflowBuilder paeiliui vykdo 4 agentus konteineryje]
-    E --> F[Agentas atsako į /responses užklausas]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
-## Reikalavimų patikrinimas
+## Būtinųjų sąlygų patikra
 
-Prieš diegdami, įsitikinkite, kad viskas žemiau yra įvykdyta:
+Prieš diegdami patikrinkite kiekvieną toliau nurodytą punktą:
 
-1. **Agentas praeina lokalius greituosius testus:**
-   - Jūs baigėte visus 3 testus [5 modulyje](05-test-locally.md) ir darbo eiga pateikė pilną išvestį su trūkumų kortelėmis ir Microsoft Learn URL.
+1. **Agentas sėkmingai atlieka vietines patikras:**
+   - Atlikote abi patikras [5 modulyje](05-test-locally.md) ir darbo eiga pateikė išsamią išvestį su spragų kortelėmis bei Microsoft Learn URL adresais.
 
-2. **Jūs turite [Foundry vartotojo](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) rolę** (diegiant reikia bent **Foundry projekto vadovo** rolės projekto lygmenyje):
+2. **Jums priskirtas vaidmuo [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) vaidmuo** (norint diegti, jums reikia bent vaidmens **Foundry Project Manager** projekto apimtyje):
 
-   > **Pastaba:** Foundry RBAC vaidmenys neseniai buvo pervadinti – **Foundry vartotojas**, **Foundry savininkas** ir **Foundry projekto vadovas** anksčiau buvo Azure AI vartotojas, Azure AI savininkas ir Azure AI projekto vadovas. Vaidmenų ID ir leidimai nepasikeitė.
+   > **Pastaba:** Foundry RBAC vaidmenys neseniai pervadinti – **Foundry User**, **Foundry Owner**, ir **Foundry Project Manager** anksčiau vadinosi Azure AI User, Azure AI Owner ir Azure AI Project Manager. Vaidmenų ID ir teisės nepasikeitė.
 
-   - Patikrinkite [Azure portale](https://portal.azure.com) → jūsų Foundry **projekto** išteklį → **Priėjimo valdymas (IAM)** → **Vaidmenų priskyrimai** → patvirtinkite, kad jūsų paskyrai priskirtas **Foundry vartotojo** (ar aukštesnis) vaidmuo.
+   - Patikrinkite [Azure portale](https://portal.azure.com) → savo Foundry **projekto** išteklių → **prieigos valdymas (IAM)** → **vaidmenų priskyrimai** → įsitikinkite, kad **Foundry User** (arba aukštesnis vaidmuo) priskirtas jūsų paskyrai.
 
-3. **Esate prisijungęs prie Azure per VS Code:**
-   - Patikrinkite paskyrų ikoną apatiniame kairiajame VS Code kampe. Turėtumėte matyti savo paskyros vardą.
+3. **Esate prisijungę prie Azure per VS Code:**
+   - Patikrinkite paskyrų piktogramą VS Code apatiniame kairiajame kampe. Turėtų būti matomas jūsų paskyros pavadinimas.
 
-4. **`agent.yaml` turi tinkamas reikšmes:**
+4. **`agent.yaml` turi teisingas reikšmes:**
    - Atidarykite `PersonalCareerCopilot/agent.yaml` ir patikrinkite:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` **nėra** čia nurodytas – Foundry jį įtraukia vykdymo metu. Reikia deklaruoti tik `AZURE_AI_MODEL_DEPLOYMENT_NAME`.
+   - `FOUNDRY_PROJECT_ENDPOINT` yra **ne** čia nurodytas – Foundry jį įterpia vykdymo metu. Reikia deklaruoti tik `AZURE_AI_MODEL_DEPLOYMENT_NAME` .
 
 5. **`requirements.txt` turi tinkamas versijas:**
    ```
@@ -54,60 +54,60 @@ Prieš diegdami, įsitikinkite, kad viskas žemiau yra įvykdyta:
 
 ---
 
-## 1 žingsnis: Pradėkite diegimą
+## 1 žingsnis: pradėkite diegimą
 
-### A parinktis: Diegimas iš Agent Inspector (rekomenduojama)
+### A parinktis: diegimas iš Agent Inspector (rekomenduojama)
 
-Jei agentas vyksta per F5 su atidarytu Agent Inspector:
+Jei agentas paleistas paspaudus F5 ir atidarytas Agent Inspector:
 
-1. Pažvelkite į **viršutinį dešinį kampą** Agent Inspector skydelyje.
-2. Spauskite **Deploy** mygtuką (debesis su rodykle ↑ į viršų).
-3. Atsidaro diegimo vedlys.
+1. Pažiūrėkite į Agent Inspector skydelio **viršutinį dešinįjį kampą** .
+2. Spustelėkite **diegimo** mygtuką (debesies piktograma su rodykle aukštyn ↑).
+3. Atidaromas diegimo vedlys.
 
-![Agent Inspector viršutinis dešinysis kampas, rodantis diegimo mygtuką (debesies ikoną)](../../../../../translated_images/lt/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Agent Inspector viršutinis dešinysis kampas, kuriame matomas diegimo mygtukas (debesies piktograma)](../../../../../translated_images/lt/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### B parinktis: Diegimas per komandų paletę
+### B parinktis: diegimas iš komandų paletės
 
-1. Paspauskite `Ctrl+Shift+P`, kad atidarytumėte **Command Palette**.
-2. Įveskite: **Foundry Toolkit: Deploy Hosted Agent** ir pasirinkite.
-3. Atsidaro diegimo vedlys.
+1. Paspauskite `Ctrl+Shift+P` ir atidarykite **komandų paletę**.
+2. Įveskite: **Foundry Toolkit: Deploy Hosted Agent** ir pasirinkite šią komandą.
+3. Atidaromas diegimo vedlys.
 
 ---
 
-## 2 žingsnis: Konfigūruoti diegimą
+## 2 žingsnis: sukonfigūruokite diegimą
 
 ### 2.1 Pasirinkite tikslinį projektą
 
-1. Išskleidžiamajame meniu matysite savo Foundry projektus.
-2. Pasirinkite projektą, kurį naudojote viso seminaro metu (pvz., `workshop-agents`).
+1. Išplečiamajame sąraše rodomi jūsų Foundry projektai.
+2. Pasirinkite projektą, kurį naudojote viso praktinio užsiėmimo metu (pvz., `workshop-agents`).
 
 ### 2.2 Pasirinkite konteinerio agento failą
 
-1. Būsite paprašyti pasirinkti agento įėjimo tašką.
-2. Naršykite iki `workshop/lab02-multi-agent/PersonalCareerCopilot/` ir pasirinkite **`main.py`**.
+1. Jūsų bus paprašyta pasirinkti agento įvesties tašką.
+2. Eikite į `workshop/lab02-multi-agent/PersonalCareerCopilot/` ir pasirinkite **`main.py`**.
 
 ### 2.3 Konfigūruokite išteklius
 
-| Nustatymas | Rekomenduojama reikšmė | Pastabos |
+| Parametras | Rekomenduojama reikšmė | Pastabos |
 |---------|------------------|-------|
-| **Diegimo metodas** | **Konteineris** (rekomenduojamas) arba **Kodas** | Konteineris sukuria Docker atvaizdą; Kodas įkelia šaltinį kaip ZIP (peržiūra) |
-| **Konteinerių registras** | **Numatytasis ACR** | Foundry sukuria ir valdo jį už jus |
-| **CPU** | `0.25` | Numatytasis. Daugiaagentės darbo eigos nereikalauja daugiau CPU, nes modelio kvietimai yra I/O riboti |
-| **Atmintis** | `0.5Gi` | Numatytasis. Padidinkite iki `1Gi`, jei pridedate sunkių duomenų apdorojimo įrankių |
+| **Diegimo metodas** | **Konteineris** (rekomenduojama) arba **Kodas** | Pasirinkus „Konteineris“ sukuriamas „Docker“ atvaizdas; pasirinkus „Kodas“ šaltinio kodas įkeliamas kaip ZIP failas (peržiūros) |
+| **Konteinerių registras** | **Numatytasis ACR** | Foundry jį sukuria ir tvarko už jus |
+| **CPU** | `0.5` | Numatytoji reikšmė. Kelių agentų darbo eigoms nereikia daugiau CPU, nes modelio iškvietimai yra I/O apriboti |
+| **Atmintis** | `1.0Gi` | Numatytoji reikšmė. Padidinkite, jei pridedate didelių duomenų apdorojimo įrankių |
 
 ---
 
-## 3 žingsnis: Patvirtinimas ir diegimas
+## 3 žingsnis: patvirtinkite ir įdiekite
 
-1. Vedlys rodo diegimo santrauką.
-2. Peržiūrėkite ir spauskite **Confirm and Deploy**.
+1. Vedlyje rodoma diegimo suvestinė.
+2. Peržiūrėkite ją ir spustelėkite **Patvirtinti ir įdiegti**.
 3. Stebėkite eigą VS Code.
 
 ### Kas vyksta diegimo metu
 
-Stebėkite VS Code **Output** skydelį (pasirinkite "Microsoft Foundry" išskleidžiamajame sąraše):
+Stebėkite VS Code **išvesties** skydelį (išplečiamajame sąraše pasirinkite „Microsoft Foundry“):
 
-1. **Docker komanda build** – sukuria konteinerį iš jūsų `Dockerfile`
+1. **„Docker“ atvaizdo kūrimas** – konteineris kuriamas iš jūsų `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ Stebėkite VS Code **Output** skydelį (pasirinkite "Microsoft Foundry" išsklei
    Successfully built abc123def456
    ```
 
-2. **Docker push** – įkelia atvaizdą į ACR (pirmą kartą diegiant 1–3 minutės).
+2. **„Docker“ atvaizdo įkėlimas** – atvaizdas įkeliamas į ACR (Pirmasis diegimas trunka 1–3 minutes).
 
-3. **Agentų registracija** – Foundry sukuria priglobtą agentą naudodama `agent.yaml` metaduomenis. Agento vardas yra `resume-job-fit-evaluator`.
+3. **Agento registravimas** – Foundry sukuria priglobtą agentą, naudodama `agent.yaml` metaduomenis. Agento pavadinimas yra `PersonalCareerCopilot`.
 
-4. **Konteinerio paleidimas** – konteineris paleidžiamas Foundry valdomoje infrastruktūroje su sistemos valdoma tapatybe.
+4. **Konteinerio paleidimas** – konteineris paleidžiamas Foundry valdomoje infrastruktūroje ir naudoja sistemos valdomą tapatybę.
 
-> **Pirmas diegimas yra lėtesnis** (Docker įkelia visas sluoksnius). Vėlesni diegimai naudoja kešuotus sluoksnius ir vyksta greičiau.
+> **Pirmasis diegimas trunka ilgiau** („Docker“ įkelia visus sluoksnius). Vėlesnių diegimų metu naudojami talpykloje esantys sluoksniai, todėl jie vyksta greičiau.
 
-### Pastabos apie daugiaagentę specifiką
+### Pastabos apie kelių agentų sistemą
 
 - **Visi keturi agentai yra viename konteineryje.** Foundry mato vieną priglobtą agentą. WorkflowBuilder grafas vykdomas viduje.
-- **MCP kvietimai eina į išorę.** Konteineris turi turėti interneto prieigą prie `https://learn.microsoft.com/api/mcp`. Foundry valdomoji infrastruktūra tai suteikia pagal numatytuosius nustatymus.
-- **[Valdoma tapatybė](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry automatiškai sukuria **dedikuotą kiekvienam agentui Entra tapatybę** kiekvienam priglobtam agentui diegimo metu. Priglobtoje aplinkoje, `DefaultAzureCredential` automatiškai sprendžia šią agento tapatybę – rankinis valdytos tapatybės konfigūravimas nereikalingas.
+- **MCP iškvietimai vykdomi į išorę.** Konteineriui reikalinga interneto prieiga, kad jis galėtų pasiekti `https://learn.microsoft.com/api/mcp`. Pagal numatytuosius nustatymus Foundry valdoma infrastruktūra ją suteikia.
+- **[Valdoma tapatybė](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry automatiškai sukuria **atskirą kiekvieno agento Entra tapatybę** kiekvienam priglobtam agentui diegimo metu. Priglobtoje aplinkoje `DefaultAzureCredential` automatiškai nurodo šio agento tapatybę – nereikia rankiniu būdu konfigūruoti valdomos tapatybės.
 
 ---
 
-## 4 žingsnis: Patikrinkite diegimo būseną
+## 4 žingsnis: patikrinkite diegimo būseną
 
-1. Atidarykite **Microsoft Foundry** šoninę juostą (paspauskite Foundry piktogramą veiklų juostoje).
-2. Išplėskite **Hosted Agents (Preview)** po jūsų projektu.
-3. Suraskite **resume-job-fit-evaluator** (ar jūsų agento pavadinimą).
-4. Spustelėkite ant agento vardo → išplėskite versijas (pvz., `v1`).
-5. Spustelėkite versiją → peržiūrėkite **Container Details** → **Status**:
+1. Atidarykite **Foundry Toolkit** šoninę juostą (spustelėkite Foundry Toolkit piktogramą veiklos juostoje).
+2. Po savo projektu, skiltyje **Mano ištekliai**, spustelėkite **Agentai**, tada pasirinkite skirtuką **Priglobtas agentas** .
+3. Spustelėkite **PersonalCareerCopilot** (arba savo agento pavadinimą).
+4. Atidaroma **priglobto agento bandymų aplinka** skirtuke **Išsami informacija** . Patikrinkite **diegimo informaciją** → **būseną**:
 
-![Foundry šoninė juosta su išplėstais Hosted Agents, rodančiais agento versiją ir būseną](../../../../../translated_images/lt/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Priglobto agento bandymų aplinka atidaryta skirtuke „Išsami informacija“, o skiltyje „Diegimo informacija“ nurodyta agento būsena „Veikia“](../../../../../translated_images/lt/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
 | Būsena | Reikšmė |
 |--------|---------|
-| **active** | Agentas veikia ir yra pasiruošęs priimti užklausas |
-| **creating** | Konteineris paleidžiamas (laukti 30–60 sekundžių) |
-| **failed** | Konteinerio paleidimas nepavyko (peržiūrėkite žurnalus – žr. žemiau) |
+| **aktyvus** | Agentas veikia ir yra pasirengęs priimti užklausas |
+| **kuriamas** | Konteineris paleidžiamas (palaukite 30–60 sekundžių) |
+| **nepavyko** | Konteinerio paleisti nepavyko (patikrinkite žurnalus – žr. toliau) |
 
-> **Pastaba:** VS Code šoninė juosta gali rodyti etiketes kaip "Running" arba "Started", nors API būsenos žymi `active`/`creating`. Abi nurodo tą patį būseną.
+> **Pastaba:** Skirtuke **Išsami informacija** gali būti rodomos tokios žymos kaip „Veikia“ arba „Paleista“, nors pagrindinės API būsena naudoja `active`/`creating`. Abu rodiniai nurodo tą pačią būseną.
 
-> **Daugiaagentis paleidimas užtrunka ilgiau** nei vieno agente, nes konteineris paleidimo metu sukuria 4 agentų egzempliorius. `creating` iki 2 minučių yra normalu.
+> **Kelių agentų sistema paleidžiama ilgiau** nei vieno agento sistema, nes paleidžiant konteinerį sukuriami 4 agentų egzemplioriai. `creating` Iki 2 minučių yra normalu.
 
 ---
 
-## Dažnos diegimo klaidos ir sprendimai
+## Dažnos diegimo klaidos ir jų sprendimai
 
-### Klaida 1: Leidimas atmestas - `agents/write`
+### 1 klaida: prieiga uždrausta – `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Sprendimas:** Priskirkite **[Foundry vartotojo](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** rolę (ankstesnis pavadinimas **Azure AI User**) projekto lygiu. Žr. [8 modulį – trikčių šalinimas](08-troubleshooting.md) žingsnis po žingsnio instrukcijoms.
+**Sprendimas:** Priskirkite vaidmenį **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** vaidmenį (anksčiau vadintą **Azure AI User**) projekto **lygiu. Žr.** 8 modulį – trikčių šalinimas [ir nuoseklias instrukcijas.](08-troubleshooting.md) 2 klaida: „Docker“ neveikia
 
-### Klaida 2: Docker neveikia
+### Sprendimas
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Sprendimas:**
-1. Paleiskite Docker Desktop.
-2. Palaukite, kol pasirodys "Docker Desktop is running".
-3. Patikrinkite: `docker info`
-4. **Windows:** Įsitikinkite, kad Docker Desktop nustatymuose įjungtas WSL 2 backend.
-5. Bandykite dar kartą.
+**Paleiskite Docker Desktop.:**
+1. Palaukite, kol bus rodoma „Docker Desktop is running“.
+2. Patikrinkite:
+3. Windows `docker info`
+4. **Įsitikinkite, kad Docker Desktop nustatymuose įjungta WSL 2 posistemė.:** Bandykite dar kartą.
+5. 3 klaida: nepavyksta vykdyti pip install kuriant „Docker“ atvaizdą
 
-### Klaida 3: pip įdiegimas nepavyksta Docker build metu
+### Sprendimas
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Sprendimas:** Patikrinkite, ar `requirements.txt` atitinka:
+**Patikrinkite, ar:** atitinka: `requirements.txt` Jei atvaizdo vis tiek nepavyksta sukurti, jūsų „Docker“ tinklas gali blokuoti PyPI. Patikrinkite
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Jei build vis dar nepavyksta, jūsų Docker tinklas gali blokuoti PyPI. Patikrinkite `docker info` dėl proxy nustatymų.
+tarpinio serverio nustatymus. `docker info` 4 klaida: MCP įrankis neveikia priglobtame agente
 
-### Klaida 4: MCP įrankis nepavyksta priglobtame agente
+### Jei įdiegus „Gap Analyzer“ nebegeneruoja Microsoft Learn URL adresų:
 
-Jei Gap Analyzer nustoja generuoti Microsoft Learn URL po diegimo:
+Pagrindinė priežastis
 
-**Pagrindinė priežastis:** Tinklo politika gali blokuoti išeinančius HTTPS prašymus iš konteinerio.
+**Tinklo politika gali blokuoti konteinerio išeinantį HTTPS srautą.:** Sprendimas
 
-**Sprendimas:**
-1. Paprastai tai nėra problema Foundry numatytajame konfigūracijoje.
-2. Jei taip nutinka, patikrinkite, ar Foundry projekto virtualus tinklas neturi NSG, kuris blokuoja išeinančius HTTPS ryšius.
-3. MCP įrankis turi įmontuotas atsargines URL, todėl agentas vis tiek gamins išvestį (be gyvų URL).
-
----
-
-### Patikros punktas
-
-- [ ] Diegimo komanda VS Code buvo įvykdyta be klaidų
-- [ ] Agentas matomas po **Hosted Agents (Preview)** Foundry šoninėje juostoje
-- [ ] Agento vardas yra `resume-job-fit-evaluator` (ar jūsų pasirinktas vardas)
-- [ ] Konteinerio būsena rodo **Started** arba **Running**
-- [ ] (Jei buvo klaidų) Jūs identifikavote klaidą, pritaikėte sprendimą ir sėkmingai perdiegėte
+**Paprastai taip nutinka ne dėl numatytosios Foundry konfigūracijos.:**
+1. Jei taip nutinka, patikrinkite, ar Foundry projekto virtualiajame tinkle NSG neblokuoja išeinančio HTTPS srauto.
+2. MCP įrankyje yra integruotų atsarginių URL adresų, todėl agentas vis tiek pateiks išvestį
+3. be veikiančių URL adresų (Patikros taškas).
 
 ---
 
-**Ankstesnis:** [05 - Testavimas lokaliai](05-test-locally.md) · **Kitas:** [07 - Patikrinkite Playground →](07-verify-in-playground.md)
+### Diegimo komanda VS Code įvykdyta be klaidų
+
+- [ ] Agentas rodomas skirtuke
+- [ ] Priglobtas agentas **spustelėjus** Agentai **Foundry Toolkit šoninėje juostoje, po savo projektu** Agento pavadinimas yra
+- [ ] arba jūsų pasirinktas pavadinimas `PersonalCareerCopilot` (Konteinerio būsena rodoma kaip)
+- [ ] Paleista **arba** Veikia **Jei įvyko klaidų**
+- [ ] (Nustatėte klaidą, pritaikėte sprendimą ir sėkmingai įdiegėte iš naujo) Ankstesnis
+
+---
+
+**05 – vietinis testavimas:** [Kitas](05-test-locally.md) · **07 – patikra bandymų aplinkoje →:** [07 – patikra bandymų aplinkoje →](07-verify-in-playground.md)
 
 ---
 

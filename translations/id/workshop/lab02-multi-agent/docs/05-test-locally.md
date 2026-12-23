@@ -2,28 +2,29 @@
 
 ⏱️ ~15 menit
 
-Dalam modul ini, kamu menjalankan alur kerja multi-agent secara lokal, mengujinya dengan Agent Inspector, dan memverifikasi semuanya empat agen dan alat MCP berfungsi dengan benar sebelum melakukan deployment.
+Dalam modul ini, Anda menjalankan alur kerja multiagen secara lokal, mengujinya dengan Agent Inspector, dan memverifikasi bahwa keempat agen serta alat MCP berfungsi dengan benar sebelum menerapkannya.
 
 ---
 
 ## Langkah 1: Mulai server agen
 
-### Opsi A: Menggunakan tugas VS Code (direkomendasikan)
+### Opsi A: Menggunakan tugas VS Code (disarankan)
 
-1. Buka `workshop/lab02-multi-agent/PersonalCareerCopilot/` sebagai folder VS Code-mu.
+1. Buka `workshop/lab02-multi-agent/PersonalCareerCopilot/` sebagai folder VS Code Anda.
 2. Tekan `Ctrl+Shift+P` → ketik **Tasks: Run Task** → pilih **Run Agent HTTP Server**.
-3. Tugas ini memulai server dengan debugpy yang terpasang di port `5679` dan agen di port `8088`.
-4. Tunggu sampai output menunjukkan:
+3. Tugas ini memulai server dengan debugpy terpasang pada port `5679` dan agen pada port `8088`.
+4. Tunggu hingga keluaran menampilkan pesan startup, diikuti pesan siap dari server (baris log lain mungkin muncul di antaranya):
 
 ```
 INFO:resume-job-fit:Starting Resume -> Job Fit Evaluator HTTP server...
-INFO:resume-job-fit:Server running on http://localhost:8088
+...
+INFO:hypercorn.error:Running on http://0.0.0.0:8088 (CTRL + C to quit)
 ```
 
 ### Opsi B: Menggunakan F5 (mode debug)
 
 1. Tekan `F5` → pilih **Debug Local Agent HTTP Server**.
-2. Server dimulai dengan dukungan breakpoint penuh - berguna untuk memeriksa respons MCP atau output agen.
+2. Server dimulai dengan dukungan breakpoint penuh - berguna untuk memeriksa respons MCP atau keluaran agen.
 
 ---
 
@@ -31,33 +32,33 @@ INFO:resume-job-fit:Server running on http://localhost:8088
 
 1. Tekan `Ctrl+Shift+P` → ketik **Foundry Toolkit: Open Agent Inspector**.
 2. Agent Inspector terbuka sebagai panel VS Code yang terhubung ke `http://localhost:8088`.
-3. Kamu harus melihat antarmuka agen siap menerima pesan.
+3. Anda akan melihat antarmuka agen yang siap menerima pesan.
 
-![Agent Inspector open and ready - Playground shows the welcome prompt](../../../../../translated_images/id/04-debug-console-matching-input.ed5c06395e25aec0.webp)
+![Agent Inspector terbuka dan siap - Playground menampilkan prompt sambutan](../../../../../translated_images/id/04-debug-console-matching-input.ed5c06395e25aec0.webp)
 
-> **Jika Agent Inspector tidak terbuka:** Pastikan server telah sepenuhnya dimulai (lihat log "Server running"). Jika port 5679 sedang digunakan, lihat [Modul 8 - Pemecahan Masalah](08-troubleshooting.md).
+> **Jika Agent Inspector tidak terbuka:** Pastikan server sudah sepenuhnya dimulai (Anda melihat `Running on http://0.0.0.0:8088` log). Jika port 5679 sedang digunakan, lihat [Modul 8 - Pemecahan Masalah](08-troubleshooting.md).
 
 ---
 
-## Langkah 2b: (Opsional) Buka Visualizer Alur Kerja
+## Langkah 2b: (Opsional) Buka Workflow Visualizer
 
-Foundry Toolkit menyertakan **Workflow Visualizer** waktu nyata yang menunjukkan bagaimana agen berinteraksi saat grafik dijalankan. Ini sangat berguna untuk debug multi-agent.
+Foundry Toolkit menyertakan **Workflow Visualizer** real-time yang menampilkan interaksi antaragen saat grafik dijalankan. Fitur ini sangat berguna untuk men-debug alur kerja multiagen.
 
 1. Tekan `Ctrl+Shift+P` → ketik **Foundry Toolkit: Open Visualizer for Hosted Agents**.
-2. Tab baru di VS Code terbuka dan menunjukkan grafik eksekusi langsung.
-3. Saat kamu mengirim pesan di Agent Inspector, visualizer diperbarui otomatis - node hijau menunjukkan agen yang selesai, dan tepi animasi menunjukkan aliran data antar agen.
+2. Tab VS Code baru akan terbuka dan menampilkan grafik eksekusi langsung.
+3. Saat Anda mengirim pesan di Agent Inspector, visualizer diperbarui secara otomatis - simpul hijau menandakan agen yang telah selesai, sedangkan sisi yang dianimasikan menunjukkan aliran data di antaranya.
 
-> **Konflik port:** Jika port visualizer sudah digunakan, ubah di Pengaturan VS Code → **Extensions** → **Microsoft Foundry Configuration** → **Hosted Agents: Visualizer Port**.
+> **Konflik port:** Jika port visualizer sedang digunakan, ubah di Pengaturan VS Code → **Ekstensi** → **Konfigurasi Microsoft Foundry** → **Hosted Agents: Visualizer Port**.
 
 ---
 
-## Langkah 3: Jalankan pengujian sederhana
+## Langkah 3: Jalankan uji asap
 
-Jalankan tiga tes ini berurutan. Masing-masing menguji progresif bagian alur kerja.
+Jalankan dua pengujian ini secara berurutan. Masing-masing menguji bagian alur kerja yang semakin banyak.
 
-### Tes 1: Resume dasar + deskripsi pekerjaan
+### Pengujian 1: Resume dasar + deskripsi pekerjaan
 
-Tempelkan berikut ini ke Agent Inspector:
+Tempelkan teks berikut ke Agent Inspector:
 
 ```
 Resume:
@@ -75,33 +76,33 @@ Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
 
-**Struktur output yang diharapkan:**
+**Struktur keluaran yang diharapkan:**
 
-Respons harus berisi output dari semua empat agen secara berurutan:
+Respons harus berisi keluaran dari keempat agen secara berurutan:
 
-1. **Output Resume Parser** - Dua bagian berlabel: `[PARSED RESUME]` (profil kandidat dengan keterampilan yang dikelompokkan) dan `[JOB DESCRIPTION PASS-THROUGH]` (teks JD apa adanya yang dikirim ke JD Agent)
-2. **Output JD Agent** - Persyaratan terstruktur dengan keterampilan yang dibutuhkan vs yang diutamakan dipisahkan
-3. **Output Matching Agent** - Skor kecocokan (0-100) dengan rincian, keterampilan yang cocok, keterampilan yang hilang, gap
-4. **Output Gap Analyzer** - Kartu gap individu untuk setiap keterampilan yang hilang, masing-masing dengan URL Microsoft Learn
+1. **Keluaran Resume Parser** - Dua bagian berlabel: `[PARSED RESUME]` (profil kandidat dengan keahlian yang dikelompokkan) dan `[JOB DESCRIPTION PASS-THROUGH]` (teks JD verbatim yang diteruskan ke JD Agent)
+2. **Keluaran JD Agent** - Persyaratan terstruktur dengan keahlian wajib dan yang diutamakan dipisahkan
+3. **Keluaran Matching Agent** - Skor kecocokan (0-100) beserta perinciannya, keahlian yang cocok, keahlian yang kurang, dan kesenjangan
+4. **Keluaran Gap Analyzer** - Kartu kesenjangan tersendiri untuk setiap keahlian yang kurang, masing-masing dengan URL Microsoft Learn
 
-![Agent Inspector showing complete response with fit score, gap cards, and Microsoft Learn URLs](../../../../../translated_images/id/05-inspector-test1-complete-response.8c63a52995899333.webp)
+![Agent Inspector menampilkan respons lengkap dengan skor kecocokan, kartu kesenjangan, dan URL Microsoft Learn](../../../../../translated_images/id/05-inspector-test1-complete-response.8c63a52995899333.webp)
 
-![Agent Inspector response panel showing learning resources with Microsoft Learn links](../../../../../translated_images/id/04-inspector-streaming-output.df2781aaa02df6bc.webp)
+![Panel respons Agent Inspector menampilkan sumber belajar dengan tautan Microsoft Learn](../../../../../translated_images/id/04-inspector-streaming-output.df2781aaa02df6bc.webp)
 
-### Apa yang harus diverifikasi di Tes 1
+### Hal yang perlu diverifikasi dalam Pengujian 1
 
-| Cek | Yang Diharapkan | Lulus? |
+| Periksa | Hasil yang diharapkan | Lulus? |
 |-------|----------|-------|
-| Respons mengandung skor kecocokan | Angka antara 0-100 dengan rincian | |
-| Keterampilan yang cocok terdaftar | Python, CI/CD (parsial), dll. | |
-| Keterampilan yang hilang terdaftar | Azure, Kubernetes, Terraform, dll. | |
-| Kartu gap ada untuk tiap keterampilan yang hilang | Satu kartu per keterampilan | |
-| URL Microsoft Learn ada | Tautan nyata `learn.microsoft.com` | |
-| Tidak ada pesan kesalahan di respons | Output terstruktur bersih | |
+| Respons berisi skor kecocokan | Angka antara 0-100 beserta perinciannya | |
+| Keahlian yang cocok tercantum | Python, CI/CD (sebagian), dan sebagainya. | |
+| Keahlian yang kurang tercantum | Azure, Kubernetes, Terraform, dan sebagainya. | |
+| Terdapat kartu kesenjangan untuk setiap keahlian yang kurang | Satu kartu untuk setiap keahlian | |
+| URL Microsoft Learn tersedia | Tautan `learn.microsoft.com` asli | |
+| Tidak ada pesan kesalahan dalam respons | Keluaran terstruktur yang bersih | |
 
-### Tes 2: Kasus tepi - kandidat kecocokan tinggi
+### Pengujian 2: Kasus tepi - kandidat dengan kecocokan tinggi
 
-Tempelkan resume yang sangat cocok dengan JD untuk memverifikasi GapAnalyzer menangani skenario kecocokan tinggi:
+Tempelkan resume yang sangat sesuai dengan JD untuk memverifikasi bahwa GapAnalyzer menangani skenario dengan kecocokan tinggi:
 
 ```
 Resume:
@@ -121,39 +122,39 @@ Certifications: Azure Solutions Architect Expert preferred.
 ```
 
 **Perilaku yang diharapkan:**
-- Skor kecocokan harus **80+** (kebanyakan keterampilan cocok)
-- Kartu gap harus fokus pada penyempurnaan/kesiapan wawancara daripada pembelajaran dasar
-- Instruksi GapAnalyzer mengatakan: "Jika kecocokan >= 80, fokus pada penyempurnaan/kesiapan wawancara"
+- Skor kecocokan harus **80+** (sebagian besar keahlian cocok)
+- Kartu kesenjangan sebaiknya berfokus pada penyempurnaan/kesiapan wawancara, bukan pembelajaran dasar
+- Instruksi GapAnalyzer berbunyi: "Jika kecocokan >= 80, fokus pada penyempurnaan/kesiapan wawancara"
 
 ---
 
-## Langkah 4: Uji dengan data sendiri (opsional)
+## Langkah 4: Uji dengan data Anda sendiri (opsional)
 
-Cobalah tempelkan resume sendiri dan deskripsi pekerjaan nyata. Ini membantu memverifikasi:
+Coba tempelkan resume Anda sendiri dan deskripsi pekerjaan sungguhan. Ini membantu memverifikasi bahwa:
 
-- Agen menangani format resume berbeda (kronologis, fungsional, hybrid)
-- JD Agent menangani gaya JD berbeda (poin peluru, paragraf, terstruktur)
-- Alat MCP mengembalikan sumber daya relevan untuk keterampilan nyata
-- Kartu gap dipersonalisasi sesuai latar belakangmu
+- Agen dapat menangani berbagai format resume (kronologis, fungsional, hibrida)
+- JD Agent dapat menangani berbagai gaya JD (poin-poin, paragraf, terstruktur)
+- Alat MCP memberikan sumber yang relevan untuk keahlian nyata
+- Kartu kesenjangan dipersonalisasi sesuai latar belakang spesifik Anda
 
-> **Privasi - Jalur A (Foundry cloud):** Teks resume dan JD dikirim ke deployment Azure OpenAI-mu untuk inferensi. Ini tidak dicatat atau disimpan oleh infrastruktur workshop. Gunakan nama placeholder (mis. "Jane Doe") jika kamu pilih.
+> **Privasi - Jalur A (Foundry cloud):** Teks resume dan JD dikirim ke deployment Azure OpenAI Anda untuk inferensi. Teks tersebut tidak dicatat atau disimpan oleh infrastruktur lokakarya. Gunakan nama samaran (misalnya, "Jane Doe") jika Anda menginginkannya.
 >
-> **Privasi - Jalur B (Foundry Local):** Semua empat inferensi agen berjalan sepenuhnya di perangkatmu. Teks resume dan deskripsi pekerjaan **tidak pernah meninggalkan mesinmu**. Satu-satunya pemanggilan keluar adalah alat MCP mengambil sumber daya dari `https://learn.microsoft.com/api/mcp`; query itu hanya berisi nama keterampilan, bukan data pribadimu.
+> **Privasi - Jalur B (Foundry Local):** Semua inferensi keempat agen dijalankan sepenuhnya di perangkat Anda. Teks resume dan deskripsi pekerjaan Anda **tidak pernah meninggalkan perangkat Anda**. Satu-satunya panggilan keluar adalah alat MCP yang mengambil sumber daya dari `https://learn.microsoft.com/api/mcp`; kueri tersebut hanya memuat nama keahlian, bukan data pribadi Anda.
 
 ---
 
-### Titik Pemeriksaan
+### Titik pemeriksaan
 
-- [ ] Server berhasil dimulai di port `8088` (log menunjukkan "Server running")
+- [ ] Server berhasil dimulai pada port `8088` (log menampilkan `Running on http://0.0.0.0:8088`)
 - [ ] Agent Inspector terbuka dan terhubung ke agen
-- [ ] Tes 1: Respons lengkap dengan skor kecocokan, keterampilan cocok/hilang, kartu gap, dan URL Microsoft Learn
-- [ ] Tes 2: Kandidat kecocokan tinggi mendapat skor 80+ dengan rekomendasi fokus penyempurnaan
-- [ ] Semua kartu gap ada (satu per keterampilan hilang, tanpa pemotongan)
-- [ ] Tidak ada kesalahan atau stack trace di terminal server
+- [ ] Pengujian 1: Respons lengkap dengan skor kecocokan, keahlian yang cocok/keahlian yang kurang, kartu kesenjangan, dan URL Microsoft Learn
+- [ ] Pengujian 2: Kandidat dengan kecocokan tinggi mendapat skor 80+ dengan rekomendasi yang berfokus pada penyempurnaan
+- [ ] Semua kartu kesenjangan tersedia (satu untuk setiap keahlian yang kurang, tidak ada pemotongan)
+- [ ] Tidak ada kesalahan atau pelacakan tumpukan di terminal server
 
 ---
 
-**Sebelumnya:** [04 - Pola Orkestrasi](04-orchestration-patterns.md) · **Selanjutnya:** [06 - Deploy ke Foundry →](06-deploy-to-foundry.md)
+**Sebelumnya:** [04 - Pola Orkestrasi](04-orchestration-patterns.md) · **Berikutnya:** [06 - Terapkan ke Foundry →](06-deploy-to-foundry.md)
 
 ---
 

@@ -1,57 +1,57 @@
-# Module 8 - Khắc phục sự cố
+# Mô-đun 8 - Xử lý sự cố
 
-Mô-đun này là hướng dẫn tham khảo cho các sự cố phổ biến. Đánh dấu trang và quay lại khi có sự cố xảy ra.
+Mô-đun này là hướng dẫn tham khảo cho các sự cố phổ biến. Đánh dấu nó và quay lại khi có sự cố xảy ra.
 
 ---
 
 ## 1. Lỗi quyền truy cập
 
-### 1.1 Từ chối quyền `agents/write`
+### 1.1 `agents/write` bị từ chối quyền
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Nguyên nhân gốc rễ:** Thiếu vai trò `Azure AI User` ở cấp **dự án**. Đây là lỗi phổ biến nhất trong workshop.
+**Nguyên nhân chính:** Thiếu vai trò `Azure AI User` ở cấp độ **dự án**. Đây là lỗi thường gặp số 1 trong hội thảo.
 
 **Cách khắc phục:**
 1. Mở [portal.azure.com](https://portal.azure.com).
-2. Tìm kiếm tên **dự án** Foundry của bạn → nhấp vào kết quả có loại **"Microsoft Foundry project"** (KHÔNG phải tài khoản chính).
-3. **Quản lý truy cập (IAM)** → **+ Thêm** → **Thêm phân quyền vai trò**.
-4. Vai trò: **Azure AI User** → Tiếp theo.
+2. Tìm kiếm tên **dự án** Foundry của bạn → bấm kết quả có loại **"Microsoft Foundry project"** (KHÔNG phải tài khoản cha).
+3. **Kiểm soát truy cập (IAM)** → **+ Thêm** → **Thêm vai trò**.
+4. Vai trò: **Người dùng Azure AI** → Tiếp theo.
 5. Thành viên: Chọn bạn → Xem lại + gán → Xem lại + gán.
 6. **Chờ 1–2 phút** → thử lại.
 
-> **Tại sao Owner/Contributor không đủ:** Các vai trò này chỉ cấp quyền thao tác *quản lý*. Hoạt động của agent cần quyền `agents/write` *hành động dữ liệu*, chỉ có trong `Azure AI User`, `Azure AI Developer`, hoặc `Azure AI Owner`. Xem thêm [tài liệu Foundry RBAC](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
+> **Tại sao Owner/Contributor không đủ:** Những vai trò này chỉ cấp quyền thực hiện *quản lý*. Các thao tác của tác nhân cần quyền `agents/write` *data action*, chỉ có trong `Azure AI User`, `Azure AI Developer`, hoặc `Azure AI Owner`. Xem [tài liệu RBAC Foundry](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry).
 
-### 1.2 Lỗi `AuthorizationFailed` trong quá trình cung cấp
+### 1.2 `AuthorizationFailed` trong quá trình cấp phép
 
-**Cách khắc phục:** Yêu cầu quản trị viên gán vai trò **Contributor** trên nhóm tài nguyên, hoặc để họ tạo dự án cho bạn và cấp cho bạn **Azure AI User** trên dự án đó.
+**Cách khắc phục:** Yêu cầu admin của bạn gán **Contributor** trên nhóm tài nguyên, hoặc để họ tạo dự án cho bạn và cấp quyền **Người dùng Azure AI** cho bạn trên đó.
 
-### 1.3 Lỗi `SubscriptionNotRegistered`
+### 1.3 `SubscriptionNotRegistered`
 
 ```bash
 az provider register --namespace Microsoft.CognitiveServices
 az provider show --namespace Microsoft.CognitiveServices --query "registrationState"
-# Chờ đến khi: "Đã đăng ký"
+# Wait until: "Registered"
 ```
 
 ---
 
 ## 2. Lỗi Docker
 
-> Docker là **tùy chọn**. Những lỗi này chỉ áp dụng nếu Docker Desktop được cài đặt và tiện ích mở rộng cố gắng thực hiện build cục bộ.
+> Docker là **tuỳ chọn**. Những lỗi này chỉ áp dụng nếu Docker Desktop được cài và tiện ích mở rộng cố gắng build cục bộ.
 
 ### 2.1 Docker daemon không chạy
 
-**Cách khắc phục:** Khởi động Docker Desktop → chờ trạng thái "đang chạy" → kiểm tra bằng lệnh `docker info` → thử lại.
+**Cách khắc phục:** Khởi động Docker Desktop → đợi trạng thái "running" → xác nhận bằng `docker info` → thử lại.
 
-### 2.2 Build thất bại do lỗi phụ thuộc
+### 2.2 Build thất bại với lỗi phụ thuộc
 
-**Cách khắc phục:** Kiểm tra chính tả file `requirements.txt`, thử cài đặt cục bộ trước: `pip install -r requirements.txt`.
+**Cách khắc phục:** Xác minh chính tả `requirements.txt`, thử trên máy cục bộ trước: `pip install -r requirements.txt`.
 
-### 2.3 Không tương thích nền tảng (Apple Silicon)
+### 2.3 Không phù hợp nền tảng (Apple Silicon)
 
 ```bash
 docker build --platform linux/amd64 -t myagent:v1 .
@@ -64,16 +64,16 @@ docker build --platform linux/amd64 -t myagent:v1 .
 ### 3.1 `DefaultAzureCredential` thất bại
 
 **Cách khắc phục (thử theo thứ tự):**
-1. `az login` (đăng nhập lại)
-2. `az account set --subscription "<id>"` (chọn đúng subscription)
+1. `az login` (xác thực lại)
+2. `az account set --subscription "<id>"` (đăng ký chính xác)
 3. VS Code → Tài khoản → Đăng xuất → Đăng nhập lại
 4. Xác minh: `az account get-access-token --resource https://cognitiveservices.azure.com`
 
-### 3.2 Token hiệu quả ở cục bộ nhưng không ở môi trường lưu trữ
+### 3.2 Token hoạt động trên máy cục bộ nhưng không trên máy chủ
 
-**Mong đợi:** Các agent lưu trữ sử dụng nhận dạng quản lý hệ thống, không dùng thông tin đăng nhập của bạn. Nếu agent lưu trữ gặp lỗi xác thực:
-- Xác nhận `AZURE_AI_PROJECT_ENDPOINT` trong `agent.yaml` là chính xác
-- Kiểm tra rằng nhận dạng quản lý của dự án có quyền truy cập mô hình
+**Mong đợi:** Tác nhân được host sử dụng nhận dạng được quản lý hệ thống, không dùng thông tin xác thực cá nhân của bạn. Nếu tác nhân được host gặp lỗi xác thực:
+- Xác minh `AZURE_AI_MODEL_DEPLOYMENT_NAME` trong `agent.yaml` trỏ tới tên triển khai mô hình của bạn (`FOUNDRY_PROJECT_ENDPOINT` do Foundry chèn lúc chạy - không khai báo trong `agent.yaml`)
+- Kiểm tra nhận dạng được quản lý của dự án có quyền truy cập mô hình
 
 ---
 
@@ -81,84 +81,84 @@ docker build --platform linux/amd64 -t myagent:v1 .
 
 ### 4.1 Không tìm thấy triển khai mô hình
 
-**Cách khắc phục:** Tên phân biệt chữ hoa chữ thường. So sánh trong `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` với tên chính xác trong thanh bên Foundry → Models.
+**Cách khắc phục:** Tên là **phân biệt chữ hoa chữ thường**. So sánh `.env` → `AZURE_AI_MODEL_DEPLOYMENT_NAME` với tên chính xác trong thanh bên Foundry → Models.
 
-### 4.2 Kết quả mô hình không mong muốn
+### 4.2 Kết quả mô hình không mong đợi
 
-**Cách khắc phục:** Xem lại `AGENT_INSTRUCTIONS` trong `main.py` (không bị cắt bớt?). Thử dùng mô hình khác (`gpt-4.1` so với `gpt-4.1-mini`).
+**Sửa:** Xem lại `AGENT_INSTRUCTIONS` trong `main.py` (có bị cắt bớt không?). Thử một mô hình khác (`gpt-4.1` so với `gpt-4.1-mini`).
 
 ---
 
 ## 5. Lỗi triển khai
 
-### 5.1 Không được phép kéo từ ACR
+### 5.1 Kéo ACR không được cấp quyền
 
-**Cách khắc phục:** Vào Azure Portal → Container Registry → Quản lý truy cập (IAM) → Thêm vai trò **AcrPull** cho nhận dạng quản lý của dự án Foundry.
+**Sửa:** Azure Portal → Container Registry → Access control (IAM) → Thêm vai trò **AcrPull** cho Managed Identity của dự án Foundry.
 
-### 5.2 Agent không khởi động được (ở trạng thái "Đang chờ" hoặc "Thất bại")
+### 5.2 Agent không khởi động được (vẫn ở trạng thái "Pending" hoặc "Failed")
 
-Kiểm tra nhật ký container trong thanh bên. Các nguyên nhân phổ biến:
+Kiểm tra nhật ký container ở thanh bên. Các nguyên nhân phổ biến:
 
-| Thông báo nhật ký | Cách khắc phục |
+| Thông báo nhật ký | Cách sửa |
 |-------------|-----|
-| `ModuleNotFoundError` | Thêm gói thiếu vào `requirements.txt`, triển khai lại |
-| `KeyError: 'AZURE_AI_PROJECT_ENDPOINT'` | Thêm biến môi trường vào `agent.yaml` dưới `environment_variables` |
-| `Address already in use` | Đảm bảo chỉ có một tiến trình sử dụng cổng 8088 |
+| `ModuleNotFoundError` | Thêm gói còn thiếu vào `requirements.txt`, triển khai lại |
+| `ValueError: Missing required environment variables` | Xác nhận `AZURE_AI_MODEL_DEPLOYMENT_NAME` đã khai báo trong `agent.yaml` dưới `environment_variables` và có giá trị, sau đó triển khai lại. `FOUNDRY_PROJECT_ENDPOINT` được Foundry chèn vào thời gian chạy |
+| `Address already in use` | Đảm bảo chỉ có một tiến trình liên kết với cổng 8088 |
 
-### 5.3 Triển khai bị timeout
+### 5.3 Triển khai bị hết thời gian chờ
 
-**Cách khắc phục:** Kiểm tra kết nối internet. Lần đầu triển khai đẩy >100MB. Có dùng proxy không? Cấu hình proxy cho Docker Desktop.
+**Sửa:** Kiểm tra kết nối internet. Lần đầu triển khai sẽ đẩy >100MB. Sử dụng proxy? Cấu hình proxy trong Docker Desktop.
 
 ---
 
-## 6. Hướng B - Foundry Local
+## 6. Đường dẫn B - Foundry Local
 
 ### 6.1 Foundry Local không khởi động được
 
-| Vấn đề | Cách khắc phục |
+| Vấn đề | Cách sửa |
 |-------|-----|
 | `foundry: command not found` | Cài lại: `winget install Microsoft.FoundryLocal` |
 | Tài nguyên không đủ | Foundry Local cần ~4GB RAM trống. Đóng các ứng dụng khác. |
-| Tải mô hình thất bại | Kiểm tra dung lượng đĩa (mô hình 2–8 GB). Thử lại: `foundry local models pull <name>` |
+| Tải mô hình thất bại | Kiểm tra dung lượng đĩa (mô hình từ 2–8 GB). Thử lại: `foundry local models pull <name>` |
 
 ### 6.2 Lỗi mô hình Foundry Local
 
-| Vấn đề | Cách khắc phục |
+| Vấn đề | Cách sửa |
 |-------|-----|
-| Phản hồi chậm | Bình thường - mô hình cục bộ chạy trên CPU trừ khi bạn có GPU. Hãy kiên nhẫn. |
-| Kết quả chất lượng kém | Thử mô hình lớn hơn nếu phần cứng cho phép. `phi-4-mini` là lựa chọn cân bằng tốt. |
-| Kết nối bị từ chối | Xác nhận Foundry Local đang chạy: `foundry local status`. Khởi động lại nếu cần. |
+| Phản hồi chậm | Điều bình thường - mô hình cục bộ chạy trên CPU trừ khi bạn có GPU. Hãy kiên nhẫn. |
+| Kết quả chất lượng kém | Thử dùng mô hình lớn hơn nếu phần cứng cho phép. `phi-4-mini` là sự cân bằng tốt. |
+| Từ chối kết nối | Xác nhận Foundry Local đang chạy: `foundry local status`. Khởi động lại nếu cần. |
 
 ---
 
-## 7. Tham chiếu nhanh: vai trò RBAC
+## 7. Tham khảo nhanh: vai trò RBAC
 
-| Vai trò | Phạm vi | Quyền cấp |
+| Vai trò | Phạm vi | Cấp quyền |
 |------|-------|--------|
-| **Azure AI User** | Dự án | Hành động dữ liệu: `agents/write`, `agents/read` |
-| **Azure AI Developer** | Dự án/Tài khoản | Hành động dữ liệu + tạo dự án |
-| **Azure AI Owner** | Tài khoản | Toàn quyền truy cập + quản lý vai trò |
-| **Contributor** | Subscription/Nhóm tài nguyên | Chỉ hành động quản lý (**không** hành động dữ liệu) |
-| **Owner** | Subscription/Nhóm tài nguyên | Quản lý + gán vai trò (**không** hành động dữ liệu) |
+| **Azure AI User** | Dự án | Các hành động dữ liệu: `agents/write`, `agents/read` |
+| **Azure AI Developer** | Dự án/Tài khoản | Các hành động dữ liệu + tạo dự án |
+| **Azure AI Owner** | Tài khoản | Truy cập đầy đủ + quản lý vai trò |
+| **Contributor** | Subscription/RG | Chỉ hành động quản lý (**không** có hành động dữ liệu) |
+| **Owner** | Subscription/RG | Hành động quản lý + phân quyền vai trò (**không** có hành động dữ liệu) |
 
 ---
 
 ## 8. Danh sách kiểm tra hoàn thành workshop
 
-| # | Mục | Mô-đun |
+| # | Mục | Module |
 |---|------|--------|
-| 1 | Cài đặt và xác nhận các yêu cầu cần thiết | [00](00-prerequisites.md) |
-| 2 | Cài đặt tiện ích Foundry Toolkit, kết nối dự án (hoặc cấu hình Hướng B) | [01](01-setup.md) |
-| 3 | Tạo sẵn agent lưu trữ | [02](02-create-hosted-agent.md) |
-| 4 | Cấu hình `.env`, viết hướng dẫn, cài đặt phụ thuộc | [03](03-configure-and-code.md) |
-| 5 | Kiểm tra agent cục bộ - vượt qua 3 kịch bản chức năng | [04](04-test-locally.md) |
-| 6 | Triển khai lên Foundry (chỉ Hướng A) | [05](05-deploy-to-foundry.md) |
-| 7 | Kiểm tra các trường hợp biên / an toàn trên đám mây (chỉ Hướng A) | [06](06-verify-in-playground.md) |
-| 8 | Đánh giá tóm tắt, xác định bước tiếp theo | [07](07-summary.md) |
+| 1 | Cài đặt và xác minh các điều kiện tiên quyết | [00](00-prerequisites.md) |
+| 2 | Cài đặt tiện ích Foundry Toolkit, kết nối dự án (hoặc cấu hình Đường dẫn B) | [01](01-setup.md) |
+| 3 | Khung agent được lưu trữ | [02](02-create-hosted-agent.md) |
+| 4 | `.env` được cấu hình, hướng dẫn đã viết, các phụ thuộc đã được cài đặt | [03](03-configure-and-code.md) |
+| 5 | Agent đã được kiểm tra cục bộ - 3 kịch bản chức năng vượt qua | [04](04-test-locally.md) |
+| 6 | Triển khai lên Foundry (chỉ Đường dẫn A) | [05](05-deploy-to-foundry.md) |
+| 7 | Các bài kiểm tra tình huống biên/an toàn vượt qua trên đám mây (chỉ Đường dẫn A) | [06](06-verify-in-playground.md) |
+| 8 | Tóm tắt đã được xem xét, các bước tiếp theo được xác định | [07](07-summary.md) |
 
 ---
 
-**Trước đó:** [07 - Tóm tắt](07-summary.md) · **Trang chủ:** [Workshop README](../../../README.md)
+**Trước:** [07 - Tóm tắt](07-summary.md) · **Trang chủ:** [Workshop README](../../../README.md)
 
 ---
 

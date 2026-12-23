@@ -1,50 +1,50 @@
-# মডিউল ৬ - Foundry Agent সার্ভিসে ডিপ্লয় করুন
+# মডিউল ৬ - Foundry Agent Service-এ ডিপ্লয়
 
 ⏱️ ~১০ মিনিট
 
-এই মডিউলে, আপনি আপনার লোকালি টেস্ট করা মাল্টি-এজেন্ট ওয়ার্কফ্লো [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents)-এ একটি **হোস্টেড এজেন্ট** হিসেবে ডিপ্লয় করবেন। ডিপ্লয়মেন্ট প্রক্রিয়ায় একটি Docker কন্টেইনার ইমেজ তৈরি করা হয়, যা [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)-তে পুশ করা হয়, এবং [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent)-এ একটি হোস্টেড এজেন্ট ভার্সন তৈরি করা হয়।
+এই মডিউলে, আপনি স্থানীয়ভাবে পরীক্ষা করা আপনার মাল্টি-এজেন্ট ওয়ার্কফ্লোটি ডিপ্লয় করবেন [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) হিসেবে একটি **হোস্টেড এজেন্ট**. ডিপ্লয়মেন্ট প্রক্রিয়ায় একটি Docker কনটেইনার ইমেজ তৈরি হয়, সেটি পুশ করা হয় [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)এবং [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **ল্যাব ০১ থেকে প্রধান পার্থক্য:** ডিপ্লয়মেন্ট প্রক্রিয়াটি একই থাকে। Foundry আপনার মাল্টি-এজেন্ট ওয়ার্কফ্লোকে একটি একক হোস্টেড এজেন্ট হিসেবে বিবেচনা করে - জটিলতা কন্টেইনারের ভিতরে থাকে, কিন্তু ডিপ্লয়মেন্ট সারফেস একই `/responses` এন্ডপয়েন্ট।
+> **Lab 01-এর সঙ্গে মূল পার্থক্য:** ডিপ্লয়মেন্ট প্রক্রিয়া অভিন্ন। Foundry আপনার মাল্টি-এজেন্ট ওয়ার্কফ্লোকে একটি হোস্টেড এজেন্ট হিসেবে বিবেচনা করে—জটিলতা কনটেইনারের ভেতরে থাকে, কিন্তু ডিপ্লয়মেন্টের ধরন একই `/responses` এন্ডপয়েন্ট।
 
 ### ডিপ্লয়মেন্ট পাইপলাইন
 
 ```mermaid
 flowchart LR
-    A[VS Code: হোস্টেড এজেন্ট ডিপ্লয় করুন] --> B[ডকার বিল্ড & ACR-এ পুশ করুন]
-    B --> C[Foundry Agent Service: হোস্টেড এজেন্টের সংস্করণ তৈরি করুন]
-    C --> D[হোস্টেড এজেন্ট কন্টেইনার Foundry-তে শুরু হয়]
-    D --> E[WorkflowBuilder ধারাবাহিকভাবে কন্টেইনারের ভিতরে ৪ জন এজেন্ট চালায়]
-    E --> F[এজেন্ট /responses অনুরোধের উত্তর দেয়]
+    A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## পূর্বশর্ত যাচাই
 
-ডিপ্লয় করার আগে নিচের প্রতিটি আইটেম যাচাই করুন:
+ডিপ্লয় করার আগে, নিচের প্রতিটি বিষয় যাচাই করুন:
 
-১. **এজেন্ট লোকাল স্মোক টেস্ট পাস করেছে:**
-   - আপনি [মডিউল ৫](05-test-locally.md)-এর সব ৩টি টেস্ট সম্পন্ন করেছেন এবং ওয়ার্কফ্লো সম্পূর্ণ আউটপুট দিয়েছে গ্যাপ কার্ড এবং Microsoft Learn URL সহ।
+1. **এজেন্ট স্থানীয় স্মোক টেস্টে উত্তীর্ণ:**
+   - আপনি উভয় স্মোক টেস্ট সম্পন্ন করেছেন [মডিউল ৫](05-test-locally.md) এবং ওয়ার্কফ্লোটি গ্যাপ কার্ড ও Microsoft Learn URL-সহ সম্পূর্ণ আউটপুট তৈরি করেছে।
 
-২. **আপনার কাছে [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) রোল আছে** (ডিপ্লয় করতে, ন্যূনতম প্রয়োজন **Foundry Project Manager** প্রোজেক্ট স্কোপে):
+2. **আপনার কাছে [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) ভূমিকা রয়েছে** (ডিপ্লয় করতে, অন্তত আপনার প্রয়োজন **Foundry Project Manager** প্রজেক্ট স্কোপে):
 
-   > **নোট:** Foundry RBAC রোলগুলি সম্প্রতি পুনঃনামকরণ করা হয়েছে - **Foundry User**, **Foundry Owner**, এবং **Foundry Project Manager** পূর্বে Azure AI User, Azure AI Owner, এবং Azure AI Project Manager নামে পরিচিত ছিল। রোল আইডি ও অনুমতিগুলি অপরিবর্তিত।
+   > **দ্রষ্টব্য:** Foundry RBAC ভূমিকাগুলোর নাম সম্প্রতি পরিবর্তন করা হয়েছে— **Foundry User**, **Foundry Owner**, এবং **Foundry Project Manager** আগে এগুলোর নাম ছিল Azure AI User, Azure AI Owner এবং Azure AI Project Manager। ভূমিকার ID ও অনুমতিগুলো অপরিবর্তিত রয়েছে।
 
-   - [Azure Portal](https://portal.azure.com)-এ যাচাই করুন → আপনার Foundry **প্রোজেক্ট** রিসোর্স → **Access control (IAM)** → **Role assignments** → নিশ্চিত করুন যে আপনার অ্যাকাউন্টের জন্য **Foundry User** (বা উচ্চতর) তালিকাভুক্ত।
+   - এখানে যাচাই করুন [Azure Portal](https://portal.azure.com) → আপনার Foundry **প্রজেক্ট** রিসোর্স → **অ্যাক্সেস নিয়ন্ত্রণ (IAM)** → **ভূমিকা বরাদ্দ** → নিশ্চিত করুন **Foundry User** (বা তার চেয়ে উচ্চতর ভূমিকা) আপনার অ্যাকাউন্টের জন্য তালিকাভুক্ত আছে।
 
-৩. **আপনি VS Code-এ Azure-এ সাইন ইন আছেন:**
-   - VS Code-এর বাম নিম্ন কোণে Accounts আইকনে দেখুন। আপনার অ্যাকাউন্ট নাম দৃশ্যমান থাকা উচিত।
+3. **আপনি VS Code-এ Azure-এ সাইন ইন করেছেন:**
+   - VS Code-এর নিচের-বাঁদিকের Accounts আইকনটি দেখুন। সেখানে আপনার অ্যাকাউন্টের নাম দেখা উচিত।
 
-৪. **`agent.yaml`-এ সঠিক মান আছে:**
-   - `PersonalCareerCopilot/agent.yaml` ফাইলটি খুলুন এবং যাচাই করুন:
+4. **`agent.yaml` এর মানগুলো সঠিক:**
+   - খুলুন `PersonalCareerCopilot/agent.yaml` এবং যাচাই করুন:
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` এখানে **তালিকাভুক্ত নয়** - Foundry রানটাইমে এটি ইনজেক্ট করে। শুধুমাত্র `AZURE_AI_MODEL_DEPLOYMENT_NAME` ঘোষণা করতে হবে।
+   - `FOUNDRY_PROJECT_ENDPOINT` হলো **নয়** এখানে তালিকাভুক্ত—Foundry এটি রানটাইমে যোগ করে। শুধু `AZURE_AI_MODEL_DEPLOYMENT_NAME` ঘোষণা করা প্রয়োজন।
 
-৫. **`requirements.txt`-এ সঠিক ভার্সন আছে:**
+5. **`requirements.txt` এর সংস্করণগুলো সঠিক:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -56,58 +56,58 @@ flowchart LR
 
 ## ধাপ ১: ডিপ্লয়মেন্ট শুরু করুন
 
-### বিকল্প ক: এজেন্ট ইন্সপেক্টর থেকে ডিপ্লয় করুন (সুপারিশকৃত)
+### বিকল্প A: Agent Inspector থেকে ডিপ্লয় করুন (প্রস্তাবিত)
 
-যদি এজেন্ট F5 দ্বারা চালু থাকে এবং এজেন্ট ইন্সপেক্টর খোলা থাকে:
+Agent Inspector খোলা রেখে F5-এর মাধ্যমে এজেন্ট চালু থাকলে:
 
-১. এজেন্ট ইন্সপেক্টর প্যানেলের **উপর-ডান কোণ** দেখুন।
-২. **Deploy** বাটনে ক্লিক করুন (ক্লাউড আইকন সাথে আপ লেখচিহ্ন ↑)।
-৩. ডিপ্লয়মেন্ট উইজার্ড খুলবে।
+1. Agent Inspector প্যানেলের **ওপরের-ডান কোণে** দেখুন।
+2. ক্লিক করুন **Deploy** বোতামটি (ওপরের দিকে তীরচিহ্ন ↑-সহ মেঘের আইকন).
+3. ডিপ্লয়মেন্ট উইজার্ড খুলবে।
 
-![Agent Inspector top-right corner showing the Deploy button (cloud icon)](../../../../../translated_images/bn/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Agent Inspector-এর ওপরের-ডান কোণে Deploy বোতাম দেখানো হয়েছে (মেঘের আইকন)](../../../../../translated_images/bn/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### বিকল্প খ: কমান্ড প্যালেট থেকে ডিপ্লয় করুন
+### বিকল্প B: Command Palette থেকে ডিপ্লয় করুন
 
-১. **Command Palette** খুলতে `Ctrl+Shift+P` চাপুন।
-২. টাইপ করুন: **Foundry Toolkit: Deploy Hosted Agent** এবং নির্বাচন করুন।
-৩. ডিপ্লয়মেন্ট উইজার্ড খুলবে।
+1. চাপুন `Ctrl+Shift+P` খুলতে **Command Palette**.
+2. লিখুন: **Foundry Toolkit: Deploy Hosted Agent** এবং এটি নির্বাচন করুন।
+3. ডিপ্লয়মেন্ট উইজার্ড খুলবে।
 
 ---
 
 ## ধাপ ২: ডিপ্লয়মেন্ট কনফিগার করুন
 
-### ২.১ টার্গেট প্রোজেক্ট নির্বাচন করুন
+### ২.১ লক্ষ্য প্রজেক্ট নির্বাচন করুন
 
-১. একটি ড্রপডাউন আপনার Foundry প্রোজেক্টগুলি দেখাবে।
-২. টিউটোরিয়ালে ব্যবহার করা প্রোজেক্ট (যেমন, `workshop-agents`) নির্বাচন করুন।
+1. একটি ড্রপডাউনে আপনার Foundry প্রজেক্টগুলো দেখানো হবে।
+2. কর্মশালাজুড়ে যে প্রজেক্টটি ব্যবহার করেছেন, সেটি নির্বাচন করুন (যেমন, `workshop-agents`).
 
-### ২.২ কন্টেইনার এজেন্ট ফাইল নির্বাচন করুন
+### ২.২ কনটেইনার এজেন্ট ফাইল নির্বাচন করুন
 
-১. আপনাকে এজেন্ট এন্ট্রি পয়েন্ট নির্বাচন করতে বলা হবে।
-২. `workshop/lab02-multi-agent/PersonalCareerCopilot/` ফিরেও যান এবং **`main.py`** নির্বাচন করুন।
+1. এজেন্ট এন্ট্রি পয়েন্ট নির্বাচন করতে বলা হবে।
+2. এখানে যান `workshop/lab02-multi-agent/PersonalCareerCopilot/` এবং নির্বাচন করুন **`main.py`**.
 
 ### ২.৩ রিসোর্স কনফিগার করুন
 
-| সেটিং | সুপারিশকৃত মান | নোটস |
+| সেটিং | প্রস্তাবিত মান | নোট |
 |---------|------------------|-------|
-| **ডিপ্লয়মেন্ট পদ্ধতি** | **কন্টেইনার** (সুপারিশকৃত) অথবা **কোড** | কন্টেইনার একটি Docker ইমেজ তৈরি করে; কোড সোর্সকে ZIP আকারে আপলোড করে (প্রিভিউ) |
-| **কন্টেইনার রেজিস্ট্রি** | **ডিফল্ট ACR** | Foundry আপনার জন্য এটি তৈরি ও পরিচালনা করে |
-| **CPU** | `0.25` | ডিফল্ট। মাল্টি-এজেন্ট ওয়ার্কফ্লোগুলোর অতিরিক্ত CPU দরকার হয় না কারণ মডেল কলগুলি I/O-বাউন্ড |
-| **মেমরি** | `0.5Gi` | ডিফল্ট। বড় ডেটা প্রক্রিয়াকরণ সরঞ্জাম যোগ করলে `1Gi` বাড়ান |
+| **ডিপ্লয়মেন্ট পদ্ধতি** | **কনটেইনার** (প্রস্তাবিত) অথবা **কোড** | কনটেইনার একটি Docker ইমেজ তৈরি করে; কোড সোর্সকে ZIP হিসেবে আপলোড করে (প্রিভিউ) |
+| **কনটেইনার রেজিস্ট্রি** | **ডিফল্ট ACR** | Foundry আপনার জন্য একটি তৈরি ও পরিচালনা করে |
+| **CPU** | `0.5` | ডিফল্ট। মাল্টি-এজেন্ট ওয়ার্কফ্লোতে বেশি CPU লাগে না, কারণ মডেল কলগুলো/I/O-নির্ভর |
+| **মেমরি** | `1.0Gi` | ডিফল্ট। বড় ডেটা প্রক্রিয়াকরণের টুল যোগ করলে বাড়ান |
 
 ---
 
 ## ধাপ ৩: নিশ্চিত করুন এবং ডিপ্লয় করুন
 
-১. উইজার্ড একটি ডিপ্লয়মেন্ট সারাংশ দেখায়।
-২. পর্যালোচনা করে **Confirm and Deploy** ক্লিক করুন।
-৩. VS Code-এ প্রগতি দেখুন।
+1. উইজার্ডে ডিপ্লয়মেন্টের সারাংশ দেখা যাবে।
+2. পর্যালোচনা করে ক্লিক করুন **Confirm and Deploy**.
+3. VS Code-এ অগ্রগতি দেখুন।
 
-### ডিপ্লয়মেন্ট চলাকালীন কি ঘটে
+### ডিপ্লয়মেন্টের সময় কী ঘটে
 
-VS Code **Output** প্যানেল দেখুন (ড্রপডাউন থেকে "Microsoft Foundry" নির্বাচন করুন):
+VS Code-এর **Output** প্যানেলটি দেখুন (ড্রপডাউন থেকে "Microsoft Foundry" নির্বাচন করুন):
 
-১. **Docker build** - আপনার `Dockerfile` থেকে কন্টেইনার তৈরি করে
+1. **Docker বিল্ড** - আপনার `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ VS Code **Output** প্যানেল দেখুন (ড্রপডাউ�
    Successfully built abc123def456
    ```
 
-২. **Docker push** - ইমেজ ACR-এ পুশ করে (প্রথম ডিপ্লয়-এ ১-৩ মিনিট সময় লাগে)।
+2. **Docker পুশ** - ইমেজটি ACR-এ পুশ করে (প্রথমবার ডিপ্লয় করতে ১–৩ মিনিট).
 
-৩. **এজেন্ট রেজিস্ট্রেশন** - Foundry `agent.yaml` মেটাডেটার সাহায্যে হোস্টেড এজেন্ট তৈরি করে। এজেন্টের নাম `resume-job-fit-evaluator`।
+3. **এজেন্ট নিবন্ধন** - Foundry ব্যবহার করে একটি হোস্টেড এজেন্ট তৈরি করে `agent.yaml` মেটাডেটা। এজেন্টের নাম `PersonalCareerCopilot`.
 
-৪. **কন্টেইনার শুরু** - Foundry-এর পরিচালিত অবকাঠামোতে কন্টেইনার শুরু হয় একটি সিস্টেম-পরিচালিত পরিচয় দিয়ে।
+4. **কনটেইনার চালু** - Foundry-এর পরিচালিত অবকাঠামোতে সিস্টেম-পরিচালিত পরিচয় ব্যবহার করে কনটেইনারটি চালু হয়।
 
-> **প্রথম ডিপ্লয় ধীর গতি হয়** (Docker সব লেয়ার পুশ করে)। পরবর্তী ডিপ্লয়গুলো ক্যাশড লেয়ার পুনর্ব্যবহার করে দ্রুত হয়।
+> **প্রথম ডিপ্লয়মেন্টে বেশি সময় লাগে** (Docker সব লেয়ার পুশ করে)। পরবর্তী ডিপ্লয়মেন্টে ক্যাশ করা লেয়ার পুনরায় ব্যবহার হয়, তাই দ্রুত হয়।
 
-### মাল্টি-এজেন্ট নির্দিষ্ট নোটস
+### মাল্টি-এজেন্ট সম্পর্কিত বিশেষ নোট
 
-- **সব চারটি এজেন্ট একটি কন্টেইনারের ভিতরে।** Foundry একটি একক হোস্টেড এজেন্ট দেখেন। WorkflowBuilder গ্রাফ অভ্যন্তরীণভাবে চলে।
-- **MCP কলগুলো আউটবাউন্ড যায়।** কন্টেইনারের ইন্টারনেট অ্যাক্সেস থাকা প্রয়োজন `https://learn.microsoft.com/api/mcp` পৌঁছাতে। Foundry-এর পরিচালিত অবকাঠামো এটি ডিফল্টরূপে দেয়।
-- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity)।** Foundry নিজে থেকেই প্রতিটি হোস্টেড এজেন্টের জন্য ডিপ্লয়মেন্ট সময় একটি **ডেডিকেটেড প্রতি-এজেন্ট Entra পরিচয়** তৈরি করে। হোস্টেড পরিবেশে, `DefaultAzureCredential` স্বয়ংক্রিয়ভাবে এই এজেন্ট পরিচয়ে রেজল্ভ হয় - ম্যানুয়াল ম্যানেজড আইডেন্টিটি কনফিগারেশন দরকার নেই।
+- **চারটি এজেন্টই একটি কনটেইনারের ভেতরে থাকে.** Foundry একটি একক হোস্টেড এজেন্ট দেখে। WorkflowBuilder গ্রাফটি ভেতরে চলে।
+- **MCP কলগুলো আউটবাউন্ডে যায়.** কনটেইনারটির পৌঁছানোর জন্য ইন্টারনেট অ্যাক্সেস প্রয়োজন `https://learn.microsoft.com/api/mcp`। Foundry-এর পরিচালিত অবকাঠামোতে এটি ডিফল্টভাবে দেওয়া থাকে।
+- **[Managed Identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry স্বয়ংক্রিয়ভাবে তৈরি করে একটি **প্রতিটি এজেন্টের জন্য নির্দিষ্ট Entra পরিচয়** ডিপ্লয় করার সময় প্রতিটি হোস্টেড এজেন্টের জন্য। হোস্টেড পরিবেশে, `DefaultAzureCredential` স্বয়ংক্রিয়ভাবে এই এজেন্ট পরিচয়ে রূপান্তরিত হয়—ম্যানুয়ালি managed identity কনফিগার করার প্রয়োজন নেই।
 
 ---
 
-## ধাপ ৪: ডিপ্লয়মেন্ট অবস্থা যাচাই করুন
+## ধাপ ৪: ডিপ্লয়মেন্টের অবস্থা যাচাই করুন
 
-১. **Microsoft Foundry** সাইডবার খুলুন (Activity Bar-এর Foundry আইকনে ক্লিক করুন)।
-২. আপনার প্রোজেক্টের অধীনে **Hosted Agents (Preview)** এক্সপ্যান্ড করুন।
-৩. **resume-job-fit-evaluator** (অথবা আপনার এজেন্টের নাম) খুঁজুন।
-৪. এজেন্টের নাম ক্লিক করুন → ভার্সন এক্সপ্যান্ড করুন (যেমন, `v1`)।
-৫. ভার্সন ক্লিক → **Container Details** → **Status** চেক করুন:
+1. খুলুন **Foundry Toolkit** সাইডবার (Activity Bar-এ Foundry Toolkit আইকনে ক্লিক করুন).
+2. আপনার প্রজেক্টের অধীনে **My Resources**, ক্লিক করুন **Agents**, তারপর নির্বাচন করুন **Hosted Agent** ট্যাবটি।
+3. ক্লিক করুন **PersonalCareerCopilot** (অথবা আপনার এজেন্টের নাম).
+4. এতে **Hosted agent playground** খুলবে **Details** ট্যাবে। দেখুন **Deployment Details** → **Status**:
 
-![Foundry sidebar showing Hosted Agents expanded with agent version and status](../../../../../translated_images/bn/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+![Details ট্যাব খোলা অবস্থায় Hosted agent playground; Deployment Details-এ এজেন্টের অবস্থা Running দেখানো হচ্ছে](../../../../../translated_images/bn/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
 
-| স্ট্যাটাস | অর্থ |
+| অবস্থা | অর্থ |
 |--------|---------|
-| **active** | এজেন্ট চলছে এবং অনুরোধ গ্রহণে প্রস্তুত |
-| **creating** | কন্টেইনার শুরু হচ্ছে (৩০–৬০ সেকেন্ড অপেক্ষা করুন) |
-| **failed** | কন্টেইনার শুরু করতে ব্যর্থ (লগ চেক করুন - নিচে দেখুন) |
+| **সক্রিয়** | এজেন্ট চলছে এবং অনুরোধ গ্রহণে প্রস্তুত |
+| **তৈরি হচ্ছে** | কনটেইনার চালু হচ্ছে (৩০–৬০ সেকেন্ড অপেক্ষা করুন) |
+| **ব্যর্থ** | কনটেইনার চালু হতে ব্যর্থ হয়েছে (লগ দেখুন—নিচে দেখুন) |
 
-> **নোট:** VS Code সাইডবারে "Running" বা "Started" লেবেল দেখা যেতে পারে যদিও আন্ডারলাইন API স্ট্যাটাস `active`/`creating` হয়। উভয়ই একই অবস্থা নির্দেশ করে।
+> **দ্রষ্টব্য:** এর **Details** ট্যাবে "Running" বা "Started"-এর মতো লেবেল দেখাতে পারে, যদিও অন্তর্নিহিত API-এর অবস্থা হলো `active`/`creating`। উভয় প্রদর্শনই একই অবস্থা নির্দেশ করে।
 
-> **মাল্টি-এজেন্ট স্টার্টআপ বেশিক্ষণ সময় নেয়** কারণ কন্টেইনার শুরুতে ৪টি এজেন্ট ইনস্ট্যান্স তৈরি করে। `creating` ২ মিনিট পর্যন্ত স্বাভাবিক।
+> **মাল্টি-এজেন্ট চালু হতে বেশি সময় লাগে** একক-এজেন্টের তুলনায়, কারণ কনটেইনারটি চালুর সময় ৪টি এজেন্ট ইনস্ট্যান্স তৈরি করে। `creating` সর্বোচ্চ ২ মিনিট পর্যন্ত স্বাভাবিক।
 
 ---
 
-## সাধারণ ডিপ্লয়মেন্ট ত্রুটি এবং সমাধান
+## সাধারণ ডিপ্লয়মেন্ট ত্রুটি ও সমাধান
 
-### ভুল ১: অনুমতি নিষিদ্ধ - `agents/write`
+### ত্রুটি ১: অনুমতি প্রত্যাখ্যাত - `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**সমাধান:** **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** রোল (পূর্বে **Azure AI User**) **প্রোজেক্ট** স্তরে নিয়োগ করুন। ধাপে ধাপে নির্দেশনার জন্য [মডিউল ৮ - Troubleshooting](08-troubleshooting.md) দেখুন।
+**সমাধান:** বরাদ্দ করুন **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** ভূমিকা (আগে ছিল **Azure AI User**) এ **প্রজেক্ট** স্তরে। দেখুন [মডিউল ৮ - সমস্যা সমাধান](08-troubleshooting.md) ধাপে ধাপে নির্দেশনার জন্য।
 
-### ভুল ২: Docker চলছে না
+### ত্রুটি ২: Docker চালু নেই
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
 **সমাধান:**
-১. Docker Desktop চালু করুন।
-২. "Docker Desktop is running" পর্যন্ত অপেক্ষা করুন।
-৩. যাচাই করুন: `docker info`
-৪. **Windows:** Docker Desktop সেটিংসে WSL 2 ব্যাকএন্ড সক্রিয় আছে কিনা নিশ্চিত করুন।
-৫. পুনরায় চেষ্টা করুন।
+1. Docker Desktop চালু করুন।
+2. "Docker Desktop is running" বার্তাটি আসা পর্যন্ত অপেক্ষা করুন।
+3. যাচাই করুন: `docker info`
+4. **Windows:** নিশ্চিত করুন Docker Desktop-এর সেটিংসে WSL 2 ব্যাকএন্ড সক্রিয় আছে।
+5. আবার চেষ্টা করুন।
 
-### ভুল ৩: Docker build চলাকালীন pip install ব্যর্থ
+### ত্রুটি ৩: Docker বিল্ডের সময় pip install ব্যর্থ হয়
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**সমাধান:** যাচাই করুন `requirements.txt` মিলছে:
+**সমাধান:** যাচাই করুন যে `requirements.txt` মিলে যায়:
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-যদি বিল্ড এখনও ব্যর্থ হয়, আপনার Docker নেটওয়ার্ক PyPI ব্লক করতে পারে। `docker info`-তে প্রক্সি সেটিংস চেক করুন।
+বিল্ড তবুও ব্যর্থ হলে, আপনার Docker নেটওয়ার্ক PyPI-তে সংযোগ আটকে দিতে পারে। দেখুন `docker info` প্রক্সি সেটিংসের জন্য।
 
-### ভুল ৪: MCP টুল হোস্টেড এজেন্টে ব্যর্থ
+### ত্রুটি ৪: হোস্টেড এজেন্টে MCP টুল ব্যর্থ হয়
 
-ডিপ্লয়মেন্টের পরে যদি Gap Analyzer Microsoft Learn URL তৈরি করা বন্ধ করে:
+ডিপ্লয়মেন্টের পরে Gap Analyzer যদি Microsoft Learn URL তৈরি করা বন্ধ করে দেয়:
 
-**মূল কারণ:** নেটওয়ার্ক নীতিমালা কন্টেইনার থেকে আউটবাউন্ড HTTPS ব্লক করছে।
+**মূল কারণ:** নেটওয়ার্ক নীতি কনটেইনার থেকে আউটবাউন্ড HTTPS ব্লক করতে পারে।
 
 **সমাধান:**
-১. এটি সাধারণত Foundry-এর ডিফল্ট কনফিগারেশনে সমস্যা হয় না।
-২. যদি হয়, Foundry প্রোজেক্টের ভার্চুয়াল নেটওয়ার্কে NSG আউটবাউন্ড HTTPS ব্লক করছে কিনা পরীক্ষা করুন।
-৩. MCP টুলে বিল্ট-ইন ব্যাকআপ URL আছে, তাই এজেন্ট আউটপুট তৈরি করবে (লাইভ URL ছাড়া)।
+1. সাধারণত Foundry-এর ডিফল্ট কনফিগারেশনে এটি কোনো সমস্যা নয়।
+2. এটি ঘটলে, Foundry প্রজেক্টের ভার্চুয়াল নেটওয়ার্কে আউটবাউন্ড HTTPS ব্লক করে এমন NSG আছে কি না দেখুন।
+3. MCP টুলে বিল্ট-ইন বিকল্প URL রয়েছে, তাই এজেন্ট তবুও আউটপুট তৈরি করবে (লাইভ URL ছাড়াই).
 
 ---
 
-### চেকপয়েন্ট
+### যাচাই তালিকা
 
-- [ ] VS Code-এ ডিপ্লয়মেন্ট কমান্ড ত্রুটি ছাড়া সম্পন্ন হয়েছে
-- [ ] Foundry সাইডবারে **Hosted Agents (Preview)** এর অধীনে এজেন্টটি দেখা যাচ্ছে
-- [ ] এজেন্টের নাম `resume-job-fit-evaluator` (অথবা আপনার নির্বাচিত নাম)
-- [ ] কন্টেইনার স্ট্যাটাস **Started** বা **Running** প্রদর্শন করছে
-- [ ] (যদি ত্রুটি থাকে) আপনি ত্রুটিটি সনাক্ত করেছেন, সমাধান প্রয়োগ করেছেন, এবং সফলভাবে পুনরায় ডিপ্লয় করেছেন
+- [ ] VS Code-এ ডিপ্লয়মেন্ট কমান্ড কোনো ত্রুটি ছাড়াই সম্পন্ন হয়েছে
+- [ ] এজেন্টটি দেখা যাচ্ছে **Hosted Agent** ক্লিক করলে ট্যাবে **Agents** Foundry Toolkit সাইডবারে আপনার প্রজেক্টের অধীনে
+- [ ] এজেন্টের নাম `PersonalCareerCopilot` (অথবা আপনার বেছে নেওয়া নাম)
+- [ ] কনটেইনারের অবস্থা দেখায় **Started** অথবা **Running**
+- [ ] (ত্রুটি থাকলে) আপনি ত্রুটিটি শনাক্ত করেছেন, সমাধান প্রয়োগ করেছেন এবং সফলভাবে আবার ডিপ্লয় করেছেন
 
 ---
 
-**পূর্ববর্তী:** [০৫ - লোকালি টেস্ট করুন](05-test-locally.md) · **পরবর্তী:** [০৭ - প্লেগ্রাউন্ডে যাচাই →](07-verify-in-playground.md)
+**পূর্ববর্তী:** [০৫ - স্থানীয়ভাবে পরীক্ষা করুন](05-test-locally.md) · **পরবর্তী:** [০৭ - Playground-এ যাচাই করুন →](07-verify-in-playground.md)
 
 ---
 

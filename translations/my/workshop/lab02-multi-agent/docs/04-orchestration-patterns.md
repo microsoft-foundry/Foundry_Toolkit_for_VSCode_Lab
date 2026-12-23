@@ -1,39 +1,39 @@
-# မော်ဂျူး ၄ - စုပေါင်း pattern များ
+# အခန်း ၄ - Orchestration ပုံစံများ
 
 ⏱️ ~၁၀ မိနစ်
 
-ဒီမော်ဂျူးမှာတော့ Resume Job Fit Evaluator မှ အသုံးပြုထားတဲ့ စုပေါင်း pattern များကို ရှာဖွေကြည့်ရှုလေ့လာပြီး workflow graph ကို ဘယ်လိုဖတ်ရမယ်၊ ပြင်ဆင်ရမယ်၊ နှင့် တိုးချဲ့ရမယ် ဆိုတာကို သင်ယူပါမယ်။ ဒီ pattern များကိုနားလည်ခြင်းသည် ဒေတာလည်ပတ်မှု ပြဿနာများကို ရှာဖွေရှင်းလင်းရာတွင်နားလည်မှုကောင်းစေရန်၊ သင့်ရဲ့ကိုယ်ပိုင် [multi-agent workflows](https://learn.microsoft.com/agent-framework/workflows/) များကို ဖန်တီးရာတွင် အဓိကဖြစ်ပါသည်။
+ဤအခန်းတွင် Resume Job Fit Evaluator တွင် အသုံးပြုထားသော orchestration ပုံစံများကို လေ့လာပြီး workflow graph ကို ဖတ်ရှုခြင်း၊ ပြင်ဆင်ခြင်းနှင့် ကိုယ်တိုင် [အေးဂျင့်များစွာပါဝင်သည့် workflow များကို တည်ဆောက်ခြင်း](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
-## Pattern ၁: အဆင့်လိုက် ဆက်စပ်မှု(Sequential chain)
+## ပုံစံ ၁: အစဉ်လိုက်ချိတ်ဆက်မှု
 
-workflow မှာ အခြေခံ pattern ကတော့ **အဆင့်လိုက် ဆက်စပ်မှု** ဖြစ်ပြီး၊ agent တစ်ခုရဲ့ output သည် နောက်တစ်ခုကို တိုက်ရိုက် ထည့်သွင်းပေးသည်။
+workflow တွင် အခြေခံအကျဆုံးပုံစံမှာ **အစဉ်လိုက်ချိတ်ဆက်မှု** ဖြစ်ပြီး agent တစ်ခုစီ၏ output ကို နောက် agent ထံ တိုက်ရိုက်ပေးပို့သည်။
 
 ```mermaid
 flowchart LR
-    RP[ရုပ်သံမှတ်စုခွဲစိတ်ကိရိယာ] --> JD[အလုပ်တာဝန်အေဂျင့်]
-    JD --> MA[ကိုက်ညီမှုအေဂျင့်]
-    MA --> GA[ဝက်ဝံခွင်လေ့လာသူ]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-ကုဒ်အရ `add_edge()` နေရာတိုင်းက ဒီ ဆက်စပ်မှုလမ်းကြောင်းတစ်ခုကို ဖန်တီးပေးနေပါတယ်။
+code တွင်၊ `add_edge()` ခေါ်ဆိုမှုတစ်ခုစီသည် ချိတ်ဆက်မှု၏ အဆင့်တစ်ဆင့်ကို ဖန်တီးသည်။
 
 ```python
-.add_edge(resume_executor, jd_executor)       # ResumeParser ရလဒ် → JD Agent
-.add_edge(jd_executor, matching_executor)     # JD Agent ရလဒ် → MatchingAgent
-.add_edge(matching_executor, gap_executor)    # MatchingAgent ရလဒ် → GapAnalyzer
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **ဘာကြောင့်အဆင့်လိုက်ဆိုပြီး fan-out/fan-in မဟုတ်တာလဲ?** `WorkflowBuilder` သည် စတင်လေ့လာသည့်ခြယ်လှယ်မှုအတွက် **OR-semantics** ကို သုံးပါတယ်။ downstream executor သည် မည်သည့် သဘောတူသူတစ်ယောက်ပြီးဆုံးသွားတာမှ စတင်လုပ်ဆောင်ပါသည်။ `matching_executor` ဟာ `resume_executor` နဲ့ `jd_executor` ကနေ ၂ ခု အဝင်ရောက်နေခဲ့ရင်၊ ResumeParser နောက် JD Agent ပြီးဆုံးတယ်ဆိုပြီး နှစ်ကြိမ် တက်ကြွမှာဖြစ်ပါတယ်။ ဒီလိုရင် GapAnalyzer နှစ်ကြိမ်တက်ပြီး output နှစ်ကြိမ် ရွေ့တွေ့မယ်။ အဆင့်လိုက် pipe line က ဒီပြဿနာတွေကို ရှောင်ရှားပေးပါတယ်။
+> **fan-out မဟုတ်ဘဲ sequential ကို ဘာကြောင့်ရွေးပြီး/fan-in ကို ဘာကြောင့်မရွေးသလဲ။?** `WorkflowBuilder` သည် **OR-semantics** ကို အသုံးပြုသောကြောင့် အဝင် edge များအတွက် downstream executor သည် **တစ်ခုခုသော** အရင် agent က ပြီးဆုံးသည်နှင့် ချက်ချင်း အလုပ်လုပ်သည်။ အကယ်၍ `matching_executor` တွင် အဝင် edge နှစ်ခုရှိပြီး (နှစ်ခုလုံးမှ `resume_executor` နှင့် `jd_executor`)ထံသို့ ချိတ်ဆက်ထားပါက ResumeParser ပြီးဆုံးသည့်အခါတစ်ကြိမ်၊ JD Agent ပြီးဆုံးသည့်အခါတစ်ကြိမ် စုစုပေါင်း နှစ်ကြိမ် အလုပ်လုပ်မည်ဖြစ်သည်။ ထို့ကြောင့် GapAnalyzer လည်း နှစ်ကြိမ်အလုပ်လုပ်ပြီး output ကိုလည်း နှစ်ကြိမ်ဖော်ပြမည်။ အစဉ်လိုက် pipeline က ဤပြဿနာကို လုံးဝရှောင်ရှားပေးသည်။
 
-## Pattern ၂: အကြောင်းအရာ လက်ခံပို့ဆောင်မှု(Content Relay)
+## ပုံစံ ၂: အကြောင်းအရာ လွှဲပြောင်းခြင်း
 
-`context_mode="last_agent"` ဆိုတာက executor တစ်နေ့ချင်းသာ သူ့နောက်မှသာမန် အစီအစဉ်ရဲ့ output ကို ထည့်သွင်းကြည့်ရှုနိုင်တယ်နဲ့ဆိုလိုတာဖြစ်တဲ့အတွက်၊ အဆင့်လိုက် လမ်းကြောင်းထဲက agent တွေဟာ downstream agent တွေလိုချင်တဲ့ data ကို စဉ်ဆက်မှာ သေချာ လှမ်းထုတ်ပေးရပါမယ်။
+အကြောင်းမှာ `context_mode="last_agent"` ဆိုသည်မှာ executor တစ်ခုစီသည် ၎င်း၏ **တိုက်ရိုက်ရှေ့က agent ၏ output ကိုသာ မြင်ရသည်**, ဖြစ်သောကြောင့် sequential chain ထဲရှိ agent များသည် နောက်ပိုင်း agent များလိုအပ်သည့် data များကို ရှေ့သို့ တိတိကျကျ ပေးပို့ရမည်။
 
-ဒီ workflow မှာ:
-- **ResumeParser** က JD ကို တစ်ခြားမပြောဘဲ `[JOB DESCRIPTION PASS-THROUGH]` မှာ ထည့်သွင်းပါတယ် (ဒါနဲ့ JD Agent က ရှာနိုင်ပါတယ်)။
-- **JD Agent** က `[PARSED RESUME]` ကို တစ်ခြားမပြောဘဲ `[PARSED RESUME PASS-THROUGH]` မှာ ထည့်သွင်းပါတယ် (ဒါနဲ့ MatchingAgent က နှိုင်းယှဉ်နိုင်ပါတယ်)။
+ဤ workflow တွင်-
+- **ResumeParser** သည် JD ကို မူရင်းအတိုင်း ကူးယူထည့်သွင်းသည် `[JOB DESCRIPTION PASS-THROUGH]` (သို့မှသာ JD Agent က ၎င်းကို ရှာတွေ့နိုင်သည်).
+- **JD Agent** သည် `[PARSED RESUME]` ကို မူရင်းအတိုင်း ကူးယူထည့်သွင်းသည် `[PARSED RESUME PASS-THROUGH]` (သို့မှသာ MatchingAgent က profile နှစ်ခုလုံးကို နှိုင်းယှဉ်နိုင်သည်).
 
 ```
 ResumeParser output
@@ -45,89 +45,89 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-relay အပိုင်းတိုင်းကို **တိတိကျကျ** မိမိတွင် ထပ်မံတင်ပေးရမည်၊ ဇယားအဓိပ္ပါယ်သုံးသပ်သော်လည်း downstream agent အတွက် မလုပ်နိုင်ပါ။
+Relay အပိုင်းတစ်ခုစီကို ကူးယူထည့်သွင်းရာတွင် **မူရင်းအတိုင်း** ထားရမည်။ အကျဉ်းချုပ်ခြင်း သို့မဟုတ် စကားပြန်ရေးခြင်းသည် ၎င်းအပေါ် မူတည်နေသည့် downstream agent ကို အလုပ်မလုပ်နိုင်အောင် ဖြစ်စေသည်။
 
 ---
 
-## စုစုံ workflow graph
+## Graph အပြည့်အစုံ
 
-အဆင့်လိုက် ဆက်စပ်မှုနဲ့ အကြောင်းအရာ relay pattern တို့ကို ပေါင်းစပ်သုံးစွဲတာဖြစ်ပါတယ်။
+အစဉ်လိုက်ချိတ်ဆက်မှုနှင့် အကြောင်းအရာလွှဲပြောင်းမှု ပုံစံများကို ပေါင်းစပ်လိုက်လျှင် workflow အပြည့်အစုံကို ရရှိသည်။
 
 ```mermaid
 flowchart LR
-    U[အသုံးပြုသူထည့်သွင်းချက်] --> RP[ရှာဖွေသူ အင်ဂျင်]
-    RP --> JD[အလုပ်အကိုင် ကိုယ်စားလှယ်]
-    JD --> MA[ကိုက်ညီမှု ကိုယ်စားလှယ်]
-    MA --> GA[အကွာအဝေးခွဲခြမ်းစိတ်ဖြာခြင်း + MCP]
-    GA --> O[နောက်ဆုံးထွက်ရှိသည်]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Agent Inspector က agent ကို လိုကယ် ဆော့သောအချိန်မှာ ဒီလို အစီအစဉ် အစွမ်းထက် graph ပုံစံကို ပြသပေးပါသည်။ [Module 5 - Test Locally](05-test-locally.md) မှား screenshot တွေအတွက် ရည်ညွှန်းပါ။
+agent ကို စက်တွင်းတွင် လုပ်ဆောင်နေချိန် Agent Inspector တွင်လည်း ဤ graph ဖွဲ့စည်းပုံကို တွေ့ရမည်။ ကြည့်ရှုရန် [အခန်း ၅ - စက်တွင်းတွင် စမ်းသပ်ခြင်း](05-test-locally.md) ဖန်သားပြင်ပုံများကို ကြည့်ပါ။
 
 ---
 
-## WorkflowBuilder ကုဒ် ဖတ်ခြင်း
+## WorkflowBuilder code ကို ဖတ်ရှုခြင်း
 
-အပြည့်အစုံ `create_workflow()` function က [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) မှာ ရှိပြီး `add_edge()` နောက်ဆုံးသုံးချက်နဲ့ အဆင့်လိုက် pipeline တည်ဆောက်ထားသည်။
+workflow graph ကို `main()` function တွင် [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)တည်ဆောက်ထားသည်။ `add_edge()` ခေါ်ဆိုမှုသုံးခုက အစဉ်လိုက် pipeline ကို တည်ဆောက်သည်။
 
-| # | Edge | အသက်ဝင်မှု |
+| # | Edge | အကျိုးသက်ရောက်မှု |
 |---|------|--------|
-| 1 | `resume_executor → jd_executor` | JD Agent အနေနဲ့ `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` ကို လက်ခံသည် |
-| 2 | `jd_executor → matching_executor` | MatchingAgent အနေနဲ့ `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` ကို လက်ခံသည် |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer အနေနဲ့ fit report + gap list ကို လက်ခံသည် |
+| 1 | `resume_executor → jd_executor` | JD Agent က လက်ခံရရှိသည် `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgent က လက်ခံရရှိသည် `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer က fit report နှင့် gap list ကို လက်ခံရရှိသည် |
 
 ---
 
-## graph ကို ပြင်ဆင်ခြင်း
+## Graph ကို ပြင်ဆင်ခြင်း
 
-### Agent အသစ် ထည့်သွင်းခြင်း
+### Agent အသစ်တစ်ခု ထည့်ခြင်း
 
-GapAnalyzer ပြီးရင် ဥပမာ၊ **InterviewPrepAgent** တစ်ခု ထည့်မယ့်အခါမှာ:
+ပဉ္စမမြောက် agent တစ်ခု ထည့်ရန် (ဥပမာ၊ **InterviewPrepAgent** ကို GapAnalyzer ၏ နောက်တွင် ထည့်ခြင်း):
 
-၁။ `INTERVIEW_PREP_INSTRUCTIONS` အတည်ပြုချက်ကို ရေးဆွဲပါ။
-၂။ `Agent` + `AgentExecutor` object တွေ ဖန်တီးပါ (လက်ရှိ ၄ ခုနဲ့ တူညီတဲ့ pattern)။
-၃။ `WorkflowBuilder` ထဲမှာ `.add_edge(gap_executor, interview_exec)` ထည့်ပါ။
-၄။ `output_executors=[interview_exec]` ကို အပ်ဒိတ်လုပ်ပါ။
+1. သတ်မှတ်ပါ `INTERVIEW_PREP_INSTRUCTIONS` constant တစ်ခုကို။
+2. ဖန်တီးပါ `Agent` + `AgentExecutor` object များကို (ရှိပြီးသား agent လေးခုနှင့် ပုံစံတူ).
+3. ထည့်ပါ `.add_edge(gap_executor, interview_exec)` အတွင်းသို့ `WorkflowBuilder`.
+4. ပြင်ဆင်ပါ `output_executors=[interview_exec]`.
 
-> **အရေးကြီးချက်:** `start_executor` သာ အသုံးပြုသူရဲ့ ပထမဦးဆုံး input ကို လက်ခံတဲ့ agent ဖြစ်တဲ့အတွက်၊ အခြား agent အားလုံးက upstream edge ကနေ output ကိုလက်ခံပါတယ်။
+> **အရေးကြီးသည်:** `start_executor` သည် raw user input ကို လက်ခံရရှိသော တစ်ခုတည်းသော agent ဖြစ်သည်။ ကျန် agent အားလုံးသည် ၎င်းတို့၏ အထက်ဘက် edge မှ output ကို လက်ခံရရှိသည်။
 
 ---
 
-## စုပေါင်း graph မှားယွင်းချက်များ
+## Graph တွင် မကြာခဏတွေ့ရသော အမှားများ
 
-| မှားယွင်းချက် | လက္ခဏာ | ဖြေရှင်းနည်း |
+| အမှား | လက္ခဏာ | ဖြေရှင်းနည်း |
 |---------|---------|-----|
-| `output_executors` ထံသို့ edge ပျောက် | Agent လုပ်ဆောင်မှုရှိသော် output ဗလာ | `start_executor` ကနေ `output_executors` ရဲ့ agent တစ်ခုချင်းစီထိ လမ်းကြောင်း ရှိစေရန် စစ်ဆေးပါ |
-| ဆက်စပ်မှု လမ်းကြောင်း စက်ဝိုင်း | အကန့်အသတ် ကွင်းကျော် မည်သို့မဟုတ် အချိန်ကုန် | agent တစ်ခုက upstream agent ကို နောက်ပြန် မဝင်ရောက်အောင် စစ်ဆေးပါ |
-| `output_executors` မှာ agent တစ်ခုရှိသော် နောက်ထပ် edge မရှိ | output ဗလာ | အနည်းဆုံး `add_edge(source, that_agent)` တစ်ခု ထည့်ပါ |
-| fan-in မထောက်ပံ့တဲ့ အမျိုးမျိုး output_executors များ | output မှာ agent တစ်ခုရဲ့ လှုပ်ရှားမှုတစ်ခုသာ ပါရှိ | aggregation လုပ်တဲ့ output agent တစ်ခု သုံးပါ၊ ဒါမှမဟုတ် output များအတော်များများ လက်ခံပါ |
-| `start_executor` မထည့်ထားခြင်း | build အချိန်မှာ `ValueError` ဖြစ် | `WorkflowBuilder()` ထဲမှာ `start_executor` ကို အမြဲပြောပါ |
+| သို့ edge မရှိခြင်း `output_executors` | Agent အလုပ်လုပ်သော်လည်း output ဗလာဖြစ်နေသည် | ထံမှ `start_executor` အထိ agent တစ်ခုစီသို့ လမ်းကြောင်းရှိကြောင်း သေချာပါစေ `output_executors` |
+| အဝိုင်းပတ် မှီခိုမှု | အဆုံးမရှိ loop ဖြစ်ခြင်း သို့မဟုတ် အချိန်ကုန်ဆုံးခြင်း | မည်သည့် agent ကမျှ အထက်ဘက် agent ထံ ပြန်လည်ပေးပို့နေခြင်းမရှိကြောင်း စစ်ဆေးပါ |
+| အတွင်းရှိ Agent `output_executors` တွင် အဝင် edge မရှိခြင်း | Output ဗလာဖြစ်ခြင်း | အနည်းဆုံး တစ်ခု ထည့်ပါ `add_edge(source, that_agent)` |
+| Output agent အများအပြား `output_executors` fan-in မရှိဘဲ | Agent တစ်ခုတည်း၏ တုံ့ပြန်ချက်သာ output တွင် ပါဝင်သည် | Output များကို စုစည်းပေးမည့် output agent တစ်ခုတည်းကို သုံးပါ၊ သို့မဟုတ် output အများအပြားကို လက်ခံပါ |
+| မရှိခြင်း `start_executor` | `ValueError` တည်ဆောက်ချိန်တွင် | အမြဲတမ်း သတ်မှတ်ပါ `start_executor` အတွင်းတွင် `WorkflowBuilder()` |
 
 ---
 
-## graph ကို debugging လုပ်ခြင်း
+## Graph ကို အမှားရှာဖွေခြင်း
 
-### Agent Inspector ကိုအသုံးပြုခြင်း
+### Agent Inspector ကို အသုံးပြုခြင်း
 
-၁။ Agent ကို ကိုယ်ပိုင်စက်မှာ F5 နှိပ်ပြီး စတင်ပါ။
-၂။ Agent Inspector ကိုဖွင့်ပါ (`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**)။
-၃။ စစ်ဆေးမှု message တစ်ခု ပို့ပါ။
-၄။ Inspector ရဲ့ response panel မှာ **streaming output** ကို ကြည့်ရှုပါ - agent တစ်ခုချင်းဆီရဲ့ အထောက်အကူဖြစ်မှုကို အဆင့်လိုက် ပြသပါသည်။
+1. F5 နှိပ်၍ agent ကို စက်တွင်းတွင် စတင်ပါ။
+2. Agent Inspector ကို ဖွင့်ပါ (`Ctrl+Shift+P` → **Foundry Toolkit: Agent Inspector ကို ဖွင့်ပါ**).
+3. စမ်းသပ်ရန် မက်ဆေ့ချ်တစ်ခု ပို့ပါ။
+4. Inspector ၏ တုံ့ပြန်ချက် panel တွင် **streaming output ကို** ရှာကြည့်ပါ။ ၎င်းတွင် agent တစ်ခုစီ၏ ပါဝင်ပံ့ပိုးမှုကို အစဉ်လိုက် ဖော်ပြသည်။
 
 
-### logging ကို အသုံးပြုခြင်း
+### Logging ကို အသုံးပြုခြင်း
 
-data flow ကို ခြေရာခံဖို့ `main.py` မှာ logging ထည့်ပါ။
+ဒေတာစီးဆင်းမှုကို ခြေရာခံရန် `main.py` သို့ logging ထည့်ပါ။
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# main() တွင်၊ workflow ကို တည်ဆောက်ပြီးနောက်။
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-server logs တွေက agent ပြုလုပ်အဆင့်နဲ့ MCP tool call တွေကို ပြသပေးပါတယ်။
+Server log များတွင် agent များ လုပ်ဆောင်သည့် အစဉ်နှင့် MCP tool ခေါ်ဆိုမှုများကို ပြသသည်။
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -142,17 +142,17 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ---
 
-### checkpoint
+### စစ်ဆေးရန်စာရင်း
 
-- [ ] workflow ထဲရှိ orchestration pattern ၂ မျိုး (အဆင့်လိုက် ဆက်စပ်မှုနဲ့ အကြောင်းအရာ relay) ကို သဘောပေါက်နိုင်သည်။
-- [ ] `context_mode="last_agent"` သည် agent တွေကြား data relay ကို သေချာချင်တာကို နားလည်နိုင်သည်။
-- [ ] `WorkflowBuilder` ကုဒ်ကို ဖတ်ပြီး `add_edge()` တစ်ချက်ချင်းစီကို graph ပုံစံတွေနဲ့ချိတ်ဆက်ဖတ်နိုင်သည်။
-- [ ] pipeline အဆုံးမှာ agent အသစ် ထည့်နည်းကို အသိအမြင် ရှိသည်။
-- [ ] graph မှားယွင်းချက်တွေနဲ့ လက္ခဏာတွေကို ဖော်ထုတ်နိုင်သည်။
+- [ ] workflow ထဲရှိ orchestration ပုံစံနှစ်မျိုးဖြစ်သော အစဉ်လိုက်ချိတ်ဆက်မှုနှင့် အကြောင်းအရာလွှဲပြောင်းမှုကို သင်ခွဲခြားသိရှိနိုင်သည်
+- [ ] ဘာကြောင့် `context_mode="last_agent"` agent များအကြား data ကို တိတိကျကျ လွှဲပေးရန် လိုအပ်သည်ကို နားလည်သည်
+- [ ] code ကို ဖတ်ရှုနိုင်ပြီး `WorkflowBuilder` တစ်ခုစီကို `add_edge()` ခေါ်ဆိုမှုတစ်ခုစီနှင့် visual graph ပေါ်ရှိ နေရာကို ဆက်စပ်ဖော်ထုတ်နိုင်သည်
+- [ ] pipeline ၏ အဆုံးတွင် agent အသစ်တစ်ခု ထည့်နည်းကို သိရှိသည်
+- [ ] Graph တွင် ဖြစ်တတ်သော အမှားများနှင့် ၎င်းတို့၏ လက္ခဏာများကို ခွဲခြားသိရှိနိုင်သည်
 
 ---
 
-**အရင်:** [03 - Configure Agents & Environment](03-configure-agents.md) · **နောက်တစ်ခု:** [05 - Test Locally →](05-test-locally.md)
+**ယခင်:** [၀၃ - Agent များနှင့် ပတ်ဝန်းကျင်ကို ပြင်ဆင်သတ်မှတ်ခြင်း](03-configure-agents.md) · **နောက်တစ်ခု:** [၀၅ - စက်တွင်းတွင် စမ်းသပ်ခြင်း →](05-test-locally.md)
 
 ---
 

@@ -1,50 +1,50 @@
-# Modul 6 - Implementacija u Foundry Agent Service
+# Modul 6 – Implementacija u Foundry Agent Service
 
 ⏱️ ~10 min
 
-U ovom modulu implementirate svoj lokalno testirani višelagentski tijek rada na [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kao **Hosted Agent**. Proces implementacije gradi Docker container image, šalje ga u [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro) i stvara verziju hostanog agenta u [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
+U ovom modulu implementirate lokalno testirani tijek rada s više agenata u [Microsoft Foundry](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents) kao **Hosted Agent**. Postupak implementacije izrađuje Dockerovu sliku spremnika, šalje je u [Azure Container Registry (ACR)](https://learn.microsoft.com/azure/container-registry/container-registry-intro)i stvara verziju hostiranog agenta u [Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/how-to/publish-agent).
 
-> **Ključna razlika od Laboratorija 01:** Proces implementacije je identičan. Foundry tretira vaš višelagentski tijek rada kao jednog hostanog agenta - složenost je unutar containera, ali površina implementacije je ista `/responses` endpoint.
+> **Ključna razlika u odnosu na laboratorij 01:** Postupak implementacije je isti. Foundry tretira vaš tijek rada s više agenata kao jedan hostirani agent – složenost je unutar spremnika, ali postupak implementacije je isti `/responses` krajnja točka.
 
-### Cjevovod implementacije
+### Tijek implementacije
 
 ```mermaid
 flowchart LR
     A[VS Code: Deploy Hosted Agent] --> B[Docker build & push to ACR]
-    B --> C[Foundry Agent Service: Stvori verziju hostanog agenta]
-    C --> D[Kontejner hostanog agenta pokreće se u Foundryju]
-    D --> E[WorkflowBuilder pokreće 4 agenta sekvencijalno unutar kontejnera]
-    E --> F[Agent odgovara na /responses zahtjeve]
+    B --> C[Foundry Agent Service: Create hosted agent version]
+    C --> D[Hosted agent container starts in Foundry]
+    D --> E[WorkflowBuilder runs 4 agents sequentially inside container]
+    E --> F[Agent responds to /responses requests]
 ```
 
 ---
 
 ## Provjera preduvjeta
 
-Prije implementacije provjerite svaki od sljedećih stavki:
+Prije implementacije provjerite svaku od sljedećih stavki:
 
-1. **Agent prolazi lokalne osnovne testove:**
-   - Završili ste sva 3 testa u [Modulu 5](05-test-locally.md) i tijek rada je proizveo kompletne rezultate s karticama nedostataka i Microsoft Learn URL-ovima.
+1. **Agent prolazi lokalne testove osnovne funkcionalnosti:**
+   - Dovršili ste oba testa osnovne funkcionalnosti u [Modulu 5](05-test-locally.md) i tijek rada proizveo je cjelovit izlaz s karticama nedostataka i URL-ovima za Microsoft Learn.
 
-2. **Imate ulogu [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (za implementaciju vam je minimalno potrebna uloga **Foundry Project Manager** na razini projekta):
+2. **Imate ulogu [Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry) za implementaciju vam je potrebna barem uloga** (Foundry Project Manager **u opsegu projekta** Napomena):
 
-   > **Napomena:** Foundry RBAC uloge su nedavno preimenovane - **Foundry User**, **Foundry Owner** i **Foundry Project Manager** ranije su bile poznate kao Azure AI User, Azure AI Owner i Azure AI Project Manager. ID i dozvole uloga ostaju nepromijenjeni.
+   > **Uloge RBAC-a u Foundryju nedavno su preimenovane –:** Foundry User **Foundry Owner**, **i**, Foundry Project Manager **prethodno su se zvale Azure AI User, Azure AI Owner i Azure AI Project Manager. ID-jevi uloga i dozvole ostali su nepromijenjeni.** Provjerite na portalu
 
-   - Provjerite u [Azure Portalu](https://portal.azure.com) → svoj Foundry **project** resurs → **Access control (IAM)** → **Role assignments** → potvrdite da je **Foundry User** (ili viša) navedena za vaš račun.
+   - Azure Portal [→ svoj Foundry](https://portal.azure.com) projekt **resurs →** Kontrola pristupa **IAM (Dodjele uloga)** → **→ potvrdite da je** Foundry User **ili viša uloga** (navedena za vaš račun.) Prijavljeni ste u Azure u VS Codeu
 
-3. **Prijavljeni ste u Azure u VS Code-u:**
-   - Pogledajte ikonu računa u donjem lijevom kutu VS Code-a. Trebalo bi se vidjeti vaše korisničko ime.
+3. **Provjerite ikonu Računi u donjem lijevom kutu VS Codea. Trebalo bi biti vidljivo ime vašeg računa.:**
+   - ima ispravne vrijednosti
 
-4. **`agent.yaml` ima ispravne vrijednosti:**
-   - Otvorite `PersonalCareerCopilot/agent.yaml` i provjerite:
+4. **`agent.yaml` Otvorite:**
+   - i provjerite: `PersonalCareerCopilot/agent.yaml` je
      ```yaml
      environment_variables:
        - name: AZURE_AI_MODEL_DEPLOYMENT_NAME
          value: ${AZURE_AI_MODEL_DEPLOYMENT_NAME}
      ```
-   - `FOUNDRY_PROJECT_ENDPOINT` nije naveden ovdje - Foundry ga ubrizgava pri izvođenju. Samo `AZURE_AI_MODEL_DEPLOYMENT_NAME` treba biti deklariran.
+   - `FOUNDRY_PROJECT_ENDPOINT` nije **naveden ovdje – Foundry ga dodaje tijekom izvođenja. Treba biti deklariran samo** . `AZURE_AI_MODEL_DEPLOYMENT_NAME` ima ispravne verzije
 
-5. **`requirements.txt` ima ispravne verzije:**
+5. **`requirements.txt` 1. korak: Pokretanje implementacije:**
    ```
    agent-framework-foundry
    agent-framework-foundry-hosting
@@ -54,60 +54,60 @@ Prije implementacije provjerite svaki od sljedećih stavki:
 
 ---
 
-## Korak 1: Pokrenite implementaciju
+## Mogućnost A: Implementacija iz Agent Inspectora
 
-### Opcija A: Implementirajte iz Agent Inspectora (preporučeno)
+### preporučeno (Ako je agent pokrenut pritiskom na F5 i Agent Inspector je otvoren:)
 
-Ako je agent pokrenut putem F5 s otvorenim Agent Inspectorom:
+Pogledajte
 
-1. Pogledajte **gornji desni kut** panela Agent Inspectora.
-2. Kliknite na dugme **Deploy** (ikona oblaka s strelicom prema gore ↑).
-3. Otvara se čarobnjak za implementaciju.
+1. gornji desni kut **ploče Agent Inspector.** Kliknite gumb
+2. Implementiraj **ikona oblaka sa strelicom prema gore ↑** Otvorit će se čarobnjak za implementaciju. (Gornji desni kut Agent Inspectora s gumbom Implementiraj).
+3. ikona oblaka
 
-![Agent Inspector gornji desni kut prikazuje gumb Deploy (ikona oblaka)](../../../../../translated_images/hr/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
+![Mogućnost B: Implementacija iz palete naredbi (Pritisnite)](../../../../../translated_images/hr/06-agent-inspector-deploy-button.cc0ac20f5b1a31b8.webp)
 
-### Opcija B: Implementirajte preko Command Palette
+### da biste otvorili
 
-1. Pritisnite `Ctrl+Shift+P` za otvaranje **Command Palette**.
-2. Upisite: **Foundry Toolkit: Deploy Hosted Agent** i odaberite ga.
-3. Otvara se čarobnjak za implementaciju.
-
----
-
-## Korak 2: Konfigurirajte implementaciju
-
-### 2.1 Odaberite ciljanu projektnu instancu
-
-1. Padajući izbornik prikazuje vaše Foundry projekte.
-2. Odaberite projekt koji ste koristili tijekom radionice (npr., `workshop-agents`).
-
-### 2.2 Odaberite datoteku agenta unutar containera
-
-1. Bit ćete upitani da odaberete ulaznu točku za agenta.
-2. Navigirajte do `workshop/lab02-multi-agent/PersonalCareerCopilot/` i odaberite **`main.py`**.
-
-### 2.3 Konfigurirajte resurse
-
-| Postavka | Preporučena vrijednost | Bilješke |
-|---------|-----------------------|----------|
-| **Deployment Method** | **Container** (preporučeno) ili **Code** | Container gradi Docker image; Code šalje izvorni kod kao ZIP (preview) |
-| **Container Registry** | **Default ACR** | Foundry kreira i upravlja njime za vas |
-| **CPU** | `0.25` | Zadano. Višelagentski tijekovi ne trebaju više CPU jer su pozivi modelu I/O ograničeni |
-| **Memory** | `0.5Gi` | Zadano. Povećajte na `1Gi` ako dodate alate za obradu velikih podataka |
+1. Paletu naredbi `Ctrl+Shift+P` Upišite: **Foundry Toolkit: Deploy Hosted Agent**.
+2. i odaberite ga. **Otvorit će se čarobnjak za implementaciju.** 2. korak: Konfiguriranje implementacije
+3. 2.1 Odabir ciljnog projekta
 
 ---
 
-## Korak 3: Potvrdite i implementirajte
+## Na padajućem popisu prikazuju se vaši projekti u Foundryju.
 
-1. Čarobnjak prikazuje sažetak implementacije.
-2. Pregledajte i kliknite **Confirm and Deploy**.
-3. Pratite napredak u VS Code-u.
+### Odaberite projekt koji ste koristili tijekom cijele radionice
 
-### Što se događa tijekom implementacije
+1. npr.
+2. 2.2 Odabir datoteke agenta spremnika (Zatražit će se da odaberete ulaznu točku agenta. `workshop-agents`).
 
-Pratite VS Code **Output** panel (odaberite padajući izbornik "Microsoft Foundry"):
+### Dođite do
 
-1. **Docker build** - Gradi container iz vašeg `Dockerfile`
+1. i odaberite
+2. 2.3 Konfiguriranje resursa `workshop/lab02-multi-agent/PersonalCareerCopilot/` Postavka **`main.py`**.
+
+### Preporučena vrijednost
+
+| Napomene | Način implementacije | Spremnik |
+|---------|------------------|-------|
+| **preporučeno** | **ili** (Kod) Spremnik izrađuje Dockerovu sliku; Kod prenosi izvorni kod kao ZIP datoteku **pretpregled** | Registar spremnika (Zadani ACR) |
+| **Foundry će ga izraditi i upravljati njime umjesto vas** | **CPU** | Zadana vrijednost. Tijekovima rada s više agenata ne treba više CPU-a jer su pozivi modelu ograničeni I |
+| **O-propusnošću** | `0.5` | Memorija/Zadana vrijednost. Povećajte je ako dodate alate za obradu velikih količina podataka |
+| **3. korak: Potvrda i implementacija** | `1.0Gi` | Čarobnjak prikazuje sažetak implementacije. |
+
+---
+
+## Pregledajte ga i kliknite
+
+1. Potvrdi i implementiraj
+2. Pratite tijek u VS Codeu. **Što se događa tijekom implementacije**.
+3. Pratite ploču
+
+### Izlaz
+
+u VS Codeu **odaberite padajući izbornik „Microsoft Foundry”** Izrada Dockerove slike (– izrađuje spremnik iz vašeg):
+
+1. **Slanje Dockerove slike** – šalje sliku u ACR `Dockerfile`
    ```
    Step 1/6 : FROM python:3.12-slim
    Step 2/6 : WORKDIR /app
@@ -115,75 +115,74 @@ Pratite VS Code **Output** panel (odaberite padajući izbornik "Microsoft Foundr
    Successfully built abc123def456
    ```
 
-2. **Docker push** - Šalje sliku u ACR (1-3 minute kod prve implementacije).
+2. **1–3 minute pri prvoj implementaciji** Registracija agenta (– Foundry stvara hostirani agent koristeći).
 
-3. **Registracija agenta** - Foundry stvara hostanog agenta koristeći metapodatke iz `agent.yaml`. Ime agenta je `resume-job-fit-evaluator`.
+3. **metapodatke. Ime agenta je** Pokretanje spremnika `agent.yaml` – spremnik se pokreće u infrastrukturi kojom upravlja Foundry, uz identitet kojim upravlja sustav. `PersonalCareerCopilot`.
 
-4. **Pokretanje containera** - Container se pokreće u Foundry-jevom upravljanom infrastrukturnom okruženju sa sistemski upravljanim identitetom.
+4. **Prva implementacija traje dulje** Docker šalje sve slojeve
 
-> **Prva implementacija je sporija** (Docker šalje sve slojeve). Naknadne implementacije koriste keširane slojeve i brže su.
+> **. Naknadne implementacije ponovno upotrebljavaju predmemorirane slojeve pa su brže.** (Napomene specifične za agente s više agenata)Sva četiri agenta nalaze se u jednom spremniku
 
-### Napomene specifične za višelagentske sustave
+### Foundry vidi jedan hostirani agent. Graf WorkflowBuildera izvršava se interno.
 
-- **Sva četiri agenta su unutar jednog containera.** Foundry vidi jednog hostanog agenta. WorkflowBuilder graf se izvršava interno.
-- **MCP pozivi izlaze van.** Container treba pristup internetu da bi dohvatili `https://learn.microsoft.com/api/mcp`. Foundryjeva upravljana infrastruktura to osigurava prema zadanim postavkama.
-- **[Upravljani identitet](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** Foundry automatski kreira **poseban Entra identitet po agentu** za svakog hostanog agenta pri implementaciji. U hostiranom okruženju, `DefaultAzureCredential` automatski rješava ovaj identitet agenta - nije potrebna ručna konfiguracija upravljanog identiteta.
-
----
-
-## Korak 4: Provjerite status implementacije
-
-1. Otvorite **Microsoft Foundry** bočnu traku (kliknite na Foundry ikonu u Activity Baru).
-2. Proširite **Hosted Agents (Preview)** unutar svog projekta.
-3. Pronađite **resume-job-fit-evaluator** (ili ime vašeg agenta).
-4. Kliknite na ime agenta → proširite verzije (npr., `v1`).
-5. Kliknite na verziju → provjerite **Container Details** → **Status**:
-
-![Foundry sidebar prikazuje Hosted Agents proširene s verzijom agenta i statusom](../../../../../translated_images/hr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
-
-| Status | Značenje |
-|--------|----------|
-| **active** | Agent radi i spreman je za primanje zahtjeva |
-| **creating** | Container se pokreće (pričekajte 30–60 sekundi) |
-| **failed** | Container nije uspio pokrenuti se (provjerite logove - vidi dolje) |
-
-> **Napomena:** VS Code bočna traka može prikazivati oznake poput "Running" ili "Started" dok API status u pozadini koristi `active`/`creating`. Oba prikaza označavaju isto stanje.
-
-> **Pokretanje više agenata traje dulje** nego kod jednog agenta jer container prilikom pokretanja stvara 4 agent instance. `creating` do 2 minute je normalno.
+- **MCP pozivi idu prema van.** Spremnik mora imati pristup internetu kako bi se povezao s
+- **. Infrastruktura kojom upravlja Foundry to omogućuje prema zadanim postavkama..** Upravljani identitet `https://learn.microsoft.com/api/mcp`Foundry automatski stvara
+- **[namjenski Entra identitet za svakog agenta](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity).** za svaki hostirani agent prilikom implementacije. U hostiranom okruženju **se automatski razrješava u identitet tog agenta – nije potrebno ručno konfigurirati upravljani identitet.** 4. korak: Provjera statusa implementacije `DefaultAzureCredential` Otvorite bočnu traku
 
 ---
 
-## Uobičajene pogreške pri implementaciji i rješenja
+## Foundry Toolkit
 
-### Pogreška 1: Permission denied - `agents/write`
+1. kliknite ikonu Foundry Toolkit na traci aktivnosti **U odjeljku svojeg projekta pod** Moji resursi (kliknite).
+2. Agenti **a zatim odaberite karticu**, Hostirani agent **.**, Kliknite **PersonalCareerCopilot** ili naziv svog agenta
+3. Otvorit će se **okruženje za testiranje hostiranog agenta** (na kartici).
+4. Pojedinosti. Provjerite **Pojedinosti implementacije** Status **Okruženje za testiranje hostiranog agenta otvoreno je na kartici Pojedinosti, a u odjeljku Pojedinosti implementacije status agenta prikazuje se kao Running** Status **Značenje** → **aktivno**:
+
+![Agent je pokrenut i spreman za prihvaćanje zahtjeva](../../../../../translated_images/hr/06-foundry-sidebar-agent-status.a45994bfb5c21284.webp)
+
+| stvaranje | Spremnik se pokreće |
+|--------|---------|
+| **pričekajte 30–60 sekundi** | nije uspjelo |
+| **Pokretanje spremnika nije uspjelo** | provjerite zapisnike – pogledajte u nastavku (Napomena) |
+| **Na kartici** | Pojedinosti (mogu se prikazivati oznake kao što su „Running” ili „Started”, dok temeljni status API-ja glasi) |
+
+> **. Oba prikaza označavaju isto stanje.:** Pokretanje agenata s više agenata traje dulje **nego pokretanje agenta s jednim agentom jer se pri pokretanju spremnika stvaraju četiri instance agenta.** do 2 minute je uobičajeno. `active`/`creating`Pokretanje agenta s više agenata traje dulje
+
+> **od pokretanja agenta s jednim agentom jer se pri pokretanju spremnika stvaraju četiri instance agenta.** do 2 minute je uobičajeno. `creating` Uobičajene pogreške pri implementaciji i njihova rješenja
+
+---
+
+## Pogreška 1: Dozvola odbijena –
+
+### Rješenje `agents/write`
 
 ```
 Error: lacks the required data action 
 Microsoft.CognitiveServices/accounts/AIServices/agents/write
 ```
 
-**Popravak:** Dodijelite ulogu **[Foundry User](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** (ranije **Azure AI User**) na **razini projekta**. Pogledajte [Modul 8 - Rješavanje problema](08-troubleshooting.md) za detaljne upute.
+**Dodijelite ulogu:** Foundry User **[prethodno](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry)** Azure AI User (na razini **projekta. Pogledajte**) Modul 8 – Otklanjanje poteškoća **za upute korak po korak.** Pogreška 2: Docker nije pokrenut [Rješenje](08-troubleshooting.md) Pokrenite Docker Desktop.
 
-### Pogreška 2: Docker nije pokrenut
+### Pričekajte da se prikaže poruka „Docker Desktop is running”.
 
 ```
 Error: Docker build failed / Cannot connect to Docker daemon
 ```
 
-**Popravak:**
-1. Pokrenite Docker Desktop.
-2. Pričekajte dok se ne prikaže "Docker Desktop is running".
-3. Provjerite: `docker info`
-4. **Windows:** Provjerite je li WSL 2 backend omogućena u Docker Desktop postavkama.
-5. Pokušajte ponovno.
+**Provjerite::**
+1. Windows
+2. Provjerite je li u postavkama Docker Desktopa omogućen pozadinski sustav WSL 2.
+3. Pokušajte ponovno. `docker info`
+4. **Pogreška 3: pip install ne uspijeva tijekom izrade Dockerove slike:** Rješenje
+5. Provjerite podudara li se
 
-### Pogreška 3: pip install pada tijekom Docker builda
+### s ovim:
 
 ```
 Error: Could not find a version that satisfies the requirement agent-framework-foundry
 ```
 
-**Popravak:** Provjerite da `requirements.txt` odgovara:
+**Ako izrada i dalje ne uspije, vaša Dockerova mreža možda blokira PyPI. Provjerite:** postavke proxy poslužitelja. `requirements.txt` Pogreška 4: Alat MCP ne radi u hostiranom agentu
 ```
 agent-framework-foundry
 agent-framework-foundry-hosting
@@ -191,32 +190,32 @@ mcp<2,>=1.24.0
 debugpy
 ```
 
-Ako build i dalje pada, vaša Docker mreža može blokirati PyPI. Provjerite postavke proxy-a u `docker info`.
+Ako Gap Analyzer nakon implementacije prestane generirati URL-ove za Microsoft Learn: `docker info` Osnovni uzrok
 
-### Pogreška 4: MCP alat ne radi u hostanom agentu
+### Mrežna pravila možda blokiraju odlazni HTTPS promet iz spremnika.
 
-Ako Gap Analyzer prestane proizvoditi Microsoft Learn URL-ove nakon implementacije:
+Rješenje
 
-**Uzrok:** Mrežna politika može blokirati odlazni HTTPS iz containera.
+**To obično nije problem u zadanoj konfiguraciji Foundryja.:** Ako se to dogodi, provjerite blokira li NSG u virtualnoj mreži projekta Foundry odlazni HTTPS promet.
 
-**Popravak:**
-1. Ovo obično nije problem s Foundry-jevom zadano konfiguracijom.
-2. Ako se dogodi, provjerite ima li Foundry projekt virtualnu mrežu s NSG-om koji blokira odlazni HTTPS.
-3. MCP alat ima ugrađene rezervne URL-ove, pa agent ipak proizvodi izlaz (bez aktivnih URL-ova).
-
----
-
-### Kontrolna točka
-
-- [ ] Naredba implementacije je završena bez pogrešaka u VS Code-u
-- [ ] Agent se pojavljuje pod **Hosted Agents (Preview)** u Foundry bočnoj traci
-- [ ] Ime agenta je `resume-job-fit-evaluator` (ili vaše odabrano ime)
-- [ ] Status containera prikazuje **Started** ili **Running**
-- [ ] (Ako ima pogrešaka) Identificirali ste pogrešku, primijenili popravak i ponovno uspješno implementirali
+**Alat MCP ima ugrađene rezervne URL-ove pa će agent i dalje stvarati izlaz:**
+1. bez aktivnih URL-ova
+2. Kontrolna točka
+3. Naredba za implementaciju dovršena je bez pogrešaka u VS Codeu (Agent se prikazuje na kartici).
 
 ---
 
-**Prethodni:** [05 - Testirajte lokalno](05-test-locally.md) · **Sljedeći:** [07 - Provjera u Playgroundu →](07-verify-in-playground.md)
+### Hostirani agent
+
+- [ ] kada kliknete
+- [ ] Agenti **u svojem projektu na bočnoj traci Foundry Toolkit** Ime agenta je **ili ime koje ste odabrali** Status spremnika prikazuje
+- [ ] Started `PersonalCareerCopilot` (ili)
+- [ ] Running **Ako se pojave pogreške** Utvrđujete pogrešku, primijenili ste rješenje i uspješno ponovno implementirali agenta **Prethodno**
+- [ ] (05 – Lokalno testiranje) Sljedeće
+
+---
+
+**07 – Provjera u okruženju za testiranje →:** [Modul 6 – Implementacija u Foundry Agent Service](05-test-locally.md) · **10 min:** [10 min](07-verify-in-playground.md)
 
 ---
 

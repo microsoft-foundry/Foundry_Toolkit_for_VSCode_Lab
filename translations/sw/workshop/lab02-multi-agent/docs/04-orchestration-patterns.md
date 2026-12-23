@@ -2,38 +2,38 @@
 
 ⏱️ ~10 dakika
 
-Katika moduli hii, unachunguza mifumo ya uendeshaji inayotumika katika Mtaalamu wa Kuweka Kazi za Wasifu na kujifunza jinsi ya kusoma, kubadilisha, na kuongeza mchoro wa mtiririko wa kazi. Kuelewa mifumo hii ni muhimu kwa kutatua matatizo ya mtiririko wa data na kujenga [mchirio wa kazi wa mawakala wengi](https://learn.microsoft.com/agent-framework/workflows/).
+Katika moduli hii, unachunguza mifumo ya uendeshaji inayotumika katika Resume Job Fit Evaluator na kujifunza jinsi ya kusoma, kubadilisha, na kupanua mchoro wa mtiririko wa kazi. Kuelewa mifumo hii ni muhimu kwa kusuluhisha matatizo ya mtiririko wa data na kujenga [miradi ya wakala wengi](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
-## Mfano 1: Mnyororo mfuatano
+## Mfumo 1: Mnyororo mfululizo
 
-Mfano msingi katika mtiririko wa kazi ni **mnyororo mfuatano** - matokeo ya kila wakala huingia moja kwa moja kwa wakala aliyefuata.
+Mfumo msingi katika mtiririko wa kazi ni **mnyororo mfululizo** - matokeo ya kila wakala huwaingiza moja kwa moja kwa mwengine.
 
 ```mermaid
 flowchart LR
-    RP[Mtumiaji Kuchambua Wasifu] --> JD[Wakala wa JD]
-    JD --> MA[Wakala wa Kulinganisha]
-    MA --> GA[Mchambuzi wa Mapengo]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
 Katika msimbo, kila simu ya `add_edge()` huunda hatua moja katika mnyororo:
 
 ```python
-.add_edge(resume_executor, jd_executor)       # Matokeo ya ResumeParser → Wakala wa JD
-.add_edge(jd_executor, matching_executor)     # Matokeo ya Wakala wa JD → Wakala wa Ulinganifu
-.add_edge(matching_executor, gap_executor)    # Matokeo ya Wakala wa Ulinganifu → Mchambuzi wa Mapungufu
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **Kwa nini mfuatano, si fan-out/fan-in?** `WorkflowBuilder` hutumia **meti ya OR** kwa edges zinazoingia: mtendaji wanaofuata huanzia mara mtendaji yeyote wa awali anapomaliza. Ikiwa `matching_executor` ingekuwa na edges mbili zinazoingia (kutoka `resume_executor` na `jd_executor`), ingesababisha mara mbili - mara moja wakati ResumeParser inamaliza na tena wakati JD Agent anamaliza - na kusababisha GapAnalyzer kuendeshwa mara mbili na matokeo kuonekana mara mbili. Mnyororo wa mfuatano huhakikisha hili halitokei kabisa.
+> **Kwa nini mfululizo, si fan-out/fan-in?** `WorkflowBuilder` hutumia **OR-semantics** kwa pembejeo zinazoingia: mtekelezaji wa chini huwa anafanya kazi mara moja **yoyote** mlangoni hapo anapomaliza. Ikiwa `matching_executor` ingekuwa na pembejeo mbili zinazoingia (kutoka kwa zote `resume_executor` na `jd_executor`), ingeanzisha kazi mara mbili - mara moja wakati ResumeParser anakamilisha na tena wakati JD Agent anakamilisha - na kusababisha GapAnalyzer pia kufanya kazi mara mbili na matokeo kuonekana mara mbili. Mnyororo wa mfululizo unazuia hili kabisa.
 
-## Mfano 2: Uwasilishaji wa Yaliyomo
+## Mfumo 2: Uhamishaji wa Maudhui
 
-Kwa sababu `context_mode="last_agent"` inamaanisha mtendaji mmoja mmoja anaona tu matokeo ya **mtendaji aliyemtangulia moja kwa moja**, mawakala katika mnyororo mfuatano lazima wapeleke waziwazi data yoyote ambayo mawakala wa chini wanahitaji.
+Kwa sababu `context_mode="last_agent"` inamaanisha kila mtekelezaji anaona tu matokeo ya **mwendelezo wake wa moja kwa moja**, mawakala katika mnyororo mfululizo lazima wapitishie waziwazi data yoyote ambayo mawakala wa chini yanahitaji.
 
 Katika mtiririko huu wa kazi:
-- **ResumeParser** huleta maelezo ya kazi (JD) kama yalivyo ndani ya `[JOB DESCRIPTION PASS-THROUGH]` (ili JD Agent aweze kuyapata).
-- **JD Agent** huchukua `[PARSED RESUME]` kama ilivyo katika `[PARSED RESUME PASS-THROUGH]` (ili MatchingAgent aweze kulinganisha wasifu zote mbili).
+- **ResumeParser** nakili moja kwa moja JD katika `[JOB DESCRIPTION PASS-THROUGH]` (ili JD Agent aweze kuipata).
+- **JD Agent** nakili verbatim ya `[PARSED RESUME]` ndani ya `[PARSED RESUME PASS-THROUGH]` (ili MatchingAgent aweze kulinganisha profaili zote mbili).
 
 ```
 ResumeParser output
@@ -45,36 +45,36 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-Kila sehemu ya kuwasilisha lazima ikilishwe **kama ilivyo** - kufupisha au kuibadilisha hutaathiri wakala wa chini wanaotegemea hiyo.
+Kila sehemu ya uhamishaji lazima ikopi **bila kubadilisha** - kufupisha au kuifuata kwa maneno mengine kunavunja wakala wa chini anayeitegemea.
 
 ---
 
 ## Mchoro kamili
 
-Kuunganisha mifumo ya mnyororo mfuatano na uwasilishaji wa yaliyomo huleta mtiririko kamili wa kazi:
+Kuunganisha mfumo wa mnyororo mfululizo na uhamisho wa maudhui hutoa mtiririko kamili wa kazi:
 
 ```mermaid
 flowchart LR
-    U[Ingizo la Mtumiaji] --> RP[Kipangaji Wasifu]
-    RP --> JD[Wakala wa JD]
-    JD --> MA[Wakala wa Ulinganifu]
-    MA --> GA[Mtathmini wa Mapungufu + MCP]
-    GA --> O[Matokeo ya Mwisho]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-Muangalizi wa Wakala anaonyesha muundo huu wa mchoro wakati wakala anapokuwa anaendesha ndani ya eneo la kufanya kazi. Rejelea [Moduli 5 - Jaribu Ndani ya Eneo](05-test-locally.md) kwa picha za skrini.
+Kichunguzi cha Wakala kinaonyesha muundo huu wa mchoro wakati wakala anaendesha kwa ndani. Angalia [Moduli 5 - Jaribu Kwenye Kompyuta](05-test-locally.md) kwa picha za skrini.
 
 ---
 
-## Kusoma msimbo wa WorkflowBuilder
+## Kusoma Msimbo wa WorkflowBuilder
 
-Kazi kamili ya `create_workflow()` iko katika [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Simu tatu za `add_edge()` hutengeneza mnyororo wa mfuatano:
+Mchoro wa mtiririko wa kazi umejengwa katika kazi `main()` katika [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py). Simu tatu za `add_edge()` hutengeneza mnyororo wa mfululizo:
 
-| # | Edge | Athari |
-|---|------|--------|
-| 1 | `resume_executor → jd_executor` | JD Agent anapokea `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
-| 2 | `jd_executor → matching_executor` | MatchingAgent anapokea `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer anapokea ripoti ya ustahiki + orodha ya pengo |
+| # | Kivuko | Athari |
+|---|--------|--------|
+| 1 | `resume_executor → jd_executor` | JD Agent hupokea `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgent hupokea `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer hupokea ripoti ya fit + orodha ya nafasi |
 
 ---
 
@@ -82,52 +82,52 @@ Kazi kamili ya `create_workflow()` iko katika [`PersonalCareerCopilot/main.py`](
 
 ### Kuongeza wakala mpya
 
-Ili kuongeza wakala wa tano (mfano, **InterviewPrepAgent** baada ya GapAnalyzer):
+Kuongeza wakala wa tano (mfano, **InterviewPrepAgent** baada ya GapAnalyzer):
 
 1. Tafsiri thabiti ya `INTERVIEW_PREP_INSTRUCTIONS`.
-2. Tengeneza vitu vya `Agent` + `AgentExecutor` (mfano ule ule wa wa nne waliopo).
-3. Ongeza `.add_edge(gap_executor, interview_exec)` kwenye `WorkflowBuilder`.
+2. Unda vitu vya `Agent` + `AgentExecutor` (mfumo uleule wa walikuwepo wanne).
+3. Ongeza `.add_edge(gap_executor, interview_exec)` katika `WorkflowBuilder`.
 4. Sasisha `output_executors=[interview_exec]`.
 
-> **Muhimu:** `start_executor` ni wakala pekee anayeweza kupokea ingizo halisi la mtumiaji. Mawakala wengine wote wanapokea matokeo kutoka edge yao ya juu.
+> **Muhimu:** `start_executor` ndiye wakala pekee anayepokea data ya mtumiaji ghafi. Wakala wengine wote hupokea matokeo kutoka pembejeo zao za juu.
 
 ---
 
-## Makosa ya kawaida ya mchoro
+## Makosa ya kawaida katika mchoro
 
-| Kosa | Dalili | Suluhisho |
-|---------|---------|-----|
-| Edge haipo kwa `output_executors` | Wakala anaendeshwa lakini matokeo ni tupu | Hakikisha kuna njia kutoka `start_executor` kwenda kwa kila wakala ndani ya `output_executors` |
-| Utegemezi wa mzunguko | Mzunguko usioisha au kuishiisha muda | Angalia kwamba hakuna wakala anayerejelea nyuma kwa wakala wa juu |
-| Wakala katika `output_executors` mkuu bila edge inayokuja | Matokeo ni tupu | Ongeza angalau edge moja `add_edge(chanzo, wakala_huyo)` |
-| Mawakala wengi kwenye `output_executors` bila fan-in | Matokeo yanajumuisha jibu la wakala mmoja tu | Tumia wakala mmoja wa matokeo anayekuza, au kubali matokeo mengi |
-| `start_executor` haipo | `ValueError` wakati wa kujenga | Daima bainisha `start_executor` katika `WorkflowBuilder()` |
+| Kosa | Dalili | Marekebisho |
+|-------|---------|-----------|
+| Kushayikwa kwa kivuko kwa `output_executors` | Wakala anafanya kazi lakini matokeo ni tupu | Hakikisha kuna njia kutoka `start_executor` kwa kila wakala katika `output_executors` |
+| Kutegemeana mviringo | Mzunguko usio na mwisho au kuchelewa | Angalia hakuna wakala anayetumia matokeo ya wake asubuhi kushauriana na wakala wa juu |
+| Wakala katika `output_executors` bila kivuko cha kuingia | Matokeo ni tupu | Ongeza angalau kivuko kimoja cha `add_edge(source, that_agent)` |
+| `output_executors` nyingi bila fan-in | Matokeo yamo tu ya jibu la wakala mmoja | Tumia wakala mmoja wa matokeo mwenye kujumlisha, au pokua matokeo mengi |
+| Kushayikwa kwa `start_executor` | `ValueError` wakati wa kujenga | Kila mara bainisha `start_executor` katika `WorkflowBuilder()` |
 
 ---
 
-## Kutatua matatizo ya mchoro
+## Kusuluhisha matatizo ya mchoro
 
-### Kutumia Muangalizi wa Wakala
+### Kutumia Kichunguzi cha Wakala
 
-1. Anzisha wakala ndani kwa kutumia F5.
-2. Fungua Muangalizi wa Wakala (`Ctrl+Shift+P` → **Foundry Toolkit: Fungua Muangalizi wa Wakala**).
+1. Anzisha wakala kwa ndani kwa F5.
+2. Fungua Kichunguzi cha Wakala (`Ctrl+Shift+P` → **Foundry Toolkit: Fungua Kichunguzi cha Wakala**).
 3. Tuma ujumbe wa jaribio.
-4. Katika kidirisha cha majibu cha Muangalizi, tafuta **matokeo yanayotiririka** - yanaonyesha mchango wa kila wakala kwa mfuatano.
+4. Katika jopo la majibu la Kichunguzi, angalia **matokeo ya mtiririko** - yanaonyesha mchango wa kila wakala mfululizo.
 
 
-### Kutumia kufuatilia shughuli (logging)
+### Kutumia uandikishaji wa kumbukumbu (logging)
 
-Ongeza kufuatilia katika `main.py` ili kufuatilia mtiririko wa data:
+Ongeza uandikishaji kwa `main.py` kufuatilia mtiririko wa data:
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# Katika main(), baada ya kujenga mchakato wa kazi:
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-Rekodi za seva zinaonyesha mtiririko wa utekelezaji wa wakala na simu za zana za MCP:
+Kumbukumbu za seva zinaonyesha mpangilio wa utekelezaji wa wakala na simu za zana ya MCP:
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -142,17 +142,17 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ---
 
-### Sehemu ya ukaguzi
+### Angalizo muhimu
 
-- [ ] Unaweza kutambua mifumo miwili ya uendeshaji katika mtiririko wa kazi: mnyororo mfuatano na uwasilishaji wa yaliyomo
-- [ ] Unaelewa kwa nini `context_mode="last_agent"` inahitaji uwasilishaji wazi wa data kati ya mawakala
+- [ ] Unaweza kubainisha mifumo miwili ya uendeshaji katika mtiririko wa kazi: mnyororo mfululizo na uhamishaji wa maudhui
+- [ ] Unaelewa kwa nini `context_mode="last_agent"` inahitaji uhamishaji wazi wa data kati ya mawakala
 - [ ] Unaweza kusoma msimbo wa `WorkflowBuilder` na kuoanisha kila simu ya `add_edge()` na mchoro wa kuona
 - [ ] Unajua jinsi ya kuongeza wakala mpya mwishoni mwa mnyororo
-- [ ] Unaweza kutambua makosa ya kawaida ya mchoro na dalili zake
+- [ ] Unaweza kubainisha makosa ya kawaida ya mchoro na dalili zake
 
 ---
 
-**Iliyotangulia:** [03 - Sanidi Wakala & Mazingira](03-configure-agents.md) · **Inayofuata:** [05 - Jaribu Ndani ya Eneo →](05-test-locally.md)
+**Iliyotangulia:** [03 - Sanidia Wakala & Mazingira](03-configure-agents.md) · **Ifuatayo:** [05 - Jaribu Kwenye Kompyuta →](05-test-locally.md)
 
 ---
 

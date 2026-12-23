@@ -1,123 +1,123 @@
-# মডিউল ৯ - সারাংশ ও পরবর্তী ধাপ
+# মডিউল ৯ - সারসংক্ষেপ ও পরবর্তী পদক্ষেপ
 
 ⏱️ ~৫ মিনিট
 
-**অভিনন্দন!** আপনি Microsoft Foundry এবং Foundry Toolkit for VS Code ব্যবহার করে একটি মাল্টি-এজেন্ট ওয়ার্কফ্লো তৈরি, পরীক্ষা এবং (যদি পাথ এ-তে থাকেন) স্থাপন করেছেন।
+**অভিনন্দন!** আপনি তৈরি, পরীক্ষা এবং (Path A-তে থাকলে) Microsoft Foundry এবং VS Code-এর Foundry Toolkit ব্যবহার করে একটি মাল্টি-এজেন্ট workflow ডিপ্লয় করেছেন।
 
 ---
 
 ## আপনি যা তৈরি করেছেন
 
-**রিজিউমে → চাকরি উপযুক্ততা মূল্যায়ক** - একটি মাল্টি-এজেন্ট হোস্ট করা ওয়ার্কফ্লো যা:
-- HTTP (`POST /responses`) এর মাধ্যমে রিজিউমে + চাকরির বর্ণনা গ্রহণ করে
-- ধারাবাহিক পাইপলাইনে চারটি বিশেষায়িত এজেন্ট চালায় - প্রতিটি এজেন্ট তার উত্তরসূরীর জন্য প্রয়োজনীয় ডেটা প্রেরণ করে
-- একটি উপযুক্ততা স্কোর (০–১০০ সহ বিস্তারিত), দক্ষতা ও সার্টিফিকেশন ফাঁক তালিকা, এবং প্রতিটি ফাঁকের জন্য বাস্তব Microsoft Learn লিঙ্কসহ ব্যক্তিগতকৃত শিক্ষণ রাস্তা প্রদান করে
-- প্রত্যয়িত দক্ষতা ফাঁকের জন্য Microsoft Learn MCP সার্ভার (`https://learn.microsoft.com/api/mcp`) থেকে অফিসিয়াল শেখার উপকরণ আনে
-- Microsoft Foundry Agent Service-এ একটি একক কন্টেইনারাইজড হোস্টেড এজেন্ট হিসেবে চলমান
+এই **Resume → Job Fit Evaluator** - একটি মাল্টি-এজেন্ট হোস্টেড workflow যা:
+- HTTP-এর মাধ্যমে একটি জীবনবৃত্তান্ত + চাকরির বিবরণ গ্রহণ করে (`POST /responses`)
+- একটি ক্রমিক pipeline-এ চারটি বিশেষায়িত agent চালায় - প্রতিটি agent তার পরবর্তী agent-এর প্রয়োজনীয় ডেটা পাঠায়
+- একটি উপযুক্ততার স্কোর ফেরত দেয় (০–১০০-এর মধ্যে, বিশদ বিভাজনসহ), দক্ষতা ও সার্টিফিকেশনের ঘাটতির তালিকা এবং প্রতিটি ঘাটতির জন্য প্রকৃত Microsoft Learn লিংকসহ ব্যক্তিগতকৃত শেখার রোডম্যাপ
+- Microsoft Learn MCP সার্ভারকে কল করে (`https://learn.microsoft.com/api/mcp`) শনাক্ত করা প্রতিটি দক্ষতার ঘাটতির জন্য আনুষ্ঠানিক শেখার উপকরণ পেতে
+- Microsoft Foundry Agent Service-এ একটি একক কন্টেইনারাইজড হোস্টেড agent হিসেবে চলে
 
 ---
 
-## শেখা মূল ধারণা
+## শেখা মূল ধারণাগুলো
 
-| ধারণা | আপনি কি অনুশীলন করেছেন |
+| ধারণা | আপনি যা অনুশীলন করেছেন |
 |---------|-------------------|
-| **মাল্টি-এজেন্ট অর্কেস্ট্রেশন** | `WorkflowBuilder` ধারাবাহিক পাইপলাইন `add_edge()` সহ |
-| **এজেন্ট বিশেষায়ন** | চারটি বিশেষায়িত এজেন্ট এক সাধারণ-উদ্দেশ্য এজেন্টের থেকে ভালো পারফর্ম করে |
-| **কন্টেন্ট রাউটার প্যাটার্ন** | ResumeParser একটি রাউটার হিসেবেও কাজ করে - এটি JD টেক্সট `[JOB DESCRIPTION PASS-THROUGH]` সেকশনে সংরক্ষণ করে যাতে নিচের এজেন্টেরা প্রবেশাধিকার পায় (প্রয়োজন কারণ `context_mode="last_agent"` মানে শুধুমাত্র `start_executor` প্রকৃত ব্যবহারকারীর বার্তা দেখে) |
-| **কন্টেন্ট রিলে প্যাটার্ন** | JD Agent `[PARSED RESUME PASS-THROUGH]` ফরওয়ার্ড করে যাতে MatchingAgent উভয় প্রোফাইল পায়; ফ্যান-ইন গ্রাফের কারণে OR-সেমান্টিক দ্বিগুণ ট্রিগার এড়ায় |
-| **MCP টুল ইন্টিগ্রেশন** | `@tool` + `streamable_http_client` একটি বহির্গামী MCP সার্ভার কল করে |
-| **হোস্টেড এজেন্ট লাইফসাইকেল** | Scaffold → কনফিগার → স্থানীয়ভাবে পরীক্ষা → স্থাপন → ক্লাউডে যাচাই |
-| **`context_mode="last_agent"`** | প্রতিটি executor শুধুমাত্র তার সরাসরি পূর্বসূরীর আউটপুট দেখবে |
-| **Foundry Toolkit ওয়ার্কফ্লো** | Scaffold উইজার্ড, Agent Inspector, Workflow Visualizer, এক-ক্লিক স্থাপন |
+| **মাল্টি-এজেন্ট অর্কেস্ট্রেশন** | `WorkflowBuilder` এর সঙ্গে ক্রমিক pipeline `add_edge()` |
+| **Agent-এর বিশেষায়ন** | চারটি নির্দিষ্ট কাজে মনোযোগী agent একটি সাধারণ-উদ্দেশ্যের agent-এর চেয়ে ভালো ফল দেয় |
+| **Content Router প্যাটার্ন** | ResumeParser একই সঙ্গে router-এর কাজ করে - এটি JD-এর পাঠ্য একটি `[JOB DESCRIPTION PASS-THROUGH]` বিভাগে সংরক্ষণ করে, যাতে পরবর্তী agent-গুলো তা ব্যবহার করতে পারে (প্রয়োজনীয়, কারণ `context_mode="last_agent"` মানে কেবল `start_executor` কাঁচা ব্যবহারকারীর বার্তা দেখে) |
+| **Content Relay প্যাটার্ন** | JD Agent সামনের দিকে পাঠায় `[PARSED RESUME PASS-THROUGH]` যাতে MatchingAgent উভয় প্রোফাইলই পায়; fan-in গ্রাফের কারণে হওয়া OR-সেম্যান্টিক্সের ডাবল-ট্রিগার এড়ায় |
+| **MCP টুল ইন্টিগ্রেশন** | `@tool` + `streamable_http_client` একটি বাহ্যিক MCP সার্ভার কল করা |
+| **হোস্টেড Agent-এর জীবনচক্র** | স্ক্যাফোল্ড → কনফিগার → স্থানীয়ভাবে পরীক্ষা → ডিপ্লয় → ক্লাউডে যাচাই |
+| **`context_mode="last_agent"`** | প্রতিটি executor কেবল তার সরাসরি পূর্বসূরির আউটপুট দেখে |
+| **Foundry Toolkit workflow** | স্ক্যাফোল্ড উইজার্ড, Agent Inspector, Workflow Visualizer, এক-ক্লিকে ডিপ্লয় |
 
 ---
 
 ## আপনি যা সম্পন্ন করেছেন
 
 <details open>
-<summary><strong>🅰️ পাথ A - Foundry সাবস্ক্রিপশন</strong></summary>
+<summary><strong>🅰️ Path A - Foundry সাবস্ক্রিপশন</strong></summary>
 
-- [x] ল্যাব ০১ সেটআপ যাচাই করেছে: প্রজেক্ট, মডেল, এবং RBAC সক্রিয় আছে
-- [x] Workflows টেমপ্লেট ব্যবহার করে মাল্টি-এজেন্ট প্রজেক্ট স্ক্যাফোল্ড করেছে
-- [x] চারটি এজেন্ট ইনস্ট্রাকশন সেট লিখেছে (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
-- [x] Microsoft Learn MCP টুল `streamable_http_client` সহ ইন্টিগ্রেট করেছে
-- [x] `WorkflowBuilder` দিয়ে ওয়ার্কফ্লো গ্রাফ নির্মাণ করেছে (ধারাবাহিক পাইপলাইন কন্টেন্ট রিলে সহ)
-- [x] ৩টি স্মোক টেস্ট সহ স্থানীয়ভাবে পরীক্ষা করেছে (Agent Inspector) - ফিট স্কোর, ফাঁক কার্ড, এবং MCP URL
-- [x] Foundry Agent Service-এ স্থাপন করেছে (কন্টেইনারাইজড, ম্যানেজড আইডেন্টিটি)
-- [x] ক্লাউড প্লেগ্রাউন্ডে যাচাই করেছে - স্থানীয় ফলাফলের সাথে কাঠামোগত সামঞ্জস্য
+- [x] Lab 01-এর সেটআপ যাচাই করেছেন: project, model এবং RBAC এখনও সক্রিয়
+- [x] Workflows টেমপ্লেট ব্যবহার করে একটি মাল্টি-এজেন্ট project স্ক্যাফোল্ড করেছেন
+- [x] চারটি agent-এর নির্দেশনা সেট লিখেছেন (ResumeParser, JD Agent, MatchingAgent, GapAnalyzer)
+- [x] Microsoft Learn MCP টুল ইন্টিগ্রেট করেছেন `streamable_http_client`
+- [x] workflow গ্রাফ সংযুক্ত করেছেন `WorkflowBuilder` (content relay-সহ ক্রমিক pipeline)
+- [x] ২টি smoke test দিয়ে স্থানীয়ভাবে পরীক্ষা করেছেন (Agent Inspector) - উপযুক্ততার স্কোর, ঘাটতির কার্ড এবং MCP URL
+- [x] Foundry Agent Service-এ ডিপ্লয় করেছেন (কন্টেইনারাইজড, managed identity)
+- [x] ক্লাউড playground-এ যাচাই করেছেন - স্থানীয় ফলাফলের সঙ্গে কাঠামোগত সামঞ্জস্য রয়েছে
 
 </details>
 
 <details open>
-<summary><strong>🅱️ পাথ B - Foundry Local</strong></summary>
+<summary><strong>🅱️ Path B - Foundry Local</strong></summary>
 
-- [x] ল্যাব ০১ সেটআপ যাচাই করেছে: Foundry Local লোকাল মডেল সহ চলছে
-- [x] Workflows টেমপ্লেট ব্যবহার করে মাল্টি-এজেন্ট প্রজেক্ট স্ক্যাফোল্ড করেছে
-- [x] চারটি এজেন্ট ইনস্ট্রাকশন সেট লিখেছে এবং ওয়ার্কফ্লো গ্রাফ নির্মাণ করেছে
-- [x] Microsoft Learn MCP টুল ইন্টিগ্রেট করেছে
-- [x] ৩টি স্মোক টেস্ট সহ স্থানীয়ভাবে পরীক্ষা করেছে
-- [x] ক্লাউড রিসোর্স ছাড়া মাল্টি-এজেন্ট আচরণ যাচাই করেছে
+- [x] Lab 01-এর সেটআপ যাচাই করেছেন: Foundry Local একটি স্থানীয় model-সহ চলছে
+- [x] Workflows টেমপ্লেট ব্যবহার করে একটি মাল্টি-এজেন্ট project স্ক্যাফোল্ড করেছেন
+- [x] চারটি agent-এর নির্দেশনা সেট লিখেছেন এবং workflow গ্রাফ সংযুক্ত করেছেন
+- [x] Microsoft Learn MCP টুল ইন্টিগ্রেট করেছেন
+- [x] ২টি smoke test দিয়ে স্থানীয়ভাবে পরীক্ষা করেছেন
+- [x] ক্লাউড রিসোর্সের প্রয়োজন ছাড়াই মাল্টি-এজেন্ট আচরণ যাচাই করেছেন
 
 </details>
 
 ---
 
-## পরবর্তী ধাপ
+## পরবর্তী পদক্ষেপ
 
-### শেখা অব্যাহত রাখুন
+### শেখা চালিয়ে যান
 
-| রিসোর্স | বর্ণনা |
+| রিসোর্স | বিবরণ |
 |----------|-------------|
-| **[Agent Framework SDK রেফারেন্স](https://learn.microsoft.com/agent-framework/)** | `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` এর API ডকুমেন্টেশন |
-| **[MCP টুল ক্যাটালগ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | এজেন্টদের অন্যান্য MCP সার্ভার (Bing, GitHub, কাস্টম) সঙ্গে সংযুক্ত করুন |
-| **[জ্ঞান যোগ করা (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/knowledge)** | এজেন্টদের ডকুমেন্ট, ভেক্টর স্টোর, বা Bing অনুসন্ধানের মাধ্যমে ভূমিকা প্রদান করুন |
-| **[Foundry মূল্যায়ন](https://learn.microsoft.com/azure/foundry/evaluations/overview)** | স্বয়ংক্রিয় মূল্যায়ন ব্যবহার করে স্কেলে এজেন্ট কোয়ালিটি মাপুন |
-| **[Microsoft Foundry ডকুমেন্টেশন](https://learn.microsoft.com/azure/foundry/)** | পূর্ণ প্ল্যাটফর্ম রেফারেন্স |
-| **[Foundry Toolkit - কি নতুন](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | এক্সটেনশন রিলিজ নোট এবং পরিবর্তন ইতিহাস |
+| **[Agent Framework SDK রেফারেন্স](https://learn.microsoft.com/agent-framework/)** | এর API ডকুমেন্টেশন `agent-framework-foundry`, `WorkflowBuilder`, `AgentExecutor` |
+| **[MCP টুল ক্যাটালগ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol)** | অন্য MCP সার্ভারের সঙ্গে agent সংযুক্ত করুন (Bing, GitHub, কাস্টম) |
+| **[জ্ঞান যোগ করুন (RAG)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq)** | নথি, vector store অথবা Bing অনুসন্ধানের মাধ্যমে agent-কে প্রাসঙ্গিক তথ্য দিন |
+| **[Foundry Evaluations](https://learn.microsoft.com/azure/foundry/concepts/evaluation-overview)** | স্বয়ংক্রিয় evaluator দিয়ে বৃহৎ পরিসরে agent-এর গুণমান পরিমাপ করুন |
+| **[Microsoft Foundry ডকুমেন্টেশন](https://learn.microsoft.com/azure/foundry/)** | সম্পূর্ণ প্ল্যাটফর্মের রেফারেন্স |
+| **[Foundry Toolkit - নতুন কী আছে](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio&ssr=false#version-history)** | এক্সটেনশনের রিলিজ নোট ও পরিবর্তন-তালিকা |
 
-### এই ওয়ার্কফ্লো সম্প্রসারণের ধারণা
+### এই workflow আরও সম্প্রসারণের ধারণা
 
-- **পাঁচতে এজেন্ট যোগ করুন** - একটি ইন্টারভিউ কোচ যে গ্যাপ রিপোর্টের উপর ভিত্তি করে সম্ভাব্য ইন্টারভিউ প্রশ্ন তৈরি করে
-- **Bing গ্রাউন্ডিং টুল যোগ করুন** - JD Agent-কে অনুরূপ চাকরির পোস্ট খোঁজার অনুমতি দিন যাতে প্রয়োজনীয়তাগুলি সমৃদ্ধ হয়
-- **রিজিউমে ডেটাবেসের সাথে সংযুক্ত করুন** - একটি কাস্টম `@tool` এর মাধ্যমে ডেটাবেস থেকে প্রার্থীর প্রোফাইল টেনে আনুন
-- **ভিন্ন মডেল চেষ্টা করুন** - `gpt-4.1` বনাম `gpt-4.1-mini` আউটপুট গুণমান এবং ল্যাটেন্সি তুলনা করুন
-- **Foundry দিয়ে মূল্যায়ন করুন** - স্বর্ণ dataset এর বিরুদ্ধে ফিট রিপোর্ট স্কোর করতে Evaluations ফিচার ব্যবহার করুন
+- **৫ম একটি agent যোগ করুন** - একজন interview coach, যে ঘাটতির প্রতিবেদন অনুসারে সম্ভাব্য interview প্রশ্ন তৈরি করবে
+- **একটি Bing grounding টুল যোগ করুন** - JD Agent-কে অনুরূপ চাকরির বিজ্ঞপ্তি খুঁজে requirements সমৃদ্ধ করতে দিন
+- **একটি জীবনবৃত্তান্তের ডেটাবেসের সঙ্গে সংযোগ করুন** - একটি কাস্টমের মাধ্যমে ডেটাবেস থেকে প্রার্থীদের প্রোফাইল আনুন `@tool`
+- **ভিন্ন model চেষ্টা করুন** - তুলনা করুন `gpt-4.1` বনাম `gpt-4.1-mini` আউটপুটের গুণমান ও লেটেন্সি
+- **Foundry দিয়ে মূল্যায়ন করুন** - সোনালি ডেটাসেটের সঙ্গে উপযুক্ততার প্রতিবেদন মিলিয়ে স্কোর করতে Evaluations ফিচারটি ব্যবহার করুন
 
-### Path B ব্যবহারকারীদের জন্য: ক্লাউড স্থাপনায় আপগ্রেড করুন
+### Path B ব্যবহারকারীদের জন্য: ক্লাউড ডিপ্লয়মেন্টে আপগ্রেড করুন
 
-যখন আপনি ক্লাউডে স্থাপন করতে প্রস্তুত:
-1. একটি Azure সাবস্ক্রিপশন পান ([azure.microsoft.com/free](https://azure.microsoft.com/free/))
-2. [Lab 01, মডিউল 01](../../lab01-single-agent/docs/01-setup.md) সম্পন্ন করুন (প্রজেক্ট তৈরি, মডেল স্থাপন, RBAC নির্ধারণ)
-3. আপনার `.env` ফাইলে Foundry প্রজেক্ট এন্ডপয়েন্ট এবং মডেল ডিপ্লয়মেন্ট নাম আপডেট করুন
-4. [Module 06 - Deploy to Foundry](06-deploy-to-foundry.md) থেকে চালিয়ে যান
+ক্লাউডে ডিপ্লয় করার জন্য প্রস্তুত হলে:
+1. একটি Azure সাবস্ক্রিপশন নিন ([azure.microsoft.com/বিনামূল্যে](https://azure.microsoft.com/free/))
+2. সম্পন্ন করুন [Lab 01, Module 01](../../lab01-single-agent/docs/01-setup.md) (project তৈরি করুন, model ডিপ্লয় করুন, RBAC নির্ধারণ করুন)
+3. আপনার `.env` Foundry project-এর endpoint এবং model deployment-এর নাম দিয়ে আপডেট করুন
+4. এখান থেকে চালিয়ে যান [Module 06 - Foundry-তে ডিপ্লয়](06-deploy-to-foundry.md)
 
 ---
 
-## সংস্থান পরিষ্কার করুন (ঐচ্ছিক)
+## রিসোর্স পরিষ্কার করুন (ঐচ্ছিক)
 
-আপনি যদি এই কর্মশালার সময় নির্মিত Azure সংস্থানগুলি অপসারণ করতে চান:
+এই কর্মশালার সময় তৈরি Azure রিসোর্সগুলো সরাতে চাইলে:
 
-### অপশন ১: রিসোর্স গ্রুপ ডিলেট করুন (সবকিছু সরিয়ে ফেলে)
+### বিকল্প ১: resource group মুছে ফেলুন (সবকিছু সরিয়ে দেয়)
 
 ```powershell
 az group delete --name rg-hosted-agents-workshop --yes --no-wait
 ```
 
-### অপশন ২: শুধুমাত্র হোস্টেড এজেন্ট ডিলেট করুন
+### বিকল্প ২: শুধু হোস্টেড agent মুছে ফেলুন
 
-১. [ai.azure.com](https://ai.azure.com) → আপনার প্রজেক্ট → **Build** → **Agents** খুলুন।
-২. **PersonalCareerCopilot** খুঁজুন → **Delete** ক্লিক করুন।
+1. খুলুন [ai.azure.com](https://ai.azure.com) → আপনার project → **Build** → **Agents**.
+2. খুঁজুন **PersonalCareerCopilot** → ক্লিক করুন **Delete**.
 
-### অপশন ৩: মডেল ডিপ্লয়মেন্ট ডিলেট করুন
+### বিকল্প ৩: model deployment মুছে ফেলুন
 
-১. Foundry সাইডবারে আপনার প্রজেক্ট এক্সপান্ড করুন → **Models**।
-২. মডেল ডিপ্লয়মেন্টে রাইট-ক্লিক করুন → **Delete**।
+1. Foundry sidebar-এ, আপনার project প্রসারিত করুন → **Models**.
+2. model deployment-এ ডান-ক্লিক করুন → **Delete**.
 
-> **খরচ নোট:** হোস্টেড এজেন্ট শুধুমাত্র চলছে তখন খরচ হয়। আপনি যদি এজেন্ট বন্ধ বা ডিলেট করেন, তাহলে কোনো চলমান চার্জ নেই। মডেল ডিপ্লয়মেন্টে সংরক্ষিত ক্যাপাসিটির জন্য একটি ছোট খরচ হতে পারে - কাজ শেষ হলে এটি মুছে ফেলুন।
+> **খরচের নোট:** হোস্টেড agent চালু থাকলেই কেবল খরচ হয়। Agent থামালে বা মুছে ফেললে চলমান কোনো চার্জ থাকে না। সংরক্ষিত ক্ষমতার জন্য model deployment-এ সামান্য চার্জ হতে পারে - কাজ শেষ হলে এটি মুছে ফেলুন।
 
 ---
 
-**পূর্বের:** [০৮ - সমস্যা সমাধান](08-troubleshooting.md) · **হোম:** [ল্যাব ০২ রিডমি](../README.md) · [কর্মশালা হোম](../../../README.md)
+**পূর্ববর্তী:** [০৮ - সমস্যা সমাধান](08-troubleshooting.md) · **হোম:** [Lab 02 README](../README.md) · [কর্মশালার হোম](../../../README.md)
 
 ---
 

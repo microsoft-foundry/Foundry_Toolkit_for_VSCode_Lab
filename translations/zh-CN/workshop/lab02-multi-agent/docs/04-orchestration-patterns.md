@@ -1,39 +1,39 @@
 # 模块 4 - 编排模式
 
-⏱️ ~10 分钟
+⏱️ ~约 10 分钟
 
-在本模块中，您将探索简历匹配评估器中使用的编排模式，学习如何阅读、修改和扩展工作流图。理解这些模式对于调试数据流问题和构建您自己的[多代理工作流](https://learn.microsoft.com/agent-framework/workflows/)至关重要。
+在本模块中，你将探索 Resume Job Fit Evaluator 中使用的编排模式，并学习如何读取、修改和扩展工作流图。理解这些模式对于调试数据流问题以及构建自己的 [多智能体工作流](https://learn.microsoft.com/agent-framework/workflows/).
 
 ---
 
 ## 模式 1：顺序链
 
-工作流中的基础模式是<strong>顺序链</strong>——每个代理的输出直接传递给下一个。
+工作流中的基础模式是 <strong>顺序链</strong> ——每个智能体的输出都会直接传递给下一个智能体。
 
 ```mermaid
 flowchart LR
-    RP[简历解析器] --> JD[职位描述代理]
-    JD --> MA[匹配代理]
-    MA --> GA[差距分析器]
+    RP[Resume Parser] --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer]
 ```
 
-代码中，每个 `add_edge()` 调用创建链中的一步：
+在代码中，每个 `add_edge()` 调用都会在链中创建一个步骤：
 
 ```python
-.add_edge(resume_executor, jd_executor)       # 简历解析器输出 → 职位描述代理
-.add_edge(jd_executor, matching_executor)     # 职位描述代理输出 → 匹配代理
-.add_edge(matching_executor, gap_executor)    # 匹配代理输出 → 差距分析器
+.add_edge(resume_executor, jd_executor)       # ResumeParser output → JD Agent
+.add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
+.add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
 
-> **为什么是顺序，而不是分叉/合并？** `WorkflowBuilder` 对入边使用<strong>或语义（OR-semantics）</strong>：下游执行者只要有<strong>任一</strong>前驱完成就会触发。如果 `matching_executor` 有两条入边（来自 `resume_executor` 和 `jd_executor`），它会被触发两次——一次是 ResumeParser 完成时，一次是 JD Agent 完成时——这会导致 GapAnalyzer 也运行两次，输出出现两次。顺序管道完全避免了这个问题。
+> **为什么采用顺序执行，而不是扇出/扇入?** `WorkflowBuilder` 使用 <strong>或语义</strong> 处理入边：下游执行器会在 <strong>任意一个</strong> 前置节点完成后立即触发。如果 `matching_executor` 有两条入边 (分别来自 `resume_executor` 和 `jd_executor`)，它就会触发两次——一次是在 ResumeParser 完成时，另一次是在 JD Agent 完成时——导致 GapAnalyzer 也运行两次，输出也出现两次。顺序流水线完全避免了这种情况。
 
-## 模式 2：内容中继
+## 模式 2：内容传递
 
-因为 `context_mode="last_agent"` 意味着每个执行者只能看到它的<strong>直接前驱输出</strong>，顺序链中的代理必须显式传递下游代理所需的数据。
+由于 `context_mode="last_agent"` 意味着每个执行器只能看到其 <strong>直接前置节点的输出</strong>, 因此，顺序链中的智能体必须明确传递下游智能体所需的任何数据。
 
 在此工作流中：
-- **ResumeParser** 将 JD 原文复制到 `[JOB DESCRIPTION PASS-THROUGH]`（以便 JD Agent 可以找到它）。
-- **JD Agent** 将 `[PARSED RESUME]` 原文复制到 `[PARSED RESUME PASS-THROUGH]`（以便 MatchingAgent 可以比较两个资料）。
+- **ResumeParser** 会将 JD 原文复制到 `[JOB DESCRIPTION PASS-THROUGH]` (中，以便 JD Agent 找到它).
+- **JD Agent** 会将 `[PARSED RESUME]` 原文复制到 `[PARSED RESUME PASS-THROUGH]` (中，以便 MatchingAgent 比较两份档案).
 
 ```
 ResumeParser output
@@ -45,63 +45,63 @@ JD Agent output
 └─ [PARSED RESUME PASS-THROUGH]  ← extracted by MatchingAgent
 ```
 
-每个中继部分必须<strong>逐字复制</strong>——总结或改写会破坏依赖它的下游代理。
+每个传递部分都必须 <strong>原样复制</strong> ——概括或转述会导致依赖该内容的下游智能体无法正常工作。
 
 ---
 
 ## 完整图
 
-结合顺序链和内容中继模式，产生完整的工作流：
+结合顺序链和内容传递这两种模式，即可构成完整的工作流：
 
 ```mermaid
 flowchart LR
-    U[用户输入] --> RP[简历解析器]
-    RP --> JD[职位描述代理]
-    JD --> MA[匹配代理]
-    MA --> GA[差距分析器 + MCP]
-    GA --> O[最终输出]
+    U[User Input] --> RP[Resume Parser]
+    RP --> JD[JD Agent]
+    JD --> MA[Matching Agent]
+    MA --> GA[Gap Analyzer + MCP]
+    GA --> O[Final Output]
 ```
 
-当代理在本地运行时，Agent Inspector 显示相同的图结构。参见[模块 5 - 本地测试](05-test-locally.md)中的截图。
+在本地运行智能体时，Agent Inspector 会显示相同的图结构。请参阅 [模块 5 - 本地测试](05-test-locally.md) 查看截图。
 
 ---
 
 ## 阅读 WorkflowBuilder 代码
 
-完整的 `create_workflow()` 函数在 [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py) 中。三个 `add_edge()` 调用构建了顺序管道：
+工作流图是在 `main()` 函数中构建的，位于 [`PersonalCareerCopilot/main.py`](../../../../../workshop/lab02-multi-agent/PersonalCareerCopilot/main.py)中。这三个 `add_edge()` 调用构建了顺序流水线：
 
 | # | 边 | 作用 |
-|---|----|------|
-| 1 | `resume_executor → jd_executor` | JD Agent 收到 `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
-| 2 | `jd_executor → matching_executor` | MatchingAgent 收到 `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
-| 3 | `matching_executor → gap_executor` | GapAnalyzer 收到匹配报告 + 差距列表 |
+|---|------|--------|
+| 1 | `resume_executor → jd_executor` | JD Agent 接收 `[PARSED RESUME]` + `[JOB DESCRIPTION PASS-THROUGH]` |
+| 2 | `jd_executor → matching_executor` | MatchingAgent 接收 `[JD REQUIREMENTS]` + `[PARSED RESUME PASS-THROUGH]` |
+| 3 | `matching_executor → gap_executor` | GapAnalyzer 接收适配度报告和差距列表 |
 
 ---
 
 ## 修改图
 
-### 添加新代理
+### 添加新智能体
 
-要添加第五个代理（例如 GapAnalyzer 之后的<strong>面试准备代理</strong>）：
+要添加第五个智能体 (例如，在 GapAnalyzer 之后添加一个 **InterviewPrepAgent** 智能体):
 
-1. 定义 `INTERVIEW_PREP_INSTRUCTIONS` 常量。
-2. 创建 `Agent` + `AgentExecutor` 对象（与现有四个的模式相同）。
-3. 在 `WorkflowBuilder` 中添加 `.add_edge(gap_executor, interview_exec)`。
-4. 更新 `output_executors=[interview_exec]`。
+1. 定义一个 `INTERVIEW_PREP_INSTRUCTIONS` 常量。
+2. 创建 `Agent` + `AgentExecutor` 对象 (，采用与现有四个对象相同的模式).
+3. 将 `.add_edge(gap_executor, interview_exec)` 添加到 `WorkflowBuilder`.
+4. 更新 `output_executors=[interview_exec]`.
 
-> **重要：** `start_executor` 是唯一直接接收原始用户输入的代理。其他代理接收来自其上游边的输出。
+> **重要:** `start_executor` 是唯一接收原始用户输入的智能体。其他所有智能体都接收来自上游边的输出。
 
 ---
 
-## 常见图错误
+## 常见的图错误
 
-| 错误 | 症状 | 解决方法 |
-|-------|-------|---------|
-| 缺少到 `output_executors` 的边 | 代理运行但输出为空 | 确保从 `start_executor` 到每个 `output_executors` 中代理有路径 |
-| 循环依赖 | 无限循环或超时 | 检查是否有代理反馈给上游代理 |
-| `output_executors` 中的代理没有入边 | 输出为空 | 添加至少一条 `add_edge(source, that_agent)` |
-| 多个 `output_executors` 没有汇聚 | 输出只有一个代理的响应 | 使用一个聚合的输出代理，或接受多个输出 |
-| 缺少 `start_executor` | 构建时抛出 `ValueError` | 始终在 `WorkflowBuilder()` 中指定 `start_executor` |
+| 错误 | 症状 | 修复方法 |
+|---------|---------|-----|
+| 缺少指向 `output_executors` | 智能体运行，但输出为空 | 确保从 `start_executor` 到中的每个智能体都有一条路径 `output_executors` |
+| 循环依赖 | 无限循环或超时 | 检查是否有智能体向上游智能体反馈 |
+| 位于 `output_executors` 中的智能体没有入边 | 输出为空 | 至少添加一个 `add_edge(source, that_agent)` |
+| 多个 `output_executors` 但没有扇入 | 输出只包含一个智能体的响应 | 使用一个汇总结果的输出智能体，或接受多个输出 |
+| 缺少 `start_executor` | `ValueError` 在构建时 | 始终指定 `start_executor` 在 `WorkflowBuilder()` |
 
 ---
 
@@ -109,25 +109,25 @@ flowchart LR
 
 ### 使用 Agent Inspector
 
-1. 使用 F5 本地启动代理。
-2. 打开 Agent Inspector（`Ctrl+Shift+P` → **Foundry Toolkit: Open Agent Inspector**）。
+1. 按 F5 在本地启动智能体。
+2. 打开 Agent Inspector (`Ctrl+Shift+P` → **Foundry Toolkit：打开 Agent Inspector**).
 3. 发送测试消息。
-4. 在 Inspector 的响应面板中，查看<strong>流式输出</strong>——它显示每个代理依次贡献的内容。
+4. 在 Inspector 的响应面板中，查找 <strong>流式输出</strong> ——它会依次显示每个智能体的贡献。
 
 
 ### 使用日志记录
 
-向 `main.py` 添加日志以追踪数据流：
+在 `main.py` 中添加日志记录以跟踪数据流：
 
 ```python
 import logging
 logger = logging.getLogger("resume-job-fit")
 
-# 在 main() 中，构建工作流后：
+# In main(), after building the workflow:
 logger.info("Workflow graph built with edges: RP→JD, JD→MA, MA→GA")
 ```
 
-服务器日志显示代理执行顺序和 MCP 工具调用：
+服务器日志会显示智能体执行顺序和 MCP 工具调用：
 
 ```
 INFO:agent_framework:Executing agent: ResumeParser
@@ -144,15 +144,15 @@ POST https://learn.microsoft.com/api/mcp → 200
 
 ### 检查点
 
-- [ ] 您可以识别工作流中的两种编排模式：顺序链和内容中继
-- [ ] 您理解为什么 `context_mode="last_agent"` 需要代理之间显式传递数据
-- [ ] 您可以阅读 `WorkflowBuilder` 代码并将每个 `add_edge()` 调用映射到可视图
-- [ ] 您知道如何在管道末尾添加新代理
-- [ ] 您可以识别常见图错误及其症状
+- [ ] 你能够识别工作流中的两种编排模式：顺序链和内容传递
+- [ ] 你理解为什么 `context_mode="last_agent"` 需要在智能体之间显式传递数据
+- [ ] 你能够阅读 `WorkflowBuilder` 代码，并将每个 `add_edge()` 调用对应到可视化图中
+- [ ] 你知道如何在流水线末尾添加新智能体
+- [ ] 你能够识别常见的图错误及其症状
 
 ---
 
-**上一步：** [03 - 配置代理和环境](03-configure-agents.md) · **下一步：** [05 - 本地测试 →](05-test-locally.md)
+**上一节:** [03 - 配置智能体和环境](03-configure-agents.md) · **下一节:** [05 - 本地测试 →](05-test-locally.md)
 
 ---
 

@@ -1,23 +1,23 @@
-# 模組 5 - 部署至 Foundry Agent 服務
+# 模組 5 - 部署至 Foundry Agent Service
 
-⏱️ 約 10 分鐘
+⏱️ ~約 10 分鐘
 
-> ⚠️ **路徑 B 使用者：** 本模組需要 Foundry 訂閱。如果您正在使用 Foundry Local，請跳至 [模組 07 - 摘要](07-summary.md)。您已成功完成本地開發流程！
+> ⚠️ **路徑 B 使用者:** 此模組需要 Foundry 訂閱。如果您使用 Foundry Local，請跳至 [模組 07 - 摘要](07-summary.md)。您已成功完成本機開發工作流程!
 
-在本模組中，您將部署本地測試完成的代理至 Microsoft Foundry，作為 <strong>託管代理</strong>。部署過程會建立容器映像，推送至 Azure 容器註冊表，並在 Foundry 管理基礎架構中啟動代理。
+在此模組中，您會將本機測試過的代理程式部署至 Microsoft Foundry，做為 <strong>託管代理程式</strong>. 部署程序會建置容器映像、將其推送至 Azure Container Registry，並在 Foundry 的受控基礎結構中啟動代理程式。
 
-### 部署流程
+### 部署管線
 
 ```mermaid
 flowchart LR
     A["Dockerfile
-    main.py"] -->|docker 建置| B["Container
+    main.py"] -->|docker build| B["Container
     Image"]
-    B -->|docker 推送| C["Azure Container
+    B -->|docker push| C["Azure Container
     Registry (ACR)"]
-    C -->|註冊代理| D["Foundry Agent
+    C -->|register agent| D["Foundry Agent
     Service"]
-    D -->|啟動容器| E["/responses
+    D -->|start container| E["/responses
     endpoint ready"]
 
     style A fill:#9B59B6,color:#fff
@@ -29,107 +29,107 @@ flowchart LR
 
 ---
 
-## 前置條件檢查
+## 先決條件檢查
 
-部署前請確認：
+部署前，請確認：
 
-- [ ] 代理通過所有來自 [模組 04](04-test-locally.md) 的 3 個本地情境測試
-- [ ] 您在專案層級擁有 **Azure AI 使用者** 角色 ([模組 01，指派 RBAC](01-setup.md#deploy-a-model--assign-rbac))
-- [ ] 您已在 VS Code 登入 Azure（帳戶圖示顯示您的名稱）
+- [ ] 代理程式通過了 [模組 04](04-test-locally.md)
+- [ ] 您具有專案層級的 **Azure AI 使用者** 角色 ([模組 01，指派 RBAC](01-setup.md#deploy-a-model--assign-rbac))
+- [ ] 您已在 VS Code 中登入 Azure (帳戶圖示會顯示您的名稱)
 
 ---
 
 ## 步驟 1：開始部署
 
-### 選項 A：從 Agent Inspector 部署（推薦）
+### 選項 A：從 Agent Inspector 部署 (建議)
 
-若 Agent Inspector 已開啟（從測試階段）：
-1. 點擊右上角的 <strong>部署</strong> 按鈕（雲端圖示 ↑）。
+如果 Agent Inspector 是從測試開啟的 (測試):
+1. 按一下右上角的 <strong>部署</strong> 按鈕 (雲朵圖示 ↑).
 
-### 選項 B：從命令面板部署
+### 選項 B：從命令選擇區部署
 
-1. 按 `Ctrl+Shift+P` → **Foundry Toolkit：部署託管代理**。
+1. 按下 `Ctrl+Shift+P` → **Foundry Toolkit：部署託管代理程式**.
 
 ---
 
 ## 步驟 2：設定部署
 
-巡覽向導會詢問您：
+精靈會提示您輸入：
 
-![專案配置](../../../../../translated_images/zh-TW/05-foundry-project-setup.ca6ad16a6484e054.webp)
+![專案設定](../../../../../translated_images/zh-TW/05-foundry-project-setup.ca6ad16a6484e054.webp)
 
-| 提示 | 選項 |
+| 提示 | 選取項目 |
 |--------|-----------|
-| <strong>訂閱</strong> | 您的 Azure 訂閱 |
-| <strong>目標專案</strong> | 您的 Foundry 專案（例如 `workshop-agents`） |
+| <strong>訂用帳戶</strong> | 您的 Azure 訂用帳戶 |
+| <strong>目標專案</strong> | 您的 Foundry 專案 (例如， `workshop-agents`) |
 
-點擊 <strong>下一步</strong> 以設定您的代理。
+按一下 <strong>下一步</strong> 以設定您的代理程式。
 
 ![基本設定](../../../../../translated_images/zh-TW/05-configure-basics.4d5f3d6b0d96f033.webp)
 
-| 提示 | 選項 |
+| 提示 | 選取項目 |
 |--------|-----------|
 | <strong>部署方法</strong> | 容器 |
-| <strong>容器註冊表</strong> | **預設 ACR**（Microsoft Foundry 為您建立並管理） |
-| <strong>部署至</strong> | 新代理（名稱，`executive-summary-agent`） |
+| <strong>容器登錄</strong> | **預設 ACR** (Microsoft Foundry 會為您建立並管理一個) |
+| <strong>部署至</strong> | 新的代理程式 (名稱， `executive-summary-agent`) |
 
-點擊 <strong>下一步</strong> 檢查並部署您的代理。
+按一下 <strong>下一步</strong> 以檢閱並部署您的代理程式。
 
-![檢查並部署](../../../../../translated_images/zh-TW/05-review-deploy.12b449d426bff886.webp)
+![檢閱並部署](../../../../../translated_images/zh-TW/05-review-deploy.12b449d426bff886.webp)
 
-| 提示 | 選項 |
+| 提示 | 選取項目 |
 |--------|-----------|
-| **CPU 與記憶體** | **0.25 核心 CPU，0.5 Gi 記憶體**（足夠執行工作坊） |
+| **CPU 和記憶體** | **0.5 個 CPU 核心、1.0 Gi 記憶體** (預設值 - 足以供工作坊使用) |
 
 ---
 
-## 步驟 3：部署並監控
+## 步驟 3：部署與監視
 
-1. 點擊 <strong>部署</strong>。
-2. 觀察 <strong>輸出</strong> 面板（從下拉選單選擇 **Microsoft Foundry**）。
-3. 部署會經過這些階段：
+1. 按一下 <strong>部署</strong>.
+2. 查看 <strong>輸出</strong> 窗格 (選取 **Microsoft Foundry** 下拉式清單中的項目).
+3. 部署會依序執行以下階段：
    - **Docker 建置** - 從您的 Dockerfile 建置容器
-   - **Docker 推送** - 推送映像到 ACR（首次部署約 1–3 分鐘）
-   - <strong>代理註冊</strong> - 在 Foundry 中建立託管代理
-   - <strong>容器啟動</strong> - 使用系統管理身份啟動
+   - **Docker 推送** - 將映像推送至 ACR (首次部署需 1–3 分鐘)
+   - <strong>代理程式註冊</strong> - 在 Foundry 中建立託管代理程式
+   - <strong>容器啟動</strong> - 使用系統管理的身分識別啟動
 
 4. 完成後會出現通知：
-   > **my-agent 已成功部署。** `查看日誌` `執行代理`
+   > **executive-summary-agent 已成功部署.** `View logs` `Run agent`
 
-5. 點擊 <strong>執行代理</strong> 開啟代理遊樂場。
+5. 按一下 <strong>執行代理程式</strong> 以開啟 Agent Playground。
 
-![部署成功，顯示 Agent Playground 運行中狀態](../../../../../translated_images/zh-TW/05-deployed-asset.b59e6a5eef31c0b1.webp)
+![部署成功，顯示 Agent Playground，狀態為 Running](../../../../../translated_images/zh-TW/05-deployed-asset.b59e6a5eef31c0b1.webp)
 
 ### 部署狀態值
 
-| 狀態 | 含義 |
+| 狀態 | 意義 |
 |--------|---------|
-| <strong>運行中</strong> | 容器已準備好，代理在回應 |
-| <strong>等待中</strong> | 容器啟動中 - 請等待 30–60 秒 |
-| <strong>失敗</strong> | 請檢查日誌（見下方除錯指南） |
+| **Running** | 容器已就緒，代理程式正在回應 |
+| **Pending** | 容器正在啟動 - 請等候 30–60 秒 |
+| **Failed** | 檢查記錄 (請參閱下方的疑難排解) |
 
 ---
 
 ## 常見部署錯誤
 
-| 錯誤 | 根本原因 | 解決方法 |
+| 錯誤 | 根本原因 | 修正方式 |
 |-------|-----------|-----|
-| `agents/write` 權限拒絕 | 專案層級缺少 **Azure AI 使用者** 角色 | [模組 01，指派 RBAC](01-setup.md#deploy-a-model--assign-rbac) |
-| Docker 未運行 | Docker Desktop 尚未啟動 | 啟動 Docker Desktop → 驗證 `docker info` |
-| ACR 授權問題 | 託管身份無法拉取映像 | 請參閱 [模組 08 - 除錯](08-troubleshooting.md) |
+| `agents/write` 權限遭拒 | 缺少 **Azure AI 使用者** 專案層級的角色 | [模組 01，指派 RBAC](01-setup.md#deploy-a-model--assign-rbac) |
+| Docker 未執行 | Docker Desktop 未啟動 | 啟動 Docker Desktop → 確認 `docker info` |
+| ACR 授權 | 受控身分識別無法提取映像 | 請參閱 [模組 08 - 疑難排解](08-troubleshooting.md) |
 
 ---
 
 ### ✅ 檢查點
 
-- [ ] 部署完成且無錯誤
-- [ ] 代理顯示於 Foundry 側邊欄的 **託管代理（預覽）** 下
-- [ ] 容器狀態顯示 <strong>運行中</strong>
-- [ ] 已打開代理遊樂場分頁，顯示代理詳細資訊與端點 URL
+- [ ] 部署完成，沒有錯誤
+- [ ] 按一下 Foundry Toolkit 側邊欄中專案底下的 <strong>託管代理程式</strong> 索引標籤時，代理程式會顯示在 <strong>代理程式</strong> 之下
+- [ ] 容器狀態顯示為 **Running**
+- [ ] Agent Playground 索引標籤已開啟，顯示代理程式詳細資料和端點 URL
 
 ---
 
-**上一節：** [04 - 本地測試](04-test-locally.md) · **下一節：** [06 - 在 Playground 驗證 →](06-verify-in-playground.md)
+**上一頁:** [04 - 本機測試](04-test-locally.md) · **下一頁:** [06 - 在 Playground 中驗證 →](06-verify-in-playground.md)
 
 ---
 
