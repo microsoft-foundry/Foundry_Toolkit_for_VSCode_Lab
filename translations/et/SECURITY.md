@@ -2,14 +2,14 @@
 
 ## Turvalisus
 
-Microsoft võtab meie tarkvaratoodete ja -teenuste turvalisust tõsiselt, mis hõlmab kõiki lähtekoodi hoidlaid meie GitHubi organisatsioonides.
+Microsoft suhtub meie tarkvaratoodete ja -teenuste turvalisusse tõsiselt, mis
+hõlmab kõiki meie GitHubi organisatsioonide lähtekoodihoidlaid.
 
+**Palun ärge teatage turvanõrkustest avalike GitHubi probleemide kaudu.**
 
-
-
-vaadake palun Microsofti hoidlate viimast juhendit aadressil
+Turvaprobleemidest teatamise teabe, asukohtade, kontaktandmete ja põhimõtete kohta,
+vaadake üle Microsofti hoidlate uusimad juhised aadressil
 [https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
-
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
 

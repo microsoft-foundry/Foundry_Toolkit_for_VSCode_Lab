@@ -14,8 +14,6 @@
 
 Dis project dey use GitHub Issues to track bugs and feature requests. Abeg make you search di issues wey dey before you report new one make e no duplicate. For new issues, report your bug or feature request as new Issue.
 
-
-
 For help and questions about using dis project, abeg **REPO MAINTAINER: PUT INSTRUCTIONS HERE 
 ON HOW TO ENGAGE REPO OWNERS OR COMMUNITY FOR HELP. E FIT BE STACK OVERFLOW TAG OR OTHER
 CHANNEL. WHERE YOU GO HELP PEOPLE?**.
