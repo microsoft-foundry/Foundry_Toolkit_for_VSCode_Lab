@@ -14,11 +14,8 @@
 
 Acest proiect folosește GitHub Issues pentru a urmări erori și cereri de funcționalități. Vă rugăm să căutați printre problemele existente înainte de a raporta altele noi pentru a evita duplicate. Pentru probleme noi, raportați eroarea sau cererea de funcționalitate ca o Problemă nouă.
 
-
-
 PENTRU MODUL DE A INTERACȚIONA CU PROPRIETARII DEPOZITULUI SAU COMUNITATEA PENTRU AJUTOR. AR PUTEA FI UN TAG STACK OVERFLOW SAU ALTĂ  
 CANAL. UNDE VEȚI OFERI AJUTOR OAMENILOR?**.
-
 
 ## Politica de suport Microsoft  
 

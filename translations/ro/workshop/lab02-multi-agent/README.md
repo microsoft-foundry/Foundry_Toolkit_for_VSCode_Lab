@@ -25,7 +25,7 @@ flowchart TD
     style E fill:#27AE60,color:#fff
     style F fill:#4A90D9,color:#fff
 ```
-  
+
 **Cum funcționează:**  
 1. Utilizatorul lipește un CV și o descriere a jobului.  
 2. **ResumeParser** parsează CV-ul și copiază JD verbatim într-o secțiune `[JOB DESCRIPTION PASS-THROUGH]`.  
@@ -75,7 +75,7 @@ Vezi [docs/04-orchestration-patterns.md](docs/04-orchestration-patterns.md).
 
 ---  
 
-**Anterior:** [Laborator 01 - Agent unic](../lab01-single-agent/README.md) · **Înapoi la:** [Pagina principală Workshop](../../README.md)  
+**Anterior:** [Laborator 01 - Agent unic](../lab01-single-agent/README.md) · **Înapoi la:** [Pagina principală Workshop](../../README.md)
 
 ---
 
