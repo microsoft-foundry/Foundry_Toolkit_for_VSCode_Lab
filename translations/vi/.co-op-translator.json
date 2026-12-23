@@ -1,31 +1,31 @@
 {
   "CODE_OF_CONDUCT.md": {
-    "original_hash": "763a733399ea9f55f6418d1efe13c12b",
-    "translation_date": "2026-07-11T23:11:58+00:00",
+    "original_hash": "9d45a586fce701502d173a7c10c71c8bd4f23e23d5a4a06e9d00eb57a9c11205",
+    "translation_date": "2026-12-23T08:57:59+00:00",
     "source_file": "CODE_OF_CONDUCT.md",
     "language_code": "vi"
   },
   "README.md": {
-    "original_hash": "04c989dafea41eb2d8b9d00b07a2e15d",
-    "translation_date": "2026-11-28T21:24:11+00:00",
+    "original_hash": "387059fc30530428beb7c7506affb524314f33470022c62bb0e49f44644354b8",
+    "translation_date": "2026-12-23T08:57:58+00:00",
     "source_file": "README.md",
     "language_code": "vi"
   },
   "SECURITY.md": {
-    "original_hash": "7229f7490ea61a04330b79651ac4d37e",
-    "translation_date": "2026-07-11T23:12:09+00:00",
+    "original_hash": "b02bf4e236e9335b27298a77688c751d18ca7e6052873d0d3d29eda37d0a72fa",
+    "translation_date": "2026-12-23T08:57:58+00:00",
     "source_file": "SECURITY.md",
     "language_code": "vi"
   },
   "SUPPORT.md": {
-    "original_hash": "62fe65c1d8e3796c01aa1e3c89666cba",
-    "translation_date": "2026-07-11T23:09:54+00:00",
+    "original_hash": "066ceb3fa4646b998a91eea661b998afedf1eb5e023fab14cfb52888b21fe086",
+    "translation_date": "2026-12-23T08:57:59+00:00",
     "source_file": "SUPPORT.md",
     "language_code": "vi"
   },
   "session-delivery-resources/README.md": {
-    "original_hash": "ff95090c7deebb13d0eba762510b3dec",
-    "translation_date": "2026-11-28T21:26:43+00:00",
+    "original_hash": "1b8d5d9bbc74006ae209614dce8bce48b9fc726544e216457df2fee58a8de1af",
+    "translation_date": "2026-12-23T08:58:00+00:00",
     "source_file": "session-delivery-resources/README.md",
     "language_code": "vi"
   },
@@ -36,8 +36,8 @@
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/00-prerequisites.md": {
-    "original_hash": "9e783eaba2b33cc681441c3d5a0927ef",
-    "translation_date": "2026-11-28T21:37:34+00:00",
+    "original_hash": "bee94c76b59f61576ef9b43a66379f43cc156751ff55f78397ac4b487631a299",
+    "translation_date": "2026-12-23T08:58:04+00:00",
     "source_file": "workshop/lab01-single-agent/docs/00-prerequisites.md",
     "language_code": "vi"
   },
@@ -48,14 +48,14 @@
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/02-create-hosted-agent.md": {
-    "original_hash": "c48c33048922bb8080c100b43ff2fb67",
-    "translation_date": "2026-11-28T21:37:17+00:00",
+    "original_hash": "7be45fdb2b3cb640711c91486f5b86d67770051fb668d345c60d55869a0bdb8b",
+    "translation_date": "2026-12-23T08:58:03+00:00",
     "source_file": "workshop/lab01-single-agent/docs/02-create-hosted-agent.md",
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/03-configure-and-code.md": {
-    "original_hash": "2ada50d1842cfed0d8690717afe54f63",
-    "translation_date": "2026-11-28T21:36:39+00:00",
+    "original_hash": "43fda99edb79cbd253d96738fc3575c5c43e7312297d060b420ae719b2b6f13c",
+    "translation_date": "2026-12-23T08:58:02+00:00",
     "source_file": "workshop/lab01-single-agent/docs/03-configure-and-code.md",
     "language_code": "vi"
   },
@@ -66,14 +66,14 @@
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/05-deploy-to-foundry.md": {
-    "original_hash": "65b380edca6630f4b02cf83ccb3a7397",
-    "translation_date": "2026-11-28T21:28:43+00:00",
+    "original_hash": "5a977945577b50047e161a09b65e0e8b3815b5c30d99d680a8b596925ce645d9",
+    "translation_date": "2026-12-23T08:58:01+00:00",
     "source_file": "workshop/lab01-single-agent/docs/05-deploy-to-foundry.md",
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/06-verify-in-playground.md": {
-    "original_hash": "823725d396fa1a20fc4979f80097aa58",
-    "translation_date": "2026-11-28T21:37:04+00:00",
+    "original_hash": "1a183ad03e9d696aa16a34d3253a14a32b46aa8e43830c0dfab3b8a4baad973e",
+    "translation_date": "2026-12-23T08:58:03+00:00",
     "source_file": "workshop/lab01-single-agent/docs/06-verify-in-playground.md",
     "language_code": "vi"
   },
@@ -84,50 +84,50 @@
     "language_code": "vi"
   },
   "workshop/lab01-single-agent/docs/08-troubleshooting.md": {
-    "original_hash": "d0085a45cd95455a3bce1afab0f344df",
-    "translation_date": "2026-11-28T21:34:00+00:00",
+    "original_hash": "8477053fa63291740eca3cd4a997233375940c4e4a29a3c04d54cc76d9e76b4a",
+    "translation_date": "2026-12-23T08:58:02+00:00",
     "source_file": "workshop/lab01-single-agent/docs/08-troubleshooting.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/PersonalCareerCopilot/README.md": {
-    "original_hash": "a23ca04d90a392f63fd6cd5c72d2db9d",
-    "translation_date": "2026-11-28T21:39:50+00:00",
+    "original_hash": "45a1c9d10e37a057568a23eaac0db2b00b203aec926e6e47beea3ba652f8ad50",
+    "translation_date": "2026-12-23T08:58:04+00:00",
     "source_file": "workshop/lab02-multi-agent/PersonalCareerCopilot/README.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/README.md": {
-    "original_hash": "e51dee33e5209e720e1e6a1dfb72bbcf",
-    "translation_date": "2026-11-28T21:28:27+00:00",
+    "original_hash": "66ecb99ec1a8958dfe3b4f4bc2d0382df5451faa0a781ea5e88e6a5a716a9416",
+    "translation_date": "2026-12-23T08:58:00+00:00",
     "source_file": "workshop/lab02-multi-agent/README.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/00-prerequisites.md": {
-    "original_hash": "5bcbd7112972507e60bc6c616367668b",
-    "translation_date": "2026-11-28T21:50:55+00:00",
+    "original_hash": "04d7e3b36483b69eb985f21106ba113a70df9ec63e60635b9a40f2b15d50f646",
+    "translation_date": "2026-12-23T08:58:08+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/00-prerequisites.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/01-understand-multi-agent.md": {
-    "original_hash": "9b08a84af764cd1c332971309292f4b1",
-    "translation_date": "2026-07-11T23:30:58+00:00",
+    "original_hash": "5912cac69099c6c2e50552a5c2d7c36baab02200fd73e1dc4405da2fb352c24b",
+    "translation_date": "2026-12-23T08:58:07+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/01-understand-multi-agent.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md": {
-    "original_hash": "becca7e61d2c52069f10869893394944",
-    "translation_date": "2026-11-28T21:42:28+00:00",
+    "original_hash": "3d966768f838a76ab93955608bdd093213c7943c83c632aa2e73c90e81c1cb4a",
+    "translation_date": "2026-12-23T08:58:05+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/02-scaffold-multi-agent.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/03-configure-agents.md": {
-    "original_hash": "70407279194414452dd1588c0d306b82",
-    "translation_date": "2026-07-11T23:37:27+00:00",
+    "original_hash": "de49563539ef479895b2c016019928d9f7a08c258453549a0943a6279160e973",
+    "translation_date": "2026-12-23T08:58:06+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/03-configure-agents.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/04-orchestration-patterns.md": {
-    "original_hash": "33f75603c3dd3b2c431baa5d01a721d2",
-    "translation_date": "2026-11-28T21:51:31+00:00",
+    "original_hash": "7cdbd603bea7ae0d9fd1830f7e9d9357e6e044b71b33cad55a1c3a188e0e6985",
+    "translation_date": "2026-12-23T08:58:09+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/04-orchestration-patterns.md",
     "language_code": "vi"
   },
@@ -150,20 +150,20 @@
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/08-troubleshooting.md": {
-    "original_hash": "abaa68b6affe2fb90567ab9a59263a24",
-    "translation_date": "2026-11-28T21:47:30+00:00",
+    "original_hash": "b3e71295c3512107ddf6c9d255c42617280db9e73e5b2d0f29ae6cf3e931c772",
+    "translation_date": "2026-12-23T08:58:07+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/08-troubleshooting.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/09-summary.md": {
-    "original_hash": "a9b7bf07e77ce460d08cb1c7789c440c",
-    "translation_date": "2026-11-28T21:47:51+00:00",
+    "original_hash": "1072102c70f1c5e20f89a779d4053dbde9f95200e2f995a8372d02af9c0310ee",
+    "translation_date": "2026-12-23T08:58:08+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/09-summary.md",
     "language_code": "vi"
   },
   "workshop/lab02-multi-agent/docs/README.md": {
-    "original_hash": "c8964228b3e3ef48f319423b17fa1280",
-    "translation_date": "2026-07-11T23:28:53+00:00",
+    "original_hash": "0e9856a5aff5a2f199ae9d1099ceafb22024dc2ad304530f9389a974a44bd2a7",
+    "translation_date": "2026-12-23T08:58:06+00:00",
     "source_file": "workshop/lab02-multi-agent/docs/README.md",
     "language_code": "vi"
   }

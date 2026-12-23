@@ -19,7 +19,6 @@ permintaan ciri anda sebagai Isu baru.
 Untuk bantuan dan soalan mengenai penggunaan projek ini, sila **PENYELENGGARA REPO: MASUKKAN ARAHAN DI SINI 
 TENTANG CARA UNTUK BERHUBUNG DENGAN PEMILIK REPO ATAU KOMUNITI UNTUK BANTUAN. BOLEH JADI TAG STACK OVERFLOW ATAU SALURAN LAIN. DI MANA ANDA AKAN MEMBANTU ORANG?**.
 
-
 ## Polisi Sokongan Microsoft  
 
 Sokongan untuk **PROJEK atau PRODUK** ini terhad kepada sumber yang disenaraikan di atas.

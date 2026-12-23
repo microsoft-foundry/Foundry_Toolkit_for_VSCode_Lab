@@ -1,15 +1,15 @@
 <!-- BEGIN MICROSOFT SECURITY.MD V1.0.0 BLOCK -->
 
-## 安全
+## 安全性
 
-微软高度重视我们软件产品和服务的安全性，其中包括我们GitHub组织中的所有源代码仓库。
+Microsoft认真对待其软件产品和服务的安全问题，其中
+包括我们 GitHub 组织中的所有源代码存储库。
 
+**请勿通过公开的 GitHub 问题报告安全漏洞.**
 
-
-
-请查阅微软仓库的最新指导，网址为
-[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md)。
-
+有关安全报告的信息、提交位置、联系方式和政策，
+请查阅 Microsoft 存储库的最新指南，网址为
+[https://aka.ms/SECURITY.md](https://aka.ms/SECURITY.md).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
 

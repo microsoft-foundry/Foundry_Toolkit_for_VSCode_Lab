@@ -23,7 +23,7 @@ flowchart LR
     MatchingAgent -- "fit report + gaps" --> GapAnalyzerMCP["Gap Analyzer +\nMicrosoft Learn MCP"]
     GapAnalyzerMCP --> FinalOutput["Final Output:\nFit Score + Roadmap"]
 ```
-  
+
 ---
 
 ## شروع سریع  
@@ -39,7 +39,7 @@ python -m venv .venv
 # source .venv/bin/activate            # macOS / Linux
 pip install -r requirements.txt
 ```
-  
+
 ### ۲. پیکربندی اطلاعات کاربری  
 
 یک فایل `.env` در این پوشه بسازید:  
@@ -47,14 +47,14 @@ pip install -r requirements.txt
 ```powershell
 copy .env .env.bak 2>$null; echo $null > .env
 ```
-  
+
 فایل `.env` را ویرایش کنید:  
 
 ```env
 FOUNDRY_PROJECT_ENDPOINT=https://<your-account>.services.ai.azure.com/api/projects/<your-project>
 AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```
-  
+
 | مقدار | محل یافتن |  
 |-------|------------------|  
 | `FOUNDRY_PROJECT_ENDPOINT` | نوار کناری Foundry Toolkit → کلیک راست روی پروژه → **Copy Project Endpoint** |  
@@ -65,7 +65,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-4.1-mini
 ```powershell
 python -m debugpy --listen 127.0.0.1:5679 main.py --port 8088
 ```
-  
+
 یا از تسک VS Code استفاده کنید: `Ctrl+Shift+P` → **Tasks: Run Task** → **Run Agent HTTP Server**.  
 
 برای اشکال‌زدایی با F5، از **Debug Local Agent HTTP Server** استفاده کنید.  
@@ -91,7 +91,7 @@ Preferred: Go, monitoring (Prometheus/Grafana), cost optimization.
 Experience: 5+ years in cloud infrastructure.
 Certifications: Azure Solutions Architect Expert preferred.
 ```
-  
+
 **انتظار می‌رود:** امتیاز تناسب (۰-۱۰۰)، مهارت‌های مطابقت داده شده/مفقود، و نقشه راه یادگیری شخصی‌سازی شده با آدرس‌های Microsoft Learn.  
 
 ### ۵. استقرار در Foundry  
@@ -110,7 +110,7 @@ PersonalCareerCopilot/
 ├── main.py             ← 4-agent workflow (instructions, MCP tool, WorkflowBuilder)
 └── requirements.txt    ← Python dependencies
 ```
-  
+
 ## فایل‌های کلیدی  
 
 ### `agent.yaml`  
@@ -154,7 +154,7 @@ PersonalCareerCopilot/
 
 ---
 
-**راهنمای کامل:** [اسناد آزمایشگاه ۰۲](../docs/README.md) · **بازگشت به:** [README آزمایشگاه ۰۲](../README.md) · [خانه کارگاه](../../../README.md)  
+**راهنمای کامل:** [اسناد آزمایشگاه ۰۲](../docs/README.md) · **بازگشت به:** [README آزمایشگاه ۰۲](../README.md) · [خانه کارگاه](../../../README.md)
 
 ---
 

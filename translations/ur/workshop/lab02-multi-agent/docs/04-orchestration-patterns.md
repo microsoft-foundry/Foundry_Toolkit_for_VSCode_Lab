@@ -16,7 +16,7 @@ flowchart LR
     JD --> MA[Matching Agent]
     MA --> GA[Gap Analyzer]
 ```
-  
+
 کوڈ میں، ہر `add_edge()` کال زنجیر میں ایک قدم پیدا کرتی ہے:  
 
 ```python
@@ -24,7 +24,7 @@ flowchart LR
 .add_edge(jd_executor, matching_executor)     # JD Agent output → MatchingAgent
 .add_edge(matching_executor, gap_executor)    # MatchingAgent output → GapAnalyzer
 ```
-  
+
 > **سیریل کیوں، نہ کہ فین آؤٹ/فین ان؟** `WorkflowBuilder` آنے والے اجزاء کے لیے **یا-سیمانٹکس** استعمال کرتا ہے: ایک ڈاؤنسٹریم ایگزیکیوٹر فوراً آگے بڑھتا ہے جب **کوئی بھی** پیشرو مکمل ہو جائے۔ اگر `matching_executor` کے دو آنے والے اجزاء ہوتے (دونوں `resume_executor` اور `jd_executor` سے)، تو یہ دو بار متحرک ہوتا - ایک بار جب ResumeParser ختم ہو اور دوسرا جب JD Agent ختم ہو - جس کی وجہ سے GapAnalyzer بھی دو بار چلتا اور آؤٹ پٹ دو بار دکھائی دیتی۔ سیریل پائپ لائن اس مسئلے کو مکمل طور پر ٹال دیتی ہے۔
 
 ## پیٹرن ۲: مواد کی ریلی
